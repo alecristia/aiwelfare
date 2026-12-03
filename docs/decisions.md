@@ -235,7 +235,10 @@ Before building full cards (D4), every card gets a quick order-of-magnitude esti
   - no net components unless essential (a net card can be triaged as one harm and one benefit, each with few parameters).
 - **A short output, not a D4 card.** The prose file `cards/<risk-id>.md` has `stage: triage` in its frontmatter. The generated output fits on one screen:
   - the order of magnitude (median and 90% interval, rounded to the nearest power of ten);
-  - one verdict: **plausibly large**, **small**, or **unknown** (the interval spans three or more orders of magnitude);
+  - one verdict, by these rules (agreed with the maintainer 2026-12-03, and stated on every triage card):
+    - **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years;
+    - otherwise **unknown** if the 90% interval spans three or more orders of magnitude, or, for a net card, if the net is harmful in 10–90% of futures (its direction is unsettled);
+    - otherwise **plausibly large**;
   - the one assumption that decides it (the top crux);
   - the claims behind it;
   - what a full card would add.

@@ -46,7 +46,7 @@ TRIAGE_TOP = f"> △ **{TRIAGE_BANNER_TEXT}**"
 TRIAGE_UNKNOWN_SPAN = 1_000.0
 # "Plausibly large" if the upper end of the 90% interval reaches this share of the smallest
 # baseline's burden over the same years; otherwise "small". A judgement, stated on every triage
-# card; proposed 2026-12-03, to confirm with the maintainer.
+# card; agreed with the maintainer 2026-12-03 (D18).
 TRIAGE_LARGE_SHARE = 1 / 1_000
 # A net card's direction is "unknown" if the chance of net harm is between these.
 TRIAGE_NET_SIGN_BAND = (0.1, 0.9)
