@@ -1,0 +1,21 @@
+id: righetti-2025-ai-bioterrorism-risk-summary
+mock: false
+title: "Dual-Use AI Capabilities and the Risk of Bioterrorism: Converting Capability Evaluations to Risk Assessments (research page and abstract)"
+authors: ["Luca Righetti"]
+publisher: Centre for the Governance of AI (GovAI)
+type: technical-evaluation
+evidence_date: "2025"
+published: "2025-12"
+version: "GovAI research page as accessed 2026-12-03 (abstract; the full report is source righetti-2025-ai-bioterrorism-risk)"
+accessed: 2026-12-03
+url: https://www.governance.ai/research-paper/dual-use-ai-capabilities-and-the-risk-of-bioterrorism-converting-capability-evaluations-to-risk-assessments
+redistribution: url-only
+sha256: 42839aa97f6b587bab1bf846fadb6977b0eb63b58aa686264ede1a7f41eee44c
+evidence_basis: [modelled, expert-judgement]
+author_interests:
+  - kind: none-identified
+    note: GovAI is an AI-governance research organisation; funding not yet checked.
+notes: >
+  The abstract of Righetti's model of lone-wolf epidemic terrorism (historical case studies,
+  expert elicitation, reference-class forecasting). Its headline figures match the full report's;
+  the report gives the distributions and is the source for claims that need them.

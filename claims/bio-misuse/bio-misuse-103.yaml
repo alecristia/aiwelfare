@@ -1,0 +1,28 @@
+id: bio-misuse-103
+mock: false
+risk: bio-misuse
+claim_type: estimate
+source: righetti-2025-ai-bioterrorism-risk-summary
+locator:
+  section: Abstract
+quote: the annual probability of an epidemic caused by a lone wolf attack might increase from 0.15% to 1.0%
+quantity: annual_probability_lone_wolf_epidemic_with_uplift
+description: Annual probability of an epidemic caused by a lone-wolf attack, with the AI uplift scenario.
+value:
+  point: 0.01
+units: probability per year
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: unspecified
+conditions: AI raises the share of STEM graduates able to synthesise influenza-complexity pathogens by 10 percentage
+  points and helps design operational attack plans.
+evidence_type: expert-forecast
+evidence_basis: modelled
+tags:
+- probability
+- scenario/lab-and-ops-coach
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

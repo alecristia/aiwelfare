@@ -1,0 +1,26 @@
+id: bio-misuse-102
+mock: false
+risk: bio-misuse
+claim_type: estimate
+source: righetti-2025-ai-bioterrorism-risk-summary
+locator:
+  section: Abstract
+quote: the annual probability of an epidemic caused by a lone wolf attack might increase from 0.15% to 1.0%
+quantity: annual_probability_lone_wolf_epidemic_baseline
+description: Annual probability of an epidemic caused by a lone-wolf attack, without the AI uplift.
+value:
+  point: 0.0015
+units: probability per year
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: no-ai
+conditions: Baseline of Righetti's model; with the uplift scenario it rises to 1.0% (claim 103).
+evidence_type: expert-forecast
+evidence_basis: modelled
+tags:
+- probability
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

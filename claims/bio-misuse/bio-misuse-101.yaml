@@ -1,0 +1,30 @@
+id: bio-misuse-101
+mock: false
+risk: bio-misuse
+claim_type: estimate
+source: righetti-2025-ai-bioterrorism-risk-summary
+locator:
+  section: Abstract
+quote: This is equivalent to 12,000 additional expected deaths per year
+quantity: extra_expected_deaths_lone_wolf_epidemics_if_uplift
+description: Additional expected deaths per year from lone-wolf epidemic terrorism if AI raises the share of STEM
+  graduates able to synthesise influenza-complexity pathogens by 10 percentage points and helps design operational
+  attack plans.
+value:
+  point: 12000
+units: expected deaths per year (additional)
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: unspecified
+conditions: Conditional on the capability scenario above being reached; the comparison is the same world without
+  that AI uplift. Point value from the abstract; the report gives intervals.
+evidence_type: expert-forecast
+evidence_basis: modelled
+tags:
+- severity
+- scenario/lab-and-ops-coach
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

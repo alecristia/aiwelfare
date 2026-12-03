@@ -1,0 +1,20 @@
+id: anthropic-2025-asl3-activation
+mock: false
+title: "Activating AI Safety Level 3 protections"
+authors: [Anthropic]
+publisher: Anthropic (company website)
+type: lab-disclosure
+evidence_date: "2025-05"
+published: "2025-05-22"
+version: "Web page as accessed 2026-12-03 (page modified 2026-11-13)"
+accessed: 2026-12-03
+url: https://www.anthropic.com/news/activating-asl3-protections
+redistribution: url-only
+sha256: ba882bd5525367d7cadf9da3e04e09ecbda84e3c046c8de196d2a2a76ff81da4
+evidence_basis: [expert-judgement]
+author_interests:
+  - kind: developer-self-report
+    note: Anthropic reports on its own model's dangerous capabilities and safeguards. (The agent that extracted these claims is an Anthropic model.)
+notes: >
+  Anthropic deployed Claude Opus 4 under ASL-3 safeguards as a precaution, because it could no
+  longer clearly rule out CBRN uplift risk. A precautionary judgement, not a measured uplift.
