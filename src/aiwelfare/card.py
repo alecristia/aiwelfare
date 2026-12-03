@@ -591,6 +591,20 @@ def render_triage(a: dict, cs: CardSource) -> str:
         "|---|---|",
         f"| **Verdict** | **{t['verdict'].capitalize()}**: {t['reason']} |",
         f"| **Order of magnitude, {w0}–{w1}** | {size} |",
+        *(
+            [
+                "| **Components** | "
+                + " · ".join(
+                    f"{c['role']}, {c['label']}: median {_oom(c['median'])} DALYs "
+                    f"{'averted' if c['role'] == 'benefit' else 'lost'} (90% range: "
+                    f"{_oom(c['p05'])} → {_oom(c['p95'])})"
+                    for c in s["components"].values()
+                )
+                + " |"
+            ]
+            if a["kind"] == "net"
+            else []
+        ),
         f"| **Against the baselines** | {scale} |",
         f"| **Decided by** | {decided} |",
         f"| **Confidence** | {CONFIDENCE_ICON['low']} (triage) |",

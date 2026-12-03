@@ -1,0 +1,29 @@
+id: chatbots-mental-health-016
+mock: false
+risk: chatbots-mental-health
+claim_type: estimate
+source: heinz-2025-therabot-rct
+locator:
+  section: Abstract, Results
+quote: -7.93 [5.97] vs. -4.22 [5.94] at 8 weeks
+quantity: therabot_mdd_symptom_change_8wk_intervention
+description: 'Therabot trial, participants with major depressive disorder symptoms: mean symptom change from
+  baseline to 8 weeks in the Therabot group.'
+value:
+  point: -7.93
+units: symptom-scale points (scale not named in the abstract)
+geography: US (national online trial)
+time_window:
+  start: 2024
+  end: 2024
+  per: period
+counterfactual: not-applicable
+conditions: Randomised against a waitlist control; SD 5.97. Control group change in claim 017.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- effect
+- pathway/therapy
+notes: At 4 weeks the change was -6.13 (control -2.63). Effect size d=0.845-0.903.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

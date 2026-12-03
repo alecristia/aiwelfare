@@ -1,0 +1,30 @@
+id: chatbots-mental-health-018
+mock: false
+risk: chatbots-mental-health
+claim_type: assumption
+source: null
+quantity: share_depressed_heavy_users_seeking_support
+description: Share of heavy personal chatbot users with at least moderate depression who use chatbots for mental
+  health support in a way that could act like therapy.
+value:
+  interval:
+    low: 0.1
+    high: 0.5
+    kind: unqualified
+units: share
+geography: global
+time_window:
+  start: 2026
+  end: 2031
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- exposure
+- pathway/therapy
+rationale: Emotional support and advice are common personal uses of chatbots, and people with depression are more
+  likely to seek them out; but much heavy personal use is not about mental health at all. Read as a 90% range.
+replace_with: Survey or provider data on chatbot use for mental health support among people with depression.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

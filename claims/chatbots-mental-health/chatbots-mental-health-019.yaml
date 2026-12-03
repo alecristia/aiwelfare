@@ -1,0 +1,32 @@
+id: chatbots-mental-health-019
+mock: false
+risk: chatbots-mental-health
+claim_type: assumption
+source: null
+quantity: therapy_effect_transfer_general_chatbots
+description: Share of the Therabot trial's effect on depressive symptoms retained when people use general-purpose
+  chatbots for support, unsupervised, in everyday life.
+value:
+  interval:
+    low: 0.05
+    high: 0.5
+    kind: unqualified
+units: share of trial effect
+geography: global
+time_window:
+  start: 2026
+  end: 2031
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- effect
+- pathway/therapy
+rationale: Therabot was fine-tuned by clinicians, monitored by a study team and compared with a waitlist, which
+  flatters any active treatment; general chatbots are not designed as therapy. Some benefit is plausible, most of the
+  trial effect is unlikely to carry over. Read as a 90% range.
+replace_with: A randomised trial of a general-purpose chatbot (not a purpose-built therapy bot) for people with
+  depression, against usual care.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'
