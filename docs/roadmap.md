@@ -68,6 +68,9 @@ Read the appendix's AI method (section 3.11, from PDF page 110; source `lancet-2
 For each card without a real estimate, a quick estimate from 3–5 parameters, each traced to a claim or a flagged assumption as usual, reusing existing published numbers where they exist (Righetti for bio misuse, IIHS and Waymo for autonomous vehicles, the air-pollution studies for the environmental footprint). Output: for each card, plausibly large, small or unknown, and which single assumption decides it. Labour displacement is triaged with the others rather than built first. About one working day for all eight.
 - **Format:** D18 (agreed 2026-12-03): same pipeline, a one-screen output with a verdict and the deciding assumption, a triage banner everywhere, shown on the website with a distinct tag. The output template is a one-off build of about an hour, included in the day.
 
+### 2b. Remove the mock data (agreed 2026-12-03)
+Real cards now replace the invented bio-misuse card, so the mock tree goes. **Do it after the real bio-misuse triage card is built**, so tests that need a tail-dominated risk can use it. One focused change: retire or amend D13 and the CLAUDE.md mock-labelling rule; delete `mock/` and the mock code paths (`--include-mock`, banners, validator rules); move tests onto real cards; replace `docs/examples/risk-card-bio-misuse.md` with a real example or a note. The parked `website-explorer` branch uses mock data (`site.py`, `explorer.py`, `tests/test_site.py`) and is adapted when it resumes. Everything stays in git history.
+
 ### 3. Feedback from readers
 The maintainer shows the triage results, the reference page and the clinical-AI card to contacts in the target audience. What they find useful decides which cards get the full treatment, and in what order.
 

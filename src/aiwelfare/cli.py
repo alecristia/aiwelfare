@@ -152,13 +152,15 @@ def check_quotes(
     """Check every claim's quote against the text of its source file (verbatim rule)."""
     ds = data.load(include_mock=include_mock)
     rows = quotes.check(ds, _risk_id(risk) if risk else None)
-    counts = {s: sum(r["status"] == s for r in rows) for s in ("found", "missing", "unchecked")}
-    lines = [f"{r['status']:9s}  {r['claim']}  ({r['source']})" for r in rows if r["status"] != "found"]
+    statuses = ("found", "found-loose", "missing", "unchecked")
+    counts = {s: sum(r["status"] == s for r in rows) for s in statuses}
+    lines = [f"{r['status']:11s}  {r['claim']}  ({r['source']})" for r in rows if r["status"] != "found"]
     text = "\n".join(
         lines
         + [
-            f"{counts['found']} found, {counts['missing']} missing, {counts['unchecked']} unchecked "
-            "(unchecked: no readable local file, e.g. a PDF without pdftotext)."
+            f"{counts['found']} found, {counts['found-loose']} found-loose, {counts['missing']} "
+            f"missing, {counts['unchecked']} unchecked (found-loose: same letters and digits, "
+            "spacing or punctuation differ; unchecked: no readable local file)."
         ]
     )
     _emit({"rows": rows, "counts": counts, "mock": include_mock and ds.touches_mock}, as_json, text)

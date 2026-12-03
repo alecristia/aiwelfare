@@ -399,6 +399,10 @@ def test_normalise_ignores_layout_but_not_wording():
     page = "a 17% relative de-\n crease in “in-hospital”   mortality"
     assert normalise('a 17% relative decrease in "in-hospital" mortality') in normalise(page)
     assert normalise("a 18% relative decrease") not in normalise(page)
+    from aiwelfare.quotes import skeleton
+
+    assert skeleton("1.45 −2.13 near-facility") in skeleton("1.45−2.13 near-\nfacility")
+    assert skeleton("1.45 −2.14") not in skeleton("1.45−2.13")
 
 
 def _statuses(root, risk):
