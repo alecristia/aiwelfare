@@ -736,7 +736,7 @@
  "provenance": {
   "model": "models/autonomous_vehicles.py",
   "card_source": "cards/autonomous-vehicles.md",
-  "commit": "bf17866",
+  "commit": "72c2c1f",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
