@@ -74,7 +74,9 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 4. **Remaining triage cards** (Now, 2): cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint (**ask the maintainer first**: rename the US air-pollution files or start a new global risk ID).
 5. **Then stop for reader feedback** (Now, 3).
 
-**Waiting on the maintainer:** the Therabot full text and GBD disability weights (fetch list below); the environmental-footprint naming decision; contacts' feedback.
+**Waiting on the maintainer:** the Therabot full text (fetch list below); the environmental-footprint naming decision; contacts' feedback.
+
+**Supplied, not yet used:** Salomon et al. 2015, GBD disability weights (`sources/salomon-2015-gbd-disability-weights/`, annexed with its DOI, from the Utrecht University repository). Its depressive-episode weights should replace the chatbot card's assumption `chatbots-mental-health-015` (write the source record and claims, then rebuild the card).
 
 **Small known issues:** the clinical-AI coverage artefact and minor CLI quirks (`docs/tasks/build-a-card.md`, "In progress: Clinical AI"); 2 GBD claims that `check-quotes` cannot read (data files, not text).
 
@@ -132,7 +134,6 @@ The limiting factor is likely to be maintainer time (decisions on each card, fet
 ### Items for the maintainer to fetch (bot checks, paywalls)
 Agents cannot pass bot checks or paywalls, so these wait for the maintainer to download them. The maintainer drops them in `sources/new-pdfs-to-integrate/`; the agent files each into its own `sources/<id>/`, annexes it, records its URL or DOI with `git annex registerurl`, and **deletes its line here**.
 - **Heinz et al. 2025, *NEJM AI*, Therabot randomised trial** (doi:10.1056/AIoa2400802): the only randomised trial of a generative-AI therapy chatbot, for the benefit side of the chatbots-and-mental-health triage. No open full text; the abstract gives MDD symptom changes of −6.13 vs −2.63 at 4 weeks.
-- **Salomon et al. 2015, *Lancet Global Health* 3:e712, GBD disability weights** (doi:10.1016/S2214-109X(15)00069-8): disability weights for mild, moderate and severe depressive episodes, needed to turn symptom changes into DALYs. Not in PMC.
 
 ### Clinical AI: components not modelled in v1
 Agreed with the maintainer on 2026-11-27: diagnostics and screening (AI mammography, TB chest X-ray CAD), hallucinations entering clinical guidelines, and biased clinical algorithms are listed on the card as not modelled. Diagnostics is the one to add next: it needs global screening volumes and a detection-to-death chain.
