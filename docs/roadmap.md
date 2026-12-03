@@ -66,7 +66,7 @@ Read the appendix's AI method (section 3.11, from PDF page 110; source `lancet-2
 
 ### 2. Triage: an order of magnitude for every card
 For each card without a real estimate, a quick estimate from 3–5 parameters, each traced to a claim or a flagged assumption as usual, reusing existing published numbers where they exist (Righetti for bio misuse, IIHS and Waymo for autonomous vehicles, the air-pollution studies for the environmental footprint). Output: for each card, plausibly large, small or unknown, and which single assumption decides it. Labour displacement is triaged with the others rather than built first. About one working day for all eight.
-- **Before starting:** agree the triage format with the maintainer (proposed as a new decision, D18): where triage estimates live, how they are labelled so no one mistakes them for full cards, and whether the website shows them.
+- **Format:** D18 (agreed 2026-12-03): same pipeline, a one-screen output with a verdict and the deciding assumption, a triage banner everywhere, shown on the website with a distinct tag. The output template is a one-off build of about an hour, included in the day.
 
 ### 3. Feedback from readers
 The maintainer shows the triage results, the reference page and the clinical-AI card to contacts in the target audience. What they find useful decides which cards get the full treatment, and in what order.

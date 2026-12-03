@@ -222,3 +222,24 @@ D2 puts harms and benefits of one technology on one card, shown as a net effect.
 - **CLI:** `show`, `dist`, `whatif`, `cruxes` and `compare` work on the net by default; `--component <name>` gives one component. `--json` includes every component's summary.
 - **Overview chart (D6):** the row is the net, so the forest plot needs a signed axis (symmetric log, as on cards). Left to the website task.
 - **Not yet:** access-mode breakdown per component (`breakdown` returns none for net models).
+
+## D18. Triage estimates
+
+**Status:** Decided 2026-12-03 (agreed with the maintainer)
+
+Before building full cards (D4), every card gets a quick order-of-magnitude estimate, so the whole picture exists early and feedback from readers can decide which cards get the full treatment (roadmap, "Now").
+
+- **Same pipeline, less depth.** A triage estimate is a normal model in `models/<risk_id>.py` with claims in `claims/<risk-id>/`, run by the same engine through `datalad run` (D1). Every hard rule still applies: every number traces to a claim, values no source gives are flagged assumptions, quotes stay under 25 words. What is lighter:
+  - 3–5 parameters, reusing existing published estimates where they exist;
+  - 1–3 sources per parameter, with no exhaustive search; the search log gets a short entry;
+  - no net components unless essential (a net card can be triaged as one harm and one benefit, each with few parameters).
+- **A short output, not a D4 card.** The prose file `cards/<risk-id>.md` has `stage: triage` in its frontmatter. The generated output fits on one screen:
+  - the order of magnitude (median and 90% interval, rounded to the nearest power of ten);
+  - one verdict: **plausibly large**, **small**, or **unknown** (the interval spans three or more orders of magnitude);
+  - the one assumption that decides it (the top crux);
+  - the claims behind it;
+  - what a full card would add.
+- **Labelled everywhere.** Every output that touches a triage estimate carries a banner, as mock outputs do (D13): *"Triage estimate: order of magnitude only. Not a full card."* Confidence is always "Low (triage)". The CLI reports the stage (`aiwelfare show`, and `stage` in `--json`).
+- **On the website:** the overview shows triage estimates, tagged clearly as triage (a distinct marker, e.g. hollow points, and the word "triage" in the row label and legend), so the whole picture is visible without them being mistaken for full cards.
+- **Becoming a full card:** a triage card is promoted by building it out under D4, in the same files. The triage version stays in the git history and the card's changelog.
+- **Not summed** (VISION.md, Modelling decisions 7), like every other estimate.
