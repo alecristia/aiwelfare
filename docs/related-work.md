@@ -24,7 +24,7 @@ It differs from this repo in five ways:
 4. **Quantity:** "amenable" DALYs are the gap between a best-case and a worst-case future. They are not an expected burden against a counterfactual.
 5. **Evidence:** the AI figure rests on expert and superforecaster judgement (FRI tournament), and the Commission calls it "qualitative and largely subjective".
 
-The full main text has now been read (supplied by the maintainer). The AI figure is 10.4 billion with a 95% UI of 0.00–15.6. Its method is in the appendix (pp 109–14), which has not been obtained and should be read before the repo cites the figure.
+The full main text has now been read (supplied by the maintainer). The AI figure is 10.4 billion with a 95% UI of 0.00–15.6. Its method is in the appendix (pp 109–14). The maintainer has since supplied the appendix (source `lancet-2026-commission-21-health-appendix`, 2026-11-27); it should be read before the repo cites the figure.
 
 **Other near-misses:**
 - **Rethink Priorities' Cross-Cause Model (2023) and its follow-up on short horizons** are the methodological precedent. They differ in what they estimate: intervention cost-effectiveness rather than risk size, generic existential risk rather than AI pathways, and centuries rather than five years.
@@ -139,7 +139,7 @@ These items looked relevant but could not be read. None is in the catalogue.
 
 | Item | Why not read |
 |---|---|
-| *Lancet* Commission appendix (AI method, pp 109–14) and the accompanying comment | HTTP 403. The main text was supplied by the maintainer and read in round 5. |
+| *Lancet* Commission appendix (AI method, pp 109–14) and the accompanying comment | HTTP 403. The main text was supplied by the maintainer and read in round 5; the appendix was supplied on 2026-11-27 and is not yet read. |
 | Oxford randomised study of LLM medical advice, *Nature Medicine* (February 2026) | University page returned 403; Europe PMC lookup timed out |
 | Samotsvety, "probabilities for potential precursors of existential risk" (2024) | Host refused connection |
 | Open Philanthropy (now Coefficient Giving), "AI Reference Classes" (Freitas-Groff, 2023) | HTTP 403 after redirect |

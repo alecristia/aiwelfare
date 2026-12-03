@@ -153,6 +153,13 @@ Branch `clinical-ai-card`. Decisions agreed with the maintainer:
 - [x] 41 claims in `claims/clinical-ai/`: quotes checked mechanically; 18 are assumptions with rationale and `replace_with`
 - [x] `models/clinical_ai.py`: three components, one effect variant per study (D14); `open-only` is not modelled
 - [x] `cards/clinical-ai.md`: prose, cruxes, kinds of work, not captured, limitations
+- [x] Reader check (2026-12-03): every "dig deeper" command on the card runs.
+
+**Parked 2026-12-03** until feedback from readers (roadmap, "Now"). The branch `clinical-ai-card` is merged into `main`; resume on a new branch.
+
+**Known problem, to fix before generating the card.** `coverage_2026` and `coverage_2031` are drawn independently, and the model takes the larger of the two for 2031 (`models/clinical_ai.py`, `monitoring`). When the 2031 draw comes out lower (about 15% of draws with the current ranges), coverage does not grow at all, so under the default `frozen-2026` comparison the monitoring benefit is exactly zero in about 16% of futures. No source or assumption says "no growth"; it is an artefact. It also strengthens the top crux and raises the chance that the net is harmful. Proposed fix (not yet agreed with the maintainer): draw 2031 coverage as 2026 coverage × a growth factor, rewriting claim 011 as a flagged growth assumption (e.g. 1.5–8× as a 90% range), and correct the "never below 2026" wording in its rationale.
+
+**Minor, seen in the reader check:** the changelog's "Why" column is cut off mid-word ("beyo"); `claims --tag access-mode` returns nothing although the card suggests it; `cruxes --component chatbot-advice` lists `study`, which does not affect that component (×1.00).
 
 **Next, in order:**
 1. Read the whole card in the terminal, as a reader would: `uv run aiwelfare show risk/clinical-ai`, then the same with `--counterfactual no-ai`. Check:

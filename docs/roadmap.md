@@ -2,7 +2,7 @@
 
 What we are working on **now**, and what we will **circle back to**. Update this file when a strand starts, finishes or changes status. Decisions themselves stay in `docs/decisions.md`; this file only tracks work.
 
-Last updated: 2026-12-03 (order changed: labour displacement after clinical AI and the website, then a re-prioritisation checkpoint; time estimates added).
+Last updated: 2026-12-03 (plan changed: a *Lancet* reference page and an order-of-magnitude triage of every card come first; full cards wait for feedback from readers).
 
 ---
 
@@ -12,14 +12,14 @@ Nine cards, defined from the top down (D2, amended 2026-11-27). The pathways lis
 
 | Group (D7) | Card | Components | Status |
 |---|---|---|---|
-| Malicious use | **Biological misuse** | AI-assisted design or synthesis of pathogens | Mock card built; real card after the checkpoint (see Now, 4) |
+| Malicious use | **Biological misuse** | AI-assisted design or synthesis of pathogens | Mock card built; triage next (see Now, 2) |
 | | **Cyberattacks on health and critical infrastructure** | AI-enabled cyberattacks, ransomware on hospitals; AI malfunctions in critical infrastructure | Not started |
 | | **Conflict and power concentration** | Autonomous weapons and AI targeting; AI-driven escalation, incl. nuclear; AI-enabled autocratisation and repression; mass political deepfakes | Not started. The card must say that the measured health effects of autocratisation build up over about ten years (Wigley et al. 2020), so most of them fall after 2031 |
-| Malfunctions and everyday use | **Clinical AI (net)** | Benefit: diagnostics and monitoring. Harm: errors in clinical care, hallucinations entering clinical guidelines, consumer chatbot medical-advice errors, biased clinical algorithms | In progress (about 75% done; see Now, 1) |
+| Malfunctions and everyday use | **Clinical AI (net)** | Benefit: diagnostics and monitoring. Harm: errors in clinical care, hallucinations entering clinical guidelines, consumer chatbot medical-advice errors, biased clinical algorithms | Parked at about 75% (see Now) |
 | | **Chatbots and mental health (net)** | Harm: worse mental health from heavy use. Benefit: therapy chatbots | Not started |
 | | **Autonomous vehicles (net)** | Road injuries averted and caused | Not started |
 | Systemic | **Environmental footprint** | Air pollution from data-centre electricity (more components possible, e.g. water) | US-only version built; needs a global estimate before it can be shown |
-| | **Labour displacement** | Job loss → mortality | Not started; next after clinical AI and the website (see Now, 3) |
+| | **Labour displacement** | Job loss → mortality | Not started; triage next (see Now, 2) |
 | Benefits | **Faster biomedical research** | AI-accelerated drug discovery and research | Not started; evidence within 2026–2031 is thin (prior-work review) |
 
 ### Not covered: scope cuts
@@ -58,70 +58,42 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 
 ## Now
 
-### 1. Clinical AI (net): in progress, paused 2026-11-27 on branch `clinical-ai-card`
-The first real benefit, so the overview does not show harms alone. Resume with `docs/tasks/build-a-card.md`, section "In progress: Clinical AI", which lists exactly what is done and what is next.
-- **Done:**
-  - the net-card prerequisite (D17, agreed with the maintainer; D5 amended for a mirrored log axis)
-  - nine sources registered and read
-  - 41 claims, all quotes checked mechanically
-  - the model `models/clinical_ai.py`
-  - the prose `cards/clinical-ai.md`
-- **Not done:**
-  - the generated card (`aiwelfare rerun`) and its `datalad rerun` check
-  - tests for the card
-  - the search-log section
-  - `CLAUDE.md` status
-  - the pull request
-- **Waiting on the maintainer:** papers behind bot checks or paywalls, listed below under "Items for the maintainer to fetch".
+**Change of plan, 2026-12-03.** Before spending 20+ more hours on full cards, the maintainer will check with contacts in the target audience whether the cards help them decide. Until then the work is the cheapest way to show the whole picture: a reference page on the *Lancet* Commission's AI figure, and a quick order-of-magnitude triage of every card. Full cards resume only where triage and the feedback say they matter. A long-horizon section on the overview (the *Lancet* figure, loss of control) was considered and **not** adopted: the scope stays 2026–2031.
 
-### 2. Website and explorer (D6, D8): built, not merged
-Built on branch `website-explorer` (worktree `../aiwelfare-website`, commits `60e5033`, `ca2a4d4`), including the mirrored log axis for net cards (D17). No pull request yet. Once clinical AI is generated: merge `main` into the branch, check the overview, card pages, sliders and counterfactual switch against the real net card, then open the pull request. Static site generated from `results/` (D8); nothing computed that the CLI cannot reproduce (D10). Brief: `docs/tasks/website-and-explorer.md`.
+### 1. Reference page: the *Lancet* Commission's AI figure
+Read the appendix's AI method (section 3.11, from PDF page 110; source `lancet-2026-commission-21-health-appendix`, already downloaded) and write a short page for readers: what "10.4 billion amenable DALYs for malicious use of AI, 2025–2100" measures, what it leaves out (benefits, malfunctions, systemic risks, the split by pathway), how "amenable" DALYs differ from an expected burden, and how it relates to this repo's cards. Claims extracted as usual. About 1–2 hours.
+- **Blocked on:** a PDF text tool on the maintainer's machine (`brew install poppler`); agents cannot read the PDF without one.
 
-### 3. Labour displacement
-Next card after clinical AI and the website (changed 2026-12-03; it was fourth among the remaining cards). Job loss → mortality is well studied; how much displacement AI causes within 2026–2031 is the speculative part.
+### 2. Triage: an order of magnitude for every card
+For each card without a real estimate, a quick estimate from 3–5 parameters, each traced to a claim or a flagged assumption as usual, reusing existing published numbers where they exist (Righetti for bio misuse, IIHS and Waymo for autonomous vehicles, the air-pollution studies for the environmental footprint). Output: for each card, plausibly large, small or unknown, and which single assumption decides it. Labour displacement is triaged with the others rather than built first. About one working day for all eight.
+- **Before starting:** agree the triage format with the maintainer (proposed as a new decision, D18): where triage estimates live, how they are labelled so no one mistakes them for full cards, and whether the website shows them.
 
-### 4. Checkpoint: re-prioritise
-After labour displacement, stop and set the order of the remaining cards again, using what the first two real cards and the website showed. Questions to settle at the checkpoint:
+### 3. Feedback from readers
+The maintainer shows the triage results, the reference page and the clinical-AI card to contacts in the target audience. What they find useful decides which cards get the full treatment, and in what order.
+
+### Parked: Clinical AI (net)
+About 75% done (D17 machinery, 9 sources, 41 claims, model, prose); the ungenerated card already gives its order of magnitude (a net of about 10⁵ DALYs averted). Paused until the feedback above. What is left, and one known model problem (2031 coverage drawn independently of 2026, which gives zero benefit in about 16% of futures), are in `docs/tasks/build-a-card.md`, section "In progress: Clinical AI".
+
+### Parked: Website and explorer (D6, D8): built, not merged
+Built on branch `website-explorer` (worktree `../aiwelfare-website`, commits `60e5033`, `ca2a4d4`), including the mirrored log axis for net cards (D17). No pull request yet. Before merging: merge `main` into the branch and check the overview, card pages, sliders and counterfactual switch against a real net card. Static site generated from `results/` (D8); nothing computed that the CLI cannot reproduce (D10). Brief: `docs/tasks/website-and-explorer.md`.
+
+### Questions for after the feedback
 - **Biological misuse and faster biomedical research: one net card or two?** D2 says harms and benefits of the same technology share a card. Against merging: the two are modelled from mostly different evidence (uplift studies and Righetti's model vs drug-pipeline timelines; D2, criterion 2), and they sit in different D7 groups (malicious use vs benefits). Merging is a card change, so it needs the maintainer's decision and an update to the card table above. Either way, building them back to back lets them share the searches on AI biological capability.
-- Whether the papers for the maintainer to fetch (below) have arrived, which may justify a clinical-AI update first.
-
-### 5. Remaining cards: order set at the checkpoint
-Cards still to build after the checkpoint:
-- **Biological misuse, real:** replaces the mock card, starting from Righetti's model (GovAI 2025). The mock files stay in `mock/` as the format demonstration.
-- Chatbots and mental health (net)
-- Cyberattacks on health and critical infrastructure
-- Autonomous vehicles (net)
-- Conflict and power concentration
-- Environmental footprint, global
-- Faster biomedical research
-
-For reference, the order before 2026-12-03 was bio misuse straight after clinical AI, then: chatbots and mental health, cyberattacks, autonomous vehicles, labour displacement, conflict and power concentration, environmental footprint (global), faster biomedical research.
-
-The order mixes how much evidence is ready with having harms and benefits early. It is not a judgement of importance.
+- Which full cards to build, and in what order. The order before 2026-12-03, for reference: bio misuse (replacing the mock card, starting from Righetti's model, GovAI 2025), then chatbots and mental health, cyberattacks, autonomous vehicles, labour displacement, conflict and power concentration, environmental footprint (global), faster biomedical research. That order mixed how much evidence was ready with having harms and benefits early; it was not a judgement of importance.
+- Whether the papers for the maintainer to fetch (below) have arrived, which may justify a clinical-AI update.
 
 ### Time estimates (made 2026-12-03)
-Rough figures, from one data point: the clinical-AI session got the card about 75% of the way (net-card machinery, 9 sources, 41 claims, model and prose) in about 70 minutes, while the website was built in a parallel session in about 85 minutes. So far the project has had two working days (2026-11-25 and 2026-11-27), about 5 hours each, with two sessions running in parallel.
+Rough figures, from one data point: the clinical-AI session got the card about 75% of the way in about 70 minutes, while the website was built in a parallel session in about 85 minutes. So far the project has had two working days (2026-11-25 and 2026-11-27), about 5 hours each, with two sessions running in parallel.
 
-| Work | Session time | Why |
-|---|---|---|
-| Finish clinical AI | ~1 h | Checklist written; checks and tests |
-| Merge the website, refresh with clinical AI | 1–2 h | Already built; needs a review against real net-card data |
-| Labour displacement | 2–3 h | Job loss → mortality well studied; AI-caused displacement speculative |
-| Biological misuse, real | 2–3 h | Starts from Righetti's model; heavy on expert judgement, so several maintainer decisions |
-| Faster biomedical research | 2–3 h | Thin evidence for effects before 2031 |
-| Autonomous vehicles | 1.5–2 h | Good crash data |
-| Environmental footprint, global | 1.5–2 h | Model exists; needs global electricity and emissions data |
-| Chatbots and mental health | 2 h | Therapy-chatbot trials exist; harm evidence thin |
-| Cyberattacks | 2–3 h | Few studies link ransomware to deaths |
-| Conflict and power concentration | 3–4 h | Four components, hardest evidence |
-| **Total** | **~19–25 h** | |
+| Work | Session time |
+|---|---|
+| *Lancet* reference page | 1–2 h |
+| Triage of eight cards | ~1 working day |
+| Finish clinical AI, if resumed | ~1 h |
+| Merge the website, if resumed | 1–2 h |
+| Full cards, if all eight were built | ~17–22 h (autonomous vehicles and environmental footprint 1.5–2 h each; chatbots 2 h; labour, bio misuse, biomedical research and cyberattacks 2–3 h each; conflict 3–4 h) |
 
-In calendar time, at the pace so far (about one working day every 3–4 days, about two cards per working day):
-- **Clinical AI, website and labour displacement** (up to the checkpoint): 1–2 working days, about a week.
-- **All nine cards:** 5–6 more working days, about 3–4 weeks (early January, allowing for holidays).
-- **Circle-back items** below: another 1–2 working days.
-
-The limiting factor is likely to be maintainer time (scope decisions on each card, fetching paywalled papers), not session time. The cards with the weakest evidence (conflict, labour, biomedical research) are the most likely to overrun. Revise these figures at the checkpoint.
+The limiting factor is likely to be maintainer time (decisions on each card, fetching paywalled papers, and now reader feedback), not session time.
 
 ---
 
