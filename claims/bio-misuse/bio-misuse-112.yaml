@@ -1,0 +1,31 @@
+id: bio-misuse-112
+mock: false
+risk: bio-misuse
+claim_type: assumption
+source: null
+quantity: lab_ops_uplift_progress_by_2031
+description: Share of the remaining (not yet realised) 'AI Lab & Ops Coach' added risk that becomes realised by 2031.
+value:
+  interval:
+    low: 0.05
+    high: 0.8
+    kind: unqualified
+units: share of the remaining added risk
+geography: global
+time_window:
+  start: 2031
+  end: 2031
+  per: year
+counterfactual: no-ai
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- capability
+rationale: Biological capabilities of frontier models have been rising fast, and open-weight models trail closed
+  ones by about a year, which limits what safeguards can hold back; but wet-lab skills are hard to teach remotely and
+  synthesis screening and law enforcement remain barriers. Wide range, read as a 90% range; linear between 2026 and
+  2031.
+replace_with: Forecasts of when AI crosses lab and operational uplift thresholds (e.g. FRI's LEAP or expert
+  elicitation tied to Righetti's thresholds), and evidence on safeguard effectiveness.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

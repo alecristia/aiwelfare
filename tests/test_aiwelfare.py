@@ -87,6 +87,8 @@ def test_every_model_parameter_cites_existing_claims():
     ):
         m = engine.Model.load(ds, risk)  # raises KeyError on unknown claims
         assert all(p.claims for p in m.params)
+    real = engine.Model.load(data.load(ROOT), "bio-misuse")  # the real model, not the mock
+    assert not real.mock and all(p.claims for p in real.params)
 
 
 # ---- engine ----------------------------------------------------------------------
@@ -120,8 +122,9 @@ def test_frozen_is_below_no_ai_for_air_pollution():
 
 
 def test_mock_model_needs_include_mock():
-    with pytest.raises(FileNotFoundError):
-        engine.Model.load(data.load(ROOT), "bio-misuse")
+    # A real bio-misuse model now exists: without --include-mock it must be the one loaded.
+    assert not engine.Model.load(data.load(ROOT), "bio-misuse").mock
+    assert engine.Model.load(data.load(ROOT, include_mock=True), "bio-misuse").mock
 
 
 # ---- CLI contract ------------------------------------------------------------------
@@ -367,6 +370,7 @@ def test_triage_card_is_one_screen_and_labelled(triage_scratch):
     assert text.count(card.TRIAGE_TOP) == 2  # top and bottom
     assert "(triage)" in text and "Righetti's full model" in text
     assert "## Is this big?" not in text  # not a D4 card
+    assert ("Tail-dominated" in text) == a["summary"]["tail_dominated"]  # D11 stays visible
     assert text.startswith(card.MOCK_TOP)  # mock labelling still applies (D13)
 
 

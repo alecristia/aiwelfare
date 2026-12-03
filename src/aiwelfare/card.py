@@ -607,7 +607,21 @@ def render_triage(a: dict, cs: CardSource) -> str:
         ),
         f"| **Against the baselines** | {scale} |",
         f"| **Decided by** | {decided} |",
-        f"| **Confidence** | {CONFIDENCE_ICON['low']} (triage) |",
+        f"| **Confidence** | {CONFIDENCE_ICON['low']} (triage)"
+        + (
+            (
+                ". **Tail-dominated** (D11): "
+                + (
+                    ", ".join(s["tail_dominated_components"]) + " (per component)"
+                    if a["kind"] == "net"
+                    else f"the top 5% of futures give {a['confidence']['top5_share_of_ev']:.0%} "
+                    "of the expected value"
+                )
+            )
+            if s["tail_dominated"]
+            else ""
+        )
+        + " |",
         f"| **Compared with** | {a['counterfactual_label']} |",
         "",
     ]

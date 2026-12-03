@@ -1,0 +1,34 @@
+id: bio-misuse-110
+mock: false
+risk: bio-misuse
+claim_type: estimate
+source: righetti-2025-ai-bioterrorism-risk
+locator:
+  page: 4
+  section: Executive summary
+quote: Including Virus Discovery could further increase this to 50,000 deaths [3,000 – 984,000]
+quantity: expected_deaths_lone_wolf_epidemics_with_virus_discovery
+description: "Author's estimate: ex-ante expected deaths per year if AI also helps discover epidemic-potential
+  viruses, on top of the 'AI Lab & Ops Coach' capabilities."
+value:
+  interval:
+    low: 3000
+    mid: 50000
+    high: 984000
+    kind: ci90
+units: expected deaths per year
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: unspecified
+conditions: Both capability scenarios reached, absent further mitigations.
+evidence_type: expert-forecast
+evidence_basis: modelled
+tags:
+- severity
+- scenario/virus-discovery
+notes: Not used in the triage model (which stops at the Lab & Ops Coach scenario); for the full card.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

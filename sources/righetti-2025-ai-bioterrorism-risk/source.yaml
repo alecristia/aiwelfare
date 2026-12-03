@@ -1,0 +1,24 @@
+id: righetti-2025-ai-bioterrorism-risk
+mock: false
+title: "Dual-Use AI Capabilities and the Risk of Bioterrorism: Converting Capability Evaluations to Risk Assessments"
+authors: ["Luca Righetti"]
+publisher: Centre for the Governance of AI (GovAI)
+type: technical-evaluation
+evidence_date: "2025"
+published: "2025-12"
+version: "GovAI report (PDF as accessed 2026-12-03); double-blind peer reviewed per GovAI"
+accessed: 2026-12-03
+url: https://cdn.governance.ai/Dual-Use_AI_Capabilities_and_the_Risk_of_Bioterrorism.pdf
+landing_page: https://www.governance.ai/research-paper/dual-use-ai-capabilities-and-the-risk-of-bioterrorism-converting-capability-evaluations-to-risk-assessments
+redistribution: url-only
+sha256: 2eb27d2328ed505c31bc3aba006a40121c76a8f17664a3ded8a67e9b01805b08
+evidence_basis: [modelled, expert-judgement]
+author_interests:
+  - kind: none-identified
+    note: GovAI is a non-profit AI-governance research organisation; funding not checked.
+notes: >
+  Six-parameter Monte Carlo model of lone-wolf epidemic terrorism (actors, intent, technical and
+  operational success, escalation to an epidemic, deaths), from case studies, reference classes,
+  expert interviews and a forecasting survey reviewed by six experts and five superforecasters.
+  Results are ex-ante expected deaths per year with 90% ranges, for a baseline and for AI
+  capability scenarios ("AI Lab & Ops Coach", "Virus Discovery"), absent further mitigations.
