@@ -1,0 +1,24 @@
+id: waymo-2026-crash-benchmarks
+mock: false
+title: "Waymo Safety Impact data hub, CSV3: collision counts and comparison to human benchmarks, September 2020 to June 2026"
+authors: [Waymo LLC]
+publisher: Waymo (Safety Impact data hub, https://waymo.com/safety/impact/)
+type: lab-disclosure
+evidence_date: "2026-06"
+published: "2026-10-02"
+version: "Data release covering 2020-09 to 2026-06 (2022 benchmark); release notes dated 2026-10-02; accessed 2026-12-03"
+accessed: 2026-12-03
+url: https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV3%20-%20Collision%20Counts%20and%20Comparison%20to%20Benchmarks%20202009-202606-2022benchmark.csv
+landing_page: https://waymo.com/safety/impact/
+redistribution: url-only
+sha256: 62a1db27facaa53c9d7e7d709071c6b42d469da418352f23d8b0838f00d7186b
+evidence_basis: [measured]
+author_interests:
+  - kind: developer-self-report
+    note: Waymo compares its own fleet with human benchmarks it constructs from public crash and mileage data.
+notes: >
+  Crash counts by outcome (police-reported, any injury, suspected serious injury or worse, any
+  fatal, airbag deployment) for Waymo rider-only driving, with incidents per million miles,
+  benchmark rates for human drivers in the same areas, percent reductions and 95% confidence
+  intervals (Clopper-Pearson, per the hub). Claims quote the "All Locations (mileage blended)"
+  rows. The file has no prose, so claims quote the row values as they appear.

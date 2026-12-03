@@ -1,0 +1,21 @@
+id: baidu-2026-apollo-go-uber-dubai
+mock: false
+title: "Baidu's Apollo Go Goes Live on Uber in Dubai, Offering a New Way for Users to Hail Fully Driverless Rides"
+authors: ["Baidu, Inc."]
+publisher: PR Newswire
+type: lab-disclosure
+evidence_date: "2026-06"
+published: "2026-08-20"
+version: "Press release as posted 2026-08-20; accessed 2026-12-03"
+accessed: 2026-12-03
+url: https://www.prnewswire.com/news-releases/baidus-apollo-go-goes-live-on-uber-in-dubai-offering-a-new-way-for-users-to-hail-fully-driverless-rides-302856106.html
+redistribution: url-only
+sha256: 4e016c187480d127ddda61d76e3e9534d6686c4e0d452ac7b29a7e1a95d848ef
+evidence_basis: [measured]
+author_interests:
+  - kind: developer-self-report
+    note: Baidu reports on its own robotaxi service in a promotional press release.
+notes: >
+  Cumulative autonomous and fully driverless kilometres of Apollo Go across 28 cities, as of
+  the release (safety figure as of end of June 2026). Used for the size of non-Waymo driverless
+  driving relative to Waymo's.

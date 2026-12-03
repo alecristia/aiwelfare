@@ -1,0 +1,33 @@
+id: autonomous-vehicles-004
+mock: false
+risk: autonomous-vehicles
+claim_type: estimate
+source: waymo-2026-crash-benchmarks
+locator:
+  table: CSV3, row "Any Fatal, Any Fatal, All Locations (mileage blended), All Crashes"
+quote: Any Fatal,Any Fatal,All Locations (mileage blended),All Crashes,All Crashes,2
+quantity: human_fatal_crash_rate_av_areas
+description: Human-driver benchmark rate of crashes with any fatality, in Waymo's operating areas.
+value:
+  interval:
+    low: 0.02493
+    mid: 0.02735
+    high: 0.02994
+    kind: ci95
+units: fatal crashes per million vehicle miles
+geography: US (Waymo's operating areas, mileage blended)
+time_window:
+  start: 2020
+  end: 2026
+  per: period
+counterfactual: not-applicable
+conditions: Benchmark built by Waymo from human crash and mileage data for the same areas (2022 benchmark, non-dynamic).
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- baseline-rate
+- study/waymo-hub
+notes: 'Columns "Benchmark IPMM" and its CI. Same row: 2 Waymo fatal crashes; rate ratio 0.27 (95% CI 0.02 to 1.10),
+  too few events to estimate the effect on deaths. This counts crashes with a fatality, not deaths.'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

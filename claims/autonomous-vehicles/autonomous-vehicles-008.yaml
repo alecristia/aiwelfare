@@ -1,0 +1,30 @@
+id: autonomous-vehicles-008
+mock: false
+risk: autonomous-vehicles
+claim_type: assumption
+source: null
+quantity: dalys_per_road_death_incl_injuries
+description: Road-injury DALYs per road death, counting both years of life lost and the non-fatal injuries that
+  accompany each death in the same crashes and others.
+value:
+  interval:
+    low: 35
+    high: 80
+    kind: unqualified
+units: DALYs per road death
+geography: global
+time_window:
+  start: 2026
+  end: 2031
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- severity
+rationale: Road deaths fall disproportionately on young adults, so each costs several decades of life, and
+  non-fatal injuries add years lived with disability on top. Multiplying deaths by this ratio turns a death rate
+  into all road-injury DALYs, assuming AVs cut non-fatal harm in proportion. Read as a 90% range.
+replace_with: GBD 2023 global (or US) road-injury DALYs divided by road-injury deaths, from the GBD subdataset.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

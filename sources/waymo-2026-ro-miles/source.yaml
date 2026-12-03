@@ -1,0 +1,22 @@
+id: waymo-2026-ro-miles
+mock: false
+title: "Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to June 2026"
+authors: [Waymo LLC]
+publisher: Waymo (Safety Impact data hub, https://waymo.com/safety/impact/)
+type: lab-disclosure
+evidence_date: "2026-06"
+published: "2026-10-02"
+version: "Data release covering 2020-09 to 2026-06 (2022 benchmark); release notes dated 2026-10-02; accessed 2026-12-03"
+accessed: 2026-12-03
+url: https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202606-2022benchmark.csv
+landing_page: https://waymo.com/safety/impact/
+redistribution: url-only
+sha256: f62cf25ecd4e5eebf91445d206d42520ffe15eec19c26efecd14bd743964cb12
+evidence_basis: [measured]
+author_interests:
+  - kind: developer-self-report
+    note: Waymo reports the mileage of its own driverless fleet; no independent audit of the mileage is published.
+notes: >
+  Cumulative rider-only (no human driver) miles by county and area, in millions. The file has
+  no prose, so claims quote the row as it appears. Licence terms for the data are not stated
+  on the file; kept url-only.

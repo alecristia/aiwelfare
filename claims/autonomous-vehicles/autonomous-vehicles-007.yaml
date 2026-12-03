@@ -1,0 +1,30 @@
+id: autonomous-vehicles-007
+mock: false
+risk: autonomous-vehicles
+claim_type: assumption
+source: null
+quantity: driverless_miles_growth_2031
+description: Global driverless miles in 2031 as a multiple of 2026.
+value:
+  interval:
+    low: 2
+    high: 30
+    kind: unqualified
+units: ratio (2031 / 2026)
+geography: global
+time_window:
+  start: 2031
+  end: 2031
+  per: year
+counterfactual: no-ai
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- exposure
+rationale: Driverless mileage has grown several-fold a year recently, as robotaxi services expand to new cities
+  and new operators enter; growth may slow with regulation, vehicle supply and incidents, or speed up if personal
+  vehicles start driving without a driver. A wide range, read as a 90% range; growth is at least twofold.
+replace_with: A forecast of driverless miles or robotaxi fleet size to 2030 or later (e.g. FRI's LEAP adoption
+  questions, read in full), or repeated operator disclosures.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

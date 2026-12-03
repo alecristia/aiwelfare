@@ -17,7 +17,7 @@ import numpy as np
 import typer
 
 from . import card as cardmod
-from . import data, dotplot, engine
+from . import data, dotplot, engine, quotes
 from .dotplot import fmt, fmt_ratio
 
 app = typer.Typer(
@@ -141,6 +141,28 @@ def validate(as_json: JsonOpt = False) -> None:
     text = "All sources and claims are valid." if ok else "\n".join(problems)
     _emit({"ok": ok, "problems": problems}, as_json, text)
     raise typer.Exit(0 if ok else 1)
+
+
+@app.command(name="check-quotes")
+def check_quotes(
+    risk: Annotated[str | None, typer.Argument(help="risk/<id>; all claims if omitted")] = None,
+    include_mock: MockOpt = False,
+    as_json: JsonOpt = False,
+) -> None:
+    """Check every claim's quote against the text of its source file (verbatim rule)."""
+    ds = data.load(include_mock=include_mock)
+    rows = quotes.check(ds, _risk_id(risk) if risk else None)
+    counts = {s: sum(r["status"] == s for r in rows) for s in ("found", "missing", "unchecked")}
+    lines = [f"{r['status']:9s}  {r['claim']}  ({r['source']})" for r in rows if r["status"] != "found"]
+    text = "\n".join(
+        lines
+        + [
+            f"{counts['found']} found, {counts['missing']} missing, {counts['unchecked']} unchecked "
+            "(unchecked: no readable local file, e.g. a PDF without pdftotext)."
+        ]
+    )
+    _emit({"rows": rows, "counts": counts, "mock": include_mock and ds.touches_mock}, as_json, text)
+    raise typer.Exit(1 if counts["missing"] else 0)
 
 
 @app.command()

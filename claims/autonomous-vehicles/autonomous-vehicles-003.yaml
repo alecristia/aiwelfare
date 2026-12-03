@@ -1,0 +1,33 @@
+id: autonomous-vehicles-003
+mock: false
+risk: autonomous-vehicles
+claim_type: estimate
+source: waymo-2026-crash-benchmarks
+locator:
+  table: CSV3, row "Suspected Serious Injury+, All Locations (mileage blended), All Crashes"
+quote: Suspected Serious Injury+,Suspected Serious Injury+,All Locations (mileage blended),All Crashes,All Crashes,3
+quantity: av_serious_injury_crash_rate_ratio
+description: 'Waymo vs human benchmark in the same areas: rate ratio of crashes with a suspected serious injury
+  or worse.'
+value:
+  interval:
+    low: 0.0082
+    mid: 0.0518
+    high: 0.1684
+    kind: ci95
+units: rate ratio (Waymo incidents per mile / human benchmark incidents per mile)
+geography: US (Waymo's operating areas, mileage blended)
+time_window:
+  start: 2020
+  end: 2026
+  per: period
+counterfactual: not-applicable
+conditions: 3 Waymo crashes; benchmark for the same areas (2022 benchmark); rate ratio and 95% CI as given.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- effect
+- study/waymo-hub
+notes: Based on 3 events, so wide. Recorded for the full card; the triage model uses any-injury crashes.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

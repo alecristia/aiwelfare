@@ -388,3 +388,34 @@ def test_full_cards_carry_no_triage_banner():
     for args in (["dist", REAL], ["show", REAL]):
         assert TRIAGE_BANNER not in runner.invoke(app, args).output
     assert json.loads(runner.invoke(app, ["dist", REAL, "--json"]).output)["stage"] == "full"
+
+
+# ---- quote checking ------------------------------------------------------------------
+
+
+def test_normalise_ignores_layout_but_not_wording():
+    from aiwelfare.quotes import normalise
+
+    page = "a 17% relative de-\n crease in “in-hospital”   mortality"
+    assert normalise('a 17% relative decrease in "in-hospital" mortality') in normalise(page)
+    assert normalise("a 18% relative decrease") not in normalise(page)
+
+
+def _statuses(root, risk):
+    from aiwelfare import quotes
+
+    return {r["claim"]: r["status"] for r in quotes.check(data.load(root), risk)}
+
+
+def test_check_quotes_finds_missing_and_unchecked(scratch):
+    page = scratch / "sources" / "baidu-2026-apollo-go-uber-dubai" / "release.html"
+    page.unlink()  # copytree copied the annex symlink; replace it with plain text
+    page.write_text("<p>including over 240 million fully driverless autonomous kilometers</p>")
+    assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "found"
+    _edit(
+        scratch / "claims/autonomous-vehicles/autonomous-vehicles-005.yaml",
+        quote="including over 250 million fully driverless autonomous kilometers",
+    )
+    assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "missing"
+    page.unlink()
+    assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "unchecked"
