@@ -1,0 +1,22 @@
+id: openai-2025-sensitive-conversations
+mock: false
+title: "Strengthening ChatGPT's responses in sensitive conversations"
+authors: [OpenAI]
+publisher: OpenAI (company website)
+type: lab-disclosure
+evidence_date: "2025-10"
+published: "2025-10-27"
+version: "Web page as accessed 2026-12-03"
+accessed: 2026-12-03
+url: https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/
+redistribution: url-only
+sha256: af8f06cdb8b5af330205feb0afd920f4dd04017f5e969100a98be5cdd48fee36
+evidence_basis: [measured]
+author_interests:
+  - kind: developer-self-report
+    note: OpenAI reports on its own users and its own model's safety responses.
+notes: >
+  Shares of weekly active ChatGPT users whose conversations show possible signs of psychosis or
+  mania, suicidal planning or intent, and heightened emotional attachment. OpenAI calls these
+  initial best estimates that may change materially; categories overlap. Prevalence among users,
+  not effects of use.

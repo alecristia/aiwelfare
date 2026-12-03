@@ -1,0 +1,24 @@
+id: chatbots-mental-health-010
+mock: false
+risk: chatbots-mental-health
+claim_type: qualitative
+source: fang-2025-chatbot-psychosocial-rct
+locator:
+  section: Abstract
+quote: No significant effects were detected from experimental conditions
+quantity: rct_effect_of_chatbot_mode
+description: In a four-week randomised trial, assigned chatbot mode and conversation type had no significant
+  effect on loneliness, socialisation, emotional dependence or problematic use.
+units: none
+geography: US (online participants, n=981)
+time_window:
+  start: 2025
+  end: 2025
+  per: period
+counterfactual: not-applicable
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- causal-evidence
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

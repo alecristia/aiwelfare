@@ -105,6 +105,9 @@ Agents cannot pass bot checks or paywalls, so these wait for the maintainer to d
 - **Bean et al. 2026, *Nature Medicine*, "Reliability of LLMs as medical assistants for the general public"**: the published version of arXiv:2504.18919v1, which the clinical-AI card cites for now.
 - **Escobar et al. 2020, *NEJM*, Kaiser Permanente automated early warning (19 hospitals)**: a large independent estimate; today it enters only through the Yuan meta-analysis.
 - **Wong et al. 2021, *JAMA Internal Medicine*, external validation of the Epic Sepsis Model**: evidence for how much of the effect transfers beyond developer sites.
+- **WEF *Future of Jobs Report*:** the maintainer supplied the 2027 edition (`sources/wef-2027-future-of-jobs/`, created 2026-12-01) in place of the 2025 one; its download URL still needs recording. The labour-displacement triage needs its displacement attributed to AI and information processing technologies (the 2025 edition gave about 9 million by 2030, per secondary sources).
+- **Heinz et al. 2025, *NEJM AI*, Therabot randomised trial** (doi:10.1056/AIoa2400802): the only randomised trial of a generative-AI therapy chatbot, for the benefit side of the chatbots-and-mental-health triage. No open full text; the abstract gives MDD symptom changes of −6.13 vs −2.63 at 4 weeks.
+- **Salomon et al. 2015, *Lancet Global Health* 3:e712, GBD disability weights** (doi:10.1016/S2214-109X(15)00069-8): disability weights for mild, moderate and severe depressive episodes, needed to turn symptom changes into DALYs. Not in PMC.
 - Not tried yet, likely paywalled: **Nong et al. 2025, *Health Affairs***, on US hospitals' use of predictive models (an uptake anchor for the coverage assumptions).
 
 ### Clinical AI: components not modelled in v1

@@ -1,0 +1,28 @@
+id: chatbots-mental-health-013
+mock: false
+risk: chatbots-mental-health
+claim_type: assumption
+source: null
+quantity: all_chatbots_to_chatgpt_users
+description: Weekly users of any general-purpose or companion chatbot, as a multiple of ChatGPT's weekly users.
+value:
+  interval:
+    low: 1.3
+    high: 2.4
+    kind: unqualified
+units: ratio
+geography: global
+time_window:
+  start: 2026
+  end: 2026
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- exposure
+rationale: Gemini, Meta AI, Claude, Chinese chatbots and companion apps add users beyond ChatGPT, with overlap. The
+  same range as the clinical-AI card's assumption for health use (clinical-ai-022). Read as a 90% range.
+replace_with: Cross-provider usage data, e.g. a representative global survey of chatbot use.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

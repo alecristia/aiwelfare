@@ -1,0 +1,24 @@
+id: chatbots-mental-health-011
+mock: false
+risk: chatbots-mental-health
+claim_type: qualitative
+source: fang-2025-chatbot-psychosocial-rct
+locator:
+  section: Abstract
+quote: participants who voluntarily used the chatbot more, regardless of assigned condition, showed consistently worse outcomes.
+quantity: heavier_use_worse_psychosocial_outcomes
+description: Within the trial, participants who chose to use the chatbot more had worse loneliness, socialisation,
+  emotional dependence and problematic use, whatever their assigned condition (correlational, not randomised).
+units: none
+geography: US (online participants, n=981)
+time_window:
+  start: 2025
+  end: 2025
+  per: period
+counterfactual: not-applicable
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- association
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

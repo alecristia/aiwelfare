@@ -1,0 +1,30 @@
+id: chatbots-mental-health-012
+mock: false
+risk: chatbots-mental-health
+claim_type: assumption
+source: null
+quantity: share_weekly_users_daily_personal
+description: Share of weekly chatbot users worldwide who use chatbots at least daily for personal (not only work
+  or school) purposes.
+value:
+  interval:
+    low: 0.15
+    high: 0.45
+    kind: unqualified
+units: share of weekly users
+geography: global
+time_window:
+  start: 2026
+  end: 2026
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- exposure
+rationale: Perlis et al. find about a tenth of US adults use generative AI at least daily, most of them for
+  personal applications (claims 002, 003); weekly users are a larger group than daily users, so the daily personal
+  share of weekly users is a fraction well below one. No global figure was found. Read as a 90% range.
+replace_with: Provider or survey data on daily use, by purpose, among weekly chatbot users worldwide.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

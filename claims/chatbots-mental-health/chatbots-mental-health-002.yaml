@@ -1,0 +1,26 @@
+id: chatbots-mental-health-002
+mock: false
+risk: chatbots-mental-health
+claim_type: estimate
+source: perlis-2026-genai-depression
+locator:
+  section: Results
+quote: A total of 2152 participants (10.3%) reported using AI at least daily
+quantity: share_adults_daily_genai_use
+description: Share of US adults in the survey who use generative AI at least daily.
+value:
+  point: 0.103
+units: share of respondents
+geography: US (nonprobability online sample, n=20,847)
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: not-applicable
+conditions: April-May 2025; unweighted share as reported.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- exposure
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

@@ -1,0 +1,29 @@
+id: chatbots-mental-health-008
+mock: false
+risk: chatbots-mental-health
+claim_type: estimate
+source: openai-2025-sensitive-conversations
+locator:
+  section: What we found, "Self harm and suicide"
+quote: have conversations that include explicit indicators of potential suicidal planning or intent
+quantity: share_weekly_users_suicidal_planning_signs
+description: Share of weekly active ChatGPT users whose conversations include explicit indicators of potential
+  suicidal planning or intent (around 0.15%).
+value:
+  point: 0.0015
+units: share of weekly active users
+geography: global (ChatGPT users)
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: not-applicable
+conditions: OpenAI's initial estimate; categories overlap.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- prevalence-among-users
+notes: The sentence begins "around 0.15% of users active in a given week". Prevalence among users, not an effect
+  of use. Not used in the triage model.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

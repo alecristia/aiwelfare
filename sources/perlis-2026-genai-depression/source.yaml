@@ -1,0 +1,24 @@
+id: perlis-2026-genai-depression
+mock: false
+title: "Generative AI Use and Depressive Symptoms Among US Adults"
+authors: ["Roy H. Perlis", "et al."]
+publisher: "JAMA Network Open 9:e2554820"
+type: peer-reviewed
+evidence_date: "2025-04"
+published: "2026-01"
+version: "Published version of record (Europe PMC full-text XML, PMC12824790); erratum PMC12895288 corrects an author name only"
+accessed: 2026-12-03
+url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12824790/fullTextXML
+landing_page: https://doi.org/10.1001/jamanetworkopen.2025.54820
+doi: 10.1001/jamanetworkopen.2025.54820
+license: CC BY
+redistribution: url-only
+sha256: dbebaba3d0162a33ceb66e11ae3164f92e96cbbb646afe7747e6e0e93f7c4b19
+evidence_basis: [measured]
+author_interests:
+  - kind: none-identified
+    note: The lead author reports personal fees from three health-technology and pharmaceutical companies outside the submitted work; no AI-company interests disclosed.
+notes: >
+  Cross-sectional online survey of 20,847 US adults (nonprobability sample, April-May 2025),
+  survey-weighted. Depressive symptoms by PHQ-9. Associational: the authors do not claim that AI
+  use causes depression. Kept url-only although CC BY, like the other sources.
