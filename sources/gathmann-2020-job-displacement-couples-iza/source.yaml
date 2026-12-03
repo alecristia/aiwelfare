@@ -1,0 +1,23 @@
+id: gathmann-2020-job-displacement-couples-iza
+mock: false
+title: "In Sickness and in Health: Job Displacement and Health Spillovers in Couples (IZA Discussion Paper 13329)"
+authors: ["Christina Gathmann", "Kristiina Huttunen", "Laura Jernström", "Lauri Sääksvuori", "Robin Stitzing"]
+publisher: IZA Institute of Labor Economics
+type: preprint
+evidence_date: "1990"
+published: "2020-06"
+version: "IZA DP No. 13329, June 2020 (working-paper version of the 2025 Review of Economics and Statistics article)"
+accessed: 2026-12-03
+url: https://docs.iza.org/dp13329.pdf
+landing_page: https://www.iza.org/publications/dp/13329
+redistribution: url-only
+sha256: f6da494cef4f8d2c7872f2bc580d6becced51323d8d1ae32e249d69bc575eba8
+evidence_basis: [measured]
+author_interests:
+  - kind: none-identified
+    note: Academic economists; no interests identified.
+notes: >
+  Finnish register data, 1988-2013: workers displaced in plant closures during Finland's early-1990s
+  recession, compared with non-displaced workers, with mortality of workers and their partners. The
+  published version (gathmann-2025-job-displacement-couples) reports the same long-run figure per
+  100,000; this version gives the five-year figure the triage needs.

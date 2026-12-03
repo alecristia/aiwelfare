@@ -83,6 +83,7 @@ def test_every_model_parameter_cites_existing_claims():
         "bio-misuse",
         "chatbots-mental-health",
         "autonomous-vehicles",
+        "labour-displacement",
     ):
         m = engine.Model.load(ds, risk)  # raises KeyError on unknown claims
         assert all(p.claims for p in m.params)

@@ -1,0 +1,25 @@
+id: labour-displacement-003
+mock: false
+risk: labour-displacement
+claim_type: qualitative
+source: gathmann-2025-job-displacement-couples
+locator:
+  section: Abstract
+quote: no such dire consequences are observed after a woman’s job loss
+quantity: female_job_loss_mortality_effect
+description: In the published study, men's job loss raised mortality of the worker and partner persistently, while
+  women's job loss did not.
+units: none
+geography: Finland
+time_window:
+  start: 1990
+  end: 2013
+  per: period
+counterfactual: not-applicable
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- severity
+notes: 'Same abstract: "For every 100,000 displaced men, there are 1,100 additional deaths."'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

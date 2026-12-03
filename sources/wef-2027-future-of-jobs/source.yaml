@@ -1,0 +1,22 @@
+id: wef-2027-future-of-jobs
+mock: false
+title: "Future of Jobs Report 2027"
+authors: [World Economic Forum]
+publisher: World Economic Forum (Insight Report)
+type: expert-survey
+evidence_date: "2026"
+published: "2026-12"
+version: "Insight Report, December 2026 (ISBN 978-2-940631-52-0)"
+accessed: 2026-12-03
+url: https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf
+landing_page: https://www.weforum.org/publications/
+redistribution: url-only
+sha256: cc11124e453ed6ef215d3e1376d0ee8539d908fa96c9243361a1ec2c2ff117d4
+evidence_basis: [expert-judgement]
+author_interests:
+  - kind: none-identified
+    note: The WEF is a membership organisation of large companies; its job projections combine surveyed employers' expectations with ILO employment figures.
+notes: >
+  Supplied by the maintainer (weforum.org refuses automated downloads). Projects job creation and
+  displacement between 2027 and 2032 from employer expectations attributed to macrotrends, scaled
+  to ILO employment figures. Attribution to individual trends is the employers' judgement.

@@ -1,0 +1,30 @@
+id: labour-displacement-004
+mock: false
+risk: labour-displacement
+claim_type: assumption
+source: null
+quantity: share_displaced_jobs_involuntary_job_loss
+description: Share of jobs displaced by AI that end in a worker's involuntary job loss (rather than attrition,
+  retirement, internal redeployment or roles not refilled).
+value:
+  interval:
+    low: 0.2
+    high: 0.7
+    kind: unqualified
+units: share
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+  per: period
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- exposure
+rationale: Employers' "displaced" jobs (claim 001) include roles that shrink through attrition or are not refilled;
+  only some become layoffs like the plant closures behind the mortality estimate. Read as a 90% range.
+replace_with: Data on how AI-related job reductions happen (layoffs vs attrition), e.g. from firm surveys or
+  administrative data on separations.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

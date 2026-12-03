@@ -1,0 +1,29 @@
+id: labour-displacement-001
+mock: false
+risk: labour-displacement
+claim_type: estimate
+source: wef-2027-future-of-jobs
+locator:
+  section: Chapter 2, "Technological transformation" (with Figure 2.6)
+quote: trend (19 million and 18 million, respectively), with a net effect close to zero
+quantity: jobs_displaced_by_generative_ai_2027_2032
+description: Jobs worldwide expected to be displaced by generative and agentic AI between 2027 and 2032, per
+  surveyed employers' attributions scaled to ILO employment figures.
+value:
+  point: 18
+units: million jobs (displaced, gross)
+geography: global
+time_window:
+  start: 2027
+  end: 2032
+  per: period
+counterfactual: unspecified
+conditions: Employers' expectations attributed to the trend; the same trend is expected to create 19 million jobs.
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- exposure
+notes: The sentence begins "Generative and agentic AI stands out and is expected to both create and displace more
+  jobs than any other". Total projected displacement across all trends is 128 million.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

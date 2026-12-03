@@ -1,0 +1,31 @@
+id: labour-displacement-006
+mock: false
+risk: labour-displacement
+claim_type: assumption
+source: null
+quantity: job_loss_mortality_effect_transfer
+description: Excess mortality after job loss worldwide, as a multiple of the Finnish estimate (claim 002).
+value:
+  interval:
+    low: 0.3
+    high: 3
+    kind: unqualified
+units: ratio
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+  per: period
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- severity
+rationale: Finland's welfare state cushions job loss, which argues for larger effects elsewhere (US estimates of the
+  mortality effect of job loss are larger); but AI-displaced workers may be younger, better educated and re-employed
+  faster than 1990s plant-closure workers, and the Finnish displacement happened in a deep recession. Read as a 90%
+  range.
+replace_with: Estimates of mortality after job loss outside Finland (e.g. Sullivan and von Wachter 2009 for the
+  US), ideally for white-collar workers and outside recessions.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'
