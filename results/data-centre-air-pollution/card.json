@@ -2,6 +2,8 @@
  "risk": "data-centre-air-pollution",
  "title": "Air pollution from electricity for AI data centres",
  "kind": "risk",
+ "stage": "full",
+ "triage": null,
  "one_line": "Power plants and backup generators that supply AI data centres emit fine particles and ozone precursors, which cause premature deaths downwind.",
  "scope_note": "Contiguous United States only. The three health studies cover all data centres; the AI share is attributed by the model.",
  "geography": "contiguous United States only",
@@ -136,7 +138,8 @@
     "low": 337.835182333214,
     "high": 566.6108938978422
    },
-   "swing": 3.3684034427013234
+   "swing": 3.3684034427013234,
+   "swing_kind": "ratio"
   },
   {
    "param": "dalys_per_death",
@@ -151,7 +154,8 @@
     "low": 8.360616776205147,
     "high": 14.63714468291732
    },
-   "swing": 1.7507254637690817
+   "swing": 1.7507254637690817,
+   "swing_kind": "ratio"
   },
   {
    "param": "study",
@@ -168,7 +172,8 @@
     "low": "COBRA (Han et al.)",
     "high": "GEOS-Chem (Chen et al.)"
    },
-   "swing": 1.6084907609882442
+   "swing": 1.6084907609882442,
+   "swing_kind": "ratio"
   },
   {
    "param": "post_2028_growth_ratio",
@@ -183,7 +188,8 @@
     "low": 0.5257027727213361,
     "high": 0.9752405770590354
    },
-   "swing": 1.360820496712739
+   "swing": 1.360820496712739,
+   "swing_kind": "ratio"
   },
   {
    "param": "grid_trend_2031",
@@ -198,7 +204,8 @@
     "low": 0.7144052576163369,
     "high": 0.9850318953250964
    },
-   "swing": 1.3000254380904206
+   "swing": 1.3000254380904206,
+   "swing_kind": "ratio"
   },
   {
    "param": "rate_ap4",
@@ -217,7 +224,8 @@
     "low": 1.9561045678504334,
     "high": 4.143251784162517
    },
-   "swing": 1.2565051883403162
+   "swing": 1.2565051883403162,
+   "swing_kind": "ratio"
   },
   {
    "param": "conventional_growth",
@@ -233,7 +241,8 @@
     "low": 0.004065118017985669,
     "high": 0.07593167922473991
    },
-   "swing": 1.2097362092192072
+   "swing": 1.2097362092192072,
+   "swing_kind": "ratio"
   },
   {
    "param": "rate_cobra",
@@ -250,7 +259,8 @@
     "low": 1.8822104404440572,
     "high": 3.0309202805395206
    },
-   "swing": 1.126257608398375
+   "swing": 1.126257608398375,
+   "swing_kind": "ratio"
   },
   {
    "param": "rate_geoschem",
@@ -266,7 +276,8 @@
     "low": 3.3422897762159236,
     "high": 4.225243124944272
    },
-   "swing": 1.0962918133837658
+   "swing": 1.0962918133837658,
+   "swing_kind": "ratio"
   },
   {
    "param": "ai_share_source",
@@ -283,7 +294,8 @@
     "low": "IEA via Muller",
     "high": "LBNL server data (Shehabi et al.)"
    },
-   "swing": 1.033040487251273
+   "swing": 1.033040487251273,
+   "swing_kind": "ratio"
   },
   {
    "param": "rate_backup",
@@ -298,7 +310,8 @@
     "low": 0.1505220408743409,
     "high": 0.20669919504879605
    },
-   "swing": 1.0117661567938299
+   "swing": 1.0117661567938299,
+   "swing_kind": "ratio"
   }
  ],
  "variants": [
@@ -1061,7 +1074,7 @@
  "provenance": {
   "model": "models/data_centre_air_pollution.py",
   "card_source": "cards/data-centre-air-pollution.md",
-  "commit": "cfb2f0d",
+  "commit": "9a6fa5a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000

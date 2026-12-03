@@ -170,7 +170,7 @@ Medium. Top 5% of futures give 11% of the expected value (tail-dominated above 5
 
 ### Index and provenance
 
-MIT AI Risk Repository mapping not done yet (D3) · model `models/data_centre_air_pollution.py` · prose `cards/data-centre-air-pollution.md` · inputs as of commit `cfb2f0d` · seed 20261125, 100,000 draws
+MIT AI Risk Repository mapping not done yet (D3) · model `models/data_centre_air_pollution.py` · prose `cards/data-centre-air-pollution.md` · inputs as of commit `9a6fa5a` · seed 20261125, 100,000 draws
 
 ### Changelog
 
