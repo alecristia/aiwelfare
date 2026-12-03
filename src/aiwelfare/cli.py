@@ -43,6 +43,7 @@ ComponentOpt = Annotated[
 ]
 
 MOCK_BANNER = "⚠️  INCLUDES INVENTED (MOCK) DATA. Do not quote any figure."
+TRIAGE_BANNER = "△  " + cardmod.TRIAGE_BANNER_TEXT
 DEFAULT_CF = cardmod.DEFAULT_COUNTERFACTUAL
 
 
@@ -50,6 +51,8 @@ def _emit(payload: dict, as_json: bool, text: str) -> None:
     if as_json:
         typer.echo(json.dumps(payload, indent=2, ensure_ascii=False, default=cardmod._jsonable))
     else:
+        if payload.get("stage") == "triage":  # D18
+            text = f"{TRIAGE_BANNER}\n\n{text}\n\n{TRIAGE_BANNER}"
         if payload.get("mock"):
             text = f"{MOCK_BANNER}\n\n{text}\n\n{MOCK_BANNER}"
         typer.echo(text)
@@ -73,6 +76,11 @@ def _load_model(ds, risk: str, as_json: bool) -> engine.Model:
 
 def _risk_mock(ds, model: engine.Model) -> bool:
     return bool(model.mock or any(c.get("mock") for c in cardmod.risk_claims(ds, model.risk)))
+
+
+def _risk_stage(ds, risk: str) -> str:
+    """'triage' or 'full' (D18), from the card's prose frontmatter."""
+    return cardmod.card_stage(ds, risk)
 
 
 def _settings(cf: str, seed: int, n: int, fixed: dict | None = None) -> dict:
@@ -214,7 +222,16 @@ def claims(
         return "\n".join(out)
 
     text = "\n\n".join(show(c) for c in rows) or "No claims match."
-    _emit({"risk": rid, "claims": rows, "mock": any(c.get("mock") for c in rows)}, as_json, text)
+    _emit(
+        {
+            "risk": rid,
+            "claims": rows,
+            "mock": any(c.get("mock") for c in rows),
+            "stage": _risk_stage(ds, rid),
+        },
+        as_json,
+        text,
+    )
 
 
 # ---- results commands ------------------------------------------------------------
@@ -306,6 +323,7 @@ def dist(
             "summary": s,
             "percentiles": pct,
             "mock": _risk_mock(ds, model),
+            "stage": _risk_stage(ds, model.risk),
         },
         as_json,
         text,
@@ -362,6 +380,7 @@ def cruxes(
             "cruxes": rows,
             "confidence": conf,
             "mock": _risk_mock(ds, model),
+            "stage": _risk_stage(ds, model.risk),
         },
         as_json,
         "\n".join(lines),
@@ -445,6 +464,7 @@ def whatif(
             "default": b,
             "yours": n,
             "mock": _risk_mock(ds, model),
+            "stage": _risk_stage(ds, model.risk),
         },
         as_json,
         text,
@@ -481,6 +501,7 @@ def compare(
         }
     ]
     mock = _risk_mock(ds, ma)
+    stages = [_risk_stage(ds, _risk_id(a))]
     if b.startswith("baseline/"):
         bid = b.removeprefix("baseline/")
         if bid not in ds.baselines:
@@ -517,6 +538,7 @@ def compare(
             }
         )
         mock = mock or _risk_mock(ds, mb)
+        stages.append(_risk_stage(ds, _risk_id(b)))
     ratio = (
         abs(rows[0]["expected_value"]) / abs(rows[1]["expected_value"])
         if rows[1]["expected_value"]
@@ -543,7 +565,12 @@ def compare(
         ]
     if rows[0]["geography"] != rows[1]["geography"]:
         lines.append("note: the two rows cover different geographies.")
-    _emit({"rows": rows, "ratio": ratio, "settings": st, "mock": mock}, as_json, "\n".join(lines))
+    stage = "triage" if "triage" in stages else "full"
+    _emit(
+        {"rows": rows, "ratio": ratio, "settings": st, "mock": mock, "stage": stage},
+        as_json,
+        "\n".join(lines),
+    )
 
 
 @app.command()
@@ -578,7 +605,12 @@ def flip(
             "No single parameter at its 5th or 95th percentile flips the order; "
             "try `whatif` with several at once."
         )
-    _emit({**f, "settings": st}, as_json, "\n".join(lines))
+    stages = {_risk_stage(ds, _risk_id(r)) for r in (a, b)}
+    _emit(
+        {**f, "settings": st, "stage": "triage" if "triage" in stages else "full"},
+        as_json,
+        "\n".join(lines),
+    )
 
 
 @app.command()
@@ -607,6 +639,7 @@ def breakdown(
                 "reason": msg,
                 "settings": st,
                 "mock": _risk_mock(ds, model),
+            "stage": _risk_stage(ds, model.risk),
             },
             as_json,
             f"Breakdown not modelled yet: {msg}",

@@ -12,7 +12,7 @@ import yaml
 from typer.testing import CliRunner
 
 from aiwelfare import card, data, engine
-from aiwelfare.cli import MOCK_BANNER, app
+from aiwelfare.cli import MOCK_BANNER, TRIAGE_BANNER, app
 
 ROOT = Path(__file__).resolve().parents[1]
 REAL = "risk/data-centre-air-pollution"
@@ -306,3 +306,85 @@ def test_signed_dotplot_mirrors_log_axis():
     assert "net benefit" in svg and "net harm" in svg
     assert "net benefit" in dotplot.text_signed(q)
     assert dotplot.fmt_net(-33000) == "33k averted" and dotplot.fmt_net(1200) == "1.2k lost"
+
+
+# ---- triage estimates (D18) ----------------------------------------------------------
+
+BASELINE = [{"dalys_window": 1e9}]  # threshold for "plausibly large": 1e9 / 1,000 = 1e6
+
+
+def _summary(p05, median, p95, share_net_harm=0.0):
+    return {"p05": p05, "median": median, "p95": p95, "share_net_harm": share_net_harm}
+
+
+@pytest.mark.parametrize(
+    "summary,is_net,verdict",
+    [
+        (_summary(1e2, 1e3, 1e4), False, "small"),  # upper end below the threshold
+        (_summary(1e5, 1e6, 1e7), False, "plausibly large"),  # spans two orders
+        (_summary(1e4, 1e6, 1e7), False, "unknown"),  # spans three orders
+        (_summary(0, 1e6, 1e7), False, "unknown"),  # nothing happens in 5%+ of futures
+        (_summary(1e1, 1e2, 1e3), False, "small"),  # small wins over a wide span
+        (_summary(-3e6, -1e6, 2e6, share_net_harm=0.3), True, "unknown"),  # direction unsettled
+        (_summary(-3e6, -1e6, -5e5, share_net_harm=0.02), True, "plausibly large"),
+    ],
+)
+def test_triage_verdict(summary, is_net, verdict):
+    assert card.triage_verdict(summary, BASELINE, is_net)["verdict"] == verdict
+
+
+@pytest.fixture
+def triage_scratch(scratch, monkeypatch):
+    """The mock bio-misuse card, turned into a triage card (D18) in a scratch copy."""
+    path = scratch / "mock" / "cards" / "bio-misuse.md"
+    text = path.read_text()
+    path.write_text(
+        text.replace(
+            "kind: risk\n",
+            "kind: risk\nstage: triage\nfull_card_would_add:\n  - Righetti's full model\n",
+            1,
+        )
+    )
+    shutil.copytree(ROOT / "baselines", scratch / "baselines", ignore=shutil.ignore_patterns("gbd"))
+    monkeypatch.chdir(scratch)
+    return scratch
+
+
+def test_triage_card_is_one_screen_and_labelled(triage_scratch):
+    ds = data.load(triage_scratch, include_mock=True)
+    assert card.card_stage(ds, "bio-misuse") == "triage"
+    a = card.analyse(ds, "bio-misuse", with_changelog=False)
+    assert a["stage"] == "triage" and a["confidence"]["level"] == "low"
+    assert a["triage"]["verdict"] in {"plausibly large", "small", "unknown"}
+    assert a["triage"]["deciding_assumption"]["param"] == a["cruxes"][0]["param"]
+    text = card.render(a, card.load_card_source(ds, "bio-misuse"))
+    assert text.count(card.TRIAGE_TOP) == 2  # top and bottom
+    assert "(triage)" in text and "Righetti's full model" in text
+    assert "## Is this big?" not in text  # not a D4 card
+    assert text.startswith(card.MOCK_TOP)  # mock labelling still applies (D13)
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["dist", MOCK],
+        ["cruxes", MOCK],
+        ["whatif", MOCK, "--set", "severity=1000"],
+        ["claims", MOCK],
+        ["compare", MOCK, "baseline/malaria"],
+    ],
+    ids=lambda a: a[0],
+)
+def test_triage_outputs_carry_the_banner(triage_scratch, args):
+    r = runner.invoke(app, [*args, "--include-mock"])
+    assert r.exit_code == 0, r.output
+    assert TRIAGE_BANNER in r.output
+    assert json.loads(runner.invoke(app, [*args, "--include-mock", "--json"]).output)[
+        "stage"
+    ] == "triage"
+
+
+def test_full_cards_carry_no_triage_banner():
+    for args in (["dist", REAL], ["show", REAL]):
+        assert TRIAGE_BANNER not in runner.invoke(app, args).output
+    assert json.loads(runner.invoke(app, ["dist", REAL, "--json"]).output)["stage"] == "full"
