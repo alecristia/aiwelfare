@@ -574,9 +574,12 @@ def render_triage(a: dict, cs: CardSource) -> str:
     if a["baselines"]:
         lo = min(a["baselines"], key=lambda b: b["dalys_window"])
         hi = max(a["baselines"], key=lambda b: b["dalys_window"])
-        scale = " · ".join(
-            ratio_phrase(b["ratio"], b["label"]) for b in ([hi, lo] if hi is not lo else [hi])
-        ) + " (expected value; the largest and smallest baselines)"
+        scale = (
+            " · ".join(
+                ratio_phrase(b["ratio"], b["label"]) for b in ([hi, lo] if hi is not lo else [hi])
+            )
+            + " (expected value; the largest and smallest baselines)"
+        )
     else:
         scale = "no sourced baselines yet"
     d = t["deciding_assumption"]
@@ -639,9 +642,12 @@ def render_triage(a: dict, cs: CardSource) -> str:
         for p in a["params"]
     ]
     if a["assumptions"]:
-        L += ["", "⚠️ Assumptions (no source gives these values): " + ", ".join(
-            f"**{x['claim']}**" for x in a["assumptions"]
-        ), ""]
+        L += [
+            "",
+            "⚠️ Assumptions (no source gives these values): "
+            + ", ".join(f"**{x['claim']}**" for x in a["assumptions"]),
+            "",
+        ]
     L += ["", "## What a full card would add", ""]
     L += [f"- {x}" for x in t["full_card_would_add"]] or ["- *not stated yet*"]
     rule = t["rule"]
@@ -673,7 +679,11 @@ def render_triage(a: dict, cs: CardSource) -> str:
         ),
         "",
         f"*Inputs as of commit `{a['provenance']['commit']}`"
-        + (" **with uncommitted input changes**" if a["provenance"]["uncommitted_input_changes"] else "")
+        + (
+            " **with uncommitted input changes**"
+            if a["provenance"]["uncommitted_input_changes"]
+            else ""
+        )
         + f" · seed {a['provenance']['seed']}, {a['provenance']['draws']:,} draws*",
         "",
         TRIAGE_TOP,

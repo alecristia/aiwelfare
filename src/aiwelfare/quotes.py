@@ -111,7 +111,5 @@ def check(ds, risk: str | None = None) -> list[dict]:
             status = "found-loose"  # same letters and digits; spacing or punctuation differ
         else:
             status = "missing"
-        rows.append(
-            {"claim": c["id"], "source": sid, "status": status, "quote": c["quote"]}
-        )
+        rows.append({"claim": c["id"], "source": sid, "status": status, "quote": c["quote"]})
     return rows

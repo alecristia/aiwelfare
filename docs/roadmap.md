@@ -2,7 +2,7 @@
 
 What we are working on **now**, and what we will **circle back to**. Update this file when a strand starts, finishes or changes status. Decisions themselves stay in `docs/decisions.md`; this file only tracks work.
 
-Last updated: 2026-12-03 (plan changed: a *Lancet* reference page and an order-of-magnitude triage of every card come first; full cards wait for feedback from readers).
+Last updated: 2026-12-03, end of session (four triage cards built; mock data removed; see "Pick up here").
 
 ---
 
@@ -12,14 +12,14 @@ Nine cards, defined from the top down (D2, amended 2026-11-27). The pathways lis
 
 | Group (D7) | Card | Components | Status |
 |---|---|---|---|
-| Malicious use | **Biological misuse** | AI-assisted design or synthesis of pathogens | Mock card built; triage next (see Now, 2) |
+| Malicious use | **Biological misuse** | AI-assisted design or synthesis of pathogens | Triage built: **plausibly large**, tail-dominated |
 | | **Cyberattacks on health and critical infrastructure** | AI-enabled cyberattacks, ransomware on hospitals; AI malfunctions in critical infrastructure | Not started |
 | | **Conflict and power concentration** | Autonomous weapons and AI targeting; AI-driven escalation, incl. nuclear; AI-enabled autocratisation and repression; mass political deepfakes | Not started. The card must say that the measured health effects of autocratisation build up over about ten years (Wigley et al. 2020), so most of them fall after 2031 |
 | Malfunctions and everyday use | **Clinical AI (net)** | Benefit: diagnostics and monitoring. Harm: errors in clinical care, hallucinations entering clinical guidelines, consumer chatbot medical-advice errors, biased clinical algorithms | Parked at about 75% (see Now) |
-| | **Chatbots and mental health (net)** | Harm: worse mental health from heavy use. Benefit: therapy chatbots | Not started |
-| | **Autonomous vehicles (net)** | Road injuries averted and caused | Not started |
+| | **Chatbots and mental health (net)** | Harm: worse mental health from heavy use. Benefit: therapy chatbots | Triage built: **unknown**, sign unsettled |
+| | **Autonomous vehicles (net)** | Road injuries averted and caused | Triage built: **small** |
 | Systemic | **Environmental footprint** | Air pollution from data-centre electricity (more components possible, e.g. water) | US-only version built; needs a global estimate before it can be shown |
-| | **Labour displacement** | Job loss → mortality | Not started; triage next (see Now, 2) |
+| | **Labour displacement** | Job loss → mortality | Triage built: **borderline** (small vs frozen-2026, plausibly large vs no AI) |
 | Benefits | **Faster biomedical research** | AI-accelerated drug discovery and research | Not started; evidence within 2026–2031 is thin (prior-work review) |
 
 ### Not covered: scope cuts
@@ -56,20 +56,47 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 
 ---
 
+## Pick up here (end of session, 2026-12-03)
+
+**Where things are.** All work is on branch **`triage`** (pushed; no pull request yet). `main` has the plan (D18 and this roadmap) but not the cards. Tests (72), lint, `validate` and `check-quotes` all pass; each built card reproduces under `datalad rerun`.
+
+| Card | Triage verdict (vs AI frozen at 2026) | Decided by |
+|---|---|---|
+| Autonomous vehicles | small: median ~10³ DALYs averted | growth in driverless miles |
+| Labour displacement | borderline: upper end 300k (line: 307k); plausibly large vs no AI | transfer of the Finnish job-loss effect |
+| Chatbots and mental health (net) | unknown: net harmful in 66% of futures | causal share of the depression link |
+| Bio misuse | plausibly large, tail-dominated: up to 4.8M | uplift realised past safeguards by 2031 |
+
+**Next, in order:**
+1. **Finish removing mock code** (roadmap 2b, second half): `--include-mock` and `_risk_mock` in `cli.py`, `MOCK_TOP`/`MOCK_BOTTOM` and the `mock` key in `card.py`, the `mock` argument in `dotplot.py`, `include_mock` in `data.py` and `engine.py`, the `mock/sources` path in `quotes.py`; then the `mock` field in the schemas and in every source and claim YAML (about 120 files). Drop `mock/models` from the allowlisted lint command in `.claude/settings.local.json` (the maintainer's local file). About an hour.
+2. **Open the pull request** for `triage` (do not merge): D18 template, `check-quotes`, four triage cards, mock removal.
+3. ***Lancet* reference page** (Now, 1): unblocked, the appendix is readable with `pdftotext`.
+4. **Remaining triage cards** (Now, 2): cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint (**ask the maintainer first**: rename the US air-pollution files or start a new global risk ID).
+5. **Then stop for reader feedback** (Now, 3).
+
+**Waiting on the maintainer:** the Therabot full text and GBD disability weights (fetch list below); the environmental-footprint naming decision; contacts' feedback.
+
+**Small known issues:** the clinical-AI coverage artefact and minor CLI quirks (`docs/tasks/build-a-card.md`, "In progress: Clinical AI"); 2 GBD claims that `check-quotes` cannot read (data files, not text).
+
+---
+
 ## Now
 
 **Change of plan, 2026-12-03.** Before spending 20+ more hours on full cards, the maintainer will check with contacts in the target audience whether the cards help them decide. Until then the work is the cheapest way to show the whole picture: a reference page on the *Lancet* Commission's AI figure, and a quick order-of-magnitude triage of every card. Full cards resume only where triage and the feedback say they matter. A long-horizon section on the overview (the *Lancet* figure, loss of control) was considered and **not** adopted: the scope stays 2026–2031.
 
 ### 1. Reference page: the *Lancet* Commission's AI figure
 Read the appendix's AI method (section 3.11, from PDF page 110; source `lancet-2026-commission-21-health-appendix`, already downloaded) and write a short page for readers: what "10.4 billion amenable DALYs for malicious use of AI, 2025–2100" measures, what it leaves out (benefits, malfunctions, systemic risks, the split by pathway), how "amenable" DALYs differ from an expected burden, and how it relates to this repo's cards. Claims extracted as usual. About 1–2 hours.
-- **Blocked on:** a PDF text tool on the maintainer's machine (`brew install poppler`); agents cannot read the PDF without one.
+- **Unblocked** (2026-12-03): poppler is installed, so `pdftotext` reads the appendix.
 
 ### 2. Triage: an order of magnitude for every card
 For each card without a real estimate, a quick estimate from 3–5 parameters, each traced to a claim or a flagged assumption as usual, reusing existing published numbers where they exist (Righetti for bio misuse, IIHS and Waymo for autonomous vehicles, the air-pollution studies for the environmental footprint). Output: for each card, plausibly large, small or unknown, and which single assumption decides it. Labour displacement is triaged with the others rather than built first. About one working day for all eight.
-- **Format:** D18 (agreed 2026-12-03): same pipeline, a one-screen output with a verdict and the deciding assumption, a triage banner everywhere, shown on the website with a distinct tag. The output template is a one-off build of about an hour, included in the day.
+- **Format:** D18 (agreed 2026-12-03): same pipeline, a one-screen output with a verdict and the deciding assumption, a triage banner everywhere, shown on the website with a distinct tag. Template built.
+- **Done 2026-12-03:** autonomous vehicles, labour displacement, chatbots and mental health, bio misuse (see "Pick up here"). **Left:** cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint (global).
 
-### 2b. Remove the mock data (agreed 2026-12-03)
-Real cards now replace the invented bio-misuse card, so the mock tree goes. **Do it after the real bio-misuse triage card is built**, so tests that need a tail-dominated risk can use it. One focused change: retire or amend D13 and the CLAUDE.md mock-labelling rule; delete `mock/` and the mock code paths (`--include-mock`, banners, validator rules); move tests onto real cards; replace `docs/examples/risk-card-bio-misuse.md` with a real example or a note. The parked `website-explorer` branch uses mock data (`site.py`, `explorer.py`, `tests/test_site.py`) and is adapted when it resumes. Everything stays in git history.
+### 2b. Remove the mock data (agreed 2026-12-03): data removed, code next
+**Done 2026-12-03:** `mock/` deleted; tests moved onto real cards; D13 retired; CLAUDE.md and task briefs updated. **Left:** the inert code paths and the `mock` field (see "Pick up here", item 1).
+
+Original plan: real cards now replace the invented bio-misuse card, so the mock tree goes, after the real bio-misuse triage card is built, so tests that need a tail-dominated risk can use it. One focused change: retire or amend D13 and the CLAUDE.md mock-labelling rule; delete `mock/` and the mock code paths (`--include-mock`, banners, validator rules); move tests onto real cards; replace `docs/examples/risk-card-bio-misuse.md` with a real example or a note. The parked `website-explorer` branch uses mock data (`site.py`, `explorer.py`, `tests/test_site.py`) and is adapted when it resumes. Everything stays in git history.
 
 ### 3. Feedback from readers
 The maintainer shows the triage results, the reference page and the clinical-AI card to contacts in the target audience. What they find useful decides which cards get the full treatment, and in what order.

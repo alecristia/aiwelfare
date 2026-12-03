@@ -8,7 +8,7 @@ Written 2026-11-27. Work on a branch named after the card (`git switch -c card/<
 
 ## Read first
 
-1. `CLAUDE.md`: hard rules (never invent a number, atomic claims, quotes under 25 words, DataLad provenance, mock labelling).
+1. `CLAUDE.md`: hard rules (never invent a number, atomic claims, quotes under 25 words and checked with `aiwelfare check-quotes`, DataLad provenance).
 2. `VISION.md`: the question, the scope decisions (DALYs, 2026–2031, **global**, net effects, scale only), and the modelling decisions. In particular:
    - the three counterfactuals
    - probability × severity with Monte Carlo
@@ -18,7 +18,6 @@ Written 2026-11-27. Work on a branch named after the card (`git switch -c card/<
    - **D2:** cards are defined top-down; finer pathways are *components* of a card, and harm and benefit of one technology share a card
    - **D4:** card structure
    - **D11, D12:** tail flag and confidence, both computed
-   - **D13:** mock data
    - **D14:** combining evidence
    - **D15:** how sources enter
    - **D16:** baselines
@@ -33,7 +32,7 @@ From the prior-work catalogue (`related_work/catalog.yaml`; read each entry's `a
 | Card | Risk ID | Catalogue entries to start from | Notes |
 |---|---|---|---|
 | Clinical AI (net) | `clinical-ai` | Benefit: `masai-mammography-trial-2026`, `verma-chartwatch-2024`, `boussina-composer-sepsis-2024`, `el-arab-ai-cost-effectiveness-review-2025`, `vithlani-ai-economic-evaluations-2023`, `deloitte-ai-healthcare-europe-2020` (upper bound only). Harm: `lin-fda-ai-device-reporting-2025`, `handley-ai-fda-device-reports-2024`, `susanto-ml-cds-scoping-review-2023`, `draelos-llm-unsafe-medical-answers-2025`. Both: `fri-leap-wave10-benefits-2026` | Per-patient effects need an uptake figure (how many patients actually get the tool, globally) to become population DALYs |
-| Biological misuse | `bio-misuse` | `righetti-govai-bioterrorism-2025` (already an expected-deaths Monte Carlo model), `williams-fri-llm-biorisk-2025`, `saeri-delphi-272-experts-2026`, `fri-leap-wave9-risks-2026`, `lancet-commission-threats-2026` | Replaces the mock card in `mock/`; leave the mock files in place |
+| Biological misuse | `bio-misuse` | `righetti-govai-bioterrorism-2025` (already an expected-deaths Monte Carlo model), `williams-fri-llm-biorisk-2025`, `saeri-delphi-272-experts-2026`, `fri-leap-wave9-risks-2026`, `lancet-commission-threats-2026` | Triage card built 2026-12-03 (claims start at `bio-misuse-101`; the former mock card used 001–012) |
 | Chatbots and mental health (net) | `chatbots-mental-health` | Harm: `perlis-genai-depression-2026`, `olsen-chatbot-psychiatric-records-2026`. Benefit: `heinz-therabot-rct-2025`. Both: `fang-chatbot-psychosocial-rct-2025`, `fri-leap-introduction-2025` (exposure) | The prior-work search did not search therapy chatbots: do so |
 | Cyberattacks on health and critical infrastructure | `cyber-health-infrastructure` | `barrett-saferai-cyber-2025`, `murray-saferai-methodology-2025`, `mcglave-ransomware-hospitals-2023`, `longtermwiki-ai-cyber-tail-2026` (weak), `saeri-delphi-272-experts-2026` | |
 | Autonomous vehicles (net) | `autonomous-vehicles` | `iihs-waymo-crash-rates-2026`, `fri-leap-introduction-2025` (adoption) | Global deployment is small within the window; say so |

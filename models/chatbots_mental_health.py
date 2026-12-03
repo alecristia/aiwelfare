@@ -203,7 +203,5 @@ def simulate(x, counterfactual):
     relief = np.minimum(
         effect_points * np.minimum(x["effect_transfer"], 1.0) / x["baseline_score"], 1.0
     )
-    benefit = (
-        users * x["prev_heavy_users"] * np.minimum(x["seeking_support"], 1.0) * dw * relief
-    )
+    benefit = users * x["prev_heavy_users"] * np.minimum(x["seeking_support"], 1.0) * dw * relief
     return {"depression": harm, "therapy": benefit}

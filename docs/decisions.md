@@ -174,7 +174,9 @@ Definitions:
 
 ## D13. Mock data
 
-**Status:** Decided
+**Status:** Retired 2026-12-03 (agreed with the maintainer). Real cards replaced the invented bio-misuse card, so the `mock/` tree was deleted; it stays in git history. **The repo holds no invented data:** the validator rejects `mock: true` in any source or claim. The CLI's mock code paths (`--include-mock`, the banners, the `mock` field in schemas and files) are now inert and are removed in a follow-up (roadmap). Illustrative documents outside the data, such as `docs/examples/`, still carry the "invented numbers" banner (D4).
+
+As decided originally (kept for the record):
 
 - Invented data lives only under `mock/`, which mirrors the real layout (`mock/sources`, `mock/claims`, `mock/models`, `mock/cards`). Every mock file also carries `mock: true`; the validator rejects `mock: true` outside `mock/` and `mock: false` inside it.
 - The CLI reads the real tree by default. `--include-mock` overlays `mock/` on top of it. Any output that touches a mock file carries the "invented numbers" banner (D4), whatever the template says.

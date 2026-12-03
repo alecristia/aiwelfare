@@ -2,6 +2,8 @@
 
 A self-contained brief for a separate session. Written 2026-11-27.
 
+> **Update 2026-12-03:** the mock data this brief mentions (`mock/`, mock baselines, `--include-mock`) has been removed (D13, retired). The site was built on branch `website-explorer` before that; when it resumes, switch its fixtures and demo build to the real cards in `results/` (four triage cards, D18, which the overview shows with a distinct triage tag) and drop the mock demo build. Six GBD baselines now exist in `baselines/`.
+
 ## Goal
 
 Build the static website that is the repo's front door (VISION.md, "How: four layers", layers 2 and 3): an **overview chart that doubles as the parameter explorer**, one **page per card**, and the **scope cuts** listed alongside. It must be generated entirely from the repo's data and run with no server.

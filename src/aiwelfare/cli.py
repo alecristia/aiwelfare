@@ -154,7 +154,9 @@ def check_quotes(
     rows = quotes.check(ds, _risk_id(risk) if risk else None)
     statuses = ("found", "found-loose", "missing", "unchecked")
     counts = {s: sum(r["status"] == s for r in rows) for s in statuses}
-    lines = [f"{r['status']:11s}  {r['claim']}  ({r['source']})" for r in rows if r["status"] != "found"]
+    lines = [
+        f"{r['status']:11s}  {r['claim']}  ({r['source']})" for r in rows if r["status"] != "found"
+    ]
     text = "\n".join(
         lines
         + [
@@ -663,7 +665,7 @@ def breakdown(
                 "reason": msg,
                 "settings": st,
                 "mock": _risk_mock(ds, model),
-            "stage": _risk_stage(ds, model.risk),
+                "stage": _risk_stage(ds, model.risk),
             },
             as_json,
             f"Breakdown not modelled yet: {msg}",
