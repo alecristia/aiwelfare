@@ -78,7 +78,12 @@ def test_rejects_unknown_source(scratch):
 
 def test_every_model_parameter_cites_existing_claims():
     ds = data.load(ROOT, include_mock=True)
-    for risk in ("data-centre-air-pollution", "bio-misuse", "chatbots-mental-health"):
+    for risk in (
+        "data-centre-air-pollution",
+        "bio-misuse",
+        "chatbots-mental-health",
+        "autonomous-vehicles",
+    ):
         m = engine.Model.load(ds, risk)  # raises KeyError on unknown claims
         assert all(p.claims for p in m.params)
 

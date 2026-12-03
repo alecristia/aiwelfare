@@ -1,0 +1,21 @@
+id: waymo-2026-ro-miles-to-march
+mock: false
+title: "Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to March 2026"
+authors: [Waymo LLC]
+publisher: Waymo (Safety Impact data hub, https://waymo.com/safety/impact/)
+type: lab-disclosure
+evidence_date: "2026-03"
+published: "2026"
+version: "Data release covering 2020-09 to 2026-03 (2022 benchmark); the release before waymo-2026-ro-miles"
+accessed: 2026-12-03
+url: https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/CSV1%20-%20RO%20Miles%20per%20Location%20202009-202603-2022benchmark.csv
+landing_page: https://waymo.com/safety/impact/
+redistribution: url-only
+sha256: 9e8d9c44ebd4458b5baece901e40bb9d62b00921535c0109780d80fbcb78e12b
+evidence_basis: [measured]
+author_interests:
+  - kind: developer-self-report
+    note: Waymo reports the mileage of its own driverless fleet.
+notes: >
+  Cumulative rider-only miles through March 2026. With the June 2026 release it gives Waymo's
+  miles in the second quarter of 2026; the model computes the difference (D15).

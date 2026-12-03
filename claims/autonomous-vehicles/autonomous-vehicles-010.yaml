@@ -1,0 +1,27 @@
+id: autonomous-vehicles-010
+mock: false
+risk: autonomous-vehicles
+claim_type: estimate
+source: nhtsa-2025-traffic-crashes-2024-overview
+locator:
+  page: 1
+quote: decreased 5.6 percent from 1.26 in 2023 to 1.19 in 2024
+quantity: road_deaths_per_100m_vehicle_miles
+description: US traffic fatalities per 100 million vehicle miles traveled, 2024.
+value:
+  point: 1.19
+units: deaths per 100 million vehicle miles
+geography: United States (all roads)
+time_window:
+  start: 2024
+  end: 2024
+  per: year
+counterfactual: not-applicable
+conditions: All roads, including interstates and freeways, where robotaxis did not operate in the study period.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- baseline-rate
+notes: 'Same page: 39,254 deaths in 2024.'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

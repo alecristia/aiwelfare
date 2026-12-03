@@ -1,0 +1,23 @@
+id: teoh-2026-iihs-waymo-crashes
+mock: false
+title: "Rise of the machines: crash experiences of highly automated vehicles and human drivers"
+authors: ["Eric R. Teoh", "David G. Kidd", "Luke E. Riexinger"]
+publisher: Insurance Institute for Highway Safety (IIHS)
+type: preprint
+evidence_date: "2024"
+published: "2026-07"
+version: "Preprint, July 2026 (submitted to a journal)"
+accessed: 2026-12-03
+url: https://www.iihs.org/api/datastoredocument/bibliography/2374
+landing_page: https://www.iihs.org/research-areas/bibliography/ref/2374
+redistribution: url-only
+sha256: cd579538defa1e74fbd52c587ba9323fae39105c8569ff76a580410f3bf34f05
+evidence_basis: [measured]
+author_interests:
+  - kind: industry-affiliation
+    note: IIHS is funded by auto insurers. It relies on mileage data supplied voluntarily by Waymo.
+notes: >
+  Waymo L4 vehicles' crash involvements from federal Standing General Order reports, coded for
+  police-reportability, against human drivers' police-reported crash involvements per million
+  vehicle miles in the same areas and years, 2021-2024, excluding interstates and freeways.
+  Independent of Waymo's own comparison.

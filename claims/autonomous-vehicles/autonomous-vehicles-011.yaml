@@ -1,0 +1,35 @@
+id: autonomous-vehicles-011
+mock: false
+risk: autonomous-vehicles
+claim_type: estimate
+source: teoh-2026-iihs-waymo-crashes
+locator:
+  page: 18
+  table: Table 5, row "Nonfatal injury" (rate ratio and 95% confidence interval)
+quote: were involved in 81% fewer injury/fatal crashes per VMT
+quantity: av_injury_crash_rate_ratio
+description: 'Independent comparison: rate ratio of injury crash involvements, Waymo driverless vehicles vs human
+  drivers in the same areas and years.'
+value:
+  interval:
+    low: 0.11
+    mid: 0.19
+    high: 0.32
+    kind: ci95
+units: rate ratio (per million vehicle miles)
+geography: US (Phoenix, San Francisco, Los Angeles, Austin), excluding interstates and freeways
+time_window:
+  start: 2021
+  end: 2024
+  per: period
+counterfactual: not-applicable
+conditions: Waymo crashes from federal Standing General Order reports coded as possibly police-reportable; human
+  crashes from state police reports. No fatal Waymo crash involvements in the period.
+evidence_type: independent-evaluation
+evidence_basis: measured
+tags:
+- effect
+- study/iihs
+notes: Table 5 gives 0.19 (0.11, 0.32) for nonfatal-injury crashes and 0.32 (0.25, 0.40) for all crashes.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'
