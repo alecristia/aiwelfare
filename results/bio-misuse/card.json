@@ -1,0 +1,628 @@
+{
+ "risk": "bio-misuse",
+ "title": "Biological misuse",
+ "kind": "risk",
+ "stage": "triage",
+ "triage": {
+  "threshold_dalys": 307502.895,
+  "upper_magnitude": 4813036.583560041,
+  "verdict": "plausibly large",
+  "reason": "the upper end of the 90% interval (4.8M DALYs) reaches at least 1/1,000 of the smallest baseline",
+  "deciding_assumption": {
+   "param": "progress_2031",
+   "description": "Share of the remaining added risk realised by 2031",
+   "basis": "speculation",
+   "claims": [
+    "bio-misuse-112"
+   ]
+  },
+  "full_card_would_add": [
+   "AI-assisted virus discovery, which Righetti estimates would raise expected deaths several-fold above the coaching scenario.",
+   "State and group actors, and non-epidemic agents such as anthrax, which Righetti's model excludes.",
+   "Evidence on how much uplift current models, including open-weight ones, actually provide end to end, replacing the realised-share assumptions.",
+   "The effect of safeguards and of biosecurity measures (DNA synthesis screening, detection), which lower the risk.",
+   "Deaths by age for engineered epidemics, from GBD's influenza and COVID-19 burden, for DALYs per death."
+  ],
+  "rule": {
+   "unknown_span": 1000.0,
+   "large_share_of_smallest_baseline": 0.001,
+   "net_sign_band": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "one_line": "AI that coaches someone through making a virus and planning an attack could make a deliberate epidemic more likely; it has not happened, so the estimate is an expected value dominated by rare, very large outbreaks.",
+ "scope_note": "Global. Lone actors or very small groups engineering an epidemic, with AI coaching on laboratory work and attack planning (Righetti's 'AI Lab & Ops Coach' scenario), as far as that uplift is realised. AI-assisted discovery of new viruses, state programmes and non-epidemic agents are not modelled.",
+ "geography": "global",
+ "window": [
+  2027,
+  2031
+ ],
+ "counterfactual": "frozen-2026",
+ "counterfactual_label": "AI frozen at 2026 levels",
+ "summary": {
+  "expected_value": 1284084.345683141,
+  "median": 190592.25186736195,
+  "p05": 6883.853774450447,
+  "p95": 4813036.583560041,
+  "share_zero": 0.00087,
+  "top5_share_of_ev": 0.6157764892102469,
+  "tail_dominated": true,
+  "dotplot_quantiles": [
+   3561.246354717045,
+   10616.564583773123,
+   19040.0414635357,
+   29287.63331744527,
+   42034.78032613415,
+   57611.71260802817,
+   76708.5490095618,
+   100907.84260938384,
+   130506.48511915545,
+   167921.0213354546,
+   215301.3060546187,
+   276507.9521306124,
+   358549.75248825114,
+   468304.68170274224,
+   619794.196101848,
+   842141.3210630559,
+   1193881.742110924,
+   1829933.7165793409,
+   3236434.9988124925,
+   9056637.732188305
+  ]
+ },
+ "confidence": {
+  "level": "low",
+  "tail_dominated": true,
+  "top5_share_of_ev": 0.6157764892102469,
+  "swing_share_expert_or_speculation": 0.7045207856985012,
+  "swing_share_measured": 0.0,
+  "triage": true
+ },
+ "by_counterfactual": {
+  "no-ai": {
+   "label": "No modern AI",
+   "modelled": true,
+   "expected_value": 2242797.6909125126,
+   "median": 392383.26643365616,
+   "p05": 16858.043497152143,
+   "p95": 8550954.607922412,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.5851749428029931,
+   "tail_dominated": true,
+   "dotplot_quantiles": [
+    9032.946084493617,
+    25112.68898165789,
+    43265.620818410265,
+    65634.99961944553,
+    92513.14186060114,
+    125189.15310532661,
+    164553.47969637386,
+    213925.04496684347,
+    273734.9124194532,
+    348651.8306406304,
+    442001.96229799325,
+    559631.7444663987,
+    715343.5003802753,
+    915060.8578093022,
+    1202875.256643396,
+    1623351.4162359715,
+    2267009.0233570198,
+    3392257.9663364943,
+    5787714.283498088,
+    15508473.488639181
+   ]
+  },
+  "frozen-2026": {
+   "label": "AI frozen at 2026 levels",
+   "modelled": true,
+   "expected_value": 1284084.345683141,
+   "median": 190592.25186736195,
+   "p05": 6883.853774450447,
+   "p95": 4813036.583560041,
+   "share_zero": 0.00087,
+   "top5_share_of_ev": 0.6157764892102469,
+   "tail_dominated": true,
+   "dotplot_quantiles": [
+    3561.246354717045,
+    10616.564583773123,
+    19040.0414635357,
+    29287.63331744527,
+    42034.78032613415,
+    57611.71260802817,
+    76708.5490095618,
+    100907.84260938384,
+    130506.48511915545,
+    167921.0213354546,
+    215301.3060546187,
+    276507.9521306124,
+    358549.75248825114,
+    468304.68170274224,
+    619794.196101848,
+    842141.3210630559,
+    1193881.742110924,
+    1829933.7165793409,
+    3236434.9988124925,
+    9056637.732188305
+   ]
+  },
+  "open-only": {
+   "label": "Only open-weight / older models advance",
+   "modelled": false,
+   "reason": "Needs how much of the uplift open-weight models provide, against which safeguards do not apply; not attempted in triage."
+  }
+ },
+ "cruxes": [
+  {
+   "param": "progress_2031",
+   "description": "Share of the remaining added risk realised by 2031",
+   "basis": "speculation",
+   "claims": [
+    "bio-misuse-112"
+   ],
+   "ev_low": 239076.74481672831,
+   "ev_high": 3893823.4919190183,
+   "settings": {
+    "low": 0.048727996858163106,
+    "high": 0.7936289203950864
+   },
+   "swing": 16.286918641559843,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "deaths_scenario_author",
+   "description": "Expected deaths/yr with AI Lab & Ops Coach (author)",
+   "basis": "modelled",
+   "claims": [
+    "bio-misuse-106"
+   ],
+   "ev_low": 539182.0508927658,
+   "ev_high": 3440425.3204558548,
+   "settings": {
+    "low": 1178.6148285340173,
+    "high": 302743.10198985314
+   },
+   "swing": 6.380823164938956,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "deaths_scenario_reviewers",
+   "description": "Expected deaths/yr with AI Lab & Ops Coach (reviewers)",
+   "basis": "expert-judgement",
+   "claims": [
+    "bio-misuse-108"
+   ],
+   "ev_low": 775406.6919138603,
+   "ev_high": 2788039.881939582,
+   "settings": {
+    "low": 544.275131150867,
+    "high": 241773.8206910524
+   },
+   "swing": 3.595583983236122,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "dalys_per_death",
+   "description": "DALYs per epidemic death",
+   "basis": "speculation",
+   "claims": [
+    "bio-misuse-113"
+   ],
+   "ev_low": 852398.4015403973,
+   "ev_high": 1917147.609921698,
+   "settings": {
+    "low": 20.007912350799547,
+    "high": 45.00022674085257
+   },
+   "swing": 2.249121545109842,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "estimate_source",
+   "description": "Whose estimate of expected deaths this future uses",
+   "basis": "modelled",
+   "claims": [
+    "bio-misuse-106",
+    "bio-misuse-108"
+   ],
+   "ev_low": 1132950.4700401532,
+   "ev_high": 1579968.4436437897,
+   "settings": {
+    "low": "Reviewers' estimate (six experts, five superforecasters)",
+    "high": "Righetti's own estimate"
+   },
+   "swing": 1.3945609145541848,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "realised_2026",
+   "description": "Share of the scenario's added risk realised in 2026",
+   "basis": "speculation",
+   "claims": [
+    "bio-misuse-111"
+   ],
+   "ev_low": 1424918.1154357695,
+   "ev_high": 1023128.5586032734,
+   "settings": {
+    "low": 0.01980360106562708,
+    "high": 0.29619329144177053
+   },
+   "swing": 1.3927068142648664,
+   "swing_kind": "ratio"
+  }
+ ],
+ "variants": [
+  {
+   "param": "estimate_source",
+   "variant": "Righetti's own estimate",
+   "expected_value": 1490329.0463663249,
+   "median": 256001.41433497833,
+   "p05": 11195.295859646685,
+   "p95": 5695856.44919686,
+   "share_zero": 0.00087,
+   "top5_share_of_ev": 0.5882542482464992,
+   "tail_dominated": true,
+   "dotplot_quantiles": [
+    5962.071499376863,
+    16596.857023146546,
+    28701.624055252298,
+    43547.030433892614,
+    61052.46213257231,
+    81955.06328344945,
+    108299.79489176029,
+    140012.29602329165,
+    178685.3387606114,
+    227470.12701904777,
+    286974.27926983027,
+    363517.3522199594,
+    466453.4412918129,
+    602477.1359589527,
+    791566.5503513087,
+    1067976.4564078671,
+    1501306.364671692,
+    2246517.192188055,
+    3855903.249703294,
+    10309608.910327086
+   ]
+  },
+  {
+   "param": "estimate_source",
+   "variant": "Reviewers' estimate (six experts, five superforecasters)",
+   "expected_value": 1096811.615389704,
+   "median": 138514.9545869485,
+   "p05": 4649.089757508966,
+   "p95": 4042719.335988132,
+   "share_zero": 0.00087,
+   "top5_share_of_ev": 0.6490563147991482,
+   "tail_dominated": true,
+   "dotplot_quantiles": [
+    2352.7401123360883,
+    7165.240196549661,
+    13043.900404975519,
+    20171.291816209465,
+    29118.258657020375,
+    40166.45075963999,
+    54286.450075102715,
+    71773.14101526821,
+    93708.25856718031,
+    121680.8955450877,
+    157077.58685423,
+    204296.84451660656,
+    266555.7304664951,
+    353197.7512866496,
+    468761.5169739681,
+    644898.4537887567,
+    934733.9834084117,
+    1436937.9608346038,
+    2618482.786641226,
+    7528990.829812363
+   ]
+  }
+ ],
+ "breakdown": null,
+ "breakdown_not_modelled": "Not attempted in triage (D18).",
+ "baselines": [
+  {
+   "id": "air-pollution",
+   "label": "air pollution",
+   "geography": "global",
+   "dalys_window": 1161541885,
+   "ratio": 0.0011054998207689608,
+   "source": "ihme-gbd-2023-risk-factors",
+   "mock": false
+  },
+  {
+   "id": "child-maternal-malnutrition",
+   "label": "child and maternal malnutrition",
+   "geography": "global",
+   "dalys_window": 1379280170,
+   "ratio": 0.0009309815174701895,
+   "source": "ihme-gbd-2023-risk-factors",
+   "mock": false
+  },
+  {
+   "id": "high-fasting-plasma-glucose",
+   "label": "high fasting plasma glucose",
+   "geography": "global",
+   "dalys_window": 808901880,
+   "ratio": 0.0015874414158650997,
+   "source": "ihme-gbd-2023-risk-factors",
+   "mock": false
+  },
+  {
+   "id": "high-systolic-blood-pressure",
+   "label": "high systolic blood pressure",
+   "geography": "global",
+   "dalys_window": 1167556255,
+   "ratio": 0.0010998051187547627,
+   "source": "ihme-gbd-2023-risk-factors",
+   "mock": false
+  },
+  {
+   "id": "tobacco",
+   "label": "tobacco",
+   "geography": "global",
+   "dalys_window": 1018669645,
+   "ratio": 0.001260550318727855,
+   "source": "ihme-gbd-2023-risk-factors",
+   "mock": false
+  },
+  {
+   "id": "unsafe-wash",
+   "label": "unsafe water, sanitation and handwashing",
+   "geography": "global",
+   "dalys_window": 307502895,
+   "ratio": 0.004175844736951634,
+   "source": "ihme-gbd-2023-risk-factors",
+   "mock": false
+  }
+ ],
+ "params": [
+  {
+   "param": "estimate_source",
+   "description": "Whose estimate of expected deaths this future uses",
+   "value": "Righetti's own estimate · Reviewers' estimate (six experts, five superforecasters) (equal weight)",
+   "fixed": false,
+   "categorical": true,
+   "basis": "modelled",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "bio-misuse-106",
+    "bio-misuse-108"
+   ],
+   "fit": "Equal-weight choice between the author's and the reviewers' estimates (D14)."
+  },
+  {
+   "param": "deaths_scenario_author",
+   "description": "Expected deaths/yr with AI Lab & Ops Coach (author)",
+   "value": "1.2k – 300k",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "bio-misuse-106"
+   ],
+   "fit": "Lognormal through the stated 90% range."
+  },
+  {
+   "param": "deaths_scenario_reviewers",
+   "description": "Expected deaths/yr with AI Lab & Ops Coach (reviewers)",
+   "value": "550 – 250k",
+   "fixed": false,
+   "categorical": false,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "bio-misuse-108"
+   ],
+   "fit": "Lognormal through the stated 90% range."
+  },
+  {
+   "param": "median_scenario_author",
+   "description": "Median expected deaths/yr with the scenario (author)",
+   "value": "14k",
+   "fixed": true,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "bio-misuse-106"
+   ],
+   "fit": "The stated median; with the baseline median it gives the share added by AI."
+  },
+  {
+   "param": "median_baseline_author",
+   "description": "Median expected deaths/yr without the scenario (author)",
+   "value": "2.0k",
+   "fixed": true,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "bio-misuse-107"
+   ],
+   "fit": "The stated median."
+  },
+  {
+   "param": "median_scenario_reviewers",
+   "description": "Median expected deaths/yr with the scenario (reviewers)",
+   "value": "8.0k",
+   "fixed": true,
+   "categorical": false,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "bio-misuse-108"
+   ],
+   "fit": "The stated median."
+  },
+  {
+   "param": "median_baseline_reviewers",
+   "description": "Median expected deaths/yr without the scenario (reviewers)",
+   "value": "2.0k",
+   "fixed": true,
+   "categorical": false,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "bio-misuse-109"
+   ],
+   "fit": "The stated median."
+  },
+  {
+   "param": "realised_2026",
+   "description": "Share of the scenario's added risk realised in 2026",
+   "value": "0.020 – 0.30",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "bio-misuse-111"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1 in the model."
+  },
+  {
+   "param": "progress_2031",
+   "description": "Share of the remaining added risk realised by 2031",
+   "value": "0.051 – 0.80",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "bio-misuse-112"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1; linear from 2026."
+  },
+  {
+   "param": "dalys_per_death",
+   "description": "DALYs per epidemic death",
+   "value": "20 – 45",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "bio-misuse-113"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  }
+ ],
+ "evidence": {
+  "assumption": {
+   "claims": [
+    "bio-misuse-111",
+    "bio-misuse-112",
+    "bio-misuse-113"
+   ],
+   "sources": [],
+   "basis": [
+    "speculation"
+   ]
+  },
+  "expert-forecast": {
+   "claims": [
+    "bio-misuse-101",
+    "bio-misuse-102",
+    "bio-misuse-103",
+    "bio-misuse-106",
+    "bio-misuse-107",
+    "bio-misuse-108",
+    "bio-misuse-109",
+    "bio-misuse-110"
+   ],
+   "sources": [
+    "righetti-2025-ai-bioterrorism-risk",
+    "righetti-2025-ai-bioterrorism-risk-summary"
+   ],
+   "basis": [
+    "expert-judgement",
+    "modelled"
+   ]
+  }
+ },
+ "assumptions": [
+  {
+   "claim": "bio-misuse-111",
+   "description": "Share of the 'AI Lab & Ops Coach' scenario's added risk that is realised in 2026, given the capabilities available to would-be attackers and the safeguards in place.",
+   "rationale": "In 2025 a developer could no longer rule out meaningful uplift and its trials found some uplift on acquisition tasks, with critical failures remaining (claims 104, 105); safeguards such as classifiers target exactly this misuse, and Righetti's scenario is 'absent further mitigations'. So part of the scenario may already be realised, most likely a small part. Read as a 90% range.",
+   "replace_with": "Uplift trials of current models on end-to-end wet-lab and operational tasks, with safeguards and open-weight models included, mapped onto Righetti's thresholds."
+  },
+  {
+   "claim": "bio-misuse-112",
+   "description": "Share of the remaining (not yet realised) 'AI Lab & Ops Coach' added risk that becomes realised by 2031.",
+   "rationale": "Biological capabilities of frontier models have been rising fast, and open-weight models trail closed ones by about a year, which limits what safeguards can hold back; but wet-lab skills are hard to teach remotely and synthesis screening and law enforcement remain barriers. Wide range, read as a 90% range; linear between 2026 and 2031.",
+   "replace_with": "Forecasts of when AI crosses lab and operational uplift thresholds (e.g. FRI's LEAP or expert elicitation tied to Righetti's thresholds), and evidence on safeguard effectiveness."
+  },
+  {
+   "claim": "bio-misuse-113",
+   "description": "DALYs lost per death in an engineered epidemic, with illness among survivors.",
+   "rationale": "Epidemic deaths span all ages; influenza-like pathogens kill mostly older people (fewer years lost per death), while some past pandemics killed young adults; survivors' illness adds a little. Read as a 90% range.",
+   "replace_with": "GBD years of life lost per death for influenza and COVID-19 by age, and the age profile of deaths in Righetti's epidemic reference class."
+  }
+ ],
+ "work": [],
+ "not_captured": [],
+ "flip": null,
+ "neighbour": null,
+ "extras": {
+  "deaths": {
+   "expected_value": 41347.499818642376,
+   "p05": 234.15403554163066,
+   "p95": 156881.75453200328
+  }
+ },
+ "limitations": [],
+ "index_entries": [],
+ "sources": [
+  "anthropic-2025-asl3-activation",
+  "righetti-2025-ai-bioterrorism-risk",
+  "righetti-2025-ai-bioterrorism-risk-summary"
+ ],
+ "provenance": {
+  "model": "models/bio_misuse.py",
+  "card_source": "cards/bio-misuse.md",
+  "commit": "72c2c1f",
+  "uncommitted_input_changes": false,
+  "seed": 20261125,
+  "draws": 100000
+ },
+ "changelog": [
+  {
+   "commit": "72c2c1f",
+   "date": "2026-12-03",
+   "change": "Bio misuse (triage): plausibly large and tail-dominated",
+   "why": "Righetti (GovAI 2025) and his expert and superforecaster reviewers put AI lab-and-operations coaching for lone actors at 8,000-14,000 expected epidemic deaths a year (90% ranges up to 250,000-305,000), against about 2,000 without it. Counting only the AI-added part, and only as far as the uplift is realised past safeguards (an assumed small share in 2026, growing by 2031), gives a median of about 1e5 DALYs over 2027-2031 with a 90% range up to 4.8M; the top 5% of futures give 62% of the expected value. The deciding assumption is how much of the uplift is realised by 2031. Virus discovery and state actors are not modelled."
+  },
+  {
+   "commit": "47459ff",
+   "date": "2026-12-03",
+   "change": "Bio misuse (real, triage): Righetti's model and a developer's uplift evidence",
+   "why": "Righetti (GovAI 2025) estimates that AI uplift for lone actors could raise the annual chance of an epidemic from 0.15% to 1.0%, about 12,000 extra expected deaths a year, conditional on a capability scenario. Anthropic's ASL-3 disclosure (a developer self-report) is recorded as context for how far that scenario is already reached. Claims start at bio-misuse-101 so as not to collide with the mock card's IDs. The report PDF, with the distributions the model needs, is annexed but not yet read."
+  }
+ ],
+ "mock": false
+}
