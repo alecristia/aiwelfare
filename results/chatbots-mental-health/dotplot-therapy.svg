@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="122" font-family="sans-serif" font-size="11" role="img" aria-label="therapy-like support for people with depression: DALYs averted">
+<text x="280.0" y="16" text-anchor="middle" font-size="12">therapy-like support for people with depression: DALYs averted</text>
+<line x1="85" y1="36" x2="85" y2="76" stroke="#bbb" stroke-dasharray="3,3"/>
+<text x="45.0" y="90" text-anchor="middle">nothing</text>
+<text x="45.0" y="102" text-anchor="middle">happens</text>
+<line x1="100" y1="74" x2="540" y2="74" stroke="#333"/>
+<line x1="100.0" y1="74" x2="100.0" y2="79" stroke="#333"/>
+<text x="100.0" y="92" text-anchor="middle">10k</text>
+<line x1="246.66666666666666" y1="74" x2="246.66666666666666" y2="79" stroke="#333"/>
+<text x="246.66666666666666" y="92" text-anchor="middle">100k</text>
+<line x1="393.3333333333333" y1="74" x2="393.3333333333333" y2="79" stroke="#333"/>
+<text x="393.3333333333333" y="92" text-anchor="middle">1.0M</text>
+<line x1="540.0" y1="74" x2="540.0" y2="79" stroke="#333"/>
+<text x="540.0" y="92" text-anchor="middle">10M</text>
+<text x="320.0" y="108" text-anchor="middle">DALYs (log scale) · each dot = 5% of simulated futures</text>
+<circle cx="182.5" cy="65" r="7" fill="#c0504d"/>
+<circle cx="255.8" cy="65" r="7" fill="#c0504d"/>
+<circle cx="274.2" cy="65" r="7" fill="#c0504d"/>
+<circle cx="292.5" cy="65" r="7" fill="#c0504d"/>
+<circle cx="310.8" cy="65" r="7" fill="#c0504d"/>
+<circle cx="310.8" cy="49" r="7" fill="#c0504d"/>
+<circle cx="329.2" cy="65" r="7" fill="#c0504d"/>
+<circle cx="347.5" cy="65" r="7" fill="#c0504d"/>
+<circle cx="347.5" cy="49" r="7" fill="#c0504d"/>
+<circle cx="365.8" cy="65" r="7" fill="#c0504d"/>
+<circle cx="365.8" cy="49" r="7" fill="#c0504d"/>
+<circle cx="384.2" cy="65" r="7" fill="#c0504d"/>
+<circle cx="384.2" cy="49" r="7" fill="#c0504d"/>
+<circle cx="402.5" cy="65" r="7" fill="#c0504d"/>
+<circle cx="402.5" cy="49" r="7" fill="#c0504d"/>
+<circle cx="420.8" cy="65" r="7" fill="#c0504d"/>
+<circle cx="439.2" cy="65" r="7" fill="#c0504d"/>
+<circle cx="457.5" cy="65" r="7" fill="#c0504d"/>
+<circle cx="475.8" cy="65" r="7" fill="#c0504d"/>
+<circle cx="512.5" cy="65" r="7" fill="#c0504d"/>
+</svg>
