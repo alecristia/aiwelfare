@@ -64,6 +64,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `72c2c1f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `9a6fa5a` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

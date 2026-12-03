@@ -892,12 +892,18 @@
  "provenance": {
   "model": "models/chatbots_mental_health.py",
   "card_source": "cards/chatbots-mental-health.md",
-  "commit": "72c2c1f",
+  "commit": "9a6fa5a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "9a6fa5a",
+   "date": "2026-12-03",
+   "change": "Remove the mock data (D13 retired); handover note for next session",
+   "why": "Real cards now cover what the invented bio-misuse card demonstrated, so the mock/ tree is deleted (it stays in git history) and the validator rejects invented data anywhere. Tests move onto real cards: air pollution as the full D4 card, bio misuse as the tail-dominated risk, and every triage card in the committed-cards and template checks (72 tests). The CLI's mock code paths are now inert and are removed next session. CLAUDE.md, D13, the task briefs and the roadmap record the change; the roadmap's \"Pick up here\" section lists where to resume. Formatting brought in line with ruff."
+  },
   {
    "commit": "12d046d",
    "date": "2026-12-03",
