@@ -1,0 +1,314 @@
+"""Tests for the static site and explorer (D6, D8, D10, D18; docs/tasks/website-and-explorer.md).
+
+They run on the real cards in results/: four triage cards (D18), one of them a net card (D17) and
+one a benefit, and the US-only air-pollution card, which must not appear.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from typer.testing import CliRunner
+
+from aiwelfare import explorer, site
+from aiwelfare.cli import app
+
+ROOT = Path(__file__).resolve().parents[1]
+runner = CliRunner()
+NET, BENEFIT, TAIL = "chatbots-mental-health", "autonomous-vehicles", "bio-misuse"
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory) -> Path:
+    out = tmp_path_factory.mktemp("site") / "site"
+    site.build(ROOT, out)
+    return out
+
+
+def _spec(out: Path) -> dict:
+    return json.loads((out / "data/spec.json").read_text())
+
+
+def _card(spec: dict, risk: str) -> dict:
+    return next(c for c in spec["cards"] if c["risk"] == risk)
+
+
+# ---- which cards appear ----------------------------------------------------------------
+
+
+def test_every_global_card_in_results_appears(built):
+    spec = _spec(built)
+    shown = {c["risk"] for c in spec["cards"]}
+    index = (built / "index.html").read_text()
+    for p in (ROOT / "results").glob("*/card.json"):
+        c = json.loads(p.read_text())
+        assert (c["risk"] in shown) == (c["geography"] == "global"), c["risk"]
+        if c["geography"] == "global":
+            assert f'href="cards/{c["risk"]}.html"' in index  # a row on the chart
+            assert (built / f"cards/{c['risk']}.html").exists()
+            for cf in explorer.COUNTERFACTUALS:
+                assert c["risk"] in (built / f"overview-{cf}.svg").read_text()
+
+
+def test_no_us_only_card_and_no_invented_data(built):
+    spec = _spec(built)
+    assert all(c["geography"] == "global" for c in spec["cards"])
+    for f in [built / "index.html", *built.glob("overview-*.svg"), *built.glob("cards/*")]:
+        text = f.read_text()
+        assert "data-centre-air-pollution.html" not in text, f
+        assert "INVENTED" not in text and "MOCK" not in text, f
+    assert not (built / "demo").exists()
+
+
+def test_regional_build_cannot_overwrite_site():
+    with pytest.raises(ValueError):
+        site.build(ROOT, ROOT / "site", allow_regional=True)
+
+
+# ---- the chart (D6, D17, D18) ------------------------------------------------------------
+
+
+def test_net_card_gets_a_mirrored_axis(built):
+    spec = _spec(built)
+    assert explorer.signed_axis(spec)
+    svg = (built / "overview-frozen-2026.svg").read_text()
+    assert "net benefit (DALYs averted)" in svg and "net harm in" in svg
+    x = explorer.scale(3, 9, True)
+    assert x(-1e5) < x(0) < x(1e5) and x(1e5) - x(0) == x(0) - x(-1e5)  # mirrored
+
+
+def _median_x(svg: str, risk: str) -> float:
+    """x of the median dot in the row that links to `risk`."""
+    row = svg.split(f'href="cards/{risk}.html"', 1)[1]
+    return float(re.search(r'<circle cx="([0-9.]+)"', row).group(1))
+
+
+def test_benefit_card_sits_on_the_benefit_side_of_a_mirrored_axis(built):
+    svg = (built / "overview-frozen-2026.svg").read_text()
+    assert _median_x(svg, BENEFIT) < explorer.MID  # DALYs averted: left of zero
+    for risk in (TAIL, "labour-displacement"):
+        assert _median_x(svg, risk) > explorer.MID  # DALYs lost: right of zero
+
+
+def test_triage_rows_are_tagged(built):
+    spec = _spec(built)
+    assert all(c["stage"] == "triage" for c in spec["cards"])  # all four are triage (D18)
+    svg = (built / "overview-frozen-2026.svg").read_text()
+    for c in spec["cards"]:
+        row = svg.split(f'href="cards/{c["risk"]}.html"', 1)[1].split("</a>", 1)[0]
+        assert ">triage · " in row, c["risk"]
+    assert svg.count('fill="#fff" stroke=') >= len(spec["cards"])  # hollow median dots
+    assert "a triage estimate, order of magnitude only" in svg  # the legend line
+    assert "Triage estimates" in (built / "index.html").read_text()
+
+
+# ---- URL state (D6) ---------------------------------------------------------------------
+
+_CATEGORY = "Fatal crashes per mile in Waymo's cities (Waymo benchmark)"
+
+
+@pytest.mark.parametrize(
+    "state",
+    [
+        explorer.State(),
+        explorer.State("no-ai"),
+        explorer.State("open-only", {TAIL: {"deaths_scenario_author": "1e06"}}),
+        explorer.State(
+            "frozen-2026",
+            {BENEFIT: {"death_rate_source": _CATEGORY}, NET: {"causal_share": "0.25"}},
+            ["ml", "tail"],
+        ),
+    ],
+)
+def test_url_round_trip(built, state):
+    spec = _spec(built)
+    q = explorer.encode(state)
+    back, problems = explorer.decode(q, spec)
+    assert problems == []
+    assert back.to_dict() == state.to_dict()
+    assert explorer.encode(back) == q
+    assert (q == "") == state.is_default
+
+
+def test_url_numbers_survive_query_string_parsing(built):
+    spec = _spec(built)
+    s, _ = explorer.decode(f"{TAIL}.deaths_scenario_author=1000000", spec)
+    q = explorer.encode(s)
+    assert "+" not in q  # "+" would read back as a space
+    assert explorer.decode(q, spec)[0].settings == {TAIL: {"deaths_scenario_author": "1e06"}}
+
+
+def test_url_rejects_unknown_settings(built):
+    s, problems = explorer.decode(
+        f"cf=nope&{TAIL}.nope=1&{BENEFIT}.death_rate_source=x", _spec(built)
+    )
+    assert s.is_default and len(problems) == 3
+
+
+# ---- the explorer computes what the CLI computes (D10) ----------------------------------
+
+_BROWSER_CHECK = """
+import json, sys
+root = sys.argv[1]
+sys.path.insert(0, root + "/py")
+from aiwelfare import explorer as ex
+assert ex.__file__.startswith(root), ex.__file__   # the site's copies, as the browser loads them
+spec = json.load(open(root + "/data/spec.json"))
+E = ex.Explorer(spec, json.load(open(root + "/data/claims.json")), root + "/py")
+out = {"diffs": E.check_defaults(), "views": {}}
+for q in sys.argv[2:]:
+    state = ex.decode(q, spec)[0]
+    out["views"][q] = {r["risk"]: r["summary"] for r in ex.compute(E.models, spec, state)}
+print(json.dumps(out))
+"""
+
+
+def _browser(root: Path, *queries: str) -> dict:
+    proc = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", _BROWSER_CHECK, str(root), *queries],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return json.loads(proc.stdout)
+
+
+def test_explorer_defaults_equal_cli(built):
+    res = _browser(built, "", "cf=no-ai")
+    assert res["diffs"] == []
+    for q, cf in (("", "frozen-2026"), ("cf=no-ai", "no-ai")):
+        for risk in (TAIL, NET):
+            cli = json.loads(
+                runner.invoke(app, ["dist", f"risk/{risk}", "-c", cf, "--json"]).output
+            )["summary"]
+            mine = res["views"][q][risk]
+            for k in ("expected_value", "median", "p05", "p95", "tail_dominated"):
+                assert mine[k] == cli[k], (q, risk, k)
+
+
+def test_explorer_equals_whatif_on_a_net_card(built):
+    q = explorer.encode(explorer.State("no-ai", {NET: {"causal_share": "0.5"}}))
+    mine = _browser(built, q)["views"][q][NET]
+    args = ["--set", "causal_share=0.5", "-c", "no-ai", "--json"]
+    cli = json.loads(runner.invoke(app, ["whatif", f"risk/{NET}", *args]).output)["yours"]
+    for k in ("expected_value", "median", "p05", "p95", "share_net_harm"):
+        assert mine[k] == cli[k], k
+
+
+def test_explorer_equals_whatif_with_a_categorical_setting(built):
+    q = explorer.encode(explorer.State("no-ai", {BENEFIT: {"death_rate_source": _CATEGORY}}))
+    mine = _browser(built, q)["views"][q][BENEFIT]
+    args = ["--set", f"death_rate_source={_CATEGORY}", "-c", "no-ai", "--json"]
+    cli = json.loads(runner.invoke(app, ["whatif", f"risk/{BENEFIT}", *args]).output)["yours"]
+    for k in ("expected_value", "median", "p05", "p95"):
+        assert mine[k] == cli[k], k
+
+
+def test_whatif_commands_reproduce_settings(built):
+    spec = _spec(built)
+    s, _ = explorer.decode(
+        explorer.encode(explorer.State(settings={BENEFIT: {"death_rate_source": _CATEGORY}})),
+        spec,
+    )
+    cmds = explorer.whatif_commands(s, spec)
+    av = next(c for c in cmds if f"risk/{BENEFIT}" in c)
+    assert shlex.split(av) == [
+        "aiwelfare",
+        "whatif",
+        f"risk/{BENEFIT}",
+        "--set",
+        f"death_rate_source={_CATEGORY}",
+        "--counterfactual",
+        "frozen-2026",
+    ]
+    assert f"aiwelfare dist risk/{TAIL} --counterfactual frozen-2026" in cmds
+
+
+def test_static_chart_is_the_explorer_at_default(built):
+    """The canonical chart (from card.json) and the explorer's default chart are identical."""
+    code = (
+        "import json,sys; sys.path.insert(0, sys.argv[1]); from aiwelfare import explorer as ex;"
+        "spec=json.load(open(sys.argv[2]+'/data/spec.json'));"
+        "E=ex.Explorer(spec, json.load(open(sys.argv[2]+'/data/claims.json')), sys.argv[1]);"
+        "print(json.dumps({cf: E.update('' if cf==ex.DEFAULT_COUNTERFACTUAL else 'cf='+cf)['svg']"
+        " for cf in ex.COUNTERFACTUALS}))"
+    )
+    proc = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", code, str(built / "py"), str(built)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    svgs = json.loads(proc.stdout)
+    for cf, svg in svgs.items():
+        assert svg == (built / f"overview-{cf}.svg").read_text(), cf
+        assert "YOUR SETTINGS" not in svg  # a counterfactual is canonical; parameters are not
+
+
+# ---- pages and reproducibility ----------------------------------------------------------
+
+
+def test_triage_card_page(built):
+    page = (built / f"cards/{NET}.html").read_text()
+    assert "TRIAGE ESTIMATE" in page
+    assert (built / f"cards/{NET}-dotplot.svg").exists()  # the one-screen page (D18) omits it
+    assert '<pre class="cmd">' in page  # dig-deeper commands stay visible
+
+
+def test_overview_lists_scope_cuts_and_not_captured(built):
+    index = (built / "index.html").read_text()
+    for cut in ("Loss of control", "Health misinformation", "Disruption of financial institutions"):
+        assert cut in index
+    cards = _spec(built)["cards"]
+    with_items = [c for c in cards if c["not_captured"]]
+    for c in with_items:
+        assert c["not_captured"][0]["text"] in index
+    if not with_items:  # triage cards (D18) list what a full card would add instead
+        assert "do not list these yet" in index
+    assert "<strong>Chatbots and mental health (net)</strong>: (" not in index  # no empty items
+    assert explorer.NOT_SUMMED in index
+
+
+def test_file_opened_page_explains_how_to_start_the_explorer(built):
+    assert "python -m http.server --directory site" in (built / "index.html").read_text()
+    assert 'location.protocol === "file:"' in (built / "assets/explorer.js").read_text()
+
+
+def _tree(root: Path) -> dict[str, str]:
+    return {
+        str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(root.rglob("*"))
+        if p.is_file()
+    }
+
+
+def test_build_is_deterministic(built, tmp_path):
+    again = tmp_path / "site"
+    site.build(ROOT, again)
+    assert _tree(again) == _tree(built)
+
+
+def test_cli_build_site_json(tmp_path):
+    res = runner.invoke(app, ["build", "site", "--out", str(tmp_path / "s"), "--json"])
+    assert res.exit_code == 0, res.output
+    payload = json.loads(res.output)
+    assert sorted(payload["site"]["cards"]) == sorted(
+        c["risk"] for c in _spec(tmp_path / "s")["cards"]
+    )
+    assert "demo" not in payload
+    res = runner.invoke(app, ["build", "site", "--allow-regional", "--json"])
+    assert res.exit_code == 1 and "error" in json.loads(res.output)
+
+
+def test_refuses_to_clear_a_folder_it_did_not_write(tmp_path):
+    (tmp_path / "mine.txt").write_text("keep me")
+    with pytest.raises(FileExistsError):
+        site.build(ROOT, tmp_path)
+    assert (tmp_path / "mine.txt").exists()

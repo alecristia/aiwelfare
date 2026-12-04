@@ -107,6 +107,7 @@ Copy the frontmatter keys of `cards/data-centre-air-pollution.md`: `one_line`, `
   - Is the tail flag right?
   - Do the "dig deeper" commands work?
 - Add tests for anything new you built (e.g. the net-card support).
+- Rebuild the website, `uv run aiwelfare build site`, and open `site/index.html`: the card should appear on the overview chart (global cards only; triage rows hollow and tagged "triage") and have its own page. `site/` is not committed. The site tests (`tests/test_site.py`) run on whatever is in `results/`, so they check the new card too.
 
 ### 7. Update the docs
 - `docs/roadmap.md`: the card's status; anything you are parking goes under "Circle back to".
@@ -125,6 +126,7 @@ Copy the frontmatter keys of `cards/data-centre-air-pollution.md`: `one_line`, `
 
 - The card builds through `aiwelfare rerun`, with every number traceable to claims and every assumption flagged.
 - Its estimate is global and labelled with its counterfactual.
+- It shows on the website (`uv run aiwelfare build site`).
 - Tests, validation and lint pass.
 - The pull request explains what drives the estimate, what the main assumptions are, and what is parked.
 
