@@ -2,7 +2,7 @@
 
 What we are working on **now**, and what we will **circle back to**. Update this file when a strand starts, finishes or changes status. Decisions themselves stay in `docs/decisions.md`; this file only tracks work.
 
-Last updated: 2026-12-04 (mock code removed; PR #3 merged; human-check procedure added; time estimates revised; see "Pick up here").
+Last updated: 2026-12-04 (mock code removed; PR #3 merged; human-check procedure added; time estimates revised; cyberattacks triage card built; see "Pick up here").
 
 ---
 
@@ -13,7 +13,7 @@ Nine cards, defined from the top down (D2, amended 2026-11-27). The pathways lis
 | Group (D7) | Card | Components | Status |
 |---|---|---|---|
 | Malicious use | **Biological misuse** | AI-assisted design or synthesis of pathogens | Triage built: **plausibly large**, tail-dominated |
-| | **Cyberattacks on health and critical infrastructure** | AI-enabled cyberattacks, ransomware on hospitals; AI malfunctions in critical infrastructure | Not started |
+| | **Cyberattacks on health and critical infrastructure** | AI-enabled cyberattacks, ransomware on hospitals; AI malfunctions in critical infrastructure | Triage built: **small** (hospital ransomware only; the infrastructure tail is not modelled) |
 | | **Conflict and power concentration** | Autonomous weapons and AI targeting; AI-driven escalation, incl. nuclear; AI-enabled autocratisation and repression; mass political deepfakes | Not started. The card must say that the measured health effects of autocratisation build up over about ten years (Wigley et al. 2020), so most of them fall after 2031 |
 | Malfunctions and everyday use | **Clinical AI (net)** | Benefit: diagnostics and monitoring. Harm: errors in clinical care, hallucinations entering clinical guidelines, consumer chatbot medical-advice errors, biased clinical algorithms | Parked at about 75% (see Now) |
 | | **Chatbots and mental health (net)** | Harm: worse mental health from heavy use. Benefit: therapy chatbots | Triage built: **unknown**, sign unsettled |
@@ -66,12 +66,13 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 | Labour displacement | borderline: upper end 300k (line: 307k); plausibly large vs no AI | transfer of the Finnish job-loss effect |
 | Chatbots and mental health (net) | unknown: net harmful in 68% of futures | causal share of the depression link |
 | Bio misuse | plausibly large, tail-dominated: up to 4.8M | uplift realised past safeguards by 2031 |
+| Cyberattacks (built 2026-12-04) | small: median ~10³ DALYs, upper end 19k (also small vs no AI) | AI growth in successful attacks on hospitals after 2026. Only hospital ransomware is modelled: attacks on grids and other infrastructure have no death estimate |
 
 **Next, in order:**
 1. ~~Finish removing mock code~~ **Done 2026-12-04** (code paths, schema field, the field in all source, claim and baseline files; cards rebuilt).
 2. ~~Open the pull request~~ **Done 2026-12-04:** PR #3 (`triage` → `main`), merged the same day.
 3. ~~*Lancet* reference page~~ **Done 2026-12-04:** `docs/reference/lancet-commission-ai.md`, 21 claims in `claims/lancet-commission-ai/` (a reference set, not a card). Main finding: the "malicious use of AI" figure is built from forecasts of AI-caused catastrophe in general, including loss of control.
-4. **Remaining triage cards** (Now, 2): cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card must move to another card first.
+4. **Remaining triage cards** (Now, 2): ~~cyberattacks~~ (done 2026-12-04), conflict and power concentration, faster biomedical research, environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card must move to another card first.
 5. **Human-check procedure** (Now, 3): written once all four remaining triage cards are built (maintainer, 2026-12-04), so it covers the whole triage set.
 6. **Maintainer runs the human check** on the finished triage set (Now, 3).
 7. **Then stop for reader feedback** (Now, 4).
@@ -95,7 +96,7 @@ Read the appendix's AI method (section 3.11, from PDF page 110; source `lancet-2
 ### 2. Triage: an order of magnitude for every card
 For each card without a real estimate, a quick estimate from 3–5 parameters, each traced to a claim or a flagged assumption as usual, reusing existing published numbers where they exist (Righetti for bio misuse, IIHS and Waymo for autonomous vehicles, the air-pollution studies for the environmental footprint). Output: for each card, plausibly large, small or unknown, and which single assumption decides it. Labour displacement is triaged with the others rather than built first. About one working day for all eight.
 - **Format:** D18 (agreed 2026-12-03): same pipeline, a one-screen output with a verdict and the deciding assumption, a triage banner everywhere, shown on the website with a distinct tag. Template built.
-- **Done 2026-12-03:** autonomous vehicles, labour displacement, chatbots and mental health, bio misuse (see "Pick up here"). **Left:** cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint (global).
+- **Done 2026-12-03:** autonomous vehicles, labour displacement, chatbots and mental health, bio misuse (see "Pick up here"). **Done 2026-12-04:** cyberattacks. **Left:** conflict and power concentration, faster biomedical research, environmental footprint (global).
 
 ### 2b. Remove the mock data (agreed 2026-12-03): data removed, code next
 **Done 2026-12-03:** `mock/` deleted; tests moved onto real cards; D13 retired; CLAUDE.md and task briefs updated. **Done 2026-12-04:** the code paths and the `mock` field.
@@ -162,13 +163,15 @@ Points where an agent's reading of a source or a modelling choice needs a person
 | 2026-12-04 | *Lancet* appendix, equation 125 (p. 113): after an extinction, the worst scenario's DALYs are zero while the reference scenario's are not, so post-extinction years seem to *reduce* amenable DALYs. Is that the right reading, and does it matter for the 10.4 billion? | `docs/reference/lancet-commission-ai.md`, flagged as our reading | Someone at ease with the IHME forecasting method; or a question to the authors |
 | 2026-12-04 | The *Lancet* main text gives superforecasters' figures as medians, and says AI domain experts "estimated" 12.0% and 3.0%. We read the experts' figures as medians too. Check against the FRI tournament report | claims `lancet-commission-ai-004`, `-005` | Anyone, with the FRI report |
 | 2026-12-04 | Does the website's explorer start in a real browser? Serve the site (README, "Look at the website"), open it, wait for the status line to say "Ready", then move a slider and switch the counterfactual. Agents could only check the pieces: the pinned Pyodide download matches its integrity hash, and the explorer's Python gives the CLI's numbers (tests). Headless Chrome does not wait for the download | `site/index.html`, status line under the controls | The maintainer, about 5 minutes |
+| 2026-12-04 | Cyberattacks card: it models only patients already in hospital when ransomware hits, so its "small" verdict says nothing about AI-enabled attacks on power grids, water or other infrastructure, which may be the card's real tail. Should the triage add a flagged-assumption tail component (probability of a deadly infrastructure attack × deaths, e.g. from historical blackouts), or leave it unmodelled until a source estimates deaths? | `cards/cyber-health-infrastructure.md`, scope note | The maintainer (a card-scope decision, D2) |
+| 2026-12-04 | Cyberattacks card: the death count (42–67 Medicare patients) is from the authors' 2023 essay on the working paper; the published version (*AEJ: Economic Policy*, doi:10.1257/pol.20240594) reports slightly different mortality effects. Does it give a different count, or one for all payers? | claim `cyber-health-infrastructure-009` | Anyone with access to the published paper |
 | 2026-12-04 | Chatbot card: the average disability weight for people with a PHQ-9 of 10 or more is spread from GBD's mild-episode weight to its severe-episode weight (0.145–0.658), because the severity mix is unknown. Is there a better mapping from PHQ-9 bands to GBD severity levels? | `models/chatbots_mental_health.py`, parameter `disability_weight` | A psychiatric epidemiologist |
 
 ## Circle back to
 
 ### Items for the maintainer to fetch (bot checks, paywalls)
 Agents cannot pass bot checks or paywalls, so these wait for the maintainer to download them. The maintainer drops them in `sources/new-pdfs-to-integrate/`; the agent files each into its own `sources/<id>/`, annexes it, records its URL or DOI with `git annex registerurl`, and **deletes its line here**.
-- *(Nothing outstanding.)*
+- McGlave, Neprash and Nikpay, "Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients", *American Economic Journal: Economic Policy*, doi:10.1257/pol.20240594 (paywalled). The cyberattacks card uses the working paper and the authors' essay; the published version may change the death count (open question above).
 
 ### Clinical AI: components not modelled in v1
 Agreed with the maintainer on 2026-11-27: diagnostics and screening (AI mammography, TB chest X-ray CAD), hallucinations entering clinical guidelines, and biased clinical algorithms are listed on the card as not modelled. Diagnostics is the one to add next: it needs global screening volumes and a detection-to-death chain.
