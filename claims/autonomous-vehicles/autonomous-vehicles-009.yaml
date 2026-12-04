@@ -1,5 +1,4 @@
 id: autonomous-vehicles-009
-mock: false
 risk: autonomous-vehicles
 claim_type: estimate
 source: waymo-2026-ro-miles-to-march

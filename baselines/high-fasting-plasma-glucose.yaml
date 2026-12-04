@@ -1,6 +1,5 @@
 # Generated from the GBD subdataset by script (values copied, not typed). Source: Institute for Health Metrics and Evaluation.
 id: high-fasting-plasma-glucose
-mock: false
 kind: risk-factor
 label: high fasting plasma glucose
 dalys_per_year: 161780376

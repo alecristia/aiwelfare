@@ -16,7 +16,7 @@ import yaml
 from typer.testing import CliRunner
 
 from aiwelfare import card, data, engine
-from aiwelfare.cli import MOCK_BANNER, TRIAGE_BANNER, app
+from aiwelfare.cli import TRIAGE_BANNER, app
 
 ROOT = Path(__file__).resolve().parents[1]
 REAL = "risk/data-centre-air-pollution"  # a full D4 card
@@ -62,8 +62,8 @@ def test_rejects_long_quote(scratch):
 
 def test_rejects_invented_data(scratch):
     f = scratch / "claims/data-centre-air-pollution/data-centre-air-pollution-001.yaml"
-    _edit(f, mock=True)
-    assert any("D13" in p for p in data.validate(scratch))
+    _edit(f, mock=True)  # the field D13 used; any unknown key is rejected
+    assert any("'mock' was unexpected" in p for p in data.validate(scratch))
 
 
 def test_rejects_assumption_without_rationale(scratch):
@@ -157,9 +157,9 @@ def test_every_command_supports_json(args):
 @pytest.mark.parametrize(
     "args", [["dist", REAL], ["cruxes", REAL], ["show", REAL], ["show", TAIL], ["dist", TAIL]]
 )
-def test_real_outputs_are_not_labelled_mock(args):
+def test_real_outputs_are_not_labelled_invented(args):
     r = runner.invoke(app, args)
-    assert MOCK_BANNER not in r.output and "INVENTED" not in r.output
+    assert "INVENTED" not in r.output
 
 
 def test_numeric_outputs_state_counterfactual():
@@ -195,7 +195,6 @@ def test_card_has_d4_sections_in_order_with_commands():
     # every section ends with dig-deeper commands
     sections = text.split("\n## ")[1:]
     assert all("```\naiwelfare " in s for s in sections)
-    assert not text.startswith(card.MOCK_TOP)
 
 
 @pytest.mark.parametrize("risk", ["data-centre-air-pollution", *TRIAGE_RISKS])

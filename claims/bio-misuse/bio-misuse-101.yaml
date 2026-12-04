@@ -1,5 +1,4 @@
 id: bio-misuse-101
-mock: false
 risk: bio-misuse
 claim_type: estimate
 source: righetti-2025-ai-bioterrorism-risk-summary

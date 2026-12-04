@@ -7,10 +7,9 @@ description: >
   the CLI scales it to the risk's window. The validator also checks that the source exists.
 type: object
 additionalProperties: false
-required: [id, mock, label, dalys_per_year, geography, year, source, locator]
+required: [id, label, dalys_per_year, geography, year, source, locator]
 properties:
   id: {type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"}
-  mock: {type: boolean}
   label: {type: string}
   dalys_per_year: {type: number, exclusiveMinimum: 0}
   dalys_per_year_interval:

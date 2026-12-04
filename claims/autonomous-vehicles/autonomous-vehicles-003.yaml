@@ -1,5 +1,4 @@
 id: autonomous-vehicles-003
-mock: false
 risk: autonomous-vehicles
 claim_type: estimate
 source: waymo-2026-crash-benchmarks

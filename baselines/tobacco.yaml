@@ -1,6 +1,5 @@
 # Generated from the GBD subdataset by script (values copied, not typed). Source: Institute for Health Metrics and Evaluation.
 id: tobacco
-mock: false
 kind: risk-factor
 label: tobacco
 dalys_per_year: 203733929

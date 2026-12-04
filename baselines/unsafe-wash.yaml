@@ -1,6 +1,5 @@
 # Generated from the GBD subdataset by script (values copied, not typed). Source: Institute for Health Metrics and Evaluation.
 id: unsafe-wash
-mock: false
 kind: risk-factor
 label: unsafe water, sanitation and handwashing
 dalys_per_year: 61500579

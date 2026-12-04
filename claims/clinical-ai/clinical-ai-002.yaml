@@ -1,5 +1,4 @@
 id: clinical-ai-002
-mock: false
 risk: clinical-ai
 claim_type: estimate
 source: boussina-2024-composer-sepsis

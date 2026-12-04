@@ -21,7 +21,7 @@ Counterfactuals (VISION.md, Modelling decisions §1):
     open-only    not modelled (see NOT_MODELLED)
 
 Every number comes from a claim in claims/bio-misuse/; fitting choices are stated in each
-Param.fit. The invented model in mock/models/bio_misuse.py is separate (D13).
+Param.fit.
 """
 
 import numpy as np

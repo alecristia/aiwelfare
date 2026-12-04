@@ -1,5 +1,4 @@
 id: boussina-2024-composer-sepsis
-mock: false
 title: "Impact of a deep learning sepsis prediction model on quality of care and survival"
 authors: ["Aaron Boussina", "Supreeth P. Shashikumar", "Atul Malhotra", "Robert L. Owens", "Robert El-Kareh", "Christopher A. Longhurst", "Kimberly Quintero", "Allison Donahue", "Theodore C. Chan", "Shamim Nemati", "Gabriel Wardi"]
 publisher: "npj Digital Medicine 7:14"

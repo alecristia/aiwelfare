@@ -5,17 +5,16 @@ description: >
   One atomic claim: what one passage of one source says (claims/<risk>/<id>.yaml).
   Records extraction only; how claims are combined lives in models. See
   docs/sources.md. The validator additionally checks: quote under 25 words,
-  source exists, mock flag matches location.
+  and source exists.
 type: object
 additionalProperties: false
-required: [id, mock, risk, claim_type, quantity, units, evidence_type,
+required: [id, risk, claim_type, quantity, units, evidence_type,
            evidence_basis, extracted_on]
 properties:
   id:
     type: string
     pattern: "^[a-z0-9]+(-[a-z0-9]+)*-[0-9]{3}$"
     description: <risk-id>-<nnn>. Never reused.
-  mock: {type: boolean}
   risk:
     type: string
     pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"

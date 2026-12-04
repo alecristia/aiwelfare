@@ -1,5 +1,4 @@
 id: waymo-2026-ro-miles-to-march
-mock: false
 title: "Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to March 2026"
 authors: [Waymo LLC]
 publisher: Waymo (Safety Impact data hub, https://waymo.com/safety/impact/)

@@ -1,5 +1,4 @@
 id: clinical-ai-018
-mock: false
 risk: clinical-ai
 claim_type: qualitative
 source: bean-2025-llm-medical-assistants-rct

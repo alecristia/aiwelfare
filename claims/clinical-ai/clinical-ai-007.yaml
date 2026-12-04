@@ -1,5 +1,4 @@
 id: clinical-ai-007
-mock: false
 risk: clinical-ai
 claim_type: estimate
 source: rudd-2020-global-sepsis

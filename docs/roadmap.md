@@ -2,7 +2,7 @@
 
 What we are working on **now**, and what we will **circle back to**. Update this file when a strand starts, finishes or changes status. Decisions themselves stay in `docs/decisions.md`; this file only tracks work.
 
-Last updated: 2026-12-03, end of session (four triage cards built; mock data removed; see "Pick up here").
+Last updated: 2026-12-04 (mock code removed; environmental footprint to be redone globally; see "Pick up here").
 
 ---
 
@@ -18,7 +18,7 @@ Nine cards, defined from the top down (D2, amended 2026-11-27). The pathways lis
 | Malfunctions and everyday use | **Clinical AI (net)** | Benefit: diagnostics and monitoring. Harm: errors in clinical care, hallucinations entering clinical guidelines, consumer chatbot medical-advice errors, biased clinical algorithms | Parked at about 75% (see Now) |
 | | **Chatbots and mental health (net)** | Harm: worse mental health from heavy use. Benefit: therapy chatbots | Triage built: **unknown**, sign unsettled |
 | | **Autonomous vehicles (net)** | Road injuries averted and caused | Triage built: **small** |
-| Systemic | **Environmental footprint** | Air pollution from data-centre electricity (more components possible, e.g. water) | US-only version built; needs a global estimate before it can be shown |
+| Systemic | **Environmental footprint** | Air pollution from data-centre electricity (more components possible, e.g. water) | US-only version built; to be **redone at the global level** (maintainer, 2026-12-04) |
 | | **Labour displacement** | Job loss → mortality | Triage built: **borderline** (small vs frozen-2026, plausibly large vs no AI) |
 | Benefits | **Faster biomedical research** | AI-accelerated drug discovery and research | Not started; evidence within 2026–2031 is thin (prior-work review) |
 
@@ -68,13 +68,13 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 | Bio misuse | plausibly large, tail-dominated: up to 4.8M | uplift realised past safeguards by 2031 |
 
 **Next, in order:**
-1. **Finish removing mock code** (roadmap 2b, second half): `--include-mock` and `_risk_mock` in `cli.py`, `MOCK_TOP`/`MOCK_BOTTOM` and the `mock` key in `card.py`, the `mock` argument in `dotplot.py`, `include_mock` in `data.py` and `engine.py`, the `mock/sources` path in `quotes.py`; then the `mock` field in the schemas and in every source and claim YAML (about 120 files). Drop `mock/models` from the allowlisted lint command in `.claude/settings.local.json` (the maintainer's local file). About an hour.
+1. ~~Finish removing mock code~~ **Done 2026-12-04** (code paths, schema field, the field in all source, claim and baseline files; cards rebuilt).
 2. **Open the pull request** for `triage` (do not merge): D18 template, `check-quotes`, four triage cards, mock removal.
 3. ***Lancet* reference page** (Now, 1): unblocked, the appendix is readable with `pdftotext`.
-4. **Remaining triage cards** (Now, 2): cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint (**ask the maintainer first**: rename the US air-pollution files or start a new global risk ID).
+4. **Remaining triage cards** (Now, 2): cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card must move to another card first.
 5. **Then stop for reader feedback** (Now, 3).
 
-**Waiting on the maintainer:** the Therabot full text (fetch list below); the environmental-footprint naming decision; contacts' feedback.
+**Waiting on the maintainer:** contacts' feedback.
 
 **Supplied, not yet used:** Salomon et al. 2015, GBD disability weights (`sources/salomon-2015-gbd-disability-weights/`, annexed with its DOI, from the Utrecht University repository). Its depressive-episode weights should replace the chatbot card's assumption `chatbots-mental-health-015` (write the source record and claims, then rebuild the card).
 
@@ -96,7 +96,7 @@ For each card without a real estimate, a quick estimate from 3–5 parameters, e
 - **Done 2026-12-03:** autonomous vehicles, labour displacement, chatbots and mental health, bio misuse (see "Pick up here"). **Left:** cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint (global).
 
 ### 2b. Remove the mock data (agreed 2026-12-03): data removed, code next
-**Done 2026-12-03:** `mock/` deleted; tests moved onto real cards; D13 retired; CLAUDE.md and task briefs updated. **Left:** the inert code paths and the `mock` field (see "Pick up here", item 1).
+**Done 2026-12-03:** `mock/` deleted; tests moved onto real cards; D13 retired; CLAUDE.md and task briefs updated. **Done 2026-12-04:** the code paths and the `mock` field.
 
 Original plan: real cards now replace the invented bio-misuse card, so the mock tree goes, after the real bio-misuse triage card is built, so tests that need a tail-dominated risk can use it. One focused change: retire or amend D13 and the CLAUDE.md mock-labelling rule; delete `mock/` and the mock code paths (`--include-mock`, banners, validator rules); move tests onto real cards; replace `docs/examples/risk-card-bio-misuse.md` with a real example or a note. The parked `website-explorer` branch uses mock data (`site.py`, `explorer.py`, `tests/test_site.py`) and is adapted when it resumes. Everything stays in git history.
 
@@ -150,7 +150,7 @@ Rounds 1–5 are done and merged (PRs #1, #2). Open items:
 Every entry goes to a card, a card's "leaves out" list, or the scope cuts above. Unmapped entries are coverage gaps.
 
 ### Environmental footprint: from US to global
-The built card covers the contiguous US only, and is not shown until a global estimate exists. Its other known gaps (the `open-only` counterfactual, the access-mode breakdown, a source for energy-efficient ML) are listed on the card. GBD 2023 deaths and DALYs attributable to ambient particulate matter (global) are now claims 036–037: about 25 DALYs per death globally, against the US model's assumed 8–15. The global card should use the GBD ratio; the US model keeps its assumption, since a global ratio does not fit a US population.
+**Decided 2026-12-04 (maintainer):** redo it globally and keep nothing US-specific. The built card covers the contiguous US only and is replaced by the global one. Its other known gaps (the `open-only` counterfactual, the access-mode breakdown, a source for energy-efficient ML) are listed on the card. GBD 2023 deaths and DALYs attributable to ambient particulate matter (global) are now claims 036–037: about 25 DALYs per death globally, against the US model's assumed 8–15. The global card should use the GBD ratio; the US model keeps its assumption, since a global ratio does not fit a US population.
 
 ### Overview chart details (D7)
 Row counts, colours and layout: deferred by D7 until real estimates exist.

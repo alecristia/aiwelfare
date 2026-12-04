@@ -1,5 +1,4 @@
 id: bio-misuse-105
-mock: false
 risk: bio-misuse
 claim_type: qualitative
 source: anthropic-2025-asl3-activation

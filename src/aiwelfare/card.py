@@ -24,11 +24,6 @@ ALL_COUNTERFACTUALS = {
     "frozen-2026": "AI frozen at 2026 levels",
     "open-only": "Only open-weight / older models advance",
 }
-MOCK_TOP = (
-    "> ⚠️ **INVENTED NUMBERS: THIS CARD USES MOCK DATA.** It shows the format only. "
-    "Do not quote any figure."
-)
-MOCK_BOTTOM = "> ⚠️ **INVENTED NUMBERS: THIS CARD USES MOCK DATA.**"
 CLOSE_TO_ML = {
     "very": "✅ Very",
     "yes": "✅ Yes",
@@ -60,29 +55,22 @@ class CardSource:
     meta: dict
     sections: dict[str, str]
     path: Path
-    mock: bool
 
 
 def load_card_source(ds, risk: str) -> CardSource:
-    candidates = [(ds.root / "cards" / f"{risk}.md", False)]
-    if ds.include_mock:
-        candidates.insert(0, (ds.root / "mock" / "cards" / f"{risk}.md", True))
-    for path, is_mock in candidates:
-        if path.exists():
-            text = path.read_text()
-            _, front, body = text.split("---\n", 2)
-            sections: dict[str, str] = {}
-            current = None
-            for line in body.splitlines():
-                if line.startswith("## "):
-                    current = line[3:].strip()
-                    sections[current] = ""
-                elif current:
-                    sections[current] += line + "\n"
-            return CardSource(
-                yaml.safe_load(front), {k: v.strip() for k, v in sections.items()}, path, is_mock
-            )
-    raise FileNotFoundError(f"no card source for {risk}")
+    path = ds.root / "cards" / f"{risk}.md"
+    if not path.exists():
+        raise FileNotFoundError(f"no card source for {risk}")
+    _, front, body = path.read_text().split("---\n", 2)
+    sections: dict[str, str] = {}
+    current = None
+    for line in body.splitlines():
+        if line.startswith("## "):
+            current = line[3:].strip()
+            sections[current] = ""
+        elif current:
+            sections[current] += line + "\n"
+    return CardSource(yaml.safe_load(front), {k: v.strip() for k, v in sections.items()}, path)
 
 
 def card_stage(ds, risk: str) -> str:
@@ -150,8 +138,11 @@ def risk_claims(ds, risk: str) -> list[dict]:
 
 
 def input_paths(ds, model, cs: CardSource, risk: str) -> list[str]:
-    claims_dir = ("mock/" if cs.mock else "") + f"claims/{risk}"
-    return [str(model.path.relative_to(ds.root)), str(cs.path.relative_to(ds.root)), claims_dir]
+    return [
+        str(model.path.relative_to(ds.root)),
+        str(cs.path.relative_to(ds.root)),
+        f"claims/{risk}",
+    ]
 
 
 def changelog(ds, paths: list[str], limit: int = 10) -> list[dict]:
@@ -179,7 +170,6 @@ def refs_for_tag(ds, risk: str, tag: str) -> list[dict]:
                     "locator": c.get("locator"),
                     "quote": c.get("quote"),
                     "source_title": src.get("title"),
-                    "mock": bool(c.get("mock")),
                 }
             )
     return rows
@@ -275,18 +265,10 @@ def analyse(
                 "dalys_window": total,
                 "ratio": abs(summary["expected_value"]) / total,  # |net| for net cards (D17)
                 "source": b["source"],
-                "mock": bool(b.get("mock")),
             }
         )
 
     used_sources = sorted({c["source"] for c in claims if c.get("source")})
-    mock = bool(
-        model.mock
-        or cs.mock
-        or any(c.get("mock") for c in claims)
-        or any(b["mock"] for b in baselines)
-        or any(ds.sources[s].get("mock") for s in used_sources)
-    )
 
     work = []
     for w in cs.meta.get("kinds_of_work", []):
@@ -407,7 +389,6 @@ def analyse(
             "draws": n,
         },
         "changelog": changelog(ds, paths) if with_changelog else [],
-        "mock": mock,
     }
 
 
@@ -440,9 +421,6 @@ def flip(
                         "ev_after": new,
                     }
                 )
-    mock = any(
-        m.mock or any(cl.get("mock") for cl in risk_claims(ds, r)) for r, m in models.items()
-    )
     return {
         "counterfactual": counterfactual,
         "expected_values": ev,
@@ -450,20 +428,15 @@ def flip(
         "lower": lo_r,
         "ratio": ev[hi_r] / ev[lo_r] if ev[lo_r] > 0 else float("inf"),
         "single_parameter_flips": flips,
-        "mock": mock,
     }
 
 
 # ---- rendering -----------------------------------------------------------------
 
 
-def _cmd(s: str, mock: bool) -> str:
-    return s + (" --include-mock" if mock and s.startswith("aiwelfare ") else "")
-
-
-def _commands(lines: list[tuple[str, str]], mock: bool) -> str:
-    w = max(len(_cmd(c, mock)) for c, _ in lines) + 2
-    body = "\n".join(f"{_cmd(c, mock):<{w}}# {why}" for c, why in lines)
+def _commands(lines: list[tuple[str, str]]) -> str:
+    w = max(len(c) for c, _ in lines) + 2
+    body = "\n".join(f"{c:<{w}}# {why}" for c, why in lines)
     return f"```\n{body}\n```"
 
 
@@ -542,11 +515,10 @@ def _oom(v: float) -> str:
 
 def render_triage(a: dict, cs: CardSource) -> str:
     """A triage estimate (D18): one screen, never mistaken for a full card."""
-    s, rid, mock, t = a["summary"], a["risk"], a["mock"], a["triage"]
+    s, rid, t = a["summary"], a["risk"], a["triage"]
     w0, w1 = a["window"]
     ref = f"risk/{rid}"
-    L: list[str] = [MOCK_TOP, ""] if mock else []
-    L += [
+    L: list[str] = [
         TRIAGE_TOP,
         "",
         f"<!-- GENERATED by `aiwelfare build card {rid}`. Do not edit: change "
@@ -675,7 +647,6 @@ def render_triage(a: dict, cs: CardSource) -> str:
                 (f"aiwelfare claims {ref}", "every claim, with sources and quotes"),
                 (f"aiwelfare rerun {ref}", "reproduce every number here"),
             ],
-            mock,
         ),
         "",
         f"*Inputs as of commit `{a['provenance']['commit']}`"
@@ -689,21 +660,16 @@ def render_triage(a: dict, cs: CardSource) -> str:
         TRIAGE_TOP,
         "",
     ]
-    if mock:
-        L += [MOCK_BOTTOM, ""]
     return "\n".join(L)
 
 
 def render(a: dict, cs: CardSource) -> str:
     if a.get("stage") == "triage":
         return render_triage(a, cs)
-    s, rid, mock = a["summary"], a["risk"], a["mock"]
+    s, rid = a["summary"], a["risk"]
     w0, w1 = a["window"]
     ref = f"risk/{rid}"
-    L: list[str] = []
-    if mock:
-        L += [MOCK_TOP, ""]
-    L += [
+    L: list[str] = [
         f"<!-- GENERATED by `aiwelfare build card {rid}`. Do not edit: change "
         f"{a['provenance']['card_source']}, the model or the claims, then rebuild. -->",
         "",
@@ -778,7 +744,7 @@ def render(a: dict, cs: CardSource) -> str:
         for cf in other
     ]
     if lines:
-        L += [_commands(lines, mock), ""]
+        L += [_commands(lines), ""]
     L += ["---", ""]
 
     # 2. Is this big?
@@ -828,7 +794,7 @@ def render(a: dict, cs: CardSource) -> str:
         (f"aiwelfare compare {ref} baseline/{b['id']}", "side by side, same window and units")
         for b in a["baselines"][:1]
     ]
-    L += [_commands(cmds, mock), ""]
+    L += [_commands(cmds), ""]
 
     # 3. Why it might be much bigger or smaller
     L += [
@@ -885,7 +851,7 @@ def render(a: dict, cs: CardSource) -> str:
                 "what must change for the ranking to flip",
             ),
         )
-    L += [_commands(cmds, mock), ""]
+    L += [_commands(cmds), ""]
 
     # 4. Which AI does it come from?
     L += ["## Which AI does it come from?", ""]
@@ -905,7 +871,6 @@ def render(a: dict, cs: CardSource) -> str:
                 (f"aiwelfare breakdown {ref} --by access-mode", "shares with intervals"),
                 (f"aiwelfare claims {ref} --tag access-mode", "the evidence behind each row"),
             ],
-            mock,
         ),
         "",
     ]
@@ -935,7 +900,6 @@ def render(a: dict, cs: CardSource) -> str:
                 (f"aiwelfare refs {ref} --work {first}", "sources for one kind of work only"),
                 (f"aiwelfare work --kind {first}", "every risk this kind of work targets"),
             ],
-            mock,
         ),
         "",
     ]
@@ -953,7 +917,6 @@ def render(a: dict, cs: CardSource) -> str:
                     "each excluded harm + the sources that discuss it",
                 )
             ],
-            mock,
         ),
         "",
         "---",
@@ -1068,19 +1031,16 @@ def render(a: dict, cs: CardSource) -> str:
                 (f"aiwelfare rerun {ref}", "reproduce every number on this card"),
                 (f"aiwelfare log {ref}", "full change history with reasons"),
             ],
-            mock,
         ),
         "",
         "</details>",
         "",
     ]
-    if mock:
-        L += [MOCK_BOTTOM, ""]
     return "\n".join(L)
 
 
-def output_dir(ds, risk: str, mock: bool) -> Path:
-    return ds.root / ("mock/build" if mock else "results") / risk
+def output_dir(ds, risk: str) -> Path:
+    return ds.root / "results" / risk
 
 
 def build(
@@ -1088,23 +1048,21 @@ def build(
 ) -> tuple[Path, dict]:
     a = analyse(ds, risk, counterfactual, seed=seed)
     cs = load_card_source(ds, risk)
-    out = output_dir(ds, risk, a["mock"])
+    out = output_dir(ds, risk)
     out.mkdir(parents=True, exist_ok=True)
     (out / "card.md").write_text(render(a, cs))
     title = f"{a['title']}: DALYs {a['window'][0]}–{a['window'][1]}, vs {a['counterfactual_label']}"
     if a["kind"] == "net":
         (out / "dotplot.svg").write_text(
-            dotplot.svg_signed(a["summary"]["dotplot_quantiles"], "Net: " + title, a["mock"])
+            dotplot.svg_signed(a["summary"]["dotplot_quantiles"], "Net: " + title)
         )
         for k, c in a["summary"]["components"].items():
             verb = "averted" if c["role"] == "benefit" else "lost"
             (out / f"dotplot-{k}.svg").write_text(
-                dotplot.svg(c["dotplot_quantiles"], f"{c['label']}: DALYs {verb}", a["mock"])
+                dotplot.svg(c["dotplot_quantiles"], f"{c['label']}: DALYs {verb}")
             )
     else:
-        (out / "dotplot.svg").write_text(
-            dotplot.svg(a["summary"]["dotplot_quantiles"], title, a["mock"])
-        )
+        (out / "dotplot.svg").write_text(dotplot.svg(a["summary"]["dotplot_quantiles"], title))
     (out / "card.json").write_text(
         json.dumps(a, indent=1, ensure_ascii=False, default=_jsonable) + "\n"
     )

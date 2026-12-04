@@ -1,5 +1,4 @@
 id: bio-misuse-113
-mock: false
 risk: bio-misuse
 claim_type: assumption
 source: null

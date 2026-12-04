@@ -1,5 +1,4 @@
 id: chatbots-mental-health-001
-mock: false
 risk: chatbots-mental-health
 claim_type: estimate
 source: openai-2026-healthcare-ally

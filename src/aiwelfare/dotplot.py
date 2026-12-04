@@ -64,7 +64,7 @@ def _layout(quantiles: list[float], bins_per_decade: int = 8):
     return zeros, stacks, (lo, hi)
 
 
-def svg(quantiles: list[float], title: str, mock: bool = False, width: int = 560) -> str:
+def svg(quantiles: list[float], title: str, width: int = 560) -> str:
     bpd = 8
     zeros, stacks, (lo, hi) = _layout(quantiles, bpd)
     r = 7
@@ -84,11 +84,6 @@ def svg(quantiles: list[float], title: str, mock: bool = False, width: int = 560
         f'font-family="sans-serif" font-size="11" role="img" aria-label="{title}">',
         f'<text x="{width / 2}" y="16" text-anchor="middle" font-size="12">{title}</text>',
     ]
-    if mock:
-        out.append(
-            f'<text x="{width / 2}" y="30" text-anchor="middle" fill="#b00" '
-            f'font-weight="bold">INVENTED (MOCK) DATA</text>'
-        )
     # zero column
     out.append(
         f'<line x1="{left_col + 15}" y1="36" x2="{left_col + 15}" y2="{base_y + 4}" '
@@ -183,7 +178,7 @@ def _signed_layout(quantiles: list[float], bins_per_decade: int):
     return zeros, neg, pos, (lo, hi)
 
 
-def svg_signed(quantiles: list[float], title: str, mock: bool = False, width: int = 640) -> str:
+def svg_signed(quantiles: list[float], title: str, width: int = 640) -> str:
     bpd = 4
     zeros, neg, pos, (lo, hi) = _signed_layout(quantiles, bpd)
     r = 6
@@ -207,11 +202,6 @@ def svg_signed(quantiles: list[float], title: str, mock: bool = False, width: in
         f'font-family="sans-serif" font-size="11" role="img" aria-label="{title}">',
         f'<text x="{mid}" y="16" text-anchor="middle" font-size="12">{title}</text>',
     ]
-    if mock:
-        out.append(
-            f'<text x="{mid}" y="30" text-anchor="middle" fill="#b00" '
-            f'font-weight="bold">INVENTED (MOCK) DATA</text>'
-        )
     out.append(
         f'<rect x="{mid - col}" y="36" width="{2 * col}" height="{base_y - 34}" fill="#f2f2f2"/>'
     )

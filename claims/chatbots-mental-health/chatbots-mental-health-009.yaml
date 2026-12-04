@@ -1,5 +1,4 @@
 id: chatbots-mental-health-009
-mock: false
 risk: chatbots-mental-health
 claim_type: estimate
 source: openai-2025-sensitive-conversations

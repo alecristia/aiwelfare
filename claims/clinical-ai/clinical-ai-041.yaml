@@ -1,5 +1,4 @@
 id: clinical-ai-041
-mock: false
 risk: clinical-ai
 claim_type: qualitative
 source: openai-2026-healthcare-ally

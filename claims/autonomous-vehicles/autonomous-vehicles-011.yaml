@@ -1,5 +1,4 @@
 id: autonomous-vehicles-011
-mock: false
 risk: autonomous-vehicles
 claim_type: estimate
 source: teoh-2026-iihs-waymo-crashes

@@ -1,6 +1,5 @@
 # Generated from the GBD subdataset by script (values copied, not typed). Source: Institute for Health Metrics and Evaluation.
 id: child-maternal-malnutrition
-mock: false
 kind: risk-factor
 label: child and maternal malnutrition
 dalys_per_year: 275856034

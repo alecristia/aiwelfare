@@ -80,13 +80,11 @@ def file_text(path: Path) -> str | None:
 
 
 def source_files(ds, source_id: str) -> list[Path]:
-    """Local files of a source (real tree, then mock/), excluding its source.yaml."""
-    out = []
-    for base in (ds.root / "sources", ds.root / "mock" / "sources"):
-        d = base / source_id
-        if d.is_dir():
-            out += sorted(p for p in d.iterdir() if p.name != "source.yaml" and not p.is_dir())
-    return out
+    """Local files of a source, excluding its source.yaml."""
+    d = ds.root / "sources" / source_id
+    if not d.is_dir():
+        return []
+    return sorted(p for p in d.iterdir() if p.name != "source.yaml" and not p.is_dir())
 
 
 def check(ds, risk: str | None = None) -> list[dict]:

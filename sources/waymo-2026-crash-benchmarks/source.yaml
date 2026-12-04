@@ -1,5 +1,4 @@
 id: waymo-2026-crash-benchmarks
-mock: false
 title: "Waymo Safety Impact data hub, CSV3: collision counts and comparison to human benchmarks, September 2020 to June 2026"
 authors: [Waymo LLC]
 publisher: Waymo (Safety Impact data hub, https://waymo.com/safety/impact/)

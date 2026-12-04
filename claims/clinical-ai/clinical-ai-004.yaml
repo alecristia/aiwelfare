@@ -1,5 +1,4 @@
 id: clinical-ai-004
-mock: false
 risk: clinical-ai
 claim_type: estimate
 source: verma-2024-chartwatch

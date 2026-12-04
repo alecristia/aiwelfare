@@ -174,7 +174,7 @@ Definitions:
 
 ## D13. Mock data
 
-**Status:** Retired 2026-12-03 (agreed with the maintainer). Real cards replaced the invented bio-misuse card, so the `mock/` tree was deleted; it stays in git history. **The repo holds no invented data:** the validator rejects `mock: true` in any source or claim. The CLI's mock code paths (`--include-mock`, the banners, the `mock` field in schemas and files) are now inert and are removed in a follow-up (roadmap). Illustrative documents outside the data, such as `docs/examples/`, still carry the "invented numbers" banner (D4).
+**Status:** Retired 2026-12-03 (agreed with the maintainer). Real cards replaced the invented bio-misuse card, so the `mock/` tree was deleted; it stays in git history. **The repo holds no invented data.** The mock code paths (`--include-mock`, the banners, the `mock` field) were removed on 2026-12-04. The schemas reject unknown keys, so a `mock:` field in any source, claim or baseline fails validation. Illustrative documents outside the data, such as `docs/examples/`, still carry the "invented numbers" banner (D4).
 
 As decided originally (kept for the record):
 
@@ -244,7 +244,7 @@ Before building full cards (D4), every card gets a quick order-of-magnitude esti
   - the one assumption that decides it (the top crux);
   - the claims behind it;
   - what a full card would add.
-- **Labelled everywhere.** Every output that touches a triage estimate carries a banner, as mock outputs do (D13): *"Triage estimate: order of magnitude only. Not a full card."* Confidence is always "Low (triage)". The CLI reports the stage (`aiwelfare show`, and `stage` in `--json`).
+- **Labelled everywhere.** Every output that touches a triage estimate carries a banner, as mock outputs did (D13, retired): *"Triage estimate: order of magnitude only. Not a full card."* Confidence is always "Low (triage)". The CLI reports the stage (`aiwelfare show`, and `stage` in `--json`).
 - **On the website:** the overview shows triage estimates, tagged clearly as triage (a distinct marker, e.g. hollow points, and the word "triage" in the row label and legend), so the whole picture is visible without them being mistaken for full cards.
 - **Becoming a full card:** a triage card is promoted by building it out under D4, in the same files. The triage version stays in the git history and the card's changelog.
 - **Not summed** (VISION.md, Modelling decisions 7), like every other estimate.

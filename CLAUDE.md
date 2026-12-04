@@ -42,7 +42,7 @@ tests/
 ### Numbers and evidence
 - **Never invent a number.** Every numeric input traces to one or more claim IDs.
 - If a model needs a value that no source gives, record it as a claim of type `assumption` with a written rationale. It shows up flagged on the card.
-- **No invented data in the repo** (D13, retired 2026-12-03): the validator rejects `mock: true`. Illustrative documents (e.g. `docs/examples/`) and test fixtures that use made-up numbers must say so visibly.
+- **No invented data in the repo** (D13, retired 2026-12-03): the schemas reject the old `mock` field. Illustrative documents (e.g. `docs/examples/`) and test fixtures that use made-up numbers must say so visibly.
 - **Every quote is checked mechanically** against its source with `aiwelfare check-quotes` (needs `pdftotext` for PDFs).
 - **Claims are atomic.** Each claim records:
   - source ID and an exact locator (page, section, table)
