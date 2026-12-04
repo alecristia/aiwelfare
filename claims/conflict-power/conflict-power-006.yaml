@@ -1,0 +1,22 @@
+id: conflict-power-006
+risk: conflict-power
+claim_type: qualitative
+source: fri-2024-forecasting-nuclear-risk
+locator:
+  page: 146
+  section: Policy descriptions, AI Risk Assessment
+quote: P5 states 1) jointly develop a risk assessment framework for the use of AI models in
+quantity: ai_nc3_policy_definition
+description: The AI policy the survey asked about - the five permanent Security Council members jointly assess the risks
+  of AI in nuclear command, control and communications (NC3) and agree a moratorium on high-risk AI in NC3.
+units: qualitative
+geography: global
+counterfactual: not-applicable
+conditions: The moratorium covers high-risk applications only, not all AI in NC3.
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- pathway/nuclear-escalation
+- work/ai-in-nuclear-command
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

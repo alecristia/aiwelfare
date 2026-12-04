@@ -1,0 +1,29 @@
+id: conflict-power-010
+risk: conflict-power
+claim_type: estimate
+source: wigley-2020-autocratisation-uhc
+locator:
+  section: Results, HIV-free life expectancy at age 5 years
+quote: This is a difference of 10 months between those countries that autocratised and what we estimate they would have
+  gained
+quantity: life_expectancy_shortfall_after_autocratisation_months
+description: The life-expectancy shortfall at age 5, ten years after autocratisation began, is about 10 months (from a
+  starting level of 64.7 years).
+value:
+  point: 10
+units: months of life expectancy at age 5
+geography: 17 low- and middle-income countries that began autocratising in 2000-2010
+time_window:
+  start: 2000
+  end: 2019
+  per: period
+counterfactual: not-applicable
+conditions: Life expectancy rose from 64.7 to 66.1 years over 10 years, against 66.9 years estimated without
+  autocratisation.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- severity
+- pathway/autocratisation
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

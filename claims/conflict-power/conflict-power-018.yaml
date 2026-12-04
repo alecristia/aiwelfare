@@ -1,0 +1,29 @@
+id: conflict-power-018
+risk: conflict-power
+claim_type: assumption
+source: null
+quantity: dalys_per_violent_death
+description: DALYs lost per death in war or in a nuclear catastrophe, including illness among survivors.
+value:
+  interval:
+    low: 25
+    high: 50
+    kind: unqualified
+units: DALYs per death
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- severity
+rationale: Combatants are mostly young men and civilian deaths span all ages, so years lost per death are high; nuclear
+  deaths span the whole population, and survivors' injuries, radiation illness and mental illness add disability. Read
+  as a 90% range.
+replace_with: GBD years of life lost per death for conflict and terrorism by age, and published estimates of injury and
+  radiation illness among survivors of nuclear detonations.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

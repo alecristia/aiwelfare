@@ -1,0 +1,20 @@
+id: ucdp-2025-organised-violence-2024
+title: "UCDP: Sharp increase in conflicts and wars"
+authors: [Uppsala Conflict Data Program, Uppsala University]
+publisher: Uppsala University
+type: dataset
+evidence_date: "2024"
+published: "2025-06-11"
+version: "Press release of 2025-06-11 announcing UCDP data for 2024, as accessed 2026-12-04"
+accessed: 2026-12-04
+url: https://www.uu.se/en/press/press-releases/2025/2025-06-11-ucdp-sharp-increase-in-conflicts-and-wars
+redistribution: url-only
+sha256: d37d9165eb5f4fd92399059822d93a7463fb2413be462aa6182baf0b2d3b1763
+evidence_basis: [measured]
+author_interests:
+  - kind: none-identified
+    note: Academic data programme.
+notes: >
+  The data producer's own release of its 2024 figures, used because the journal article
+  (Davies et al., "Organized violence 1989-2024", Journal of Peace Research 62(4), 2025) blocked
+  automated access. A later UCDP article reportedly revises 2024 deaths upward; not read.

@@ -1,0 +1,23 @@
+id: conflict-power-003
+risk: conflict-power
+claim_type: estimate
+source: fri-2024-forecasting-nuclear-risk
+locator:
+  page: 2
+  section: Abstract
+quote: We define a nuclear catastrophe as an event where nuclear weapons cause the death of at least 10 million people.
+quantity: deaths_threshold_nuclear_catastrophe
+description: The survey's threshold for a nuclear catastrophe.
+value:
+  point: 10000000
+units: deaths (minimum)
+geography: global
+counterfactual: not-applicable
+conditions: The survey question adds 'within a 5-year time period'.
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- severity
+- pathway/nuclear-escalation
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

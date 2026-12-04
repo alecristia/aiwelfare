@@ -1,0 +1,21 @@
+id: conflict-power-007
+risk: conflict-power
+claim_type: qualitative
+source: fri-2024-forecasting-nuclear-risk
+locator:
+  page: 214
+  section: Appendix, AI Risk Assessment, arguments for no effect (relative risk = 1)
+quote: Nuclear-armed states are not interested in integrating AI into their NC3 systems or entrusting it with nuclear
+  decision-making.
+quantity: ai_nc3_policy_effect_arguments
+description: Some respondents expected the AI policy to change little, because nuclear-armed states do not want AI in
+  nuclear command and control, and other scenarios are more likely to cause a catastrophe.
+units: qualitative
+geography: global
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- pathway/nuclear-escalation
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

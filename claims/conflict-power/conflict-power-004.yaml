@@ -1,0 +1,34 @@
+id: conflict-power-004
+risk: conflict-power
+claim_type: estimate
+source: fri-2024-forecasting-nuclear-risk
+locator:
+  page: 49
+  table: "Table 7, row 'AI risk assessment', Expert columns"
+quote: "Table 7: Views on effects of policies on probability of nuclear catastrophe."
+quantity: relative_risk_nuclear_catastrophe_ai_nc3_policy
+description: Experts' median relative risk of a nuclear catastrophe by 2045 if the nuclear powers adopt an AI risk
+  assessment framework and a moratorium on high-risk AI in nuclear command, control and communications.
+value:
+  quantiles:
+    '0.25': 0.6
+    '0.5': 0.8
+    '0.75': 0.96
+units: relative risk (risk with the policy ÷ risk without it)
+geography: global
+time_window:
+  start: 2024
+  end: 2045
+  per: period
+counterfactual: unspecified
+conditions: 94 experts; the 0.25 and 0.75 quantiles are the interquartile range across experts. The median absolute
+  change is 0.5 percentage points (IQR 0-3).
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- probability
+- pathway/nuclear-escalation
+- work/ai-in-nuclear-command
+notes: The policy is described on page 146 (claim 006).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,22 @@
+id: fri-2024-forecasting-nuclear-risk
+title: "Forecasting Nuclear Risk: Expert Forecasts of Nuclear Risk"
+authors: ["Bridget Williams", "Ezra Karger", "Andreas Persbo", "Kseniia Pirnavskaia", "Karim Kamel", "Victoria Schmidt", "Otto Kuusela", "Zach Jacobs", "Philip E. Tetlock"]
+publisher: Forecasting Research Institute with the European Leadership Network (hosted by the Open Nuclear Network)
+type: expert-survey
+evidence_date: "2024"
+published: "2024-10-29"
+version: "Report PDF dated 2024-10-29 (file name ForecastingNuclearRisk_241029.pdf), as accessed 2026-12-04"
+accessed: 2026-12-04
+url: https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf
+redistribution: url-only
+sha256: c6e6b643bf902ee0756e2da4958838f6de7edb15acab4dde5caddfdae0a89e9d
+evidence_basis: [expert-judgement]
+author_interests:
+  - kind: funder
+    note: Funded by Open Philanthropy (acknowledgements).
+notes: >
+  Survey of 110 nuclear-policy experts and 41 superforecasters (March-May and June 2024) on the
+  probability of a nuclear catastrophe (at least 10 million deaths) before 2045, and on how six
+  policies would change it, including an AI risk-assessment framework and a moratorium on
+  high-risk AI in nuclear command, control and communications (NC3). Medians and interquartile
+  ranges per group.

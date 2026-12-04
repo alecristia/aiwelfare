@@ -1,0 +1,27 @@
+id: conflict-power-012
+risk: conflict-power
+claim_type: estimate
+source: ucdp-2025-organised-violence-2024
+locator:
+  section: Press release, "Most deaths in Ukraine"
+quote: The war in Ukraine continues to be the world's deadliest conflict, with around 76,000 battle-related deaths in 2024.
+quantity: battle_deaths_ukraine
+description: Battle-related deaths in the war in Ukraine in 2024.
+value:
+  point: 76000
+units: deaths per year
+geography: Ukraine and Russia
+time_window:
+  start: 2024
+  end: 2024
+  per: year
+counterfactual: unspecified
+conditions: The release adds that UCDP recorded around 26,000 deaths in Israel's wars in Gaza and Lebanon, 94% of them
+  civilians or of unknown identity.
+evidence_type: incident-data
+evidence_basis: measured
+tags:
+- exposure
+- pathway/ai-targeting
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

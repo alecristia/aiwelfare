@@ -1,0 +1,27 @@
+id: conflict-power-011
+risk: conflict-power
+claim_type: estimate
+source: ucdp-2025-organised-violence-2024
+locator:
+  section: Press release, third paragraph
+quote: In total, it is estimated that nearly 160,000 people died in organised violence during the year.
+quantity: deaths_organised_violence_per_year
+description: Deaths in organised violence worldwide in 2024 (state-based conflict, non-state conflict and one-sided
+  violence).
+value:
+  point: 160000
+units: deaths per year
+geography: global
+time_window:
+  start: 2024
+  end: 2024
+  per: year
+counterfactual: unspecified
+conditions: UCDP's count of deaths in organised violence; the release calls 2024 the fourth most violent year since 1994.
+evidence_type: incident-data
+evidence_basis: measured
+tags:
+- exposure
+- pathway/ai-targeting
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

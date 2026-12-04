@@ -169,3 +169,18 @@ Short entries for the searches each card session ran beyond the catalogue (D18: 
 | SaferAI cyber-risk modelling, ransomware uplift | arXiv v2 of Barrett et al. (catalogued at abstract level); read in full. Uplift values for ransomware sit in figures; the text and Table 15 give LLM-simulated experts' factor estimates. Used for qualitative claims only, as the authors advise. Registered |
 
 Not searched, for a full card: deaths from attacks on power, water and other critical infrastructure (historical blackouts as an analogue); outcome studies of hospital attacks outside the US (e.g. Synnovis, London, 2024); threat-intelligence reports on AI use by ransomware groups; national hospital-incident registers (France, Germany) to check the undercount.
+
+### Conflict and power concentration (triage, 2026-12-04)
+
+Components agreed with the maintainer: all three pathways (nuclear escalation, AI targeting in wars, autocratisation).
+
+| Query or retrieval | What it found |
+|---|---|
+| Saeri et al. Delphi (arXiv 2606.04490), full text | Subdomain probabilities of 'catastrophic' harm 2025-2030, but catastrophic means over 1 million deaths *or* over $100B *or* civilisation-scale intangible harm, and 'weapons & cyberattacks' lumps autonomous weapons with bioweapons and malware. Not usable for deaths; not registered |
+| XPT nuclear forecasts by 2030 | Secondary summaries only (the report PDF link returned 404); led to FRI's 2024 nuclear-risk survey |
+| FRI, *Forecasting Nuclear Risk* (2024) | P(nuclear catastrophe of 10M+ deaths before 2045) by experts and superforecasters, and their relative risk under an AI-in-NC3 policy (Table 7): the AI share. Registered |
+| Wigley et al. 2020, full text (Europe PMC REST) | Life-expectancy shortfall 10 years after autocratisation. Registered |
+| V-Dem Democracy Report 2026 | People living in autocratising countries (2025). Registered |
+| UCDP organised violence 2024 | The *Journal of Peace Research* article returned 403; Uppsala University's release of the data has the totals. Registered |
+
+Not searched, for a full card: casualty estimates for nuclear-war scenarios; studies of deaths from AI targeting (Gaza, Ukraine); AI's role in autocratisation (surveillance exports, disinformation); Bollyky et al. 2019 as a second autocratisation estimate.
