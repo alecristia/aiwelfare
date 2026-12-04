@@ -2,7 +2,7 @@
 
 What we are working on **now**, and what we will **circle back to**. Update this file when a strand starts, finishes or changes status. Decisions themselves stay in `docs/decisions.md`; this file only tracks work.
 
-Last updated: 2026-12-04 (mock code removed; PR #3 merged; human-check procedure added; time estimates revised; cyberattacks triage card built; see "Pick up here").
+Last updated: 2026-12-04 (mock code removed; PR #3 merged; human-check procedure added; time estimates revised; cyberattacks, conflict and biomedical research triage cards built; see "Pick up here").
 
 ---
 
@@ -20,7 +20,7 @@ Nine cards, defined from the top down (D2, amended 2026-11-27). The pathways lis
 | | **Autonomous vehicles (net)** | Road injuries averted and caused | Triage built: **small** |
 | Systemic | **Environmental footprint** | Air pollution from data-centre electricity (more components possible, e.g. water) | US-only version built; to be **redone at the global level** (maintainer, 2026-12-04) |
 | | **Labour displacement** | Job loss → mortality | Triage built: **borderline** (small vs frozen-2026, plausibly large vs no AI) |
-| Benefits | **Faster biomedical research** | AI-accelerated drug discovery and research | Not started; evidence within 2026–2031 is thin (prior-work review) |
+| Benefits | **Faster biomedical research** | AI-accelerated drug discovery and research | Triage built: **small**. AI-discovered drugs barely reach patients by 2031; faster trials, repurposing and vaccines not modelled |
 
 ### Not covered: scope cuts
 
@@ -68,12 +68,13 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 | Bio misuse | plausibly large, tail-dominated: up to 4.8M | uplift realised past safeguards by 2031 |
 | Cyberattacks (built 2026-12-04) | small: median ~10³ DALYs, upper end 19k (also small vs no AI) | AI growth in successful attacks on hospitals after 2026. Only hospital ransomware is modelled: attacks on grids and other infrastructure have no death estimate, so they are listed under "What a full card would add" (maintainer, 2026-12-04) |
 | Conflict and power concentration (built 2026-12-04) | plausibly large: median ~10⁶ DALYs, 90% range 200k–9.4M (vs no AI: median 3.7M) | deaths given a nuclear catastrophe; then experts vs superforecasters. Nuclear escalation dominates; AI targeting and autocratisation add little within the window. Three pathways modelled (maintainer, 2026-12-04) |
+| Faster biomedical research (built 2026-12-04) | small: median ~6k DALYs averted, 90% range 380–94k (vs no AI: median 77k, upper end 850k) | which diseases the AI-discovered drugs treat; then AI progress after 2026, and how many drugs launch. One measured input (Lichtenberg's effect of a new drug on premature deaths); five assumptions |
 
 **Next, in order:**
 1. ~~Finish removing mock code~~ **Done 2026-12-04** (code paths, schema field, the field in all source, claim and baseline files; cards rebuilt).
 2. ~~Open the pull request~~ **Done 2026-12-04:** PR #3 (`triage` → `main`), merged the same day.
 3. ~~*Lancet* reference page~~ **Done 2026-12-04:** `docs/reference/lancet-commission-ai.md`, 21 claims in `claims/lancet-commission-ai/` (a reference set, not a card). Main finding: the "malicious use of AI" figure is built from forecasts of AI-caused catastrophe in general, including loss of control.
-4. **Remaining triage cards** (Now, 2): ~~cyberattacks~~, ~~conflict and power concentration~~ (both done 2026-12-04), faster biomedical research, environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card must move to another card first.
+4. **Remaining triage cards** (Now, 2): ~~cyberattacks~~, ~~conflict and power concentration~~ ~~faster biomedical research~~ (all done 2026-12-04), environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card must move to another card first.
 5. **Human-check procedure** (Now, 3): written once all four remaining triage cards are built (maintainer, 2026-12-04), so it covers the whole triage set.
 6. **Maintainer runs the human check** on the finished triage set (Now, 3).
 7. **Then stop for reader feedback** (Now, 4).
@@ -97,7 +98,7 @@ Read the appendix's AI method (section 3.11, from PDF page 110; source `lancet-2
 ### 2. Triage: an order of magnitude for every card
 For each card without a real estimate, a quick estimate from 3–5 parameters, each traced to a claim or a flagged assumption as usual, reusing existing published numbers where they exist (Righetti for bio misuse, IIHS and Waymo for autonomous vehicles, the air-pollution studies for the environmental footprint). Output: for each card, plausibly large, small or unknown, and which single assumption decides it. Labour displacement is triaged with the others rather than built first. About one working day for all eight.
 - **Format:** D18 (agreed 2026-12-03): same pipeline, a one-screen output with a verdict and the deciding assumption, a triage banner everywhere, shown on the website with a distinct tag. Template built.
-- **Done 2026-12-03:** autonomous vehicles, labour displacement, chatbots and mental health, bio misuse (see "Pick up here"). **Done 2026-12-04:** cyberattacks, conflict and power concentration. **Left:** faster biomedical research, environmental footprint (global).
+- **Done 2026-12-03:** autonomous vehicles, labour displacement, chatbots and mental health, bio misuse (see "Pick up here"). **Done 2026-12-04:** cyberattacks, conflict and power concentration, faster biomedical research. **Left:** environmental footprint (global).
 
 ### 2b. Remove the mock data (agreed 2026-12-03): data removed, code next
 **Done 2026-12-03:** `mock/` deleted; tests moved onto real cards; D13 retired; CLAUDE.md and task briefs updated. **Done 2026-12-04:** the code paths and the `mock` field.
@@ -174,6 +175,7 @@ Points where an agent's reading of a source or a modelling choice needs a person
 ### Items for the maintainer to fetch (bot checks, paywalls)
 Agents cannot pass bot checks or paywalls, so these wait for the maintainer to download them. The maintainer drops them in `sources/new-pdfs-to-integrate/`; the agent files each into its own `sources/<id>/`, annexes it, records its URL or DOI with `git annex registerurl`, and **deletes its line here**.
 - McGlave, Neprash and Nikpay, "Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients", *American Economic Journal: Economic Policy*, doi:10.1257/pol.20240594 (paywalled). The cyberattacks card uses the working paper and the authors' essay; the published version may change the death count (open question above).
+- Jayatunga et al., "How successful are AI-discovered drugs in clinical trials? A first analysis and emerging lessons", *Drug Discovery Today* 29(6), 2024, doi:10.1016/j.drudis.2024.104009 (paywalled). Phase I and II success rates of AI-discovered drugs: would replace the launch assumption on the biomedical research card (claim `biomedical-research-007`).
 
 ### Clinical AI: components not modelled in v1
 Agreed with the maintainer on 2026-11-27: diagnostics and screening (AI mammography, TB chest X-ray CAD), hallucinations entering clinical guidelines, and biased clinical algorithms are listed on the card as not modelled. Diagnostics is the one to add next: it needs global screening volumes and a detection-to-death chain.
