@@ -18,7 +18,7 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from aiwelfare import card, data, engine
+from aiwelfare import card, data, dotplot, engine
 from aiwelfare.cli import TRIAGE_BANNER, app
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,6 +106,14 @@ def test_seeded_runs_are_reproducible(risk):
     c, _ = m.run("frozen-2026", n=5000, seed=8)
     assert np.array_equal(a, b)
     assert not np.array_equal(a, c)
+
+
+@pytest.mark.parametrize(
+    "v, expected", [(1, "10⁰"), (3_000, "10³"), (3_200, "10⁴"), (72_611, "10⁵"), (0.002, "10⁻³")]
+)
+def test_power_of_ten_rounds_to_nearest_on_a_log_scale(v, expected):
+    """D18: the order of magnitude is the nearest power of ten (switching at about 3.16×10ⁿ)."""
+    assert dotplot.power_of_ten(v) == expected
 
 
 def test_tail_flag_and_confidence():

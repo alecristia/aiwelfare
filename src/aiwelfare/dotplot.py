@@ -43,9 +43,9 @@ def ratio_phrase(r: float, label: str) -> str:
 
 
 def power_of_ten(v: float) -> str:
-    """'10⁴' for 33,000."""
+    """The nearest power of ten on a log scale (D18): '10⁴' for 30,000, '10⁵' for 33,000."""
     sup = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
-    return "10" + str(int(math.floor(math.log10(v)))).translate(sup)
+    return "10" + str(int(math.floor(math.log10(v) + 0.5))).translate(sup)
 
 
 def _layout(quantiles: list[float], bins_per_decade: int = 8):
