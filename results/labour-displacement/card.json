@@ -245,8 +245,7 @@
    "geography": "global",
    "dalys_window": 1161541885,
    "ratio": 8.788368388297323e-05,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "child-maternal-malnutrition",
@@ -254,8 +253,7 @@
    "geography": "global",
    "dalys_window": 1379280170,
    "ratio": 7.401003948180654e-05,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "high-fasting-plasma-glucose",
@@ -263,8 +261,7 @@
    "geography": "global",
    "dalys_window": 808901880,
    "ratio": 0.0001261964922595715,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "high-systolic-blood-pressure",
@@ -272,8 +269,7 @@
    "geography": "global",
    "dalys_window": 1167556255,
    "ratio": 8.743097336939268e-05,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "tobacco",
@@ -281,8 +277,7 @@
    "geography": "global",
    "dalys_window": 1018669645,
    "ratio": 0.00010020970030786854,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "unsafe-wash",
@@ -290,8 +285,7 @@
    "geography": "global",
    "dalys_window": 307502895,
    "ratio": 0.00033196623998669295,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   }
  ],
  "params": [
@@ -491,18 +485,23 @@
  "provenance": {
   "model": "models/labour_displacement.py",
   "card_source": "cards/labour-displacement.md",
-  "commit": "9a6fa5a",
+  "commit": "36f101f",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
   {
+   "commit": "36f101f",
+   "date": "2026-12-04",
+   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
+   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
+  },
+  {
    "commit": "c34ea63",
    "date": "2026-12-03",
    "change": "Labour displacement (triage): borderline, small vs frozen-2026, large vs no AI",
    "why": "WEF's 2027 report expects generative and agentic AI to displace 18 million jobs worldwide in 2027-2032. In Finnish register data, 10,000 displaced men mean 27 extra deaths within five years among them and their partners (Gathmann et al.); women's job loss showed no such effect. With assumed shares for involuntary job loss and for men, and an assumed transfer of the Finnish effect to the world, deaths inside the window give about 1e5 DALYs: the upper end of the 90% interval is 300k against AI frozen at 2026 (just under the 307k triage line) and 480k against no modern AI. Most of the excess deaths from these job losses fall after 2031 and are excluded."
   }
- ],
- "mock": false
+ ]
 }
