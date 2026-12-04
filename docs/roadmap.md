@@ -2,7 +2,7 @@
 
 What we are working on **now**, and what we will **circle back to**. Update this file when a strand starts, finishes or changes status. Decisions themselves stay in `docs/decisions.md`; this file only tracks work.
 
-Last updated: 2026-12-04 (mock code removed; environmental footprint to be redone globally; see "Pick up here").
+Last updated: 2026-12-04 (mock code removed; PR #3 open; human-check procedure added; time estimates revised; see "Pick up here").
 
 ---
 
@@ -56,15 +56,15 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 
 ---
 
-## Pick up here (end of session, 2026-12-03)
+## Pick up here (2026-12-04)
 
-**Where things are.** All work is on branch **`triage`** (pushed; no pull request yet). `main` has the plan (D18 and this roadmap) but not the cards. Tests (72), lint, `validate` and `check-quotes` all pass; each built card reproduces under `datalad rerun`.
+**Where things are.** All work is on branch **`triage`**, open for review as PR #3 (not merged). `main` has the plan (D18 and this roadmap) but not the cards. Tests (72), lint, `validate` and `check-quotes` all pass; each built card reproduces under `datalad rerun`.
 
 | Card | Triage verdict (vs AI frozen at 2026) | Decided by |
 |---|---|---|
 | Autonomous vehicles | small: median ~10³ DALYs averted | growth in driverless miles |
 | Labour displacement | borderline: upper end 300k (line: 307k); plausibly large vs no AI | transfer of the Finnish job-loss effect |
-| Chatbots and mental health (net) | unknown: net harmful in 66% of futures | causal share of the depression link |
+| Chatbots and mental health (net) | unknown: net harmful in 68% of futures | causal share of the depression link |
 | Bio misuse | plausibly large, tail-dominated: up to 4.8M | uplift realised past safeguards by 2031 |
 
 **Next, in order:**
@@ -72,9 +72,11 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 2. ~~Open the pull request~~ **Done 2026-12-04:** PR #3 (`triage` → `main`), open for review, not merged.
 3. ***Lancet* reference page** (Now, 1): unblocked, the appendix is readable with `pdftotext`.
 4. **Remaining triage cards** (Now, 2): cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card must move to another card first.
-5. **Then stop for reader feedback** (Now, 3).
+5. **Human-check procedure** (Now, 3): write it after the *Lancet* page, so the remaining triage cards are built knowing what will be checked.
+6. **Maintainer runs the human check** on the finished triage set (Now, 3).
+7. **Then stop for reader feedback** (Now, 4).
 
-**Waiting on the maintainer:** contacts' feedback.
+**Waiting on the maintainer:** contacts' feedback; later, running the human check.
 
 **Used 2026-12-04:** Salomon et al. 2015 (GBD disability weights) and the Therabot full text (`heinz-2025-therabot-rct-fulltext`, supersedes the abstract-only record) replaced the chatbot card's assumptions 015 (disability weight) and 020 (baseline symptom score).
 
@@ -100,7 +102,15 @@ For each card without a real estimate, a quick estimate from 3–5 parameters, e
 
 Original plan: real cards now replace the invented bio-misuse card, so the mock tree goes, after the real bio-misuse triage card is built, so tests that need a tail-dominated risk can use it. One focused change: retire or amend D13 and the CLAUDE.md mock-labelling rule; delete `mock/` and the mock code paths (`--include-mock`, banners, validator rules); move tests onto real cards; replace `docs/examples/risk-card-bio-misuse.md` with a real example or a note. The parked `website-explorer` branch uses mock data (`site.py`, `explorer.py`, `tests/test_site.py`) and is adapted when it resumes. Everything stays in git history.
 
-### 3. Feedback from readers
+### 3. A procedure for a human check (added 2026-12-04)
+Every number is traced and every quote is checked mechanically, but nothing yet checks that a claim says what its source means, or that a model does what its card says. The goal is a written procedure (`docs/human-check.md`) that a person can follow in a few hours, and a record of each run. Proposed parts, to agree with the maintainer when it is written:
+- **Full audit of one card.** Follow every parameter of one card to its claims and the source passage: value, units, population, scenario and time window; the fit choice (`Param.fit`) against what the claim says; the docstring formula against `simulate()`; `aiwelfare rerun` reproduces the numbers; the prose says what the numbers say. Which card: the one most likely to change a reader's decision (bio misuse is the candidate), or one drawn at random; the maintainer decides.
+- **Importance-weighted random sample of claims.** Draw about 20 claims across all cards with a fixed seed, each with probability proportional to how much its parameter moves its card's estimate (`aiwelfare cruxes`), so the check falls where an error would change a verdict. For each claim, check it against the source for the usual extraction errors: wrong units or denominator, the wrong scenario or row, a population or region swapped, a rate read as a total, a range read as a CI. A small CLI command (`aiwelfare sample-check --seed N --json`) would make the draw reproducible.
+- **The deciding assumption of every card.** Each triage card turns on one assumption ("Decided by"). The checker reads its rationale and records whether they would sign the range, and if not, what range they would.
+- **A record.** Each run is saved (`docs/checks/<date>.md`: seed, sample, findings, error rate) and errors are fixed through ordinary commits that cite the run. Whether cards show a "human-checked" mark is a D4 change, so it needs a decision.
+- **Cost:** writing the procedure and the sampling command, about 1.5–2 h of session time; running it, about 3–5 h of maintainer time (full card audit 2–3 h, sample 1–2 h).
+
+### 4. Feedback from readers
 The maintainer shows the triage results, the reference page and the clinical-AI card to contacts in the target audience. What they find useful decides which cards get the full treatment, and in what order.
 
 ### Parked: Clinical AI (net)
@@ -112,20 +122,33 @@ Built on branch `website-explorer` (worktree `../aiwelfare-website`, commits `60
 ### Questions for after the feedback
 - **Biological misuse and faster biomedical research: one net card or two?** D2 says harms and benefits of the same technology share a card. Against merging: the two are modelled from mostly different evidence (uplift studies and Righetti's model vs drug-pipeline timelines; D2, criterion 2), and they sit in different D7 groups (malicious use vs benefits). Merging is a card change, so it needs the maintainer's decision and an update to the card table above. Either way, building them back to back lets them share the searches on AI biological capability.
 - Which full cards to build, and in what order. The order before 2026-12-03, for reference: bio misuse (replacing the mock card, starting from Righetti's model, GovAI 2025), then chatbots and mental health, cyberattacks, autonomous vehicles, labour displacement, conflict and power concentration, environmental footprint (global), faster biomedical research. That order mixed how much evidence was ready with having harms and benefits early; it was not a judgement of importance.
-- Whether the papers for the maintainer to fetch (below) have arrived, which may justify a clinical-AI update.
+- Whether to read the clinical-AI papers the maintainer supplied on 2026-12-03 (all annexed), which may justify a clinical-AI update.
 
-### Time estimates (made 2026-12-03)
-Rough figures, from one data point: the clinical-AI session got the card about 75% of the way in about 70 minutes, while the website was built in a parallel session in about 85 minutes. So far the project has had two working days (2026-11-25 and 2026-11-27), about 5 hours each, with two sessions running in parallel.
+### Time estimates (revised 2026-12-04)
+Data points so far: the clinical-AI card reached about 75% in about 70 minutes; the website was built in a parallel session in about 85 minutes; four triage cards, the D18 template and `check-quotes` took one working day (2026-12-03); removing the mock code and replacing two chatbot assumptions with sources took about an hour (2026-12-04). The project has had four working days, about 5 hours each.
+
+**To the feedback point** (the agreed next milestone):
+
+| Work | Session time | Maintainer time |
+|---|---|---|
+| *Lancet* reference page | 1–2 h | read it: ~20 min |
+| Human-check procedure and sampling command | 1.5–2 h | agree the procedure: ~20 min |
+| Four remaining triage cards | 4–6 h (cyberattacks, conflict, biomedical research ~1 h each; environmental footprint 1.5–2 h, since the US card is replaced and tests move off it) | decisions as they come up: ~30 min |
+| Running the human check | n/a | 3–5 h |
+| Reader feedback | n/a | elapsed time, depends on contacts |
+| **Total** | **~7–10 h, about two working days** | **~4.5–6.5 h, plus waiting for feedback** |
+
+**After the feedback, if every card were built in full** (the upper bound; the feedback may cut it):
 
 | Work | Session time |
 |---|---|
-| *Lancet* reference page | 1–2 h |
-| Triage of eight cards | ~1 working day |
-| Finish clinical AI, if resumed | ~1 h |
-| Merge the website, if resumed | 1–2 h |
-| Full cards, if all eight were built | ~17–22 h (autonomous vehicles and environmental footprint 1.5–2 h each; chatbots 2 h; labour, bio misuse, biomedical research and cyberattacks 2–3 h each; conflict 3–4 h) |
+| Finish clinical AI | ~1 h |
+| Eight full cards from their triage versions | ~15–20 h (a little below the earlier 17–22 h, since triage already gathered sources and claims) |
+| Merge the website and check it against real cards | 1–2 h |
+| A second human check on the full cards | 1 h session, 3–5 h maintainer |
+| **Total** | **~18–24 h, about four to five working days** |
 
-The limiting factor is likely to be maintainer time (decisions on each card, fetching paywalled papers, and now reader feedback), not session time.
+So the whole project, from today, is roughly **six to seven working days of sessions**, or about half that with two sessions in parallel. As before, the limit is likely to be maintainer time (decisions, paywalled papers, the human check, reader feedback), not session time.
 
 ---
 
