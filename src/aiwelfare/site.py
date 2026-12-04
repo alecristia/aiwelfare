@@ -163,10 +163,12 @@ _SUMMARY_KEYS = (
 
 
 def claims_for_browser(ds, spec: dict) -> dict:
-    """Only what models and Model.load read (D8): values, evidence basis and type."""
+    """Only what models and Model.load read (D8): values, time windows (e.g. a forecast's
+    horizon, models/conflict_power.py), evidence basis and type."""
     risks = {c["risk"] for c in spec["cards"]}
+    fields = ("value", "time_window", "evidence_basis", "evidence_type")
     return {
-        k: {f: v[f] for f in ("value", "evidence_basis", "evidence_type") if f in v}
+        k: {f: v[f] for f in fields if f in v}
         for k, v in sorted(ds.claims.items())
         if v["risk"] in risks
     }
