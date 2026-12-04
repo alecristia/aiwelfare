@@ -1,0 +1,543 @@
+{
+ "risk": "cyber-health-infrastructure",
+ "title": "Cyberattacks on health and critical infrastructure",
+ "kind": "risk",
+ "stage": "triage",
+ "triage": {
+  "threshold_dalys": 307502.895,
+  "upper_magnitude": 19004.9249725039,
+  "verdict": "small",
+  "reason": "even the upper end of the 90% interval (19k DALYs) is below 1/1,000 of the smallest baseline",
+  "deciding_assumption": {
+   "param": "ai_growth_2031",
+   "description": "Extra attacks in 2031 from AI progress after 2026, as a share of 2026's",
+   "basis": "speculation",
+   "claims": [
+    "cyber-health-infrastructure-018"
+   ]
+  },
+  "full_card_would_add": [
+   "Attacks on power grids, water and other critical infrastructure, and AI malfunctions in them: the tail of this card, for which no source yet gives deaths, only economic losses.",
+   "Deaths after hospital attacks outside the US and among all patients, not only Medicare, replacing the all-patient assumption (e.g. the published version of the US study, or the 2024 attack on London hospitals).",
+   "Harm beyond patients already in hospital: delayed and cancelled care, diverted ambulances, and illness rather than death, which the US study could not measure.",
+   "Evidence on how much AI actually helps attackers against hospitals, from incident data and threat reports, and how much AI-assisted defence offsets it, replacing the two AI-share assumptions.",
+   "Years of life lost per in-hospital death from life tables, replacing the DALYs-per-death assumption."
+  ],
+  "rule": {
+   "unknown_span": 1000.0,
+   "large_share_of_smallest_baseline": 0.001,
+   "net_sign_band": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "one_line": "AI can help criminals break into hospitals' computer systems; when ransomware shuts a hospital down, patients already on the wards die more often. The measured toll is small; attacks on power grids and other infrastructure, which could be far larger, have no estimate yet.",
+ "scope_note": "Global. Deaths of patients in hospital when ransomware hits, from the extra attacks AI makes possible. Ransomware on clinics and other services, attacks on power, water and other critical infrastructure, and AI malfunctions in that infrastructure are not modelled: no source gives deaths for them. AI used by defenders is counted only as slowing the rise in attacks.",
+ "geography": "global",
+ "window": [
+  2027,
+  2031
+ ],
+ "counterfactual": "frozen-2026",
+ "counterfactual_label": "AI frozen at 2026 levels",
+ "summary": {
+  "expected_value": 5181.165612608386,
+  "median": 2186.3246584597314,
+  "p05": 255.85776550186984,
+  "p95": 19004.9249725039,
+  "share_zero": 0.0,
+  "top5_share_of_ev": 0.3709987752923199,
+  "tail_dominated": false,
+  "dotplot_quantiles": [
+   170.71323164787043,
+   334.0356584941399,
+   488.15782084386933,
+   647.645693411441,
+   820.6431947071895,
+   1003.8203160758303,
+   1210.2090492747611,
+   1442.827064529414,
+   1711.7894577820725,
+   2012.8311015593831,
+   2378.2302008952693,
+   2804.909910602199,
+   3325.92923772451,
+   3954.6534390128218,
+   4779.894186293093,
+   5869.060734760737,
+   7416.929801828916,
+   9877.756298034335,
+   14409.092995356363,
+   28860.327284203013
+  ]
+ },
+ "confidence": {
+  "level": "low",
+  "tail_dominated": false,
+  "top5_share_of_ev": 0.3709987752923199,
+  "swing_share_expert_or_speculation": 0.9472776793007593,
+  "swing_share_measured": 0.05272232069924061,
+  "triage": true
+ },
+ "by_counterfactual": {
+  "no-ai": {
+   "label": "No modern AI",
+   "modelled": true,
+   "expected_value": 6526.268145571677,
+   "median": 3352.5358471236264,
+   "p05": 566.4583101612708,
+   "p95": 22070.529584637155,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.32201689325758115,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    405.9988946357644,
+    703.7473726481579,
+    956.4082953468098,
+    1207.4602823304251,
+    1465.9669670851395,
+    1737.6388223544652,
+    2032.7856617568195,
+    2353.765003189896,
+    2720.0374166367064,
+    3127.36284825064,
+    3593.9249166620216,
+    4119.675667844322,
+    4761.922223915384,
+    5537.007188487643,
+    6508.535025545179,
+    7761.302688505643,
+    9494.61688552662,
+    12265.948325642796,
+    17236.77393999719,
+    32091.806472882785
+   ]
+  },
+  "frozen-2026": {
+   "label": "AI frozen at 2026 levels",
+   "modelled": true,
+   "expected_value": 5181.165612608386,
+   "median": 2186.3246584597314,
+   "p05": 255.85776550186984,
+   "p95": 19004.9249725039,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.3709987752923199,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    170.71323164787043,
+    334.0356584941399,
+    488.15782084386933,
+    647.645693411441,
+    820.6431947071895,
+    1003.8203160758303,
+    1210.2090492747611,
+    1442.827064529414,
+    1711.7894577820725,
+    2012.8311015593831,
+    2378.2302008952693,
+    2804.909910602199,
+    3325.92923772451,
+    3954.6534390128218,
+    4779.894186293093,
+    5869.060734760737,
+    7416.929801828916,
+    9877.756298034335,
+    14409.092995356363,
+    28860.327284203013
+   ]
+  },
+  "open-only": {
+   "label": "Only open-weight / older models advance",
+   "modelled": false,
+   "reason": "Needs how much of the uplift to attackers comes from open-weight models, which developers cannot monitor or withdraw; not attempted in triage."
+  }
+ },
+ "cruxes": [
+  {
+   "param": "ai_growth_2031",
+   "description": "Extra attacks in 2031 from AI progress after 2026, as a share of 2026's",
+   "basis": "speculation",
+   "claims": [
+    "cyber-health-infrastructure-018"
+   ],
+   "ev_low": 432.2213155094286,
+   "ev_high": 17255.045865286003,
+   "settings": {
+    "low": 0.04939490541580015,
+    "high": 1.971932729547446
+   },
+   "swing": 39.92178369303398,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "dalys_per_death",
+   "description": "DALYs per in-hospital death",
+   "basis": "speculation",
+   "claims": [
+    "cyber-health-infrastructure-019"
+   ],
+   "ev_low": 2374.7280956954583,
+   "ev_high": 9590.683236184354,
+   "settings": {
+    "low": 3.0014682171560025,
+    "high": 12.121863958403186
+   },
+   "swing": 4.038644783614961,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "reporting_factor",
+   "description": "All attacks on providers ÷ attacks publicly recorded",
+   "basis": "speculation",
+   "claims": [
+    "cyber-health-infrastructure-016"
+   ],
+   "ev_low": 2625.3938788861296,
+   "ev_high": 8792.727523223964,
+   "settings": {
+    "low": 1.1940209837443165,
+    "high": 3.998905174384679
+   },
+   "swing": 3.349107954405088,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "all_patient_factor",
+   "description": "Deaths among all patients worldwide ÷ US Medicare deaths, per attack",
+   "basis": "speculation",
+   "claims": [
+    "cyber-health-infrastructure-015"
+   ],
+   "ev_low": 2631.308379024383,
+   "ev_high": 8788.034908625035,
+   "settings": {
+    "low": 1.4934161143601608,
+    "high": 4.987706135366141
+   },
+   "swing": 3.339796649712109,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "medicare_deaths_us",
+   "description": "US Medicare patients killed in hospital ransomware attacks, 2016-2021",
+   "basis": "measured",
+   "claims": [
+    "cyber-health-infrastructure-009"
+   ],
+   "ev_low": 4106.103983012378,
+   "ev_high": 6232.37150681389,
+   "settings": {
+    "low": 43.30017189584305,
+    "high": 65.72233890818694
+   },
+   "swing": 1.5178309006781678,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "ai_share_2026",
+   "description": "Share of 2026's attacks that would not happen without modern AI",
+   "basis": "speculation",
+   "claims": [
+    "cyber-health-infrastructure-017"
+   ],
+   "ev_low": 5172.440860055862,
+   "ev_high": 5172.440860055862,
+   "settings": {
+    "low": 0.00991627742712195,
+    "high": 0.2933368919724543
+   },
+   "swing": 1.0,
+   "swing_kind": "ratio"
+  }
+ ],
+ "variants": [],
+ "breakdown": null,
+ "breakdown_not_modelled": "Not attempted in triage (D18).",
+ "baselines": [
+  {
+   "id": "air-pollution",
+   "label": "air pollution",
+   "geography": "global",
+   "dalys_window": 1161541885,
+   "ratio": 4.460593009617028e-06,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "child-maternal-malnutrition",
+   "label": "child and maternal malnutrition",
+   "geography": "global",
+   "dalys_window": 1379280170,
+   "ratio": 3.756427247560868e-06,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-fasting-plasma-glucose",
+   "label": "high fasting plasma glucose",
+   "geography": "global",
+   "dalys_window": 808901880,
+   "ratio": 6.405184288369297e-06,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-systolic-blood-pressure",
+   "label": "high systolic blood pressure",
+   "geography": "global",
+   "dalys_window": 1167556255,
+   "ratio": 4.437615395763852e-06,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "tobacco",
+   "label": "tobacco",
+   "geography": "global",
+   "dalys_window": 1018669645,
+   "ratio": 5.08620791641277e-06,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "unsafe-wash",
+   "label": "unsafe water, sanitation and handwashing",
+   "geography": "global",
+   "dalys_window": 307502895,
+   "ratio": 1.684916043671194e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  }
+ ],
+ "params": [
+  {
+   "param": "attacks_recorded",
+   "description": "Ransomware attacks on healthcare providers recorded worldwide per year",
+   "value": "440",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "incident-data"
+   ],
+   "claims": [
+    "cyber-health-infrastructure-001"
+   ],
+   "fit": "The 2025 count, confirmed and unconfirmed; taken as the 2026 level."
+  },
+  {
+   "param": "reporting_factor",
+   "description": "All attacks on providers ÷ attacks publicly recorded",
+   "value": "1.2 – 4.0",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "cyber-health-infrastructure-016"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  },
+  {
+   "param": "provider_attacks_us",
+   "description": "US ransomware attacks on providers, 2016-2021",
+   "value": "370",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "incident-data"
+   ],
+   "claims": [
+    "cyber-health-infrastructure-005"
+   ],
+   "fit": "The stated count; the denominator for deaths per attack."
+  },
+  {
+   "param": "medicare_deaths_us",
+   "description": "US Medicare patients killed in hospital ransomware attacks, 2016-2021",
+   "value": "43 – 66",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "cyber-health-infrastructure-009"
+   ],
+   "fit": "Uniform across the authors' range, which spans their two control groups; it is not a confidence interval."
+  },
+  {
+   "param": "all_patient_factor",
+   "description": "Deaths among all patients worldwide ÷ US Medicare deaths, per attack",
+   "value": "1.5 – 5.0",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "cyber-health-infrastructure-015"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  },
+  {
+   "param": "ai_share_2026",
+   "description": "Share of 2026's attacks that would not happen without modern AI",
+   "value": "0.010 – 0.30",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "cyber-health-infrastructure-017"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1 in the model."
+  },
+  {
+   "param": "ai_growth_2031",
+   "description": "Extra attacks in 2031 from AI progress after 2026, as a share of 2026's",
+   "value": "0.050 – 2.0",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "cyber-health-infrastructure-018"
+   ],
+   "fit": "Lognormal through the assumption's range (90%); linear from 2026."
+  },
+  {
+   "param": "dalys_per_death",
+   "description": "DALYs per in-hospital death",
+   "value": "3.0 – 12",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "cyber-health-infrastructure-019"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  }
+ ],
+ "evidence": {
+  "assumption": {
+   "claims": [
+    "cyber-health-infrastructure-015",
+    "cyber-health-infrastructure-016",
+    "cyber-health-infrastructure-017",
+    "cyber-health-infrastructure-018",
+    "cyber-health-infrastructure-019"
+   ],
+   "sources": [],
+   "basis": [
+    "speculation"
+   ]
+  },
+  "incident-data": {
+   "claims": [
+    "cyber-health-infrastructure-001",
+    "cyber-health-infrastructure-002",
+    "cyber-health-infrastructure-003",
+    "cyber-health-infrastructure-004",
+    "cyber-health-infrastructure-005",
+    "cyber-health-infrastructure-006"
+   ],
+   "sources": [
+    "comparitech-2026-healthcare-ransomware-2025",
+    "mcglave-2023-ransomware-hospitals"
+   ],
+   "basis": [
+    "measured"
+   ]
+  },
+  "measured-data": {
+   "claims": [
+    "cyber-health-infrastructure-007",
+    "cyber-health-infrastructure-008",
+    "cyber-health-infrastructure-009",
+    "cyber-health-infrastructure-020"
+   ],
+   "sources": [
+    "mcglave-2023-ransomware-hospitals",
+    "neprash-2023-stat-ransomware-deaths"
+   ],
+   "basis": [
+    "measured"
+   ]
+  }
+ },
+ "assumptions": [
+  {
+   "claim": "cyber-health-infrastructure-015",
+   "description": "Deaths among all patients, per ransomware attack on a hospital anywhere in the world, as a multiple of the Medicare fee-for-service deaths per attack measured on US hospitals.",
+   "rationale": "The measured deaths (claim 009) count only Medicare fee-for-service patients, a minority of US inpatients but the oldest and most likely to die in hospital; the authors say the true toll is larger (claim 010). So the factor is above 1, plausibly 2-3 for the US. Outside the US, hospitals that rely less on electronic systems may lose less in an attack, while hospitals with thinner staffing and fewer neighbours to divert patients to may lose more. Read as a 90% range.",
+   "replace_with": "The published version's estimate for all payers, or a study of patient outcomes after hospital ransomware attacks outside the US (e.g. the 2024 Synnovis attack on London hospitals, or Germany and France)."
+  },
+  {
+   "claim": "cyber-health-infrastructure-016",
+   "description": "All ransomware attacks on healthcare providers worldwide, as a multiple of those publicly known and recorded by Comparitech's tracker.",
+   "rationale": "The tracker counts only attacks that a victim discloses or a ransomware group claims (claims 001, 002). Attacks that shut down a hospital are hard to hide, so the undercount is smaller for the attacks that matter here than for ransomware in general. But two thirds of recorded attacks are in the US (claim 003), where health data breaches must be reported, which suggests attacks elsewhere are under-recorded. Read as a 90% range.",
+   "replace_with": "A national register of cyber incidents in hospitals outside the US (e.g. France's ANSSI or CERT Santé reports, Germany's BSI) compared with the tracker's counts for the same country and year."
+  },
+  {
+   "claim": "cyber-health-infrastructure-017",
+   "description": "Share of 2026's successful ransomware attacks on hospitals that would not have happened without modern AI.",
+   "rationale": "SaferAI's models find uplift from 2025 AI in most cyberattack scenarios (claim 011), strongly for ransomware against small targets and only modestly against large ones (claims 012, 013); hospitals are mostly large organisations. Recorded attacks on providers were flat from 2024 to 2025 (claims 001, 004), which does not suggest a large AI effect yet. The authors warn against using their exact numbers (claim 014), so none is used here. Read as a 90% range.",
+   "replace_with": "Incident-response data on how often ransomware intrusions into hospitals used AI tools (e.g. threat intelligence reports from AI developers or security firms), or an uplift study on hospital-like targets."
+  },
+  {
+   "claim": "cyber-health-infrastructure-018",
+   "description": "Extra successful ransomware attacks on hospitals in 2031 caused by AI progress after 2026, as a share of 2026's attacks (rising linearly from 2026).",
+   "rationale": "SaferAI's models give more risk at benchmark-'saturated' capability than at 2025's state of the art in most scenarios, with large rises in successful attacks on small targets and modest ones on large targets (claims 011-013), and frontier models are expected to saturate those benchmarks within the window. Defenders also use AI, which this range treats as offsetting part of the rise; it does not allow a net fall. Read as a 90% range, from a 5% rise to a tripling of attacks.",
+   "replace_with": "A forecast of AI-enabled ransomware on hospitals by 2031 that weighs AI-assisted defence, or a time series of hospital attacks tied to AI capability."
+  },
+  {
+   "claim": "cyber-health-infrastructure-019",
+   "description": "DALYs lost per in-hospital death caused by a ransomware attack.",
+   "rationale": "The measured deaths are of inpatients who are old (Medicare inpatients at attacked hospitals average about 74, claim 020) and already ill enough to be admitted, so each death loses fewer years of life than an average death at that age; younger patients outside Medicare lose more. Illness among survivors is not counted. Read as a 90% range.",
+   "replace_with": "Years of life lost per death among hospital inpatients by age and diagnosis (e.g. from life tables applied to the age mix of in-hospital deaths), from GBD or a cohort study."
+  }
+ ],
+ "work": [],
+ "not_captured": [],
+ "flip": null,
+ "neighbour": null,
+ "extras": {
+  "deaths": {
+   "expected_value": 785.9664916505661,
+   "p05": 47.54935463174451,
+   "p95": 2813.2200687158956
+  }
+ },
+ "limitations": [],
+ "index_entries": [],
+ "sources": [
+  "barrett-2025-saferai-cyber-risk",
+  "comparitech-2026-healthcare-ransomware-2025",
+  "mcglave-2023-ransomware-hospitals",
+  "neprash-2023-stat-ransomware-deaths"
+ ],
+ "provenance": {
+  "model": "models/cyber_health_infrastructure.py",
+  "card_source": "cards/cyber-health-infrastructure.md",
+  "commit": "6a50320",
+  "uncommitted_input_changes": false,
+  "seed": 20261125,
+  "draws": 100000
+ },
+ "changelog": [
+  {
+   "commit": "6a50320",
+   "date": "2026-12-04",
+   "change": "Cyberattacks (triage): small, because the only measured death toll is hospital ransomware",
+   "why": "The only source that links cyberattacks to deaths is McGlave, Neprash and Nikpay's US study: ransomware raises in-hospital mortality for patients already admitted, and the authors put the toll at 42-67 Medicare patients over 2016-2021. Scaled to the worldwide count of attacks on providers (Comparitech, 2025), to all patients and to unreported attacks, the AI-added share stays at about 10^3 DALYs over 2027-2031, with the upper end two orders of magnitude below the triage line. What decides it is how much AI progress after 2026 raises successful attacks on hospitals (an assumption; SaferAI's models support uplift but advise against using their numbers)."
+  }
+ ]
+}
