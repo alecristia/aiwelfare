@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | **Verdict** | **Plausibly large**: the upper end of the 90% interval (330k DALYs) reaches at least 1/1,000 of the smallest baseline |
-| **Order of magnitude, 2027–2031** | median ~10⁴ DALYs lost (90% range: ~10³ → ~10⁵) |
+| **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: ~10⁴ → ~10⁶) |
 | **Against the baselines** | about 1/13,000 of child and maternal malnutrition · about 1/2,800 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `dc_case`: Where global data-centre electricity falls in the range of the IEA's cases (modelled; claims 022, 023, 024, 025, 026, 041) |
 | **Confidence** | 🔺 **Low** (triage) |
@@ -72,6 +72,6 @@ aiwelfare claims risk/environmental-footprint                      # every claim
 aiwelfare rerun risk/environmental-footprint                       # reproduce every number here
 ```
 
-*Inputs as of commit `69aec14` · seed 20261125, 100,000 draws*
+*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
