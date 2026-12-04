@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | **Verdict** | **Small**: even the upper end of the 90% interval (94k DALYs) is below 1/1,000 of the smallest baseline |
-| **Order of magnitude, 2027–2031** | median ~10³ DALYs averted (90% range: ~10² → ~10⁴) |
+| **Order of magnitude, 2027–2031** | median ~10⁴ DALYs averted (90% range: ~10³ → ~10⁵) |
 | **Against the baselines** | about 1/57,000 of child and maternal malnutrition · about 1/13,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `target_burden_ratio`: Burden of the diseases AI drugs treat, relative to the average disease (speculation; claims 009) |
 | **Confidence** | 🔺 **Low** (triage). **Tail-dominated** (D11): the top 5% of futures give 51% of the expected value |
@@ -59,6 +59,6 @@ aiwelfare claims risk/biomedical-research                                  # eve
 aiwelfare rerun risk/biomedical-research                                   # reproduce every number here
 ```
 
-*Inputs as of commit `b3aef7b` · seed 20261125, 100,000 draws*
+*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
