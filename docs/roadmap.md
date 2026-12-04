@@ -64,13 +64,13 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 
 | Card | Triage verdict (vs AI frozen at 2026) | Decided by |
 |---|---|---|
-| Autonomous vehicles | small: median ~10³ DALYs averted | growth in driverless miles |
+| Autonomous vehicles | small: median ~10⁴ DALYs averted (nearest power of ten since 2026-12-04; ~10³ before) | growth in driverless miles |
 | Labour displacement | borderline: upper end 300k (line: 307k); plausibly large vs no AI | transfer of the Finnish job-loss effect |
 | Chatbots and mental health (net) | unknown: net harmful in 68% of futures | causal share of the depression link |
 | Bio misuse | plausibly large, tail-dominated: up to 4.8M | uplift realised past safeguards by 2031 |
 | Cyberattacks (built 2026-12-04) | small: median ~10³ DALYs, upper end 19k (also small vs no AI) | AI growth in successful attacks on hospitals after 2026. Only hospital ransomware is modelled: attacks on grids and other infrastructure have no death estimate, so they are listed under "What a full card would add" (maintainer, 2026-12-04) |
 | Conflict and power concentration (built 2026-12-04) | plausibly large: median ~10⁶ DALYs, 90% range 200k–9.4M (vs no AI: median 3.7M) | deaths given a nuclear catastrophe; then experts vs superforecasters. Nuclear escalation dominates; AI targeting and autocratisation add little within the window. Three pathways modelled (maintainer, 2026-12-04) |
-| Clinical AI, net (finished as triage 2026-12-04) | unknown: median ~10⁵ DALYs averted, 90% range 3.5M averted → 320k lost; net harmful in 15% of futures | AI early-warning coverage of global sepsis deaths in 2026, then its growth to 2031 (both assumptions). The coverage artefact was fixed (claim 042 replaces 011, maintainer 2026-12-04); the five supplied papers are listed under 'What a full card would add' |
+| Clinical AI, net (finished as triage 2026-12-04) | unknown: median ~10⁶ DALYs averted (370k), 90% range 3.5M averted → 320k lost; net harmful in 15% of futures | AI early-warning coverage of global sepsis deaths in 2026, then its growth to 2031 (both assumptions). The coverage artefact was fixed (claim 042 replaces 011, maintainer 2026-12-04); the five supplied papers are listed under 'What a full card would add' |
 | Environmental footprint (built 2026-12-04, global) | plausibly large, only just: median ~7×10⁴ DALYs, 90% range 9k–330k (line: 307k); vs no AI: median 150k | how fast data-centre electricity grows across the IEA's cases; then whether the world-average power sector or the US data-centre studies give the right deaths per TWh (equal mix, maintainer 2026-12-04). Air pollution only; climate and water listed under 'What a full card would add' |
 | Faster biomedical research (built 2026-12-04) | small: median ~6k DALYs averted, 90% range 380–94k (vs no AI: median 77k, upper end 850k) | which diseases the AI-discovered drugs treat; then AI progress after 2026, and how many drugs launch. One measured input (Lichtenberg's effect of a new drug on premature deaths); five assumptions |
 
