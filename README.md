@@ -6,7 +6,7 @@ The question, scope and method are in [`VISION.md`](VISION.md); the binding deci
 
 ## Status: work in progress
 
-Most cards are **triage estimates**: an order of magnitude from a handful of parameters, built to see the whole picture before deciding which cards to build in full. No estimate has yet been checked by a person against its sources (the quotes are checked by machine). Please do not cite the numbers yet. Corrections and comments are welcome as issues.
+The project is in its first phase, a minimum viable product: every card gets a **triage estimate**, an order of magnitude from a handful of parameters. A later phase builds full cards, starting with the ones readers say they need ([`VISION.md`](VISION.md), scope decision 6). No estimate has yet been checked by a person against its sources (the quotes are checked by machine). Please do not cite the numbers yet. Corrections and comments are welcome as issues.
 
 Estimates are never added up across cards (`VISION.md`, Modelling decisions 7).
 

@@ -4,6 +4,8 @@ A self-contained brief for a separate session that builds **one** card end to en
 
 > Read `docs/tasks/build-a-card.md` and build the card **Clinical AI (net)**.
 
+**Phase 1 (decided 2026-12-04; `VISION.md`, scope decision 6): build cards as triage estimates (D18), not full D4 cards.** The steps below describe a full card. For a triage card, follow them at D18's lighter depth, set `stage: triage` in the prose frontmatter, and copy the shape of an existing triage card (e.g. `cards/cyber-health-infrastructure.md`, `models/cyber_health_infrastructure.py`) instead of the US air-pollution card. Full cards are phase 2.
+
 Written 2026-11-27. Work on a branch named after the card (`git switch -c card/<risk-id>`) and open a pull request; do not merge it.
 
 ## Read first
