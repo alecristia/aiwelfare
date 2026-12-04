@@ -2,7 +2,7 @@
 
 What we are working on **now**, and what we will **circle back to**. Update this file when a strand starts, finishes or changes status. Decisions themselves stay in `docs/decisions.md`; this file only tracks work.
 
-Last updated: 2026-12-04 (mock code removed; PR #3 merged; human-check procedure added; time estimates revised; cyberattacks, conflict and biomedical research triage cards built; see "Pick up here").
+Last updated: 2026-12-04 (mock code removed; PR #3 merged; human-check procedure added; cyberattacks, conflict and biomedical research triage cards built; time estimates revised in the afternoon; see "Pick up here").
 
 ---
 
@@ -128,19 +128,20 @@ Merged from branch `website-explorer` into `more-triage-cards` (the old worktree
 - Which full cards to build, and in what order. The order before 2026-12-03, for reference: bio misuse (replacing the mock card, starting from Righetti's model, GovAI 2025), then chatbots and mental health, cyberattacks, autonomous vehicles, labour displacement, conflict and power concentration, environmental footprint (global), faster biomedical research. That order mixed how much evidence was ready with having harms and benefits early; it was not a judgement of importance.
 - Whether to read the clinical-AI papers the maintainer supplied on 2026-12-03 (all annexed), which may justify a clinical-AI update.
 
-### Time estimates (revised 2026-12-04)
-Data points so far: the clinical-AI card reached about 75% in about 70 minutes; the website was built in a parallel session in about 85 minutes; four triage cards, the D18 template and `check-quotes` took one working day (2026-12-03); removing the mock code and replacing two chatbot assumptions with sources took about an hour (2026-12-04). The project has had four working days, about 5 hours each.
+### Time estimates (revised 2026-12-04, afternoon)
+Data points so far: the clinical-AI card reached about 75% in about 70 minutes; the website was built in a parallel session in about 85 minutes; four triage cards, the D18 template and `check-quotes` took one working day (2026-12-03); removing the mock code and replacing two chatbot assumptions with sources took about an hour (2026-12-04). On 2026-12-04 the *Lancet* reference page took about 15 minutes, and the cyberattacks, conflict and biomedical research triage cards about 15–20 minutes each by commit times (estimate was about 1 h each), with the template and pipeline in place. The project has had four working days, about 5 hours each.
 
 **To the feedback point** (the agreed next milestone):
 
 | Work | Session time | Maintainer time |
 |---|---|---|
-| *Lancet* reference page | 1–2 h | read it: ~20 min |
-| Human-check procedure and sampling command | 1.5–2 h | agree the procedure: ~20 min |
-| Four remaining triage cards | 4–6 h (cyberattacks, conflict, biomedical research ~1 h each; environmental footprint 1.5–2 h, since the US card is replaced and tests move off it) | decisions as they come up: ~30 min |
+| ~~*Lancet* reference page~~ | done (~15 min) | read it: ~20 min |
+| ~~Cyberattacks, conflict, biomedical research triage cards~~ | done (~15–20 min each) | review the verdicts: ~20 min |
+| Environmental footprint triage card (global) | ~1 h (the US card is replaced and tests move off it) | decisions as they come up: ~15 min |
+| Human-check procedure and sampling command | 1–1.5 h | agree the procedure: ~20 min |
 | Running the human check | n/a | 3–5 h |
 | Reader feedback | n/a | elapsed time, depends on contacts |
-| **Total** | **~7–10 h, about two working days** | **~4.5–6.5 h, plus waiting for feedback** |
+| **Total left** | **~2–2.5 h, well under a working day** | **~4–6 h, plus waiting for feedback** |
 
 **After the feedback, if every card were built in full** (the upper bound; the feedback may cut it):
 
@@ -152,7 +153,7 @@ Data points so far: the clinical-AI card reached about 75% in about 70 minutes; 
 | A second human check on the full cards | 1 h session, 3–5 h maintainer |
 | **Total** | **~18–24 h, about four to five working days** |
 
-So the whole project, from today, is roughly **six to seven working days of sessions**, or about half that with two sessions in parallel. As before, the limit is likely to be maintainer time (decisions, paywalled papers, the human check, reader feedback), not session time.
+So the whole project, from today, is roughly **four to six working days of sessions**, or about half that with two sessions in parallel (the full-card estimate above has not been revised: full cards need new searches and reading, which the triage speed-up does not show). As before, the limit is likely to be maintainer time (decisions, paywalled papers, the human check, reader feedback), not session time.
 
 ---
 
