@@ -70,7 +70,7 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 **Next, in order:**
 1. ~~Finish removing mock code~~ **Done 2026-12-04** (code paths, schema field, the field in all source, claim and baseline files; cards rebuilt).
 2. ~~Open the pull request~~ **Done 2026-12-04:** PR #3 (`triage` → `main`), open for review, not merged.
-3. ***Lancet* reference page** (Now, 1): unblocked, the appendix is readable with `pdftotext`.
+3. ~~*Lancet* reference page~~ **Done 2026-12-04:** `docs/reference/lancet-commission-ai.md`, 21 claims in `claims/lancet-commission-ai/` (a reference set, not a card). Main finding: the "malicious use of AI" figure is built from forecasts of AI-caused catastrophe in general, including loss of control.
 4. **Remaining triage cards** (Now, 2): cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card must move to another card first.
 5. **Human-check procedure** (Now, 3): write it after the *Lancet* page, so the remaining triage cards are built knowing what will be checked.
 6. **Maintainer runs the human check** on the finished triage set (Now, 3).
@@ -88,7 +88,7 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 
 **Change of plan, 2026-12-03.** Before spending 20+ more hours on full cards, the maintainer will check with contacts in the target audience whether the cards help them decide. Until then the work is the cheapest way to show the whole picture: a reference page on the *Lancet* Commission's AI figure, and a quick order-of-magnitude triage of every card. Full cards resume only where triage and the feedback say they matter. A long-horizon section on the overview (the *Lancet* figure, loss of control) was considered and **not** adopted: the scope stays 2026–2031.
 
-### 1. Reference page: the *Lancet* Commission's AI figure
+### 1. Reference page: the *Lancet* Commission's AI figure (done 2026-12-04)
 Read the appendix's AI method (section 3.11, from PDF page 110; source `lancet-2026-commission-21-health-appendix`, already downloaded) and write a short page for readers: what "10.4 billion amenable DALYs for malicious use of AI, 2025–2100" measures, what it leaves out (benefits, malfunctions, systemic risks, the split by pathway), how "amenable" DALYs differ from an expected burden, and how it relates to this repo's cards. Claims extracted as usual. About 1–2 hours.
 - **Unblocked** (2026-12-03): poppler is installed, so `pdftotext` reads the appendix.
 
@@ -163,7 +163,7 @@ Agreed with the maintainer on 2026-11-27: diagnostics and screening (AI mammogra
 
 ### Literature review (prior-work search)
 Rounds 1–5 are done and merged (PRs #1, #2). Open items:
-- Read the *Lancet* Commission appendix, section 3.11 (AI method). Registered on 2026-11-27 as `lancet-2026-commission-21-health-appendix`; not yet read in full.
+- ~~Read the *Lancet* Commission appendix, section 3.11~~ Done 2026-12-04 (reference page).
 - Extract Saeri et al.'s subdomain figures (power centralisation, weapons).
 - Retry the items under "Not accessed" in `docs/related-work.md`.
 - Targeted searches each card will need: therapy chatbots, global data-centre electricity and health.

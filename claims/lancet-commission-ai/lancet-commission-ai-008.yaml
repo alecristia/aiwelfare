@@ -1,0 +1,30 @@
+id: lancet-commission-ai-008
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health
+locator:
+  page: 1636 (PDF p. 34)
+  section: '5.11'
+quote: it would reduce forecasted life expectancy in each year by approximately 3–4 years by 2100
+quantity: life_expectancy_reduction_2100_malicious_ai
+description: If the malicious-AI assessment were included in the reference forecast, global life expectancy would
+  fall by about 3-4 years by 2100.
+value:
+  interval:
+    low: 3.0
+    high: 4.0
+    kind: unqualified
+units: years of life expectancy
+geography: global
+time_window:
+  start: 2100
+  end: 2100
+  per: year
+counterfactual: unspecified
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- headline
+notes: The appendix gives -3.75 years in 2100 (claim 012).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,28 @@
+id: lancet-commission-ai-013
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 114 (PDF p. 115)
+  section: '3.11'
+quote: Our point estimate corresponds to approximately 1.8% probability of extinction and 13% probability of at
+  least one catastrophe through 2100
+quantity: p_ai_extinction_by_2100_implied_by_point_estimate
+description: The extinction probability by 2100 that the Commission's point estimate corresponds to (with 13% for
+  at least one catastrophe).
+value:
+  point: 1.8
+units: percent probability by 2100
+geography: global
+time_window:
+  start: 2026
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- forecast
+notes: The paper notes the same burden could come from many pairs of extinction and catastrophe probabilities.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

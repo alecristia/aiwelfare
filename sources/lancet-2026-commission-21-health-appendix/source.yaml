@@ -21,6 +21,6 @@ peer_review: "The appendix states it formed part of the original submission and 
 notes: >
   Supplied by the maintainer. Malicious use of AI is section 3.11 (from PDF page 110): the
   plausible worst scenario comes from 117 responses (88 superforecasters, 29 domain experts)
-  to questions on AI-caused extinction and catastrophe through 2100. Registered, not yet
-  read in full; claims not yet extracted. The url is the usual Lancet attachment pattern for
+  to questions on AI-caused extinction and catastrophe through 2100. Section 3.11 read
+  2026-12-04; claims in claims/lancet-commission-ai/ (reference page docs/reference/lancet-commission-ai.md). The url is the usual Lancet attachment pattern for
   this article and has not been checked (automated access to thelancet.com is blocked).

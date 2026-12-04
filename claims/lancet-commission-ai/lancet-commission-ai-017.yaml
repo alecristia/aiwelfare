@@ -1,0 +1,26 @@
+id: lancet-commission-ai-017
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 114 (PDF p. 115)
+  section: '3.11'
+quote: used zero as a lower bound because, in theory, extinction and catastrophe due to malicious use of AI should
+  be entirely preventable
+quantity: uncertainty_lower_bound_definition
+description: 'The lower end of the uncertainty interval (zero) is set by assumption: AI catastrophe is taken to
+  be entirely preventable.'
+units: not applicable
+geography: global
+time_window:
+  start: 2026
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- method
+notes: The upper bound adds two median absolute deviations to the point estimate (same page).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

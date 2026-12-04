@@ -1,0 +1,25 @@
+id: lancet-commission-ai-016
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 111 (PDF p. 112)
+  section: '3.11'
+quote: The plausible best scenario for malicious use of AI has no additional deaths and is thus identical to the
+  reference scenario.
+quantity: plausible_best_scenario_definition
+description: 'The best scenario against which the AI figure is measured has no AI deaths: it is the Commission''s
+  reference forecast, which leaves AI out.'
+units: not applicable
+geography: global
+time_window:
+  start: 2026
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- method
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

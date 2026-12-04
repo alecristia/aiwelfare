@@ -1,0 +1,26 @@
+id: lancet-commission-ai-003
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health
+locator:
+  page: 1636 (PDF p. 34)
+  section: '5.11'
+quote: median estimates from superforecasters were 2·1% for catastrophe and 0·4% for extinction
+quantity: p_ai_extinction_by_2100_superforecasters_median
+description: Superforecasters' median probability of AI-caused human extinction (or population below 5,000) by 2100.
+value:
+  point: 0.4
+units: percent probability by 2100
+geography: global
+time_window:
+  start: 2022
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+derived_from: Forecasting Research Institute, Existential Risk Persuasion Tournament (cited by the Commission)
+tags:
+- forecast
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,29 @@
+id: lancet-commission-ai-010
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 110 (PDF p. 111)
+  section: '3.11'
+quote: For AI-caused extinction by 2100, the probability distribution had mean of 4.8%, median of 0.5%
+quantity: p_ai_extinction_by_2100_pooled
+description: 'Pooled responses of 88 superforecasters and 29 domain experts (downsampled to 100 draws): probability
+  of AI-caused extinction by 2100.'
+value:
+  quantiles:
+    '0.5': 0.5
+units: percent probability by 2100
+geography: global
+time_window:
+  start: 2022
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- forecast
+notes: 'Mean 4.8%, median 0.5%, median absolute deviation 0.5%. The mean is ten times the median: a few respondents
+  give very high probabilities.'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

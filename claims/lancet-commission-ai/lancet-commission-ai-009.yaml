@@ -1,0 +1,28 @@
+id: lancet-commission-ai-009
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 109 (PDF p. 110)
+  section: 3.11 Malicious use of AI
+quote: What is the probability that artificial intelligence will cause human extinction or reduce the global population
+  below 5,000 by the end of 2100?
+quantity: forecast_question_wording_extinction
+description: The forecasting question behind the figure asks about extinction caused by AI in general, not by malicious
+  use specifically; its qualifications count AI acting without human intervention.
+units: not applicable
+geography: global
+time_window:
+  start: 2022
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- scope
+notes: The catastrophe question is worded the same way ('artificial intelligence will be the cause of death ...
+  for more than 10% of humans'), with the same qualifications, which give a terminator-style robot and AI launching
+  nuclear weapons 'without direct human intervention' as examples (pp. 109-10).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'
