@@ -522,8 +522,7 @@
    "geography": "global",
    "dalys_window": 1161541885,
    "ratio": 0.0010849259904883752,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "child-maternal-malnutrition",
@@ -531,8 +530,7 @@
    "geography": "global",
    "dalys_window": 1379280170,
    "ratio": 0.0009136555483701033,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "high-fasting-plasma-glucose",
@@ -540,8 +538,7 @@
    "geography": "global",
    "dalys_window": 808901880,
    "ratio": 0.001557898443847552,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "high-systolic-blood-pressure",
@@ -549,8 +546,7 @@
    "geography": "global",
    "dalys_window": 1167556255,
    "ratio": 0.0010793372693441306,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "tobacco",
@@ -558,8 +554,7 @@
    "geography": "global",
    "dalys_window": 1018669645,
    "ratio": 0.0012370909315525538,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "unsafe-wash",
@@ -567,8 +562,7 @@
    "geography": "global",
    "dalys_window": 307502895,
    "ratio": 0.004098130458503031,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   }
  ],
  "params": [
@@ -892,12 +886,18 @@
  "provenance": {
   "model": "models/chatbots_mental_health.py",
   "card_source": "cards/chatbots-mental-health.md",
-  "commit": "9a6fa5a",
+  "commit": "36f101f",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "36f101f",
+   "date": "2026-12-04",
+   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
+   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
+  },
   {
    "commit": "9a6fa5a",
    "date": "2026-12-03",
@@ -916,6 +916,5 @@
    "change": "Chatbots and mental health: sources and harm-side claims; labour sources",
    "why": "Triage (D18) for chatbots and mental health starts from the harm side: Perlis et al. (daily generative-AI use and moderate depression, OR 1.29, cross-sectional), Fang et al.'s randomised trial (no effect of assigned condition; heavier voluntary use worse), and OpenAI's shares of users showing crisis signals. Four flagged assumptions carry the estimate, chief among them how much of the association is causal. The benefit side waits for the Therabot trial; GBD disability weights are on the fetch list."
   }
- ],
- "mock": false
+ ]
 }
