@@ -1,0 +1,30 @@
+id: environmental-footprint-039
+risk: environmental-footprint
+claim_type: assumption
+source: null
+geography: global
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+quantity: global_to_us_deaths_per_twh
+description: Deaths per TWh of electricity worldwide, relative to the US studies' rates, in the US-transfer variant.
+value:
+  point: 1.0
+units: ratio
+time_window:
+  start: 2023
+  end: 2031
+  per: period
+tags:
+- global
+- grid-health
+- transfer
+rationale: 'The US studies (claims 001-011) are the only ones that model data-centre electricity specifically. The
+  US-transfer variant applies their deaths per TWh to the world unchanged (agreed with the maintainer, 2026-12-04).
+  It probably understates: coal supplies about 30% of data-centre electricity worldwide (claim 031), against about
+  15% in the US (IEA, p. 87) and about 70% in China, the second-largest market (IEA, p. 88). The global-average
+  variant (claims 033-038) is the other view.'
+replace_with: Deaths per TWh of data-centre electricity modelled for China, Europe and other regions, weighted by
+  where data centres are.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

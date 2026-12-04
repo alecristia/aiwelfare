@@ -1,0 +1,23 @@
+id: environmental-footprint-034
+risk: environmental-footprint
+claim_type: qualitative
+source: mcduffie-2021-pm25-source-sectors
+locator:
+  page: SI p. 22
+  table: Supplementary Table 2, footnote J
+quote: Energy emissions from fuel production and transformation, oil and gas fugitive/flaring, and fossil fuel fire
+  emissions are not assigned to specific fuel types
+quantity: energy_sector_scope
+description: The energy sector includes fuel production and transformation, oil and gas flaring and fossil-fuel
+  fires, beyond power plants.
+units: none
+tags:
+- global
+- grid-health
+geography: global
+counterfactual: not-applicable
+evidence_type: epidemiological-model
+evidence_basis: modelled
+notes: So deaths from the whole energy sector, divided by electricity generated, overstate deaths per TWh of electricity.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

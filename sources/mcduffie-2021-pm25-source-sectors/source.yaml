@@ -1,0 +1,29 @@
+id: mcduffie-2021-pm25-source-sectors
+title: "Source sector and fuel contributions to ambient PM2.5 and attributable mortality across multiple spatial scales"
+authors: [Erin E. McDuffie, Randall V. Martin, Joseph V. Spadaro, Richard Burnett, Steven J. Smith,
+          Patrick O'Rourke, Melanie S. Hammer, Aaron van Donkelaar, Liam Bindle, Viral Shah,
+          Lyatt Jaeglé, Gan Luo, Fangqun Yu, Jamiu A. Adeniran, Jintai Lin, Michael Brauer]
+publisher: Nature Communications 12, 3594
+type: peer-reviewed
+evidence_date: "2017"
+published: "2021-06-14"
+version: published version of record, with Supplementary Information (MOESM1)
+accessed: 2026-12-04
+url: https://www.nature.com/articles/s41467-021-23853-y.pdf
+landing_page: https://www.nature.com/articles/s41467-021-23853-y
+doi: 10.1038/s41467-021-23853-y
+license: CC BY 4.0
+redistribution: open
+sha256: 82e088affe1898fe4417ee77545531dd541bfc0f400d79b0a0cc431a1b167970
+evidence_basis: [modelled]
+author_interests:
+  - kind: funder
+    note: >
+      Conducted under contract to the Health Effects Institute, jointly funded by the US EPA and
+      certain motor vehicle engine manufacturers (Acknowledgements).
+notes: >
+  GEOS-Chem sensitivity simulations with the CEDS emissions inventory, satellite-derived PM2.5
+  exposure and GBD 2019 concentration-response functions; year 2017, PM2.5 only (no ozone). The
+  folder also holds the Supplementary Information PDF (41467_2021_23853_MOESM1_ESM.pdf,
+  sha256 e4614b66af6380e5c08b1d5df3020794b7637abf481e8e660a17314c81ee298f), which defines the
+  sectors. Supplementary Data 1 is a separate source, mcduffie-2021-pm25-source-sectors-data.

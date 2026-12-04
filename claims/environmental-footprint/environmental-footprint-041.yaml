@@ -1,0 +1,26 @@
+id: environmental-footprint-041
+risk: environmental-footprint
+claim_type: assumption
+source: null
+geography: global
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+quantity: dc_growth_after_2030
+description: Electricity growth from 2030 to 2031 follows the IEA's 2030-2035 path in the same case.
+value:
+  point: 1.0
+units: ratio to the 2030-2035 average annual growth
+time_window:
+  start: 2030
+  end: 2031
+  per: period
+tags:
+- global
+- electricity
+- trend
+rationale: The IEA gives 2030 and 2035 but not 2031. The model takes the 2030-2035 average annual growth of the
+  same case (claims 022-026) for the step from 2030 to 2031.
+replace_with: An IEA (or other) projection for 2031.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

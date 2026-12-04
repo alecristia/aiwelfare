@@ -1,0 +1,28 @@
+id: environmental-footprint-031
+risk: environmental-footprint
+claim_type: estimate
+source: iea-2025-energy-and-ai
+locator:
+  page: 86
+  section: 2.5, Global outlook
+quote: Coal, with a share of about 30%, is the largest source of electricity
+quantity: coal_share_of_dc_electricity
+description: Coal's share of the electricity physically consumed by data centres worldwide, 2024.
+value:
+  point: 0.3
+units: share
+time_window:
+  start: 2024
+  end: 2024
+  per: year
+evidence_basis: modelled
+tags:
+- electricity
+- global
+- grid-mix
+conditions: Fuel mix of electricity physically consumed (onsite generation plus local grid), not contracted.
+geography: global
+counterfactual: not-applicable
+evidence_type: energy-model
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

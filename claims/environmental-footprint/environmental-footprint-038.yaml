@@ -1,0 +1,26 @@
+id: environmental-footprint-038
+risk: environmental-footprint
+claim_type: estimate
+source: ember-2026-yearly-electricity
+locator:
+  table: release_generation_yearly_global.csv, Area World, Year 2017, Electricity source 'Total generation'
+quote: Total generation
+quantity: global_electricity_generation
+description: World electricity generation, 2017.
+value:
+  point: 25486.18
+units: TWh per year
+geography: global
+time_window:
+  start: 2017
+  end: 2017
+  per: year
+counterfactual: not-applicable
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- global
+- electricity
+notes: Row label quoted. Value read by script from the Generation (TWh) column.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

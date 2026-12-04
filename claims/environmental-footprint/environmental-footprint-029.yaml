@@ -1,0 +1,28 @@
+id: environmental-footprint-029
+risk: environmental-footprint
+claim_type: estimate
+source: iea-2025-energy-and-ai
+locator:
+  page: 63
+  section: 2.3, Global results
+quote: server electricity consumption growth is slower at 9% per year
+quantity: conventional_server_growth
+description: Annual growth of conventional (non-accelerated) server electricity, Base Case, 2024-2030.
+value:
+  point: 0.09
+units: per year
+time_window:
+  start: 2024
+  end: 2030
+  per: period
+conditions: Base Case; accelerated servers grow 30% a year in the same case.
+evidence_basis: modelled
+tags:
+- electricity
+- global
+- projection
+geography: global
+counterfactual: not-applicable
+evidence_type: energy-model
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

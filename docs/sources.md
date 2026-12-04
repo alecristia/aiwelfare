@@ -62,6 +62,8 @@ The commit message says **why** the evidence changed, e.g. "Add Chen et al. 2026
 
 ## Worked example: data-centre air pollution
 
+The US-only card described here was replaced on 2026-12-04 by the global environmental-footprint card, which reuses its sources and copies its claims under new IDs (`claims/environmental-footprint/`, 001–020); the US card stays in git history. The steps below are unchanged as an example of the procedure.
+
 | Step | What was done |
 |---|---|
 | Found | UC Riverside news release → arXiv:2412.06288 (read v4). The paper's discussion and an MIT news item → Chen et al. 2026 and Muller 2026. |

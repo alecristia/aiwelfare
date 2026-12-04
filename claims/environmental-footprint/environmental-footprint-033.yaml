@@ -1,0 +1,32 @@
+id: environmental-footprint-033
+risk: environmental-footprint
+claim_type: estimate
+source: mcduffie-2021-pm25-source-sectors
+locator:
+  page: 1
+  section: Abstract
+quote: energy (0.39 [0.28–0.51] million deaths; 10.2%) sectors
+quantity: energy_sector_pm25_deaths
+description: Global deaths from ambient PM2.5 attributable to energy-sector emissions, 2017.
+value:
+  interval:
+    low: 280000
+    mid: 390000
+    high: 510000
+    kind: ci95
+units: deaths per year
+time_window:
+  start: 2017
+  end: 2017
+  per: year
+conditions: PM2.5 only (no ozone); GBD 2019 concentration-response functions; deaths avoidable by removing the sector's
+  emissions.
+tags:
+- global
+- grid-health
+geography: global
+counterfactual: not-applicable
+evidence_type: epidemiological-model
+evidence_basis: modelled
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

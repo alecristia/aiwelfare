@@ -1,0 +1,28 @@
+id: environmental-footprint-021
+risk: environmental-footprint
+claim_type: estimate
+source: iea-2025-energy-and-ai
+locator:
+  page: 49
+  section: Chapter 2, Summary
+quote: electricity consumption from data centres is estimated to amount to around 415 terawatt hours (TWh)
+quantity: global_dc_electricity
+description: Global data-centre electricity consumption, 2024 (IEA estimate).
+value:
+  point: 415
+units: TWh per year
+time_window:
+  start: 2024
+  end: 2024
+  per: year
+evidence_basis: measured
+tags:
+- electricity
+- global
+geography: global
+counterfactual: not-applicable
+evidence_type: measured-data
+conditions: All data centres; about 1.5% of global electricity consumption in 2024 (same passage).
+notes: An estimate built from server stock and energy data, not a metered total.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

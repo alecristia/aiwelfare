@@ -211,3 +211,15 @@ Components agreed with the maintainer on 2026-11-27: hospital early warning (ben
 | TB chest X-ray CAD screening volumes | No global count usable for deaths averted; diagnostics left unmodelled |
 
 Not searched, for a full card: measured outcomes after chatbot advice; global uptake surveys of clinical AI; AI-supported screening volumes outside high-income countries.
+
+### Environmental footprint (triage, 2026-12-04)
+
+Replaces the US-only air-pollution card (maintainer, 2026-12-04). Components: air pollution only. Deaths per TWh: an equal mix of a global power-sector average and the three US studies transferred to the world (agreed with the maintainer).
+
+| Search or retrieval | What it found |
+|---|---|
+| IEA, *Energy and AI* (2025) | Global data-centre electricity in 2024 and in 2030 and 2035 under four cases; accelerated servers' share as the AI proxy; the fuel mix of data-centre electricity by region; CO2 from data-centre electricity. CC BY 4.0. Registered |
+| Global deaths from power-sector air pollution | McDuffie et al. 2021 (*Nature Communications*, CC BY): PM2.5 deaths by source sector for 2017, with the energy sector split into coal and non-coal in Supplementary Data 1. Registered (article with Supplementary Information; the spreadsheet as its own source). Markandya and Wilkinson 2007 (deaths per TWh by fuel) was not tried: McDuffie is global, more recent and open |
+| World electricity generation, 2017 | Ember's yearly electricity data (CC BY 4.0; the old download link now points to a new file). Registered |
+
+Not searched, for a full card: regional deaths-per-TWh studies for China and Europe; projections of grid emissions to 2031; mortality from data-centre CO2 within the window; water use; chip and server manufacturing.

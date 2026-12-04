@@ -1,0 +1,28 @@
+id: environmental-footprint-028
+risk: environmental-footprint
+claim_type: estimate
+source: iea-2025-energy-and-ai
+locator:
+  page: 56
+  section: 2.2, Box 2.1
+quote: 15% of total data centre demand in 2024
+quantity: accelerated_share_of_dc_electricity
+description: Accelerated servers' share of total global data-centre electricity, 2024.
+value:
+  point: 0.15
+units: share of data-centre electricity
+time_window:
+  start: 2024
+  end: 2024
+  per: year
+evidence_basis: modelled
+tags:
+- electricity
+- global
+- ai-share
+conditions: Server electricity only; cooling and other overheads not attributed.
+geography: global
+counterfactual: not-applicable
+evidence_type: energy-model
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

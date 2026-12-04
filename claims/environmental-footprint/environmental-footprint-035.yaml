@@ -1,0 +1,27 @@
+id: environmental-footprint-035
+risk: environmental-footprint
+claim_type: estimate
+source: mcduffie-2021-pm25-source-sectors-data
+locator:
+  table: Data File 1, row 'Global', column 'Energy Coal Contribution (%)'
+quote: Energy Coal Contribution (%)
+quantity: energy_sector_share_pm25_deaths
+description: Share of global ambient PM2.5 deaths from coal combustion in the energy sector, 2017.
+value:
+  point: 5.1
+units: percent of PM2.5-attributable deaths
+time_window:
+  start: 2017
+  end: 2017
+  per: year
+conditions: Fractional contribution to population-weighted PM2.5, applied to attributable deaths.
+tags:
+- global
+- grid-health
+geography: global
+counterfactual: not-applicable
+evidence_type: epidemiological-model
+evidence_basis: modelled
+notes: Column label quoted (a spreadsheet cell has no prose). Value read by script.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -25,7 +25,7 @@ Written 2026-11-27. Work on a branch named after the card (`git switch -c card/<
    - **D16:** baselines
 4. `docs/roadmap.md`: your card's row in "The cards" table gives its components; check its status and the scope cuts.
 5. `docs/sources.md`: the step-by-step procedure for sources and claims, with a worked example.
-6. **The worked example:** the data-centre air-pollution card. Read its source records (`sources/han-2026-*`, `chen-2026-*`, `muller-2026-*`, `shehabi-2024-*`), its claims (`claims/data-centre-air-pollution/`), its model (`models/data_centre_air_pollution.py`), its prose (`cards/data-centre-air-pollution.md`) and its output (`results/data-centre-air-pollution/card.md`). Copy its shape.
+6. **The worked example:** the environmental-footprint card (it replaced the US-only data-centre air-pollution card on 2026-12-04, which stays in git history). Read its source records (`sources/iea-2025-*`, `mcduffie-2021-*`, `ember-2026-*`, `han-2026-*`, `chen-2026-*`, `muller-2026-*`), its claims (`claims/environmental-footprint/`), its model (`models/environmental_footprint.py`), its prose (`cards/environmental-footprint.md`, which carries both the triage fields and the full-card fields) and its output (`results/environmental-footprint/card.md`). Copy its shape.
 
 ## Starting points per card
 
@@ -40,7 +40,7 @@ From the prior-work catalogue (`related_work/catalog.yaml`; read each entry's `a
 | Autonomous vehicles (net) | `autonomous-vehicles` | `iihs-waymo-crash-rates-2026`, `fri-leap-introduction-2025` (adoption) | Global deployment is small within the window; say so |
 | Labour displacement | `labour-displacement` | `obrien-death-by-robots-2022`, `fri-leap-wave9-risks-2026` | Most harm is "not captured in DALYs"; list it there |
 | Conflict and power concentration | `conflict-power` | `saeri-delphi-272-experts-2026` (weapons, power-centralisation subdomains), `wigley-autocratisation-uhc-2020`, `bollyky-democracy-mortality-2019`, `lancet-commission-threats-2026`, `rivera-llm-escalation-wargames-2024`, `karger-xpt-2023` | The card must say that autocratisation's measured health effects build up over about ten years, so most fall after 2031 |
-| Environmental footprint | `environmental-footprint` | The existing US card's sources and claims; GBD claims 036–037 (global deaths and DALYs from ambient PM: use the GBD ratio, about 25 DALYs per death); `hsph-cork-datacentre-sites-2026` | Must be **global**. Decided 2026-12-04: the repo keeps nothing US-specific. Build it under the new ID `environmental-footprint` (reusing the US card's sources where they help), then remove the US card (`data-centre-air-pollution`: model, prose, results and US-only claims; it stays in git history). First move the tests that use the US card as their full D4 card onto another card |
+| Environmental footprint | `environmental-footprint` | **Triage built 2026-12-04.** The former US card's sources and claims; GBD claims 036–037 (global deaths and DALYs from ambient PM: use the GBD ratio, about 25 DALYs per death); `hsph-cork-datacentre-sites-2026` | Must be **global**. Decided 2026-12-04: the repo keeps nothing US-specific. Build it under the new ID `environmental-footprint` (reusing the US card's sources where they help), then remove the US card (`data-centre-air-pollution`: model, prose, results and US-only claims; it stays in git history). First move the tests that use the US card as their full D4 card onto another card |
 | Faster biomedical research | `biomedical-research` | `fri-leap-wave10-benefits-2026` | Evidence within the window is thin (roadmap); say so rather than stretch |
 
 Risk IDs above are proposals; confirm with the maintainer if unsure.
@@ -96,7 +96,7 @@ The first session that builds a net card must:
 - **Keep it small and readable** (VISION.md: "a small, readable model"). Components are the card's sub-pathways; don't add a component the evidence cannot support. Say so in the card's limitations instead.
 
 ### 5. Write the prose (`cards/<risk-id>.md`)
-Copy the frontmatter keys of `cards/data-centre-air-pollution.md`: `one_line`, `group` (D7), `scope_note`, `neighbour_for_flip`, `index_entries`, `cruxes` (plain-language high/low readings of the main parameters), `kinds_of_work` (descriptive only: **no tractability or neglectedness ratings**), `not_captured`, `limitations`. Plain-language sections: "Is this big?" and "Which AI does it come from?".
+Copy the frontmatter keys of `cards/environmental-footprint.md`: `one_line`, `group` (D7), `scope_note`, `neighbour_for_flip`, `index_entries`, `cruxes` (plain-language high/low readings of the main parameters), `kinds_of_work` (descriptive only: **no tractability or neglectedness ratings**), `not_captured`, `limitations`. Plain-language sections: "Is this big?" and "Which AI does it come from?".
 
 **Put no numbers in the prose:** every number on the card is generated. Quote `close_to_ml` values (`"yes"`, `"no"`): YAML reads bare yes/no as booleans.
 
@@ -120,7 +120,7 @@ Copy the frontmatter keys of `cards/data-centre-air-pollution.md`: `one_line`, `
 
 - **Changing the card's components or scope** (D2): e.g. dropping a component, or wanting to split the card.
 - **Adding a decision or changing one:** the net-card design above, for instance.
-- **Renaming or moving existing files** (e.g. the US air-pollution card when building the environmental-footprint card).
+- **Renaming or moving existing files** (as for the US air-pollution card, which the environmental-footprint card replaced on 2026-12-04).
 - **Adding a dependency or external service.**
 - **Modifying a source file or claim that has already been published.** Add a new source or claim instead and supersede the old one.
 

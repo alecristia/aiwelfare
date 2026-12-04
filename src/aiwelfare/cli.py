@@ -33,7 +33,7 @@ CfOpt = Annotated[
     str, typer.Option("--counterfactual", "-c", help="no-ai | frozen-2026 | open-only")
 ]
 SeedOpt = Annotated[int, typer.Option(help="Random seed.")]
-RiskArg = Annotated[str, typer.Argument(help="e.g. risk/data-centre-air-pollution")]
+RiskArg = Annotated[str, typer.Argument(help="e.g. risk/environmental-footprint")]
 ComponentOpt = Annotated[
     str | None,
     typer.Option(help="Net cards (D17): one component instead of the net; see `model`."),
@@ -160,7 +160,7 @@ def check_quotes(
 
 @app.command()
 def sources(
-    risk: Annotated[str | None, typer.Argument(help="e.g. risk/data-centre-air-pollution")] = None,
+    risk: Annotated[str | None, typer.Argument(help="e.g. risk/environmental-footprint")] = None,
     as_json: JsonOpt = False,
 ) -> None:
     """List sources, optionally only those cited by one risk's claims."""

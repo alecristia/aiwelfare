@@ -1,0 +1,29 @@
+id: environmental-footprint-032
+risk: environmental-footprint
+claim_type: estimate
+source: iea-2025-energy-and-ai
+locator:
+  page: 87
+  section: 2.5, Global outlook
+quote: CO2 emissions from electricity generation for data centres peak at around 320 Mt CO2 by 2030
+quantity: dc_co2
+description: CO2 emissions from electricity generation for data centres, peaking around 2030, Base Case.
+value:
+  point: 320
+units: Mt CO2 per year
+time_window:
+  start: 2030
+  end: 2030
+  per: year
+evidence_basis: modelled
+tags:
+- global
+- not-captured/climate
+conditions: Base Case.
+geography: global
+counterfactual: not-applicable
+evidence_type: energy-model
+notes: 'Climate damage from these emissions is not modelled on this card: most of the resulting deaths fall after
+  2031.'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

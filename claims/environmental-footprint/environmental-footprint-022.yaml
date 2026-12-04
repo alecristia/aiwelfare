@@ -1,0 +1,28 @@
+id: environmental-footprint-022
+risk: environmental-footprint
+claim_type: estimate
+source: iea-2025-energy-and-ai
+locator:
+  page: 49
+  section: Chapter 2, Summary
+quote: In the Base Case, electricity consumption from data centres rises to around 945 TWh
+quantity: global_dc_electricity
+description: Global data-centre electricity consumption, 2030, Base Case.
+value:
+  point: 945
+units: TWh per year
+time_window:
+  start: 2030
+  end: 2030
+  per: year
+conditions: Base Case. The IEA gives no likelihoods for its cases.
+evidence_basis: modelled
+tags:
+- electricity
+- global
+- projection
+geography: global
+counterfactual: not-applicable
+evidence_type: energy-model
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

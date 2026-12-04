@@ -1,0 +1,28 @@
+id: iea-2025-energy-and-ai
+title: "Energy and AI"
+authors: [International Energy Agency]
+publisher: International Energy Agency (IEA), Paris
+type: intergovernmental-report
+evidence_date: "2024"
+published: "2025-04"
+version: "World Energy Outlook Special Report, April 2025 (PDF as served on 2026-12-04)"
+accessed: 2026-12-04
+url: https://www.iea.org/files/de9dea13-b07d-42c5-a398-d1b3ae17d866/EnergyandAI.pdf
+landing_page: https://www.iea.org/reports/energy-and-ai
+license: CC BY 4.0
+redistribution: open
+sha256: 3956b80152d4aac6b659a09d0cd7671a4bd53efeeb067e4d50df4230701b33e4
+evidence_basis: [measured, modelled]
+author_interests:
+  - kind: government
+    note: The IEA is an intergovernmental agency of its member countries.
+  - kind: industry-affiliation
+    note: >
+      Acknowledgements (p. 5) list contributions from Google, Iberdrola, Microsoft, ReNew,
+      Schneider Electric and Siemens Energy; reviewers include staff of Amazon Web Services,
+      Google, Microsoft and OpenAI.
+notes: >
+  Global data-centre electricity for 2024 is an IEA estimate; 2030 figures are projections in a
+  Base Case and three sensitivity cases (Lift-Off, High Efficiency, Headwinds), with no
+  likelihoods. AI's share is proxied by accelerated servers' electricity. PDF page numbers equal
+  printed page numbers.

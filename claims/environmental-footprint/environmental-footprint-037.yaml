@@ -1,0 +1,31 @@
+id: environmental-footprint-037
+risk: environmental-footprint
+claim_type: estimate
+source: mcduffie-2021-pm25-source-sectors-data
+locator:
+  table: Data File 1, row 'Global', columns 'Total Attributable Mortality (Deaths)', GBD2019 CRF, with 95% CI
+quote: Total Attributable Mortality (Deaths)
+quantity: global_ambient_pm_deaths
+description: Global deaths attributable to ambient PM2.5, 2017, with GBD 2019 concentration-response functions.
+value:
+  interval:
+    low: 2715393
+    mid: 3832670
+    high: 4972016
+    kind: crf-range
+units: deaths per year
+time_window:
+  start: 2017
+  end: 2017
+  per: year
+conditions: GBD2019 CRF columns; the 95% interval covers concentration-response uncertainty.
+tags:
+- global
+- grid-health
+geography: global
+counterfactual: not-applicable
+evidence_type: epidemiological-model
+evidence_basis: modelled
+notes: Column label quoted. Values read by script.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'
