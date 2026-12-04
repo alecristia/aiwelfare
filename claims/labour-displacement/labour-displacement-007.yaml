@@ -1,0 +1,27 @@
+id: labour-displacement-007
+risk: labour-displacement
+claim_type: assumption
+source: null
+quantity: dalys_per_job_loss_death
+description: DALYs lost per excess death after job loss (displaced men and their partners).
+value:
+  interval:
+    low: 20
+    high: 40
+    kind: unqualified
+units: DALYs per death
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+  per: period
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- severity
+rationale: The deaths fall on working-age adults and their partners, mostly in middle age, so each costs a few
+  decades of life expectancy; morbidity before death is not counted. Read as a 90% range.
+replace_with: Ages at death of the excess deaths after job loss, with GBD life expectancy by age.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

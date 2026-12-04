@@ -1,0 +1,28 @@
+id: bio-misuse-113
+risk: bio-misuse
+claim_type: assumption
+source: null
+quantity: dalys_per_epidemic_death
+description: DALYs lost per death in an engineered epidemic, with illness among survivors.
+value:
+  interval:
+    low: 20
+    high: 45
+    kind: unqualified
+units: DALYs per death
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- severity
+rationale: Epidemic deaths span all ages; influenza-like pathogens kill mostly older people (fewer years lost per
+  death), while some past pandemics killed young adults; survivors' illness adds a little. Read as a 90% range.
+replace_with: GBD years of life lost per death for influenza and COVID-19 by age, and the age profile of deaths
+  in Righetti's epidemic reference class.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

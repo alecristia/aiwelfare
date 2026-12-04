@@ -1,0 +1,24 @@
+id: lancet-commission-ai-020
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health
+locator:
+  page: 1635 (PDF p. 33)
+  section: '5.11'
+quote: Although AI’s potential to advance health and wellbeing is enormous
+quantity: benefits_not_quantified
+description: The Commission notes AI's potential benefits for health but does not quantify them; the AI figure counts
+  harms only.
+units: not applicable
+geography: global
+time_window:
+  start: 2025
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- scope
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

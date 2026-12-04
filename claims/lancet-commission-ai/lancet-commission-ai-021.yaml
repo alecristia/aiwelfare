@@ -1,0 +1,25 @@
+id: lancet-commission-ai-021
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health
+locator:
+  page: 1606 (PDF p. 4)
+  figure: Figure 3, caption
+quote: Expected amenable burden measures the health loss that could be averted, not the priority a threat should
+  receive.
+quantity: amenable_burden_not_priority
+description: The Commission states that its amenable-burden figures, across all 17 threats, are not a ranking of
+  priorities.
+units: not applicable
+geography: global
+time_window:
+  start: 2025
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- scope
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

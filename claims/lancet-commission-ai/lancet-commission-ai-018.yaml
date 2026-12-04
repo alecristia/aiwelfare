@@ -1,0 +1,26 @@
+id: lancet-commission-ai-018
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 113 (PDF p. 114)
+  section: '3.11'
+quote: we used the median value of the resulting draws, plus three median absolute deviations
+quantity: point_estimate_definition
+description: The point estimate is the median plus three median absolute deviations of the per-respondent burden
+  draws, chosen over the mean because of extreme outliers.
+units: not applicable
+geography: global
+time_window:
+  start: 2026
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- method
+notes: The appendix adds that for normally distributed data this would roughly match the 95th percentile, and that
+  it approximates a plausible worst scenario rather than a central forecast.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,34 @@
+id: bio-misuse-108
+risk: bio-misuse
+claim_type: estimate
+source: righetti-2025-ai-bioterrorism-risk
+locator:
+  page: 4
+  section: Executive summary
+quote: or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]
+quantity: expected_deaths_lone_wolf_epidemics_with_lab_ops_coach
+description: "Reviewers' estimate (six subject-matter experts and five superforecasters, medians of their percentiles):
+  ex-ante expected deaths per year if AI crosses the 'AI Lab & Ops Coach' thresholds."
+value:
+  interval:
+    low: 550
+    mid: 8000
+    high: 250000
+    kind: ci90
+units: expected deaths per year
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: unspecified
+conditions: Capability scenario reached, absent further mitigations; 90% credible interval from the review survey.
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- severity
+- scenario/lab-and-ops-coach
+- study/righetti-reviewers
+notes: The reviewers' baseline in the same sentence is 2,000 [100-68,000] (claim 109).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

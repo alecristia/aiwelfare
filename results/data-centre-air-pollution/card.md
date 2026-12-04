@@ -170,12 +170,13 @@ Medium. Top 5% of futures give 11% of the expected value (tail-dominated above 5
 
 ### Index and provenance
 
-MIT AI Risk Repository mapping not done yet (D3) · model `models/data_centre_air_pollution.py` · prose `cards/data-centre-air-pollution.md` · inputs as of commit `cfb2f0d` · seed 20261125, 100,000 draws
+MIT AI Risk Repository mapping not done yet (D3) · model `models/data_centre_air_pollution.py` · prose `cards/data-centre-air-pollution.md` · inputs as of commit `36f101f` · seed 20261125, 100,000 draws
 
 ### Changelog
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-04 | Remove the inert mock code paths and the mock field (D13, retired) | The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock |
 | 2026-11-27 | Add GBD 2023 ambient particulate matter deaths and DALYs (global) | Gives the global environmental-footprint card a sourced deaths-to-DALYs ratio (about 25 DALYs per death globally), replacing an assumption. The US-only model ke |
 | 2026-11-27 | Milestone 1 (part 2): air-pollution model, card builder, full CLI, mock bio-misuse | Finishes the work interrupted on 2026-11-25. The air-pollution model now declares its fixed inputs (2023 electricity, AI-share estimates) as parameters instead  |
 | 2026-11-27 | Milestone 1 (part 1): schemas, CLI scaffold, data-centre air-pollution sources and claims | Records decisions D11-D15 (approved by the maintainer) and the source-integration procedure. Air pollution is the first card built from real evidence: three ind |

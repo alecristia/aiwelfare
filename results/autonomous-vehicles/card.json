@@ -1,0 +1,758 @@
+{
+ "risk": "autonomous-vehicles",
+ "title": "Autonomous vehicles",
+ "kind": "benefit",
+ "stage": "triage",
+ "triage": {
+  "threshold_dalys": 307502.895,
+  "upper_magnitude": 18647.32507942766,
+  "verdict": "small",
+  "reason": "even the upper end of the 90% interval (19k DALYs) is below 1/1,000 of the smallest baseline",
+  "deciding_assumption": {
+   "param": "growth_2031",
+   "description": "Global driverless miles in 2031 ÷ 2026",
+   "basis": "speculation",
+   "claims": [
+    "autonomous-vehicles-007"
+   ]
+  },
+  "full_card_would_add": [
+   "Driver-assistance systems with a human driver (e.g. SAE level 2, such as Tesla's FSD): far more miles than robotaxis, but no independent evidence on whether they reduce or add crashes at scale.",
+   "Crashes caused by driverless vehicles as a separate harm component (D17), instead of inside one net rate ratio.",
+   "Road-death rates where the vehicles actually drive (Chinese and Gulf cities, not only US rates), and global road-injury DALYs per death from GBD.",
+   "A sourced forecast of driverless miles to 2031, replacing the growth assumption.",
+   "Effects on deaths specifically: so far the fatal crashes are too few to measure, so injury crashes stand in."
+  ],
+  "rule": {
+   "unknown_span": 1000.0,
+   "large_share_of_smallest_baseline": 0.001,
+   "net_sign_band": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "one_line": "Driverless cars crash less often than people do, so every mile they take over from a human driver saves some injuries and deaths; within 2031 they drive only a sliver of the world's miles.",
+ "scope_note": "Global. Driverless (no human driver) robotaxi miles only; crashes the vehicles cause are inside the measured difference from human drivers. Driver-assistance systems in cars with a human driver are not modelled.",
+ "geography": "global",
+ "window": [
+  2027,
+  2031
+ ],
+ "counterfactual": "frozen-2026",
+ "counterfactual_label": "AI frozen at 2026 levels",
+ "summary": {
+  "expected_value": 6072.327742491787,
+  "median": 3930.083081929341,
+  "p05": 582.9718371406029,
+  "p95": 18647.32507942766,
+  "share_zero": 0.0067,
+  "top5_share_of_ev": 0.23580118112746443,
+  "tail_dominated": false,
+  "dotplot_quantiles": [
+   332.18949236587736,
+   788.7317643573839,
+   1137.601427943571,
+   1466.0699842176346,
+   1785.0550077927173,
+   2118.4514862067067,
+   2462.704934182568,
+   2837.2646334483316,
+   3244.459188705204,
+   3690.037164615664,
+   4180.8988696600545,
+   4739.192693882003,
+   5371.853625921781,
+   6140.043974403677,
+   7033.816631552873,
+   8190.907731600287,
+   9679.131085228426,
+   11874.490336204113,
+   15488.841183804208,
+   24606.39708768934
+  ]
+ },
+ "confidence": {
+  "level": "low",
+  "tail_dominated": false,
+  "top5_share_of_ev": 0.23580118112746443,
+  "swing_share_expert_or_speculation": 0.7984999971442207,
+  "swing_share_measured": 0.2015000028557793,
+  "triage": true
+ },
+ "by_counterfactual": {
+  "no-ai": {
+   "label": "No modern AI",
+   "modelled": true,
+   "expected_value": 7590.475475218933,
+   "median": 5389.491869949516,
+   "p05": 1484.756769894289,
+   "p95": 20956.0385611148,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.20509561935052445,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    1190.2586669766526,
+    1725.99974253126,
+    2142.1602005333525,
+    2527.663178151314,
+    2918.3249365628185,
+    3306.420263990541,
+    3712.3026066335465,
+    4139.613948801038,
+    4606.325604773198,
+    5113.781489490061,
+    5677.056748441313,
+    6299.825728729895,
+    7017.776637301196,
+    7836.234690076328,
+    8833.846198067087,
+    10044.795161405931,
+    11677.034541415513,
+    13965.5056219305,
+    17722.76485855287,
+    27056.68037187772
+   ]
+  },
+  "frozen-2026": {
+   "label": "AI frozen at 2026 levels",
+   "modelled": true,
+   "expected_value": 6072.327742491787,
+   "median": 3930.083081929341,
+   "p05": 582.9718371406029,
+   "p95": 18647.32507942766,
+   "share_zero": 0.0067,
+   "top5_share_of_ev": 0.23580118112746443,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    332.18949236587736,
+    788.7317643573839,
+    1137.601427943571,
+    1466.0699842176346,
+    1785.0550077927173,
+    2118.4514862067067,
+    2462.704934182568,
+    2837.2646334483316,
+    3244.459188705204,
+    3690.037164615664,
+    4180.8988696600545,
+    4739.192693882003,
+    5371.853625921781,
+    6140.043974403677,
+    7033.816631552873,
+    8190.907731600287,
+    9679.131085228426,
+    11874.490336204113,
+    15488.841183804208,
+    24606.39708768934
+   ]
+  },
+  "open-only": {
+   "label": "Only open-weight / older models advance",
+   "modelled": false,
+   "reason": "Driverless vehicles run their developers' own models, not open-weight ones, so the comparison needs a different framing; not attempted in triage."
+  }
+ },
+ "cruxes": [
+  {
+   "param": "growth_2031",
+   "description": "Global driverless miles in 2031 ÷ 2026",
+   "basis": "speculation",
+   "claims": [
+    "autonomous-vehicles-007"
+   ],
+   "ev_low": 817.9927204167942,
+   "ev_high": 16176.636331093949,
+   "settings": {
+    "low": 1.9961254540573858,
+    "high": 29.958633112640715
+   },
+   "swing": 19.776015027189263,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "death_rate_source",
+   "description": "Which human road-death rate per mile this future uses",
+   "basis": "measured",
+   "claims": [
+    "autonomous-vehicles-010",
+    "autonomous-vehicles-004"
+   ],
+   "ev_low": 3668.757588908212,
+   "ev_high": 8434.202713560624,
+   "settings": {
+    "low": "US national road deaths per mile (NHTSA)",
+    "high": "Fatal crashes per mile in Waymo's cities (Waymo benchmark)"
+   },
+   "swing": 2.2989261375730643,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "dalys_per_road_death",
+   "description": "Road-injury DALYs per road death, non-fatal injuries included",
+   "basis": "speculation",
+   "claims": [
+    "autonomous-vehicles-008"
+   ],
+   "ev_low": 3850.311219065507,
+   "ev_high": 8843.126127776586,
+   "settings": {
+    "low": 34.79895909317655,
+    "high": 79.92382092452942
+   },
+   "swing": 2.2967302185829186,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "global_to_waymo",
+   "description": "All operators' driverless miles ÷ Waymo's",
+   "basis": "speculation",
+   "claims": [
+    "autonomous-vehicles-006"
+   ],
+   "ev_low": 4576.299047256666,
+   "ev_high": 7760.4995346205,
+   "settings": {
+    "low": 1.2971656851376565,
+    "high": 2.199736859825862
+   },
+   "swing": 1.6958025370463174,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "rr_iihs",
+   "description": "Injury-crash rate ratio, driverless vs human (IIHS)",
+   "basis": "measured",
+   "claims": [
+    "autonomous-vehicles-011"
+   ],
+   "ev_low": 6308.222279455156,
+   "ev_high": 5668.470064442191,
+   "settings": {
+    "low": 0.11949619432272768,
+    "high": 0.2926722175422031
+   },
+   "swing": 1.1128615319018926,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "fatal_crashes_per_m_miles_waymo_areas",
+   "description": "Human fatal crashes per million miles in Waymo's operating areas",
+   "basis": "measured",
+   "claims": [
+    "autonomous-vehicles-004"
+   ],
+   "ev_low": 5715.431324577265,
+   "ev_high": 6356.948653447747,
+   "settings": {
+    "low": 0.02528564069316383,
+    "high": 0.029481287665636163
+   },
+   "swing": 1.1122430298675545,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "rr_waymo",
+   "description": "Injury-crash rate ratio, driverless vs human (Waymo)",
+   "basis": "measured",
+   "claims": [
+    "autonomous-vehicles-002"
+   ],
+   "ev_low": 6124.2670596143025,
+   "ev_high": 5934.471103103017,
+   "settings": {
+    "low": 0.15455312252715592,
+    "high": 0.20558003973482192
+   },
+   "swing": 1.0319819497329836,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "effect_source",
+   "description": "Which measured injury-crash rate ratio this future uses",
+   "basis": "measured",
+   "claims": [
+    "autonomous-vehicles-011",
+    "autonomous-vehicles-002"
+   ],
+   "ev_low": 5975.069326728421,
+   "ev_high": 6089.632834458344,
+   "settings": {
+    "low": "Injury crashes, independent study (IIHS)",
+    "high": "Injury crashes, Waymo's own comparison"
+   },
+   "swing": 1.019173586357809,
+   "swing_kind": "ratio"
+  }
+ ],
+ "variants": [
+  {
+   "param": "death_rate_source",
+   "variant": "US national road deaths per mile (NHTSA)",
+   "expected_value": 3674.2650813795276,
+   "median": 2612.0658770158425,
+   "p05": 435.14973405969397,
+   "p95": 10364.281403779296,
+   "share_zero": 0.0067,
+   "top5_share_of_ev": 0.21016107943916668,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    246.22444796171908,
+    586.5369620265301,
+    836.2113483994866,
+    1062.140070373095,
+    1279.2928507379686,
+    1504.6573671899232,
+    1726.3741040594698,
+    1958.6015571857477,
+    2207.6940058290197,
+    2469.51220492537,
+    2764.3907991286533,
+    3083.432126748706,
+    3454.953987442211,
+    3875.6253756733,
+    4375.478900586196,
+    5001.255265292045,
+    5790.136883582808,
+    6933.16307383268,
+    8762.622157161328,
+    13514.294520195543
+   ]
+  },
+  {
+   "param": "death_rate_source",
+   "variant": "Fatal crashes per mile in Waymo's cities (Waymo benchmark)",
+   "expected_value": 8446.641383050575,
+   "median": 5998.621784095647,
+   "p05": 1005.5917803095464,
+   "p95": 23871.589977102743,
+   "share_zero": 0.0067,
+   "top5_share_of_ev": 0.21058789915058382,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    565.4523400965641,
+    1344.3739260790574,
+    1920.4587441436447,
+    2436.0826159126846,
+    2930.540641501998,
+    3453.2200284000787,
+    3965.7338967607334,
+    4501.805487675537,
+    5068.993489699491,
+    5675.794263134341,
+    6349.9478564057135,
+    7086.0526948160295,
+    7927.446305196124,
+    8904.360935397564,
+    10043.646589797836,
+    11476.714183562317,
+    13301.311758354299,
+    15952.60012533703,
+    20168.3258630641,
+    31082.509538844384
+   ]
+  },
+  {
+   "param": "effect_source",
+   "variant": "Injury crashes, independent study (IIHS)",
+   "expected_value": 6011.720145797508,
+   "median": 3890.803560410908,
+   "p05": 575.5625841578059,
+   "p95": 18434.666155421997,
+   "share_zero": 0.0067,
+   "top5_share_of_ev": 0.23614600928749027,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    329.10070427130626,
+    777.6812378900923,
+    1121.6859893205785,
+    1445.2302961417417,
+    1766.1463865397063,
+    2096.346545583879,
+    2438.3887836781305,
+    2805.5855476934394,
+    3205.427860334543,
+    3653.103243792932,
+    4142.076312153723,
+    4690.544479380492,
+    5310.641470958392,
+    6069.613476576504,
+    6966.96979840724,
+    8106.911722703716,
+    9591.135380480051,
+    11742.379166442173,
+    15313.365647123983,
+    24402.127237950535
+   ]
+  },
+  {
+   "param": "effect_source",
+   "variant": "Injury crashes, Waymo's own comparison",
+   "expected_value": 6130.239733836654,
+   "median": 3970.7348385594087,
+   "p05": 589.8463711211502,
+   "p95": 18791.064269526847,
+   "share_zero": 0.0067,
+   "top5_share_of_ev": 0.23525599392446722,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    338.37277833082504,
+    796.651621229117,
+    1154.2775530864878,
+    1483.2677498976989,
+    1804.4098647357866,
+    2143.6434244345464,
+    2494.1199762898855,
+    2867.0793833364614,
+    3281.9625693373328,
+    3728.4419225324655,
+    4221.315535062585,
+    4788.240826896684,
+    5427.203092462681,
+    6199.851619628843,
+    7113.422330234402,
+    8285.899348118799,
+    9774.941592162026,
+    11986.292481422244,
+    15628.912328166294,
+    24805.986994514646
+   ]
+  }
+ ],
+ "breakdown": null,
+ "breakdown_not_modelled": "Not attempted in triage (D18): driverless systems are developed and run by their operators.",
+ "baselines": [
+  {
+   "id": "air-pollution",
+   "label": "air pollution",
+   "geography": "global",
+   "dalys_window": 1161541885,
+   "ratio": 5.2278164230743925e-06,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "child-maternal-malnutrition",
+   "label": "child and maternal malnutrition",
+   "geography": "global",
+   "dalys_window": 1379280170,
+   "ratio": 4.402533926440621e-06,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-fasting-plasma-glucose",
+   "label": "high fasting plasma glucose",
+   "geography": "global",
+   "dalys_window": 808901880,
+   "ratio": 7.506878018990124e-06,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-systolic-blood-pressure",
+   "label": "high systolic blood pressure",
+   "geography": "global",
+   "dalys_window": 1167556255,
+   "ratio": 5.200886652345318e-06,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "tobacco",
+   "label": "tobacco",
+   "geography": "global",
+   "dalys_window": 1018669645,
+   "ratio": 5.961037292410717e-06,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "unsafe-wash",
+   "label": "unsafe water, sanitation and handwashing",
+   "geography": "global",
+   "dalys_window": 307502895,
+   "ratio": 1.974722137979152e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  }
+ ],
+ "params": [
+  {
+   "param": "waymo_cumulative_miles_june_2026",
+   "description": "Waymo cumulative rider-only miles through June 2026 (millions)",
+   "value": "270",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "autonomous-vehicles-001"
+   ],
+   "fit": "Taken as stated."
+  },
+  {
+   "param": "waymo_cumulative_miles_march_2026",
+   "description": "Waymo cumulative rider-only miles through March 2026 (millions)",
+   "value": "220",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "autonomous-vehicles-009"
+   ],
+   "fit": "Taken as stated; the difference from June is the second quarter's miles, times four for the 2026 annual rate."
+  },
+  {
+   "param": "global_to_waymo",
+   "description": "All operators' driverless miles ÷ Waymo's",
+   "value": "1.3 – 2.2",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "autonomous-vehicles-006"
+   ],
+   "fit": "Lognormal through the assumption's range, read as a 90% range."
+  },
+  {
+   "param": "growth_2031",
+   "description": "Global driverless miles in 2031 ÷ 2026",
+   "value": "2.0 – 30",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "autonomous-vehicles-007"
+   ],
+   "fit": "Lognormal through the assumption's range (90%); geometric growth from 2026."
+  },
+  {
+   "param": "death_rate_source",
+   "description": "Which human road-death rate per mile this future uses",
+   "value": "US national road deaths per mile (NHTSA) · Fatal crashes per mile in Waymo's cities (Waymo benchmark) (equal weight)",
+   "fixed": false,
+   "categorical": true,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "autonomous-vehicles-010",
+    "autonomous-vehicles-004"
+   ],
+   "fit": "Equal-weight choice between the two rates (D14)."
+  },
+  {
+   "param": "deaths_per_100m_miles_us",
+   "description": "US road deaths per 100 million vehicle miles (2024)",
+   "value": "1.2",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "autonomous-vehicles-010"
+   ],
+   "fit": "Taken as stated."
+  },
+  {
+   "param": "fatal_crashes_per_m_miles_waymo_areas",
+   "description": "Human fatal crashes per million miles in Waymo's operating areas",
+   "value": "0.025 – 0.030",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "autonomous-vehicles-004"
+   ],
+   "fit": "Lognormal through the stated 95% CI."
+  },
+  {
+   "param": "effect_source",
+   "description": "Which measured injury-crash rate ratio this future uses",
+   "value": "Injury crashes, independent study (IIHS) · Injury crashes, Waymo's own comparison (equal weight)",
+   "fixed": false,
+   "categorical": true,
+   "basis": "measured",
+   "evidence_types": [
+    "independent-evaluation",
+    "measured-data"
+   ],
+   "claims": [
+    "autonomous-vehicles-011",
+    "autonomous-vehicles-002"
+   ],
+   "fit": "Equal-weight choice between the independent and the developer's estimate (D14)."
+  },
+  {
+   "param": "rr_iihs",
+   "description": "Injury-crash rate ratio, driverless vs human (IIHS)",
+   "value": "0.12 – 0.29",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "independent-evaluation"
+   ],
+   "claims": [
+    "autonomous-vehicles-011"
+   ],
+   "fit": "Lognormal through the stated 95% CI."
+  },
+  {
+   "param": "rr_waymo",
+   "description": "Injury-crash rate ratio, driverless vs human (Waymo)",
+   "value": "0.15 – 0.21",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "autonomous-vehicles-002"
+   ],
+   "fit": "Lognormal through the stated 95% CI."
+  },
+  {
+   "param": "dalys_per_road_death",
+   "description": "Road-injury DALYs per road death, non-fatal injuries included",
+   "value": "35 – 80",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "autonomous-vehicles-008"
+   ],
+   "fit": "Lognormal through the assumption's range, read as a 90% range."
+  }
+ ],
+ "evidence": {
+  "assumption": {
+   "claims": [
+    "autonomous-vehicles-006",
+    "autonomous-vehicles-007",
+    "autonomous-vehicles-008"
+   ],
+   "sources": [],
+   "basis": [
+    "speculation"
+   ]
+  },
+  "independent-evaluation": {
+   "claims": [
+    "autonomous-vehicles-011"
+   ],
+   "sources": [
+    "teoh-2026-iihs-waymo-crashes"
+   ],
+   "basis": [
+    "measured"
+   ]
+  },
+  "measured-data": {
+   "claims": [
+    "autonomous-vehicles-001",
+    "autonomous-vehicles-002",
+    "autonomous-vehicles-003",
+    "autonomous-vehicles-004",
+    "autonomous-vehicles-005",
+    "autonomous-vehicles-009",
+    "autonomous-vehicles-010"
+   ],
+   "sources": [
+    "baidu-2026-apollo-go-uber-dubai",
+    "nhtsa-2025-traffic-crashes-2024-overview",
+    "waymo-2026-crash-benchmarks",
+    "waymo-2026-ro-miles",
+    "waymo-2026-ro-miles-to-march"
+   ],
+   "basis": [
+    "measured"
+   ]
+  }
+ },
+ "assumptions": [
+  {
+   "claim": "autonomous-vehicles-006",
+   "description": "Driverless (no human driver) miles of all operators worldwide, as a multiple of Waymo's, 2026.",
+   "rationale": "Baidu's Apollo Go reports over 240 million cumulative fully driverless km (claim 005), about 150 million miles, against Waymo's 271 million cumulative miles (claim 001), so Apollo Go alone adds roughly half of Waymo's mileage. Other operators (e.g. Pony.ai, WeRide, Tesla, Zoox) report less and inconsistently. Read as a 90% range.",
+   "replace_with": "Driverless mileage disclosures from each operator for the same year, or a regulator's global count."
+  },
+  {
+   "claim": "autonomous-vehicles-007",
+   "description": "Global driverless miles in 2031 as a multiple of 2026.",
+   "rationale": "Driverless mileage has grown several-fold a year recently, as robotaxi services expand to new cities and new operators enter; growth may slow with regulation, vehicle supply and incidents, or speed up if personal vehicles start driving without a driver. A wide range, read as a 90% range; growth is at least twofold.",
+   "replace_with": "A forecast of driverless miles or robotaxi fleet size to 2030 or later (e.g. FRI's LEAP adoption questions, read in full), or repeated operator disclosures."
+  },
+  {
+   "claim": "autonomous-vehicles-008",
+   "description": "Road-injury DALYs per road death, counting both years of life lost and the non-fatal injuries that accompany each death in the same crashes and others.",
+   "rationale": "Road deaths fall disproportionately on young adults, so each costs several decades of life, and non-fatal injuries add years lived with disability on top. Multiplying deaths by this ratio turns a death rate into all road-injury DALYs, assuming AVs cut non-fatal harm in proportion. Read as a 90% range.",
+   "replace_with": "GBD 2023 global (or US) road-injury DALYs divided by road-injury deaths, from the GBD subdataset."
+  }
+ ],
+ "work": [],
+ "not_captured": [],
+ "flip": null,
+ "neighbour": null,
+ "extras": {
+  "deaths": {
+   "expected_value": 111.08014199479871,
+   "p05": 11.588657041419383,
+   "p95": 331.05231891796984
+  }
+ },
+ "limitations": [],
+ "index_entries": [],
+ "sources": [
+  "baidu-2026-apollo-go-uber-dubai",
+  "nhtsa-2025-traffic-crashes-2024-overview",
+  "teoh-2026-iihs-waymo-crashes",
+  "waymo-2026-crash-benchmarks",
+  "waymo-2026-ro-miles",
+  "waymo-2026-ro-miles-to-march"
+ ],
+ "provenance": {
+  "model": "models/autonomous_vehicles.py",
+  "card_source": "cards/autonomous-vehicles.md",
+  "commit": "36f101f",
+  "uncommitted_input_changes": false,
+  "seed": 20261125,
+  "draws": 100000
+ },
+ "changelog": [
+  {
+   "commit": "36f101f",
+   "date": "2026-12-04",
+   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
+   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
+  },
+  {
+   "commit": "bf17866",
+   "date": "2026-12-03",
+   "change": "Autonomous vehicles (triage): small, because few miles are driverless",
+   "why": "Robotaxis have about a fifth of human drivers' injury-crash rate per mile (IIHS, independent: rate ratio 0.19; Waymo's own data: 0.18), but they drive a few hundred million miles a year worldwide against trillions. Even with up to thirtyfold growth by 2031, the benefit is about 1e3 DALYs (90%: 1e2 to 1e4), well below the triage line. The deciding assumption is growth in driverless miles. Driver-assistance systems in ordinary cars, which drive far more miles, are not modelled and lead the full card's list."
+  },
+  {
+   "commit": "9325d9c",
+   "date": "2026-12-03",
+   "change": "check-quotes command; autonomous-vehicles sources and first claims",
+   "why": "Quotes must be verbatim, and checking them was a throwaway script on the clinical-AI card. `aiwelfare check-quotes` now searches each claim's quote in its source file (HTML, XML, CSV, text; PDFs once pdftotext is present), ignoring only layout: whitespace, line-break hyphenation, typographic quotes."
+  }
+ ]
+}

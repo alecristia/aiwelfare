@@ -1,0 +1,28 @@
+id: labour-displacement-005
+risk: labour-displacement
+claim_type: assumption
+source: null
+quantity: share_ai_displaced_workers_men
+description: Share of workers who lose their job to AI who are men.
+value:
+  interval:
+    low: 0.35
+    high: 0.65
+    kind: unqualified
+units: share
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+  per: period
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- exposure
+rationale: Men's job loss raised household mortality and women's did not (claim 003), so only men's displacement
+  is counted. Roles most exposed to generative AI (clerical, administrative, customer service) employ many women,
+  while others employ more men; no gender split of AI displacement was found. Read as a 90% range.
+replace_with: A gender breakdown of AI-related job displacement.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

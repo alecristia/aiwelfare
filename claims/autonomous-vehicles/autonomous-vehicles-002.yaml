@@ -1,0 +1,33 @@
+id: autonomous-vehicles-002
+risk: autonomous-vehicles
+claim_type: estimate
+source: waymo-2026-crash-benchmarks
+locator:
+  table: CSV3, row "Any Injury, Any-injury-reported, All Locations (mileage blended), All Crashes"
+quote: Any Injury,Any-injury-reported,All Locations (mileage blended),All Crashes,All Crashes,183
+quantity: av_injury_crash_rate_ratio
+description: 'Waymo vs human benchmark in the same areas: rate ratio of crashes with any injury reported.'
+value:
+  interval:
+    low: 0.1504
+    mid: 0.1787
+    high: 0.2108
+    kind: ci95
+units: rate ratio (Waymo incidents per mile / human benchmark incidents per mile)
+geography: US (Waymo's operating areas, mileage blended)
+time_window:
+  start: 2020
+  end: 2026
+  per: period
+counterfactual: not-applicable
+conditions: 183 Waymo crashes with any injury reported; benchmark from human crash and mileage data for the same
+  areas (2022 benchmark, non-dynamic, with underreporting adjustment); rate ratio and 95% CI as given in the file.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- effect
+- study/waymo-hub
+notes: 'Same row: Waymo 0.674 incidents per million miles vs benchmark 3.774; percent reduction -82.1% (CI -85.0%
+  to -78.9%). Columns "Waymo Rate Ratio", "CI Lower", "CI Upper".'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

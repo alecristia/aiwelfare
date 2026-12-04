@@ -1,0 +1,507 @@
+{
+ "risk": "labour-displacement",
+ "title": "Labour displacement",
+ "kind": "risk",
+ "stage": "triage",
+ "triage": {
+  "threshold_dalys": 307502.895,
+  "upper_magnitude": 295659.64761488326,
+  "verdict": "small",
+  "reason": "even the upper end of the 90% interval (300k DALYs) is below 1/1,000 of the smallest baseline",
+  "deciding_assumption": {
+   "param": "transfer",
+   "description": "Excess mortality after job loss worldwide ÷ Finland's",
+   "basis": "speculation",
+   "claims": [
+    "labour-displacement-006"
+   ]
+  },
+  "full_card_would_add": [
+   "Mortality after job loss outside Finland and outside a recession, especially for the white-collar roles generative AI affects most (e.g. Sullivan and von Wachter's US estimates).",
+   "How AI-related job reductions happen: layoffs versus attrition and roles not refilled, which decides how many people actually lose a job.",
+   "Women's job loss: the Finnish study found no mortality effect, which may not hold elsewhere.",
+   "Health effects beyond death: depression and other illness after job loss, and the years after 2031 when most of the excess deaths fall.",
+   "The wellbeing, income and status lost with a job, which DALYs do not capture."
+  ],
+  "rule": {
+   "unknown_span": 1000.0,
+   "large_share_of_smallest_baseline": 0.001,
+   "net_sign_band": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "one_line": "People who lose their jobs, and their partners, die sooner; AI is expected to displace more jobs than any other technology over the next five years.",
+ "scope_note": "Global. Deaths among men who lose their jobs to AI and their partners, within 2027-2031. Jobs AI creates are not netted off, because the mortality evidence follows displaced workers whatever happens next. Loss of income, meaning and wellbeing beyond health is not counted in DALYs.",
+ "geography": "global",
+ "window": [
+  2027,
+  2031
+ ],
+ "counterfactual": "frozen-2026",
+ "counterfactual_label": "AI frozen at 2026 levels",
+ "summary": {
+  "expected_value": 102080.57983817284,
+  "median": 68782.1135128736,
+  "p05": 15600.038061762381,
+  "p95": 295659.64761488326,
+  "share_zero": 0.0,
+  "top5_share_of_ev": 0.2245655593912759,
+  "tail_dominated": false,
+  "dotplot_quantiles": [
+   11794.67667775253,
+   18800.909769461585,
+   24391.68852387137,
+   29733.64755557782,
+   34905.944436768244,
+   40164.04054172527,
+   45730.036183874734,
+   51624.684674583434,
+   57966.79567114764,
+   64928.86250697687,
+   72746.48355402244,
+   81496.24376942827,
+   91552.2861998978,
+   103458.9760129683,
+   117792.69022436182,
+   135375.00795041252,
+   158389.59478640105,
+   191441.2763841012,
+   246760.6698423132,
+   391347.36724819866
+  ]
+ },
+ "confidence": {
+  "level": "low",
+  "tail_dominated": false,
+  "top5_share_of_ev": 0.2245655593912759,
+  "swing_share_expert_or_speculation": 1.0,
+  "swing_share_measured": 0.0,
+  "triage": true
+ },
+ "by_counterfactual": {
+  "no-ai": {
+   "label": "No modern AI",
+   "modelled": true,
+   "expected_value": 170190.028703275,
+   "median": 119614.2754282981,
+   "p05": 29999.67649121698,
+   "p95": 475435.02300945256,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.2099519638902416,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    22897.820188908583,
+    35606.42013473109,
+    45500.08527234589,
+    54507.48451626494,
+    63454.454439685964,
+    72734.99019194284,
+    82055.20251254208,
+    91486.53896152704,
+    101967.80264662467,
+    113520.08779479521,
+    126197.27602840724,
+    140363.18108825054,
+    156300.2035263523,
+    175179.6732673042,
+    197764.04643385828,
+    226395.844111438,
+    262431.62466539256,
+    314569.89631054347,
+    400859.7905544059,
+    619602.2284604207
+   ]
+  },
+  "frozen-2026": {
+   "label": "AI frozen at 2026 levels",
+   "modelled": true,
+   "expected_value": 102080.57983817284,
+   "median": 68782.1135128736,
+   "p05": 15600.038061762381,
+   "p95": 295659.64761488326,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.2245655593912759,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    11794.67667775253,
+    18800.909769461585,
+    24391.68852387137,
+    29733.64755557782,
+    34905.944436768244,
+    40164.04054172527,
+    45730.036183874734,
+    51624.684674583434,
+    57966.79567114764,
+    64928.86250697687,
+    72746.48355402244,
+    81496.24376942827,
+    91552.2861998978,
+    103458.9760129683,
+    117792.69022436182,
+    135375.00795041252,
+    158389.59478640105,
+    191441.2763841012,
+    246760.6698423132,
+    391347.36724819866
+   ]
+  },
+  "open-only": {
+   "label": "Only open-weight / older models advance",
+   "modelled": false,
+   "reason": "Needs displacement split by model access; not attempted in triage."
+  }
+ },
+ "cruxes": [
+  {
+   "param": "transfer",
+   "description": "Excess mortality after job loss worldwide ÷ Finland's",
+   "basis": "speculation",
+   "claims": [
+    "labour-displacement-006"
+   ],
+   "ev_low": 25143.19005958558,
+   "ev_high": 249250.77368642087,
+   "settings": {
+    "low": 0.2981452958059945,
+    "high": 2.9555893852172472
+   },
+   "swing": 9.913251782917522,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "involuntary_share",
+   "description": "Share of displaced jobs that end in involuntary job loss",
+   "basis": "speculation",
+   "claims": [
+    "labour-displacement-004"
+   ],
+   "ev_low": 50750.59974700978,
+   "ev_high": 177770.1597583118,
+   "settings": {
+    "low": 0.19971152603866735,
+    "high": 0.6995533070830747
+   },
+   "swing": 3.5028188956286375,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "post_2026_share",
+   "description": "Share of that displacement from AI capabilities beyond 2026",
+   "basis": "speculation",
+   "claims": [
+    "labour-displacement-008"
+   ],
+   "ev_low": 56129.58764323157,
+   "ev_high": 147893.31331223497,
+   "settings": {
+    "low": 0.3306248492644411,
+    "high": 0.8711484704265906
+   },
+   "swing": 2.634854798012556,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "dalys_per_death",
+   "description": "DALYs per excess death after job loss",
+   "basis": "speculation",
+   "claims": [
+    "labour-displacement-007"
+   ],
+   "ev_low": 70301.16966435409,
+   "ev_high": 140581.84607681644,
+   "settings": {
+    "low": 19.95309032034987,
+    "high": 39.900364184047504
+   },
+   "swing": 1.9997084934434293,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "men_share",
+   "description": "Share of workers losing jobs to AI who are men",
+   "basis": "speculation",
+   "claims": [
+    "labour-displacement-005"
+   ],
+   "ev_low": 74426.30877224049,
+   "ev_high": 129522.94020540953,
+   "settings": {
+    "low": 0.36504158208626447,
+    "high": 0.6352761515250945
+   },
+   "swing": 1.7402843475924064,
+   "swing_kind": "ratio"
+  }
+ ],
+ "variants": [],
+ "breakdown": null,
+ "breakdown_not_modelled": "Not attempted in triage (D18).",
+ "baselines": [
+  {
+   "id": "air-pollution",
+   "label": "air pollution",
+   "geography": "global",
+   "dalys_window": 1161541885,
+   "ratio": 8.788368388297323e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "child-maternal-malnutrition",
+   "label": "child and maternal malnutrition",
+   "geography": "global",
+   "dalys_window": 1379280170,
+   "ratio": 7.401003948180654e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-fasting-plasma-glucose",
+   "label": "high fasting plasma glucose",
+   "geography": "global",
+   "dalys_window": 808901880,
+   "ratio": 0.0001261964922595715,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-systolic-blood-pressure",
+   "label": "high systolic blood pressure",
+   "geography": "global",
+   "dalys_window": 1167556255,
+   "ratio": 8.743097336939268e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "tobacco",
+   "label": "tobacco",
+   "geography": "global",
+   "dalys_window": 1018669645,
+   "ratio": 0.00010020970030786854,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "unsafe-wash",
+   "label": "unsafe water, sanitation and handwashing",
+   "geography": "global",
+   "dalys_window": 307502895,
+   "ratio": 0.00033196623998669295,
+   "source": "ihme-gbd-2023-risk-factors"
+  }
+ ],
+ "params": [
+  {
+   "param": "jobs_displaced",
+   "description": "Jobs displaced worldwide by generative and agentic AI, 2027-2032 (millions)",
+   "value": "18",
+   "fixed": true,
+   "categorical": false,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "labour-displacement-001"
+   ],
+   "fit": "Taken as stated; the report's five years are treated as the card's window."
+  },
+  {
+   "param": "post_2026_share",
+   "description": "Share of that displacement from AI capabilities beyond 2026",
+   "value": "0.33 – 0.87",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "labour-displacement-008"
+   ],
+   "fit": "Uniform over the assumption's range; used only for the frozen-2026 comparison."
+  },
+  {
+   "param": "involuntary_share",
+   "description": "Share of displaced jobs that end in involuntary job loss",
+   "value": "0.20 – 0.70",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "labour-displacement-004"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1 in the model."
+  },
+  {
+   "param": "men_share",
+   "description": "Share of workers losing jobs to AI who are men",
+   "value": "0.37 – 0.63",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "labour-displacement-005"
+   ],
+   "fit": "Uniform over the assumption's range."
+  },
+  {
+   "param": "excess_deaths_per_10k_men",
+   "description": "Extra deaths per 10,000 displaced men within five years (Finland)",
+   "value": "27",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "labour-displacement-002"
+   ],
+   "fit": "Taken as stated."
+  },
+  {
+   "param": "transfer",
+   "description": "Excess mortality after job loss worldwide ÷ Finland's",
+   "value": "0.30 – 3.0",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "labour-displacement-006"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  },
+  {
+   "param": "dalys_per_death",
+   "description": "DALYs per excess death after job loss",
+   "value": "20 – 40",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "labour-displacement-007"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  }
+ ],
+ "evidence": {
+  "assumption": {
+   "claims": [
+    "labour-displacement-004",
+    "labour-displacement-005",
+    "labour-displacement-006",
+    "labour-displacement-007",
+    "labour-displacement-008"
+   ],
+   "sources": [],
+   "basis": [
+    "speculation"
+   ]
+  },
+  "expert-forecast": {
+   "claims": [
+    "labour-displacement-001"
+   ],
+   "sources": [
+    "wef-2027-future-of-jobs"
+   ],
+   "basis": [
+    "expert-judgement"
+   ]
+  },
+  "measured-data": {
+   "claims": [
+    "labour-displacement-002"
+   ],
+   "sources": [
+    "gathmann-2020-job-displacement-couples-iza"
+   ],
+   "basis": [
+    "measured"
+   ]
+  }
+ },
+ "assumptions": [
+  {
+   "claim": "labour-displacement-004",
+   "description": "Share of jobs displaced by AI that end in a worker's involuntary job loss (rather than attrition, retirement, internal redeployment or roles not refilled).",
+   "rationale": "Employers' \"displaced\" jobs (claim 001) include roles that shrink through attrition or are not refilled; only some become layoffs like the plant closures behind the mortality estimate. Read as a 90% range.",
+   "replace_with": "Data on how AI-related job reductions happen (layoffs vs attrition), e.g. from firm surveys or administrative data on separations."
+  },
+  {
+   "claim": "labour-displacement-005",
+   "description": "Share of workers who lose their job to AI who are men.",
+   "rationale": "Men's job loss raised household mortality and women's did not (claim 003), so only men's displacement is counted. Roles most exposed to generative AI (clerical, administrative, customer service) employ many women, while others employ more men; no gender split of AI displacement was found. Read as a 90% range.",
+   "replace_with": "A gender breakdown of AI-related job displacement."
+  },
+  {
+   "claim": "labour-displacement-006",
+   "description": "Excess mortality after job loss worldwide, as a multiple of the Finnish estimate (claim 002).",
+   "rationale": "Finland's welfare state cushions job loss, which argues for larger effects elsewhere (US estimates of the mortality effect of job loss are larger); but AI-displaced workers may be younger, better educated and re-employed faster than 1990s plant-closure workers, and the Finnish displacement happened in a deep recession. Read as a 90% range.",
+   "replace_with": "Estimates of mortality after job loss outside Finland (e.g. Sullivan and von Wachter 2009 for the US), ideally for white-collar workers and outside recessions."
+  },
+  {
+   "claim": "labour-displacement-007",
+   "description": "DALYs lost per excess death after job loss (displaced men and their partners).",
+   "rationale": "The deaths fall on working-age adults and their partners, mostly in middle age, so each costs a few decades of life expectancy; morbidity before death is not counted. Read as a 90% range.",
+   "replace_with": "Ages at death of the excess deaths after job loss, with GBD life expectancy by age."
+  },
+  {
+   "claim": "labour-displacement-008",
+   "description": "Share of the AI-attributed job displacement in 2027-2032 that comes from AI capabilities beyond 2026 levels (rather than wider adoption of what already exists).",
+   "rationale": "Employers' expectations mix adopting today's tools with the agentic capabilities they expect next; agentic AI is named alongside generative AI in the trend (claim 001), which points to a large share from further progress. Read as a 90% range.",
+   "replace_with": "A forecast that separates displacement from adoption of existing AI from that of new capabilities."
+  }
+ ],
+ "work": [],
+ "not_captured": [],
+ "flip": null,
+ "neighbour": null,
+ "extras": {
+  "deaths": {
+   "expected_value": 3530.2980195962405,
+   "p05": 577.6543867136807,
+   "p95": 10034.136166355684
+  }
+ },
+ "limitations": [],
+ "index_entries": [],
+ "sources": [
+  "gathmann-2020-job-displacement-couples-iza",
+  "gathmann-2025-job-displacement-couples",
+  "wef-2027-future-of-jobs"
+ ],
+ "provenance": {
+  "model": "models/labour_displacement.py",
+  "card_source": "cards/labour-displacement.md",
+  "commit": "36f101f",
+  "uncommitted_input_changes": false,
+  "seed": 20261125,
+  "draws": 100000
+ },
+ "changelog": [
+  {
+   "commit": "36f101f",
+   "date": "2026-12-04",
+   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
+   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
+  },
+  {
+   "commit": "c34ea63",
+   "date": "2026-12-03",
+   "change": "Labour displacement (triage): borderline, small vs frozen-2026, large vs no AI",
+   "why": "WEF's 2027 report expects generative and agentic AI to displace 18 million jobs worldwide in 2027-2032. In Finnish register data, 10,000 displaced men mean 27 extra deaths within five years among them and their partners (Gathmann et al.); women's job loss showed no such effect. With assumed shares for involuntary job loss and for men, and an assumed transfer of the Finnish effect to the world, deaths inside the window give about 1e5 DALYs: the upper end of the 90% interval is 300k against AI frozen at 2026 (just under the 307k triage line) and 480k against no modern AI. Most of the excess deaths from these job losses fall after 2031 and are excluded."
+  }
+ ]
+}

@@ -1,5 +1,4 @@
 id: draelos-2025-llm-unsafe-medical-answers
-mock: false
 title: "Large language models provide unsafe answers to patient-posed medical questions"
 authors: ["Rachel L. Draelos", "Samina Afreen", "Barbara Blasko", "Tiffany L. Brazile", "Natasha Chase", "Dimple Patel Desai", "Jessica Evert", "Heather L. Gardner", "Lauren Herrmann", "Aswathy Vaikom House", "Stephanie Kass", "Marianne Kavan", "Kirshma Khemani", "Amanda Koire", "Lauren M. McDonald", "Zahraa Rabeeah", "Amy Shah"]
 publisher: "arXiv (cs.CL)"

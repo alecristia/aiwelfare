@@ -1,0 +1,26 @@
+id: chatbots-mental-health-001
+risk: chatbots-mental-health
+claim_type: estimate
+source: openai-2026-healthcare-ally
+locator:
+  page: 2
+  section: Introduction
+quote: Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.
+quantity: chatgpt_weekly_users
+description: ChatGPT's regular (weekly) users, as reported by OpenAI.
+value:
+  point: 800
+units: million weekly users (lower bound, "more than")
+geography: global
+time_window:
+  start: 2026
+  end: 2026
+  per: year
+counterfactual: not-applicable
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- exposure
+notes: The same passage underlies clinical-ai-015; recorded again because claims belong to one risk.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

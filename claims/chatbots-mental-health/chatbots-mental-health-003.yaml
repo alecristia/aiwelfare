@@ -1,0 +1,26 @@
+id: chatbots-mental-health-003
+risk: chatbots-mental-health
+claim_type: estimate
+source: perlis-2026-genai-depression
+locator:
+  section: Results
+quote: 1875 (87.1%) for personal applications
+quantity: share_daily_users_personal_use
+description: Among adults using generative AI at least daily, the share who use it for personal applications (not
+  exclusive of work or school use).
+value:
+  point: 0.871
+units: share of at-least-daily users
+geography: US (nonprobability online sample)
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: not-applicable
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- exposure
+notes: 'Same sentence: 48.0% for work and 11.4% for school; respondents could select several.'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

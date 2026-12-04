@@ -1,5 +1,4 @@
 id: clinical-ai-030
-mock: false
 risk: clinical-ai
 claim_type: qualitative
 source: lin-2025-fda-ai-device-reporting

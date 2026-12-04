@@ -1,0 +1,26 @@
+id: autonomous-vehicles-005
+risk: autonomous-vehicles
+claim_type: estimate
+source: baidu-2026-apollo-go-uber-dubai
+locator:
+  section: Body, paragraph beginning "To date, Apollo Go has spanned 28 cities"
+quote: including over 240 million fully driverless autonomous kilometers
+quantity: apollo_go_cumulative_driverless_km
+description: Baidu Apollo Go's cumulative fully driverless kilometres, 28 cities, as of the August 2026 release.
+value:
+  point: 240
+units: million km (cumulative, lower bound)
+geography: 28 cities (mainly China; also UAE)
+time_window:
+  start: 2026
+  end: 2026
+  per: period
+counterfactual: not-applicable
+conditions: '"Over" 240 million; cumulative since launch.'
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- exposure
+notes: Same sentence gives over 350 million autonomous kilometres in total, including driving with a safety driver.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

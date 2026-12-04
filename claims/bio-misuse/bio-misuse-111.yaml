@@ -1,0 +1,32 @@
+id: bio-misuse-111
+risk: bio-misuse
+claim_type: assumption
+source: null
+quantity: share_lab_ops_uplift_realised_2026
+description: Share of the 'AI Lab & Ops Coach' scenario's added risk that is realised in 2026, given the capabilities
+  available to would-be attackers and the safeguards in place.
+value:
+  interval:
+    low: 0.02
+    high: 0.3
+    kind: unqualified
+units: share of the scenario's added expected deaths
+geography: global
+time_window:
+  start: 2026
+  end: 2026
+  per: year
+counterfactual: no-ai
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- capability
+- counterfactual
+rationale: In 2025 a developer could no longer rule out meaningful uplift and its trials found some uplift on
+  acquisition tasks, with critical failures remaining (claims 104, 105); safeguards such as classifiers target exactly
+  this misuse, and Righetti's scenario is 'absent further mitigations'. So part of the scenario may already be
+  realised, most likely a small part. Read as a 90% range.
+replace_with: Uplift trials of current models on end-to-end wet-lab and operational tasks, with safeguards and
+  open-weight models included, mapped onto Righetti's thresholds.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

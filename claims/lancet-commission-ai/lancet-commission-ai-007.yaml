@@ -1,0 +1,25 @@
+id: lancet-commission-ai-007
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health
+locator:
+  page: 1635 (PDF p. 33)
+  section: '5.11'
+quote: The final pathway is loss of control through the emergence of agentic, unaligned artificial general intelligence.
+quantity: pathways_in_malicious_ai_threat
+description: 'The Commission''s ''malicious use of AI'' threat covers three pathways: AI-designed pathogens, systems
+  failures and exploitation (including clinical hallucinations, deepfakes, ransomware, autonomous weapons, financial
+  disruption), and loss of control.'
+units: not applicable
+geography: global
+time_window:
+  start: 2025
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- scope
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

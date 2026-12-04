@@ -1,0 +1,29 @@
+id: chatbots-mental-health-017
+risk: chatbots-mental-health
+claim_type: estimate
+source: heinz-2025-therabot-rct-fulltext
+locator:
+  page: 6
+  section: Results, Primary outcomes, Major depressive disorder symptoms
+  table: Table 1
+quote: from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group
+quantity: therabot_mdd_symptom_change_8wk_control
+description: 'Therabot trial, participants with major depressive disorder symptoms: mean symptom change from
+  baseline to 8 weeks in the waitlist control group.'
+value:
+  point: -4.22
+units: PHQ-9 points (scale 0-27)
+geography: US (national online trial)
+time_window:
+  start: 2024
+  end: 2024
+  per: period
+counterfactual: not-applicable
+conditions: Waitlist control (no app access until 8 weeks); SD 5.94.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- effect
+- pathway/therapy
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

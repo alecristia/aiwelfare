@@ -1,0 +1,19 @@
+id: nhtsa-2025-traffic-crashes-2024-overview
+title: "Overview of Motor Vehicle Traffic Crashes in 2024 (Traffic Safety Facts Research Note, DOT HS 813 791)"
+authors: [National Highway Traffic Safety Administration, National Center for Statistics and Analysis]
+publisher: US Department of Transportation, NHTSA
+type: government-report
+evidence_date: "2024"
+published: "2026-04"
+version: "DOT HS 813 791, April 2026"
+accessed: 2026-12-03
+url: https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791
+redistribution: open
+sha256: 341caa7b4a6cdb9d2dad6c9422a5c6c51d1302aef8a87cd22a8d4475a9a03e8e
+evidence_basis: [measured]
+author_interests:
+  - kind: government
+    note: US federal road-safety regulator.
+notes: >
+  Final 2024 US traffic fatalities (FARS) and the fatality rate per 100 million vehicle miles
+  traveled. US government work, so it may be mirrored.

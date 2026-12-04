@@ -1,8 +1,8 @@
 """The `aiwelfare` command-line interface (D10).
 
 Every command supports --json. Every output that contains a number states the
-counterfactual and the settings used, and any output that touches invented data
-from mock/ carries the mock banner (D13).
+counterfactual and the settings used, and any output that touches a triage
+estimate carries the triage banner (D18).
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import numpy as np
 import typer
 
 from . import card as cardmod
-from . import data, dotplot, engine
+from . import data, dotplot, engine, quotes
 from .dotplot import fmt, fmt_ratio
 
 app = typer.Typer(
@@ -29,9 +29,6 @@ build_app = typer.Typer(no_args_is_help=True, help="Generate outputs (cards).")
 app.add_typer(build_app, name="build")
 
 JsonOpt = Annotated[bool, typer.Option("--json", help="Machine-readable output.")]
-MockOpt = Annotated[
-    bool, typer.Option("--include-mock", help="Overlay invented data from mock/ (D13).")
-]
 CfOpt = Annotated[
     str, typer.Option("--counterfactual", "-c", help="no-ai | frozen-2026 | open-only")
 ]
@@ -42,7 +39,7 @@ ComponentOpt = Annotated[
     typer.Option(help="Net cards (D17): one component instead of the net; see `model`."),
 ]
 
-MOCK_BANNER = "⚠️  INCLUDES INVENTED (MOCK) DATA. Do not quote any figure."
+TRIAGE_BANNER = "△  " + cardmod.TRIAGE_BANNER_TEXT
 DEFAULT_CF = cardmod.DEFAULT_COUNTERFACTUAL
 
 
@@ -50,8 +47,8 @@ def _emit(payload: dict, as_json: bool, text: str) -> None:
     if as_json:
         typer.echo(json.dumps(payload, indent=2, ensure_ascii=False, default=cardmod._jsonable))
     else:
-        if payload.get("mock"):
-            text = f"{MOCK_BANNER}\n\n{text}\n\n{MOCK_BANNER}"
+        if payload.get("stage") == "triage":  # D18
+            text = f"{TRIAGE_BANNER}\n\n{text}\n\n{TRIAGE_BANNER}"
         typer.echo(text)
 
 
@@ -71,8 +68,9 @@ def _load_model(ds, risk: str, as_json: bool) -> engine.Model:
         _fail(str(e), as_json)
 
 
-def _risk_mock(ds, model: engine.Model) -> bool:
-    return bool(model.mock or any(c.get("mock") for c in cardmod.risk_claims(ds, model.risk)))
+def _risk_stage(ds, risk: str) -> str:
+    """'triage' or 'full' (D18), from the card's prose frontmatter."""
+    return cardmod.card_stage(ds, risk)
 
 
 def _settings(cf: str, seed: int, n: int, fixed: dict | None = None) -> dict:
@@ -128,21 +126,45 @@ def _check_cf(model: engine.Model, cf: str, as_json: bool) -> None:
 @app.command()
 def validate(as_json: JsonOpt = False) -> None:
     """Check every source, claim and baseline against its schema and the cross-file rules."""
-    problems = data.validate(include_mock=True)
+    problems = data.validate()
     ok = not problems
     text = "All sources and claims are valid." if ok else "\n".join(problems)
     _emit({"ok": ok, "problems": problems}, as_json, text)
     raise typer.Exit(0 if ok else 1)
 
 
+@app.command(name="check-quotes")
+def check_quotes(
+    risk: Annotated[str | None, typer.Argument(help="risk/<id>; all claims if omitted")] = None,
+    as_json: JsonOpt = False,
+) -> None:
+    """Check every claim's quote against the text of its source file (verbatim rule)."""
+    ds = data.load()
+    rows = quotes.check(ds, _risk_id(risk) if risk else None)
+    statuses = ("found", "found-loose", "missing", "unchecked")
+    counts = {s: sum(r["status"] == s for r in rows) for s in statuses}
+    lines = [
+        f"{r['status']:11s}  {r['claim']}  ({r['source']})" for r in rows if r["status"] != "found"
+    ]
+    text = "\n".join(
+        lines
+        + [
+            f"{counts['found']} found, {counts['found-loose']} found-loose, {counts['missing']} "
+            f"missing, {counts['unchecked']} unchecked (found-loose: same letters and digits, "
+            "spacing or punctuation differ; unchecked: no readable local file)."
+        ]
+    )
+    _emit({"rows": rows, "counts": counts}, as_json, text)
+    raise typer.Exit(1 if counts["missing"] else 0)
+
+
 @app.command()
 def sources(
     risk: Annotated[str | None, typer.Argument(help="e.g. risk/data-centre-air-pollution")] = None,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """List sources, optionally only those cited by one risk's claims."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     ids = sorted(ds.sources)
     if risk:
         rid = _risk_id(risk)
@@ -155,8 +177,7 @@ def sources(
         f"    {s['url']}"
         for s in rows
     ]
-    mock = any(s.get("mock") for s in rows)
-    _emit({"sources": rows, "mock": mock}, as_json, "\n".join(lines) or "No sources.")
+    _emit({"sources": rows}, as_json, "\n".join(lines) or "No sources.")
 
 
 @app.command()
@@ -170,11 +191,10 @@ def claims(
         str | None, typer.Option(help="Only claims with this tag (prefix match).")
     ] = None,
     evidence_type: Annotated[str | None, typer.Option()] = None,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """List the claims behind a risk."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     rid = _risk_id(risk)
     rows = cardmod.risk_claims(ds, rid)
     if param:
@@ -214,7 +234,15 @@ def claims(
         return "\n".join(out)
 
     text = "\n\n".join(show(c) for c in rows) or "No claims match."
-    _emit({"risk": rid, "claims": rows, "mock": any(c.get("mock") for c in rows)}, as_json, text)
+    _emit(
+        {
+            "risk": rid,
+            "claims": rows,
+            "stage": _risk_stage(ds, rid),
+        },
+        as_json,
+        text,
+    )
 
 
 # ---- results commands ------------------------------------------------------------
@@ -225,11 +253,10 @@ def show(
     risk: RiskArg,
     counterfactual: CfOpt = DEFAULT_CF,
     seed: SeedOpt = engine.DEFAULT_SEED,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """Show a risk card in the terminal."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     rid = _risk_id(risk)
     model = _load_model(ds, rid, as_json)
     _check_cf(model, counterfactual, as_json)
@@ -248,7 +275,7 @@ def show(
     if as_json:
         _emit(a, True, "")
     else:
-        typer.echo(text)  # the rendered card carries its own mock banners
+        typer.echo(text)  # the rendered card carries its own triage banners
 
 
 @app.command()
@@ -257,11 +284,10 @@ def dist(
     counterfactual: CfOpt = DEFAULT_CF,
     component: ComponentOpt = None,
     seed: SeedOpt = engine.DEFAULT_SEED,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """Quantile dotplot and percentiles of a risk's distribution (net cards: the net, D17)."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     model = _load_model(ds, _risk_id(risk), as_json)
     _check_cf(model, counterfactual, as_json)
     _check_component(model, component, as_json)
@@ -305,7 +331,7 @@ def dist(
             "settings": st,
             "summary": s,
             "percentiles": pct,
-            "mock": _risk_mock(ds, model),
+            "stage": _risk_stage(ds, model.risk),
         },
         as_json,
         text,
@@ -318,7 +344,6 @@ def cruxes(
     counterfactual: CfOpt = DEFAULT_CF,
     component: ComponentOpt = None,
     seed: SeedOpt = engine.DEFAULT_SEED,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """Sensitivity analysis: which parameters drive the estimate (one at a time, 5th → 95th).
@@ -326,7 +351,7 @@ def cruxes(
     Swings are ratios, except for the net of a net card (D17): there they are absolute
     changes in DALYs, since the net can change sign.
     """
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     model = _load_model(ds, _risk_id(risk), as_json)
     _check_cf(model, counterfactual, as_json)
     _check_component(model, component, as_json)
@@ -361,7 +386,7 @@ def cruxes(
             "settings": st,
             "cruxes": rows,
             "confidence": conf,
-            "mock": _risk_mock(ds, model),
+            "stage": _risk_stage(ds, model.risk),
         },
         as_json,
         "\n".join(lines),
@@ -381,11 +406,10 @@ def whatif(
     counterfactual: CfOpt = DEFAULT_CF,
     component: ComponentOpt = None,
     seed: SeedOpt = engine.DEFAULT_SEED,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """Rerun a model with your own parameter values."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     model = _load_model(ds, _risk_id(risk), as_json)
     _check_cf(model, counterfactual, as_json)
     _check_component(model, component, as_json)
@@ -444,7 +468,7 @@ def whatif(
             "settings": st,
             "default": b,
             "yours": n,
-            "mock": _risk_mock(ds, model),
+            "stage": _risk_stage(ds, model.risk),
         },
         as_json,
         text,
@@ -458,7 +482,6 @@ def compare(
     counterfactual: CfOpt = DEFAULT_CF,
     component: ComponentOpt = None,
     seed: SeedOpt = engine.DEFAULT_SEED,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """Compare a risk with another risk or a baseline.
@@ -466,7 +489,7 @@ def compare(
     For a net card (D17) the first row is the net in DALYs lost (negative = net benefit),
     and the ratio compares sizes (|net|), or use --component for one component.
     """
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     ma = _load_model(ds, _risk_id(a), as_json)
     _check_cf(ma, counterfactual, as_json)
     _check_component(ma, component, as_json)
@@ -480,13 +503,12 @@ def compare(
             **{k: sa[k] for k in ("expected_value", "median", "p05", "p95")},
         }
     ]
-    mock = _risk_mock(ds, ma)
+    stages = [_risk_stage(ds, _risk_id(a))]
     if b.startswith("baseline/"):
         bid = b.removeprefix("baseline/")
         if bid not in ds.baselines:
             _fail(
-                f"unknown baseline {bid}; known: {', '.join(ds.baselines) or 'none'}"
-                + ("" if include_mock else " (mock baselines need --include-mock)"),
+                f"unknown baseline {bid}; known: {', '.join(ds.baselines) or 'none'}",
                 as_json,
             )
         bl = ds.baselines[bid]
@@ -503,7 +525,6 @@ def compare(
                 "source": bl["source"],
             }
         )
-        mock = mock or bool(bl.get("mock"))
     else:
         mb = _load_model(ds, _risk_id(b), as_json)
         _check_cf(mb, counterfactual, as_json)
@@ -516,7 +537,7 @@ def compare(
                 **{k: sb[k] for k in ("expected_value", "median", "p05", "p95")},
             }
         )
-        mock = mock or _risk_mock(ds, mb)
+        stages.append(_risk_stage(ds, _risk_id(b)))
     ratio = (
         abs(rows[0]["expected_value"]) / abs(rows[1]["expected_value"])
         if rows[1]["expected_value"]
@@ -543,7 +564,12 @@ def compare(
         ]
     if rows[0]["geography"] != rows[1]["geography"]:
         lines.append("note: the two rows cover different geographies.")
-    _emit({"rows": rows, "ratio": ratio, "settings": st, "mock": mock}, as_json, "\n".join(lines))
+    stage = "triage" if "triage" in stages else "full"
+    _emit(
+        {"rows": rows, "ratio": ratio, "settings": st, "stage": stage},
+        as_json,
+        "\n".join(lines),
+    )
 
 
 @app.command()
@@ -552,11 +578,10 @@ def flip(
     b: RiskArg,
     counterfactual: CfOpt = DEFAULT_CF,
     seed: SeedOpt = engine.DEFAULT_SEED,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """What must change for the ranking of two risks to flip (one parameter at a time)."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     for r in (a, b):
         _check_cf(_load_model(ds, _risk_id(r), as_json), counterfactual, as_json)
     f = cardmod.flip(ds, _risk_id(a), _risk_id(b), counterfactual, seed=seed)
@@ -578,7 +603,12 @@ def flip(
             "No single parameter at its 5th or 95th percentile flips the order; "
             "try `whatif` with several at once."
         )
-    _emit({**f, "settings": st}, as_json, "\n".join(lines))
+    stages = {_risk_stage(ds, _risk_id(r)) for r in (a, b)}
+    _emit(
+        {**f, "settings": st, "stage": "triage" if "triage" in stages else "full"},
+        as_json,
+        "\n".join(lines),
+    )
 
 
 @app.command()
@@ -587,13 +617,12 @@ def breakdown(
     by: Annotated[str, typer.Option(help="Only access-mode for now.")] = "access-mode",
     counterfactual: CfOpt = DEFAULT_CF,
     seed: SeedOpt = engine.DEFAULT_SEED,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """Break a risk down by access mode."""
     if by != "access-mode":
         _fail("only --by access-mode is supported", as_json)
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     model = _load_model(ds, _risk_id(risk), as_json)
     _check_cf(model, counterfactual, as_json)
     bd = engine.breakdown(model, counterfactual, seed=seed)
@@ -606,7 +635,7 @@ def breakdown(
                 "breakdown": None,
                 "reason": msg,
                 "settings": st,
-                "mock": _risk_mock(ds, model),
+                "stage": _risk_stage(ds, model.risk),
             },
             as_json,
             f"Breakdown not modelled yet: {msg}",
@@ -618,16 +647,16 @@ def breakdown(
         for r in bd["rows"]
     ]
     _emit(
-        {"risk": model.risk, "breakdown": bd, "settings": st, "mock": _risk_mock(ds, model)},
+        {"risk": model.risk, "breakdown": bd, "settings": st},
         as_json,
         "\n".join(lines),
     )
 
 
 @app.command()
-def model(risk: RiskArg, include_mock: MockOpt = False, as_json: JsonOpt = False) -> None:
+def model(risk: RiskArg, as_json: JsonOpt = False) -> None:
     """Print a risk's model and its declared parameters."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     m = _load_model(ds, _risk_id(risk), as_json)
     x = m.draw(20_000)
     rows = cardmod.param_table(m, x)
@@ -655,7 +684,6 @@ def model(risk: RiskArg, include_mock: MockOpt = False, as_json: JsonOpt = False
             "parameters": rows,
             "counterfactuals": m.counterfactuals,
             "not_modelled": getattr(m.module, "NOT_MODELLED", {}),
-            "mock": _risk_mock(ds, m),
         },
         as_json,
         "\n".join(lines),
@@ -666,10 +694,8 @@ def model(risk: RiskArg, include_mock: MockOpt = False, as_json: JsonOpt = False
 
 
 def _all_card_sources(ds) -> list[cardmod.CardSource]:
-    ids = {p.stem for p in (ds.root / "cards").glob("*.md")}
-    if ds.include_mock:
-        ids |= {p.stem for p in (ds.root / "mock" / "cards").glob("*.md")}
-    return [cardmod.load_card_source(ds, i) for i in sorted(ids)]
+    ids = sorted(p.stem for p in (ds.root / "cards").glob("*.md"))
+    return [cardmod.load_card_source(ds, i) for i in ids]
 
 
 def _ref_lines(refs: list[dict]) -> list[str]:
@@ -689,11 +715,10 @@ def work(
         str | None, typer.Option(help="List every risk this kind of work targets.")
     ] = None,
     refs: Annotated[bool, typer.Option("--refs", help="Include sources.")] = False,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """Kinds of work that target a risk, with sources (descriptive only; no ratings)."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     if kind:
         hits = []
         for cs in _all_card_sources(ds):
@@ -703,13 +728,12 @@ def work(
                         {
                             "risk": cs.meta["id"],
                             "name": w["name"],
-                            "mock": cs.mock,
                             "refs": cardmod.refs_for_tag(ds, cs.meta["id"], f"work/{kind}"),
                         }
                     )
         lines = [f"risk/{h['risk']}: {h['name']}" for h in hits] or [f"No card lists {kind}."]
         _emit(
-            {"kind": kind, "risks": hits, "mock": any(h["mock"] for h in hits)},
+            {"kind": kind, "risks": hits},
             as_json,
             "\n".join(lines),
         )
@@ -727,23 +751,22 @@ def work(
         lines.append(f"{w['slug']}: {w['name']}  [close to ML: {w['close_to_ml']}; {w['where']}]")
         if refs:
             lines += _ref_lines(w["refs"]) or ["      (no source linked yet)"]
-    _emit({"risk": rid, "kinds_of_work": rows, "mock": cs.mock}, as_json, "\n".join(lines))
+    _emit({"risk": rid, "kinds_of_work": rows}, as_json, "\n".join(lines))
 
 
 @app.command()
 def refs(
     risk: RiskArg,
     work_: Annotated[str, typer.Option("--work", help="Kind-of-work slug.")],
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """Sources behind one kind of work for a risk."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     rid = _risk_id(risk)
     rows = cardmod.refs_for_tag(ds, rid, f"work/{work_}")
     text = "\n".join(_ref_lines(rows)).strip() or f"No source linked to {work_} for {rid} yet."
     _emit(
-        {"risk": rid, "work": work_, "refs": rows, "mock": any(r["mock"] for r in rows)},
+        {"risk": rid, "work": work_, "refs": rows},
         as_json,
         text,
     )
@@ -753,11 +776,10 @@ def refs(
 def not_captured(
     risk: RiskArg,
     refs: Annotated[bool, typer.Option("--refs", help="Include sources.")] = False,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
     """Harms a risk's DALY number leaves out, with sources."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     rid = _risk_id(risk)
     cs = cardmod.load_card_source(ds, rid)
     rows = [
@@ -769,13 +791,13 @@ def not_captured(
         lines.append(f"{nc['slug']}: {nc['text']}")
         if refs:
             lines += _ref_lines(nc["refs"]) or ["      (no source linked)"]
-    _emit({"risk": rid, "not_captured": rows, "mock": cs.mock}, as_json, "\n".join(lines))
+    _emit({"risk": rid, "not_captured": rows}, as_json, "\n".join(lines))
 
 
 @app.command()
-def log(risk: RiskArg, include_mock: MockOpt = False, as_json: JsonOpt = False) -> None:
+def log(risk: RiskArg, as_json: JsonOpt = False) -> None:
     """Change history of a risk, with reasons (from commit messages)."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     rid = _risk_id(risk)
     m = _load_model(ds, rid, as_json)
     cs = cardmod.load_card_source(ds, rid)
@@ -784,9 +806,7 @@ def log(risk: RiskArg, include_mock: MockOpt = False, as_json: JsonOpt = False) 
         f"{r['date']}  {r['commit']}  {r['change']}" + (f"\n    {r['why']}" if r["why"] else "")
         for r in rows
     ]
-    _emit(
-        {"risk": rid, "log": rows, "mock": cs.mock}, as_json, "\n".join(lines) or "No history yet."
-    )
+    _emit({"risk": rid, "log": rows}, as_json, "\n".join(lines) or "No history yet.")
 
 
 # ---- build and rerun ---------------------------------------------------------------
@@ -797,21 +817,19 @@ def build_card(
     risk: RiskArg,
     counterfactual: CfOpt = DEFAULT_CF,
     seed: SeedOpt = engine.DEFAULT_SEED,
-    include_mock: MockOpt = False,
     as_json: JsonOpt = False,
 ) -> None:
-    """Generate a card: results/<risk>/ (real) or mock/build/<risk>/ (mock, D13)."""
-    ds = data.load(include_mock=include_mock)
+    """Generate a card in results/<risk>/."""
+    ds = data.load()
     rid = _risk_id(risk)
     _check_cf(_load_model(ds, rid, as_json), counterfactual, as_json)
-    out, a = cardmod.build(ds, rid, counterfactual, seed=seed)
+    out, _ = cardmod.build(ds, rid, counterfactual, seed=seed)
     rel = out.relative_to(ds.root)
     _emit(
         {
             "risk": rid,
             "output": str(rel),
             "files": ["card.md", "dotplot.svg", "card.json"],
-            "mock": a["mock"],
         },
         as_json,
         f"Wrote {rel}/card.md, dotplot.svg, card.json",
@@ -819,22 +837,12 @@ def build_card(
 
 
 @app.command()
-def rerun(risk: RiskArg, include_mock: MockOpt = False, as_json: JsonOpt = False) -> None:
+def rerun(risk: RiskArg, as_json: JsonOpt = False) -> None:
     """Reproduce every number on a card. Real risks run through `datalad run` (D1)."""
-    ds = data.load(include_mock=include_mock)
+    ds = data.load()
     rid = _risk_id(risk)
     m = _load_model(ds, rid, as_json)
     cs = cardmod.load_card_source(ds, rid)
-    if _risk_mock(ds, m) or cs.mock:
-        # D13: mock runs do not go through datalad run; outputs are committed as a log.
-        out, _ = cardmod.build(ds, rid)
-        _emit(
-            {"risk": rid, "output": str(out.relative_to(ds.root)), "datalad": False, "mock": True},
-            as_json,
-            f"Rebuilt {out.relative_to(ds.root)} (mock: not run through datalad, D13). "
-            "Commit it to keep a record.",
-        )
-        return
     if not shutil.which("datalad"):
         _fail("datalad is not installed", as_json)
     # Inputs: the risk's model, prose and claims, the engine, and the baselines cards compare against.
@@ -860,7 +868,6 @@ def rerun(risk: RiskArg, include_mock: MockOpt = False, as_json: JsonOpt = False
             "ok": ok,
             "stdout": proc.stdout[-2000:],
             "stderr": proc.stderr[-2000:],
-            "mock": False,
         },
         as_json,
         (proc.stdout + proc.stderr).strip() or ("done" if ok else "failed"),

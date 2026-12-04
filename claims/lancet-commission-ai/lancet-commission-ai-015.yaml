@@ -1,0 +1,26 @@
+id: lancet-commission-ai-015
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 112 (PDF p. 113)
+  section: 3.11, equations 117-118
+quote: the number of years considered in ptot ext and pcat , here 75
+quantity: annualisation_constant_hazard
+description: Each respondent's probability by 2100 is spread evenly over 75 years as a constant annual probability
+  (conditional on survival), so every year from 2026 to 2100 carries about the same risk.
+units: not applicable
+geography: global
+time_window:
+  start: 2026
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- method
+notes: 'Equations 117-118: 1 - p_total = (1 - p_annual)^n_years. Each non-extinction catastrophe kills exactly 10%
+  of the population, spread evenly by age, sex and location (pp. 111-12).'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

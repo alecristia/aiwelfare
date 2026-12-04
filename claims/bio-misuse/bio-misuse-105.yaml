@@ -1,0 +1,24 @@
+id: bio-misuse-105
+risk: bio-misuse
+claim_type: qualitative
+source: anthropic-2025-asl3-activation
+locator:
+  section: Footnote 2
+quote: helped participants do somewhat better on tasks related to CBRN weapon acquisition than those with standard internet access
+quantity: uplift_trial_cbrn_acquisition_tasks
+description: In the developer's uplift experiments, access to an earlier model (Claude Sonnet 3.7) helped
+  participants somewhat on CBRN weapon-acquisition tasks compared with internet access alone; all plans still had
+  critical failures.
+units: none
+geography: not stated
+time_window:
+  start: 2025
+  end: 2025
+  per: period
+counterfactual: not-applicable
+evidence_type: lab-evaluation
+evidence_basis: measured
+tags:
+- capability
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

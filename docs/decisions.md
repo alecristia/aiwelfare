@@ -174,7 +174,9 @@ Definitions:
 
 ## D13. Mock data
 
-**Status:** Decided
+**Status:** Retired 2026-12-03 (agreed with the maintainer). Real cards replaced the invented bio-misuse card, so the `mock/` tree was deleted; it stays in git history. **The repo holds no invented data.** The mock code paths (`--include-mock`, the banners, the `mock` field) were removed on 2026-12-04. The schemas reject unknown keys, so a `mock:` field in any source, claim or baseline fails validation. Illustrative documents outside the data, such as `docs/examples/`, still carry the "invented numbers" banner (D4).
+
+As decided originally (kept for the record):
 
 - Invented data lives only under `mock/`, which mirrors the real layout (`mock/sources`, `mock/claims`, `mock/models`, `mock/cards`). Every mock file also carries `mock: true`; the validator rejects `mock: true` outside `mock/` and `mock: false` inside it.
 - The CLI reads the real tree by default. `--include-mock` overlays `mock/` on top of it. Any output that touches a mock file carries the "invented numbers" banner (D4), whatever the template says.
@@ -235,11 +237,14 @@ Before building full cards (D4), every card gets a quick order-of-magnitude esti
   - no net components unless essential (a net card can be triaged as one harm and one benefit, each with few parameters).
 - **A short output, not a D4 card.** The prose file `cards/<risk-id>.md` has `stage: triage` in its frontmatter. The generated output fits on one screen:
   - the order of magnitude (median and 90% interval, rounded to the nearest power of ten);
-  - one verdict: **plausibly large**, **small**, or **unknown** (the interval spans three or more orders of magnitude);
+  - one verdict, by these rules (agreed with the maintainer 2026-12-03, and stated on every triage card):
+    - **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years;
+    - otherwise **unknown** if the 90% interval spans three or more orders of magnitude, or, for a net card, if the net is harmful in 10–90% of futures (its direction is unsettled);
+    - otherwise **plausibly large**;
   - the one assumption that decides it (the top crux);
   - the claims behind it;
   - what a full card would add.
-- **Labelled everywhere.** Every output that touches a triage estimate carries a banner, as mock outputs do (D13): *"Triage estimate: order of magnitude only. Not a full card."* Confidence is always "Low (triage)". The CLI reports the stage (`aiwelfare show`, and `stage` in `--json`).
+- **Labelled everywhere.** Every output that touches a triage estimate carries a banner, as mock outputs did (D13, retired): *"Triage estimate: order of magnitude only. Not a full card."* Confidence is always "Low (triage)". The CLI reports the stage (`aiwelfare show`, and `stage` in `--json`).
 - **On the website:** the overview shows triage estimates, tagged clearly as triage (a distinct marker, e.g. hollow points, and the word "triage" in the row label and legend), so the whole picture is visible without them being mistaken for full cards.
 - **Becoming a full card:** a triage card is promoted by building it out under D4, in the same files. The triage version stays in the git history and the card's changelog.
 - **Not summed** (VISION.md, Modelling decisions 7), like every other estimate.

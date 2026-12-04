@@ -1,0 +1,29 @@
+id: labour-displacement-008
+risk: labour-displacement
+claim_type: assumption
+source: null
+quantity: share_ai_displacement_from_post_2026_progress
+description: Share of the AI-attributed job displacement in 2027-2032 that comes from AI capabilities beyond 2026
+  levels (rather than wider adoption of what already exists).
+value:
+  interval:
+    low: 0.3
+    high: 0.9
+    kind: unqualified
+units: share
+geography: global
+time_window:
+  start: 2027
+  end: 2032
+  per: period
+counterfactual: frozen-2026
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- counterfactual
+rationale: Employers' expectations mix adopting today's tools with the agentic capabilities they expect next; agentic
+  AI is named alongside generative AI in the trend (claim 001), which points to a large share from further progress.
+  Read as a 90% range.
+replace_with: A forecast that separates displacement from adoption of existing AI from that of new capabilities.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

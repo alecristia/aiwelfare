@@ -1,0 +1,30 @@
+id: labour-displacement-002
+risk: labour-displacement
+claim_type: estimate
+source: gathmann-2020-job-displacement-couples-iza
+locator:
+  page: 2
+  section: Introduction
+quote: For every 10,000 displaced men, there are 27 additional deaths in the first five years after job loss.
+quantity: excess_deaths_per_displaced_man_5yr
+description: Additional deaths (displaced men and their partners together) within five years of a man losing his
+  job in a plant closure.
+value:
+  point: 27
+units: additional deaths per 10,000 displaced men, first five years
+geography: Finland
+time_window:
+  start: 1990
+  end: 1995
+  per: period
+counterfactual: not-applicable
+conditions: Plant closures in Finland's early-1990s recession, compared with similar non-displaced workers; 60% of
+  the extra deaths among the workers, 40% among their partners.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- severity
+notes: Twenty years after displacement the figure is 115 per 10,000. The published version reports 1,100 per 100,000
+  (claim 003).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

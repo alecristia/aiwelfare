@@ -1,6 +1,5 @@
 # Generated from the GBD subdataset by script (values copied, not typed). Source: Institute for Health Metrics and Evaluation.
 id: air-pollution
-mock: false
 kind: risk-factor
 label: air pollution
 dalys_per_year: 232308377

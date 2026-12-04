@@ -1,0 +1,24 @@
+id: lancet-commission-ai-006
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health
+locator:
+  page: 1636 (PDF p. 34)
+  section: '5.11'
+quote: our assumption that loss of control is amenable to policy intervention is not well substantiated
+quantity: caveat_loss_of_control_amenability
+description: The Commission states that its amenable-DALY figure for malicious AI rests on treating loss of control
+  as amenable to policy, and that this may exaggerate the figure.
+units: not applicable
+geography: global
+time_window:
+  start: 2025
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- scope
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

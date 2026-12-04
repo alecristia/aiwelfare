@@ -1,0 +1,31 @@
+id: bio-misuse-107
+risk: bio-misuse
+claim_type: estimate
+source: righetti-2025-ai-bioterrorism-risk
+locator:
+  page: 4
+  section: Executive summary
+quote: This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].
+quantity: expected_deaths_lone_wolf_epidemics_baseline
+description: "Author's estimate: ex-ante expected deaths per year from lone-wolf epidemic terrorism today, without
+  the AI capability scenario."
+value:
+  interval:
+    low: 146
+    mid: 2000
+    high: 35000
+    kind: ci90
+units: expected deaths per year
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: no-ai
+evidence_type: expert-forecast
+evidence_basis: modelled
+tags:
+- severity
+- study/righetti-author
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

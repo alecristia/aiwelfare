@@ -1,0 +1,907 @@
+{
+ "risk": "chatbots-mental-health",
+ "title": "Chatbots and mental health (net)",
+ "kind": "net",
+ "stage": "triage",
+ "triage": {
+  "threshold_dalys": 307502.895,
+  "upper_magnitude": 8867796.473019477,
+  "verdict": "unknown",
+  "reason": "the net is harmful in 68% of futures, so even its direction is unsettled",
+  "deciding_assumption": {
+   "param": "causal_share",
+   "description": "Share of the depression association that chatbot use causes",
+   "basis": "speculation",
+   "claims": [
+    "chatbots-mental-health-014"
+   ]
+  },
+  "full_card_would_add": [
+   "Causal evidence on depression: a randomised or quasi-experimental study of chatbot use with depression measured over months. Today's figure rests on a cross-sectional association.",
+   "Baseline prevalence of depression from GBD, by country, instead of a US online sample's (which runs high).",
+   "Suicide, self-harm and psychosis: OpenAI reports how many users show signs of each, but not whether chatbots make them more or less likely.",
+   "The severity mix of depression among heavy chatbot users, to weight GBD's mild, moderate and severe disability weights instead of spanning them.",
+   "Loneliness and dependence, which the one randomised trial measured but which DALYs do not capture."
+  ],
+  "rule": {
+   "unknown_span": 1000.0,
+   "large_share_of_smallest_baseline": 0.001,
+   "net_sign_band": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "one_line": "Heavy personal chatbot use goes with more depression, but nobody knows how much of that the chatbots cause; and chatbots used for support may help some people with depression.",
+ "scope_note": "Global. Harm: depression linked to heavy personal chatbot use, counted only as far as use causes it. Benefit: therapy-like support for people with depression. Suicide, psychosis and other outcomes are not modelled.",
+ "geography": "global",
+ "window": [
+  2027,
+  2031
+ ],
+ "counterfactual": "frozen-2026",
+ "counterfactual_label": "AI frozen at 2026 levels",
+ "summary": {
+  "expected_value": 1579020.919055752,
+  "median": 423484.10392708983,
+  "p05": -2164047.091967508,
+  "p95": 8867796.473019477,
+  "share_zero": 0.01076,
+  "share_net_harm": 0.67998,
+  "top5_share_of_ev": 0.3456080356033369,
+  "tail_dominated": false,
+  "tail_dominated_components": [],
+  "dotplot_quantiles": [
+   -3656032.905549878,
+   -1471172.0366190914,
+   -779756.1372594552,
+   -425136.64728465426,
+   -209347.41110364508,
+   -68015.57206675966,
+   8144.1015388192145,
+   100665.19110251454,
+   212768.86569973498,
+   344836.5911134196,
+   507391.34678506316,
+   705999.8822795552,
+   948374.1708945276,
+   1257368.0773187778,
+   1660554.3731221862,
+   2205135.534959443,
+   2975907.17025815,
+   4236053.334908738,
+   6564158.797509694,
+   13663334.54860042
+  ],
+  "components": {
+   "depression": {
+    "role": "harm",
+    "label": "depression linked to heavy personal chatbot use",
+    "expected_value": 2938721.0870542787,
+    "median": 1312815.1357055022,
+    "p05": 114135.76640097598,
+    "p95": 10962888.816876307,
+    "share_zero": 0.01076,
+    "top5_share_of_ev": 0.3456080356033369,
+    "tail_dominated": false,
+    "dotplot_quantiles": [
+     56202.51574845069,
+     164402.58200116374,
+     261509.5296754961,
+     361092.6772069972,
+     466307.11097573966,
+     584818.94636083,
+     712647.8231754833,
+     856536.8579683129,
+     1020012.3451936368,
+     1207674.6177461438,
+     1425575.3725019228,
+     1684526.5159791715,
+     1993323.3149609154,
+     2376307.2467621253,
+     2866628.5979464916,
+     3506420.405079429,
+     4414338.431763352,
+     5835156.769839728,
+     8462381.264006376,
+     16134701.00067852
+    ]
+   },
+   "therapy": {
+    "role": "benefit",
+    "label": "therapy-like support for people with depression",
+    "expected_value": 1359700.1679985262,
+    "median": 693831.8978662742,
+    "p05": 73024.85161803449,
+    "p95": 4751015.3866547905,
+    "share_zero": 0.01076,
+    "top5_share_of_ev": 0.3118934484720827,
+    "tail_dominated": false,
+    "dotplot_quantiles": [
+     35065.78382537392,
+     103003.91745596938,
+     157068.6222906535,
+     212739.3271111814,
+     269065.4473483205,
+     330288.102891595,
+     395988.3851586117,
+     468263.87084325,
+     549486.8742864837,
+     642129.7169241402,
+     745776.6170337859,
+     868644.7361146673,
+     1013216.2035814999,
+     1191645.109772386,
+     1409096.5207241357,
+     1696441.4978301032,
+     2091274.2295925242,
+     2676886.894883822,
+     3753549.176962758,
+     6787946.378971757
+    ]
+   }
+  },
+  "signed": true
+ },
+ "confidence": {
+  "level": "low",
+  "tail_dominated": false,
+  "top5_share_of_ev": 0.3456080356033369,
+  "swing_share_expert_or_speculation": 0.8045798531619665,
+  "swing_share_measured": 0.09684550816540922,
+  "triage": true
+ },
+ "by_counterfactual": {
+  "no-ai": {
+   "label": "No modern AI",
+   "modelled": true,
+   "expected_value": 4594433.558402087,
+   "median": 1587196.6964466427,
+   "p05": -6392742.952002509,
+   "p95": 25174516.48280908,
+   "share_zero": 0.0,
+   "share_net_harm": 0.68728,
+   "top5_share_of_ev": 0.3085609193346714,
+   "tail_dominated": false,
+   "tail_dominated_components": [],
+   "dotplot_quantiles": [
+    -10370326.1869953,
+    -4503427.991101621,
+    -2526551.100560202,
+    -1463921.2139943335,
+    -787403.3018790127,
+    -302128.1952522499,
+    93421.06914079362,
+    467510.0416116003,
+    873541.7671084156,
+    1333082.7279672325,
+    1859369.0083731331,
+    2497951.2431827565,
+    3272543.033434838,
+    4210728.590270056,
+    5408086.1899933675,
+    6959386.634644947,
+    9250887.853627183,
+    12787983.301123912,
+    19113764.63947974,
+    37373887.20393419
+   ],
+   "components": {
+    "depression": {
+     "role": "harm",
+     "label": "depression linked to heavy personal chatbot use",
+     "expected_value": 8549773.456065651,
+     "median": 4336868.970994797,
+     "p05": 608489.7856758884,
+     "p95": 30399894.632245366,
+     "share_zero": 0.0,
+     "top5_share_of_ev": 0.3085609193346714,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      415322.31550201046,
+      781824.4158966813,
+      1110221.035536933,
+      1434220.7692067025,
+      1777889.4510404877,
+      2139032.6805318734,
+      2529389.0561018246,
+      2973936.194326578,
+      3451570.6076215706,
+      4013854.6481136777,
+      4684260.040046068,
+      5428351.525055641,
+      6330095.092094173,
+      7394321.852925474,
+      8776666.60514299,
+      10564874.90632634,
+      13046353.743331004,
+      16888081.17980281,
+      23829057.125885937,
+      43226065.5315107
+     ]
+    },
+    "therapy": {
+     "role": "benefit",
+     "label": "therapy-like support for people with depression",
+     "expected_value": 3955339.897663565,
+     "median": 2268043.2076439923,
+     "p05": 398803.9839913244,
+     "p95": 12857222.292773804,
+     "share_zero": 0.0,
+     "top5_share_of_ev": 0.2768048383574662,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      284979.30800425616,
+      495148.0187593619,
+      675211.8775401821,
+      846741.489896719,
+      1020989.038791137,
+      1208825.0627101,
+      1403766.6909137755,
+      1627858.0274066762,
+      1868850.3215405275,
+      2126540.1567451824,
+      2429961.199470209,
+      2772404.992668221,
+      3183046.7650811705,
+      3661908.4777245224,
+      4261749.315528026,
+      5052497.274403041,
+      6090626.022714907,
+      7661071.175345602,
+      10360641.336690184,
+      18072632.30020636
+     ]
+    }
+   },
+   "signed": true
+  },
+  "frozen-2026": {
+   "label": "AI frozen at 2026 levels",
+   "modelled": true,
+   "expected_value": 1579020.919055752,
+   "median": 423484.10392708983,
+   "p05": -2164047.091967508,
+   "p95": 8867796.473019477,
+   "share_zero": 0.01076,
+   "share_net_harm": 0.67998,
+   "top5_share_of_ev": 0.3456080356033369,
+   "tail_dominated": false,
+   "tail_dominated_components": [],
+   "dotplot_quantiles": [
+    -3656032.905549878,
+    -1471172.0366190914,
+    -779756.1372594552,
+    -425136.64728465426,
+    -209347.41110364508,
+    -68015.57206675966,
+    8144.1015388192145,
+    100665.19110251454,
+    212768.86569973498,
+    344836.5911134196,
+    507391.34678506316,
+    705999.8822795552,
+    948374.1708945276,
+    1257368.0773187778,
+    1660554.3731221862,
+    2205135.534959443,
+    2975907.17025815,
+    4236053.334908738,
+    6564158.797509694,
+    13663334.54860042
+   ],
+   "components": {
+    "depression": {
+     "role": "harm",
+     "label": "depression linked to heavy personal chatbot use",
+     "expected_value": 2938721.0870542787,
+     "median": 1312815.1357055022,
+     "p05": 114135.76640097598,
+     "p95": 10962888.816876307,
+     "share_zero": 0.01076,
+     "top5_share_of_ev": 0.3456080356033369,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      56202.51574845069,
+      164402.58200116374,
+      261509.5296754961,
+      361092.6772069972,
+      466307.11097573966,
+      584818.94636083,
+      712647.8231754833,
+      856536.8579683129,
+      1020012.3451936368,
+      1207674.6177461438,
+      1425575.3725019228,
+      1684526.5159791715,
+      1993323.3149609154,
+      2376307.2467621253,
+      2866628.5979464916,
+      3506420.405079429,
+      4414338.431763352,
+      5835156.769839728,
+      8462381.264006376,
+      16134701.00067852
+     ]
+    },
+    "therapy": {
+     "role": "benefit",
+     "label": "therapy-like support for people with depression",
+     "expected_value": 1359700.1679985262,
+     "median": 693831.8978662742,
+     "p05": 73024.85161803449,
+     "p95": 4751015.3866547905,
+     "share_zero": 0.01076,
+     "top5_share_of_ev": 0.3118934484720827,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      35065.78382537392,
+      103003.91745596938,
+      157068.6222906535,
+      212739.3271111814,
+      269065.4473483205,
+      330288.102891595,
+      395988.3851586117,
+      468263.87084325,
+      549486.8742864837,
+      642129.7169241402,
+      745776.6170337859,
+      868644.7361146673,
+      1013216.2035814999,
+      1191645.109772386,
+      1409096.5207241357,
+      1696441.4978301032,
+      2091274.2295925242,
+      2676886.894883822,
+      3753549.176962758,
+      6787946.378971757
+     ]
+    }
+   },
+   "signed": true
+  },
+  "open-only": {
+   "label": "Only open-weight / older models advance",
+   "modelled": false,
+   "reason": "Needs the share of heavy personal chatbot use served by frontier versus open-weight or older models; not attempted in triage."
+  }
+ },
+ "cruxes": [
+  {
+   "param": "causal_share",
+   "description": "Share of the depression association that chatbot use causes",
+   "basis": "speculation",
+   "claims": [
+    "chatbots-mental-health-014"
+   ],
+   "ev_low": -973668.7173359651,
+   "ev_high": 7839136.238306958,
+   "settings": {
+    "low": 0.019791132086259683,
+    "high": 0.4929870978829368
+   },
+   "swing": 8812804.955642924,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "effect_transfer",
+   "description": "Share of the trial effect retained with general chatbots in everyday use",
+   "basis": "speculation",
+   "claims": [
+    "chatbots-mental-health-019"
+   ],
+   "ev_low": 2529871.2258390114,
+   "ev_high": -514811.78858358937,
+   "settings": {
+    "low": 0.04884364195990911,
+    "high": 0.49809037414553053
+   },
+   "swing": 3044683.0144226006,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "growth_2031",
+   "description": "Heavy personal users in 2031 ÷ 2026",
+   "basis": "speculation",
+   "claims": [
+    "chatbots-mental-health-021"
+   ],
+   "ev_low": 337792.9545828226,
+   "ev_high": 3023024.9423169945,
+   "settings": {
+    "low": 1.195458851311754,
+    "high": 2.993038778029058
+   },
+   "swing": 2685231.987734172,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "disability_weight",
+   "description": "Average disability weight with a PHQ-9 of 10 or more (DALYs per person-year)",
+   "basis": "modelled",
+   "claims": [
+    "chatbots-mental-health-023",
+    "chatbots-mental-health-024",
+    "chatbots-mental-health-025"
+   ],
+   "ev_low": 659677.8799545417,
+   "ev_high": 3022934.537572229,
+   "settings": {
+    "low": 0.14518328919219542,
+    "high": 0.6652937630827754
+   },
+   "swing": 2363256.6576176872,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "odds_ratio",
+   "description": "Odds ratio of at least moderate depression with heavier AI use",
+   "basis": "measured",
+   "claims": [
+    "chatbots-mental-health-006"
+   ],
+   "ev_low": 370912.06215411884,
+   "ev_high": 2692714.0490969582,
+   "settings": {
+    "low": 1.1716969247744022,
+    "high": 1.4303268280776809
+   },
+   "swing": 2321801.9869428393,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "seeking_support",
+   "description": "Share of depressed heavy users who use chatbots for support",
+   "basis": "speculation",
+   "claims": [
+    "chatbots-mental-health-018"
+   ],
+   "ev_low": 2334194.169420294,
+   "ev_high": 201600.53402862587,
+   "settings": {
+    "low": 0.09879524511489382,
+    "high": 0.49881033155624643
+   },
+   "swing": 2132593.635391668,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "daily_personal_share",
+   "description": "Share of weekly users who use chatbots daily for personal purposes",
+   "basis": "speculation",
+   "claims": [
+    "chatbots-mental-health-012"
+   ],
+   "ev_low": 839445.352099923,
+   "ev_high": 2518907.511006463,
+   "settings": {
+    "low": 0.14988204399244162,
+    "high": 0.44974816458644484
+   },
+   "swing": 1679462.15890654,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "all_to_chatgpt",
+   "description": "Weekly users of any chatbot ÷ ChatGPT's",
+   "basis": "speculation",
+   "claims": [
+    "chatbots-mental-health-013"
+   ],
+   "ev_low": 1098583.2218479656,
+   "ev_high": 2033035.6137649124,
+   "settings": {
+    "low": 1.296697509176176,
+    "high": 2.3996654636695807
+   },
+   "swing": 934452.3919169467,
+   "swing_kind": "absolute"
+  }
+ ],
+ "variants": [],
+ "breakdown": null,
+ "breakdown_not_modelled": "Not attempted in triage (D18); not yet supported for net cards (D17).",
+ "baselines": [
+  {
+   "id": "air-pollution",
+   "label": "air pollution",
+   "geography": "global",
+   "dalys_window": 1161541885,
+   "ratio": 0.0013594179766111077,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "child-maternal-malnutrition",
+   "label": "child and maternal malnutrition",
+   "geography": "global",
+   "dalys_window": 1379280170,
+   "ratio": 0.0011448152111515908,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-fasting-plasma-glucose",
+   "label": "high fasting plasma glucose",
+   "geography": "global",
+   "dalys_window": 808901880,
+   "ratio": 0.0019520549501699169,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-systolic-blood-pressure",
+   "label": "high systolic blood pressure",
+   "geography": "global",
+   "dalys_window": 1167556255,
+   "ratio": 0.0013524152796010262,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "tobacco",
+   "label": "tobacco",
+   "geography": "global",
+   "dalys_window": 1018669645,
+   "ratio": 0.0015500814486876676,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "unsafe-wash",
+   "label": "unsafe water, sanitation and handwashing",
+   "geography": "global",
+   "dalys_window": 307502895,
+   "ratio": 0.005134979035094131,
+   "source": "ihme-gbd-2023-risk-factors"
+  }
+ ],
+ "params": [
+  {
+   "param": "chatgpt_users",
+   "description": "ChatGPT weekly users (millions)",
+   "value": "800",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-001"
+   ],
+   "fit": "Taken as stated (a lower bound)."
+  },
+  {
+   "param": "all_to_chatgpt",
+   "description": "Weekly users of any chatbot ÷ ChatGPT's",
+   "value": "1.3 – 2.4",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "chatbots-mental-health-013"
+   ],
+   "fit": "Lognormal through the assumption's range, read as a 90% range."
+  },
+  {
+   "param": "daily_personal_share",
+   "description": "Share of weekly users who use chatbots daily for personal purposes",
+   "value": "0.15 – 0.45",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "chatbots-mental-health-012"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  },
+  {
+   "param": "growth_2031",
+   "description": "Heavy personal users in 2031 ÷ 2026",
+   "value": "1.2 – 3.0",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "chatbots-mental-health-021"
+   ],
+   "fit": "Lognormal through the assumption's range (90%); geometric growth from 2026."
+  },
+  {
+   "param": "prev_lighter_users",
+   "description": "Prevalence of at least moderate depression among less-than-daily users",
+   "value": "0.26",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-004"
+   ],
+   "fit": "Taken as stated; the baseline the odds ratio applies to."
+  },
+  {
+   "param": "odds_ratio",
+   "description": "Odds ratio of at least moderate depression with heavier AI use",
+   "value": "1.2 – 1.4",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-006"
+   ],
+   "fit": "Lognormal through the stated 95% CI."
+  },
+  {
+   "param": "causal_share",
+   "description": "Share of the depression association that chatbot use causes",
+   "value": "0.020 – 0.50",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "chatbots-mental-health-014"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1 in the model."
+  },
+  {
+   "param": "disability_weight",
+   "description": "Average disability weight with a PHQ-9 of 10 or more (DALYs per person-year)",
+   "value": "0.15 – 0.66",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-023",
+    "chatbots-mental-health-024",
+    "chatbots-mental-health-025"
+   ],
+   "fit": "Lognormal with a 90% range from GBD's mild-episode to its severe-episode weight (median about 0.31, near the moderate-episode weight of 0.40). A PHQ-9 of 10 or more mixes severities, and the mix among heavy chatbot users is unknown, so the average is read as lying between all mild and all severe."
+  },
+  {
+   "param": "prev_heavy_users",
+   "description": "Prevalence of at least moderate depression among daily users",
+   "value": "0.32",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-005"
+   ],
+   "fit": "Taken as stated."
+  },
+  {
+   "param": "seeking_support",
+   "description": "Share of depressed heavy users who use chatbots for support",
+   "value": "0.10 – 0.50",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "chatbots-mental-health-018"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1 in the model."
+  },
+  {
+   "param": "trial_change_therabot",
+   "description": "Therabot trial: depressive symptom change at 8 weeks, Therabot group",
+   "value": "-7.9",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-016"
+   ],
+   "fit": "Taken as stated; the trial effect is this minus the control group's change."
+  },
+  {
+   "param": "trial_change_control",
+   "description": "Therabot trial: depressive symptom change at 8 weeks, waitlist control",
+   "value": "-4.2",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-017"
+   ],
+   "fit": "Taken as stated."
+  },
+  {
+   "param": "effect_transfer",
+   "description": "Share of the trial effect retained with general chatbots in everyday use",
+   "value": "0.050 – 0.50",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "chatbots-mental-health-019"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1 in the model."
+  },
+  {
+   "param": "baseline_score",
+   "description": "Therabot trial: baseline PHQ-9 score, Therabot group",
+   "value": "16",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-022"
+   ],
+   "fit": "Taken as stated: the trial effect is read as a share of the trial participants' symptoms, assuming disability falls in proportion to PHQ-9 points."
+  }
+ ],
+ "evidence": {
+  "assumption": {
+   "claims": [
+    "chatbots-mental-health-012",
+    "chatbots-mental-health-013",
+    "chatbots-mental-health-014",
+    "chatbots-mental-health-018",
+    "chatbots-mental-health-019",
+    "chatbots-mental-health-021"
+   ],
+   "sources": [],
+   "basis": [
+    "speculation"
+   ]
+  },
+  "measured-data": {
+   "claims": [
+    "chatbots-mental-health-001",
+    "chatbots-mental-health-002",
+    "chatbots-mental-health-003",
+    "chatbots-mental-health-004",
+    "chatbots-mental-health-005",
+    "chatbots-mental-health-006",
+    "chatbots-mental-health-007",
+    "chatbots-mental-health-008",
+    "chatbots-mental-health-009",
+    "chatbots-mental-health-016",
+    "chatbots-mental-health-017",
+    "chatbots-mental-health-022",
+    "chatbots-mental-health-023",
+    "chatbots-mental-health-024",
+    "chatbots-mental-health-025"
+   ],
+   "sources": [
+    "heinz-2025-therabot-rct-fulltext",
+    "openai-2025-sensitive-conversations",
+    "openai-2026-healthcare-ally",
+    "perlis-2026-genai-depression",
+    "salomon-2015-gbd-disability-weights"
+   ],
+   "basis": [
+    "measured",
+    "modelled"
+   ]
+  }
+ },
+ "assumptions": [
+  {
+   "claim": "chatbots-mental-health-012",
+   "description": "Share of weekly chatbot users worldwide who use chatbots at least daily for personal (not only work or school) purposes.",
+   "rationale": "Perlis et al. find about a tenth of US adults use generative AI at least daily, most of them for personal applications (claims 002, 003); weekly users are a larger group than daily users, so the daily personal share of weekly users is a fraction well below one. No global figure was found. Read as a 90% range.",
+   "replace_with": "Provider or survey data on daily use, by purpose, among weekly chatbot users worldwide."
+  },
+  {
+   "claim": "chatbots-mental-health-013",
+   "description": "Weekly users of any general-purpose or companion chatbot, as a multiple of ChatGPT's weekly users.",
+   "rationale": "Gemini, Meta AI, Claude, Chinese chatbots and companion apps add users beyond ChatGPT, with overlap. The same range as the clinical-AI card's assumption for health use (clinical-ai-022). Read as a 90% range.",
+   "replace_with": "Cross-provider usage data, e.g. a representative global survey of chatbot use."
+  },
+  {
+   "claim": "chatbots-mental-health-014",
+   "description": "Share of the extra depression among heavy personal chatbot users that chatbot use causes (the rest being people with depression turning to chatbots, or shared causes).",
+   "rationale": "The association is cross-sectional (claims 005, 006); people with depression may seek out chatbots. The one randomised trial found no effect of how people were assigned to use a chatbot, while heavier voluntary use went with worse outcomes (claims 010, 011), which fits selection at least as well as harm. So a small causal share is likely and a large one possible. Read as a 90% range.",
+   "replace_with": "A randomised or quasi-experimental study of chatbot use (e.g. assigned access or time limits) with depression measured as an outcome over months."
+  },
+  {
+   "claim": "chatbots-mental-health-018",
+   "description": "Share of heavy personal chatbot users with at least moderate depression who use chatbots for mental health support in a way that could act like therapy.",
+   "rationale": "Emotional support and advice are common personal uses of chatbots, and people with depression are more likely to seek them out; but much heavy personal use is not about mental health at all. Read as a 90% range.",
+   "replace_with": "Survey or provider data on chatbot use for mental health support among people with depression."
+  },
+  {
+   "claim": "chatbots-mental-health-019",
+   "description": "Share of the Therabot trial's effect on depressive symptoms retained when people use general-purpose chatbots for support, unsupervised, in everyday life.",
+   "rationale": "Therabot was fine-tuned by clinicians, monitored by a study team and compared with a waitlist, which flatters any active treatment; general chatbots are not designed as therapy. Some benefit is plausible, most of the trial effect is unlikely to carry over. Read as a 90% range.",
+   "replace_with": "A randomised trial of a general-purpose chatbot (not a purpose-built therapy bot) for people with depression, against usual care."
+  },
+  {
+   "claim": "chatbots-mental-health-021",
+   "description": "Heavy personal chatbot users in 2031 as a multiple of 2026.",
+   "rationale": "Chatbot use is still spreading, especially outside high-income countries and among companion apps, but growth among already-heavy users may slow. A range similar to the clinical-AI card's growth of chatbot health users (clinical-ai-023). Read as a 90% range.",
+   "replace_with": "A usage forecast to 2030 or later, or repeated provider disclosures of daily users."
+  }
+ ],
+ "work": [],
+ "not_captured": [],
+ "flip": null,
+ "neighbour": null,
+ "extras": {},
+ "limitations": [],
+ "index_entries": [],
+ "sources": [
+  "fang-2025-chatbot-psychosocial-rct",
+  "heinz-2025-therabot-rct-fulltext",
+  "openai-2025-sensitive-conversations",
+  "openai-2026-healthcare-ally",
+  "perlis-2026-genai-depression",
+  "salomon-2015-gbd-disability-weights"
+ ],
+ "provenance": {
+  "model": "models/chatbots_mental_health.py",
+  "card_source": "cards/chatbots-mental-health.md",
+  "commit": "329c3fb",
+  "uncommitted_input_changes": false,
+  "seed": 20261125,
+  "draws": 100000
+ },
+ "changelog": [
+  {
+   "commit": "329c3fb",
+   "date": "2026-12-04",
+   "change": "Chatbots and mental health: GBD disability weights and the Therabot full text replace two assumptions",
+   "why": "The disability weight (assumption 015, 0.15-0.5) and the trial's baseline symptom score (assumption 020, 12-18) were both speculation. Salomon et al. 2015 gives GBD's weights for mild, moderate and severe depressive episodes (0.145, 0.396, 0.658); the model now spans mild to severe as a 90% range, since the severity mix among heavy users is unknown. The Therabot full text (supplied by the maintainer) names the scale (PHQ-9) and gives the baseline score (15.63), so the trial effect is now read against the trial's own baseline. Claims 016-017 now cite Table 1 of the full text; their values are unchanged. The abstract-only source is marked superseded."
+  },
+  {
+   "commit": "36f101f",
+   "date": "2026-12-04",
+   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
+   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
+  },
+  {
+   "commit": "9a6fa5a",
+   "date": "2026-12-03",
+   "change": "Remove the mock data (D13 retired); handover note for next session",
+   "why": "Real cards now cover what the invented bio-misuse card demonstrated, so the mock/ tree is deleted (it stays in git history) and the validator rejects invented data anywhere. Tests move onto real cards: air pollution as the full D4 card, bio misuse as the tail-dominated risk, and every triage card in the committed-cards and template checks (72 tests). The CLI's mock code paths are now inert and are removed next session. CLAUDE.md, D13, the task briefs and the roadmap record the change; the roadmap's \"Pick up here\" section lists where to resume. Formatting brought in line with ruff."
+  },
+  {
+   "commit": "12d046d",
+   "date": "2026-12-03",
+   "change": "Chatbots and mental health (triage): unknown, and the sign is unsettled",
+   "why": "The net is harmful in about two thirds of futures and its size runs from millions of DALYs averted to millions lost, so the verdict is unknown. Both components are around 1e6 DALYs against no modern AI. What decides it is how much of the cross-sectional link between heavy personal chatbot use and depression (Perlis et al., OR 1.29) chatbots cause; the one randomised trial (Fang et al.) found no effect of assigned use. The benefit side uses the Therabot trial's abstract (8-week symptom change vs waitlist), scaled down by an assumed share retained with general chatbots."
+  },
+  {
+   "commit": "8d8936e",
+   "date": "2026-12-03",
+   "change": "Chatbots and mental health: sources and harm-side claims; labour sources",
+   "why": "Triage (D18) for chatbots and mental health starts from the harm side: Perlis et al. (daily generative-AI use and moderate depression, OR 1.29, cross-sectional), Fang et al.'s randomised trial (no effect of assigned condition; heavier voluntary use worse), and OpenAI's shares of users showing crisis signals. Four flagged assumptions carry the estimate, chief among them how much of the association is causal. The benefit side waits for the Therabot trial; GBD disability weights are on the fetch list."
+  }
+ ]
+}

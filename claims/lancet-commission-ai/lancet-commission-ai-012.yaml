@@ -1,0 +1,25 @@
+id: lancet-commission-ai-012
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 114 (PDF p. 115)
+  section: '3.11'
+quote: approximate global, all sex amenable life expectancy values of -3.75 years in 2100
+quantity: amenable_life_expectancy_2100_malicious_ai
+description: 'Amenable life expectancy for malicious use of AI in 2100: plausible worst minus reference.'
+value:
+  point: -3.75
+units: years of life expectancy
+geography: global
+time_window:
+  start: 2100
+  end: 2100
+  per: year
+counterfactual: unspecified
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- headline
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

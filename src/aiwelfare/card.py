@@ -24,11 +24,6 @@ ALL_COUNTERFACTUALS = {
     "frozen-2026": "AI frozen at 2026 levels",
     "open-only": "Only open-weight / older models advance",
 }
-MOCK_TOP = (
-    "> ⚠️ **INVENTED NUMBERS: THIS CARD USES MOCK DATA.** It shows the format only. "
-    "Do not quote any figure."
-)
-MOCK_BOTTOM = "> ⚠️ **INVENTED NUMBERS: THIS CARD USES MOCK DATA.**"
 CLOSE_TO_ML = {
     "very": "✅ Very",
     "yes": "✅ Yes",
@@ -39,6 +34,18 @@ CLOSE_TO_ML = {
 }  # YAML reads bare yes/no as booleans
 CONFIDENCE_ICON = {"low": "🔺 **Low**", "medium": "🔸 **Medium**", "high": "🟢 **High**"}
 
+# D18: triage estimates
+TRIAGE_BANNER_TEXT = "TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18)."
+TRIAGE_TOP = f"> △ **{TRIAGE_BANNER_TEXT}**"
+# "Unknown" if the 90% interval spans this factor or more (three orders of magnitude).
+TRIAGE_UNKNOWN_SPAN = 1_000.0
+# "Plausibly large" if the upper end of the 90% interval reaches this share of the smallest
+# baseline's burden over the same years; otherwise "small". A judgement, stated on every triage
+# card; agreed with the maintainer 2026-12-03 (D18).
+TRIAGE_LARGE_SHARE = 1 / 1_000
+# A net card's direction is "unknown" if the chance of net harm is between these.
+TRIAGE_NET_SIGN_BAND = (0.1, 0.9)
+
 
 # ---- card source (hand-written prose) ------------------------------------------
 
@@ -48,29 +55,70 @@ class CardSource:
     meta: dict
     sections: dict[str, str]
     path: Path
-    mock: bool
 
 
 def load_card_source(ds, risk: str) -> CardSource:
-    candidates = [(ds.root / "cards" / f"{risk}.md", False)]
-    if ds.include_mock:
-        candidates.insert(0, (ds.root / "mock" / "cards" / f"{risk}.md", True))
-    for path, is_mock in candidates:
-        if path.exists():
-            text = path.read_text()
-            _, front, body = text.split("---\n", 2)
-            sections: dict[str, str] = {}
-            current = None
-            for line in body.splitlines():
-                if line.startswith("## "):
-                    current = line[3:].strip()
-                    sections[current] = ""
-                elif current:
-                    sections[current] += line + "\n"
-            return CardSource(
-                yaml.safe_load(front), {k: v.strip() for k, v in sections.items()}, path, is_mock
-            )
-    raise FileNotFoundError(f"no card source for {risk}")
+    path = ds.root / "cards" / f"{risk}.md"
+    if not path.exists():
+        raise FileNotFoundError(f"no card source for {risk}")
+    _, front, body = path.read_text().split("---\n", 2)
+    sections: dict[str, str] = {}
+    current = None
+    for line in body.splitlines():
+        if line.startswith("## "):
+            current = line[3:].strip()
+            sections[current] = ""
+        elif current:
+            sections[current] += line + "\n"
+    return CardSource(yaml.safe_load(front), {k: v.strip() for k, v in sections.items()}, path)
+
+
+def card_stage(ds, risk: str) -> str:
+    """'triage' or 'full' (D18). A card without prose counts as full (nothing to label)."""
+    try:
+        stage = load_card_source(ds, risk).meta.get("stage", "full")
+    except FileNotFoundError:
+        return "full"
+    if stage not in ("triage", "full"):
+        raise ValueError(f"{risk}: stage must be 'triage' or 'full', not {stage!r}")
+    return stage
+
+
+def triage_verdict(summary: dict, baselines: list[dict], is_net: bool) -> dict:
+    """D18 verdict: 'plausibly large', 'small' or 'unknown', with the reason in words."""
+    p05, p95 = summary["p05"], summary["p95"]
+    smallest = min((b["dalys_window"] for b in baselines), default=None)
+    threshold = smallest * TRIAGE_LARGE_SHARE if smallest else None
+    top = max(abs(p05), abs(p95))
+    out = {"threshold_dalys": threshold, "upper_magnitude": top}
+    lo_band, hi_band = TRIAGE_NET_SIGN_BAND
+    if is_net and lo_band < summary["share_net_harm"] < hi_band:
+        return {
+            **out,
+            "verdict": "unknown",
+            "reason": f"the net is harmful in {summary['share_net_harm']:.0%} of futures, so "
+            "even its direction is unsettled",
+        }
+    if threshold is not None and top < threshold:
+        return {
+            **out,
+            "verdict": "small",
+            "reason": f"even the upper end of the 90% interval ({fmt(top)} DALYs) is below "
+            f"1/{round(1 / TRIAGE_LARGE_SHARE):,} of the smallest baseline",
+        }
+    lo_mag = min(abs(p05), abs(p95)) if not is_net else abs(summary["median"])
+    if lo_mag == 0 or top / lo_mag >= TRIAGE_UNKNOWN_SPAN:
+        return {
+            **out,
+            "verdict": "unknown",
+            "reason": "the 90% interval spans three or more orders of magnitude",
+        }
+    return {
+        **out,
+        "verdict": "plausibly large",
+        "reason": f"the upper end of the 90% interval ({fmt(top)} DALYs) reaches at least "
+        f"1/{round(1 / TRIAGE_LARGE_SHARE):,} of the smallest baseline",
+    }
 
 
 # ---- helpers -------------------------------------------------------------------
@@ -90,8 +138,11 @@ def risk_claims(ds, risk: str) -> list[dict]:
 
 
 def input_paths(ds, model, cs: CardSource, risk: str) -> list[str]:
-    claims_dir = ("mock/" if cs.mock else "") + f"claims/{risk}"
-    return [str(model.path.relative_to(ds.root)), str(cs.path.relative_to(ds.root)), claims_dir]
+    return [
+        str(model.path.relative_to(ds.root)),
+        str(cs.path.relative_to(ds.root)),
+        f"claims/{risk}",
+    ]
 
 
 def changelog(ds, paths: list[str], limit: int = 10) -> list[dict]:
@@ -119,7 +170,6 @@ def refs_for_tag(ds, risk: str, tag: str) -> list[dict]:
                     "locator": c.get("locator"),
                     "quote": c.get("quote"),
                     "source_title": src.get("title"),
-                    "mock": bool(c.get("mock")),
                 }
             )
     return rows
@@ -215,18 +265,10 @@ def analyse(
                 "dalys_window": total,
                 "ratio": abs(summary["expected_value"]) / total,  # |net| for net cards (D17)
                 "source": b["source"],
-                "mock": bool(b.get("mock")),
             }
         )
 
     used_sources = sorted({c["source"] for c in claims if c.get("source")})
-    mock = bool(
-        model.mock
-        or cs.mock
-        or any(c.get("mock") for c in claims)
-        or any(b["mock"] for b in baselines)
-        or any(ds.sources[s].get("mock") for s in used_sources)
-    )
 
     work = []
     for w in cs.meta.get("kinds_of_work", []):
@@ -268,6 +310,31 @@ def analyse(
         except (FileNotFoundError, ValueError) as e:
             flip_result = {"error": str(e)}
 
+    stage = card_stage(ds, risk)
+    triage = None
+    if stage == "triage":  # D18
+        conf = {**conf, "level": "low", "triage": True}
+        top = crux_rows[0] if crux_rows else None
+        triage = {
+            **triage_verdict(summary, baselines, model.is_net),
+            "deciding_assumption": (
+                {
+                    "param": top["param"],
+                    "description": top["description"],
+                    "basis": top["basis"],
+                    "claims": top["claims"],
+                }
+                if top
+                else None
+            ),
+            "full_card_would_add": cs.meta.get("full_card_would_add", []),
+            "rule": {
+                "unknown_span": TRIAGE_UNKNOWN_SPAN,
+                "large_share_of_smallest_baseline": TRIAGE_LARGE_SHARE,
+                "net_sign_band": list(TRIAGE_NET_SIGN_BAND),
+            },
+        }
+
     paths = input_paths(ds, model, cs, risk)
     # The last commit that changed any input (not HEAD), so `datalad rerun` reproduces the card.
     commit = _git(ds, "log", "-1", "--format=%h", "--", *paths, "src/aiwelfare", "baselines")
@@ -277,6 +344,8 @@ def analyse(
         "risk": risk,
         "title": cs.meta.get("title", mod.TITLE),
         "kind": "net" if model.is_net else cs.meta.get("kind", "risk"),
+        "stage": stage,
+        "triage": triage,
         "one_line": cs.meta.get("one_line", ""),
         "scope_note": cs.meta.get("scope_note", ""),
         "geography": getattr(mod, "GEOGRAPHY", "global"),
@@ -320,7 +389,6 @@ def analyse(
             "draws": n,
         },
         "changelog": changelog(ds, paths) if with_changelog else [],
-        "mock": mock,
     }
 
 
@@ -353,9 +421,6 @@ def flip(
                         "ev_after": new,
                     }
                 )
-    mock = any(
-        m.mock or any(cl.get("mock") for cl in risk_claims(ds, r)) for r, m in models.items()
-    )
     return {
         "counterfactual": counterfactual,
         "expected_values": ev,
@@ -363,20 +428,15 @@ def flip(
         "lower": lo_r,
         "ratio": ev[hi_r] / ev[lo_r] if ev[lo_r] > 0 else float("inf"),
         "single_parameter_flips": flips,
-        "mock": mock,
     }
 
 
 # ---- rendering -----------------------------------------------------------------
 
 
-def _cmd(s: str, mock: bool) -> str:
-    return s + (" --include-mock" if mock and s.startswith("aiwelfare ") else "")
-
-
-def _commands(lines: list[tuple[str, str]], mock: bool) -> str:
-    w = max(len(_cmd(c, mock)) for c, _ in lines) + 2
-    body = "\n".join(f"{_cmd(c, mock):<{w}}# {why}" for c, why in lines)
+def _commands(lines: list[tuple[str, str]]) -> str:
+    w = max(len(c) for c, _ in lines) + 2
+    body = "\n".join(f"{c:<{w}}# {why}" for c, why in lines)
     return f"```\n{body}\n```"
 
 
@@ -448,14 +508,168 @@ def _net_header(a: dict) -> list[str]:
     ]
 
 
-def render(a: dict, cs: CardSource) -> str:
-    s, rid, mock = a["summary"], a["risk"], a["mock"]
+def _oom(v: float) -> str:
+    """An order of magnitude in words a card can show: '~10⁵', or '0'."""
+    return "0" if v == 0 else "~" + power_of_ten(abs(v))
+
+
+def render_triage(a: dict, cs: CardSource) -> str:
+    """A triage estimate (D18): one screen, never mistaken for a full card."""
+    s, rid, t = a["summary"], a["risk"], a["triage"]
     w0, w1 = a["window"]
     ref = f"risk/{rid}"
-    L: list[str] = []
-    if mock:
-        L += [MOCK_TOP, ""]
+    L: list[str] = [
+        TRIAGE_TOP,
+        "",
+        f"<!-- GENERATED by `aiwelfare build card {rid}`. Do not edit: change "
+        f"{a['provenance']['card_source']}, the model or the claims, then rebuild. -->",
+        "",
+        f"# {a['title']} (triage)",
+        "",
+        f"**In one line:** {a['one_line']}",
+        "",
+    ]
+    if a["scope_note"]:
+        L += [f"*Scope: {a['scope_note']}*", ""]
+    if a["kind"] == "net":
+        size = (
+            f"median {_oom(s['median'])} DALYs {'averted' if s['median'] < 0 else 'lost'} "
+            f"(90% range: {fmt_net(s['p05'])} → {fmt_net(s['p95'])}); net harmful in "
+            f"{s['share_net_harm']:.0%} of futures"
+        )
+    else:
+        verb = "averted" if a["kind"] == "benefit" else "lost"
+        size = (
+            f"median {_oom(s['median'])} DALYs {verb} (90% range: {_oom(s['p05'])} → "
+            f"{_oom(s['p95'])})"
+        )
+    if a["baselines"]:
+        lo = min(a["baselines"], key=lambda b: b["dalys_window"])
+        hi = max(a["baselines"], key=lambda b: b["dalys_window"])
+        scale = (
+            " · ".join(
+                ratio_phrase(b["ratio"], b["label"]) for b in ([hi, lo] if hi is not lo else [hi])
+            )
+            + " (expected value; the largest and smallest baselines)"
+        )
+    else:
+        scale = "no sourced baselines yet"
+    d = t["deciding_assumption"]
+    decided = (
+        f"`{d['param']}`: {d['description']} ({d['basis']}; claims "
+        f"{', '.join(c.rsplit('-', 1)[1] for c in d['claims'])})"
+        if d
+        else "no parameter varies"
+    )
     L += [
+        "| | |",
+        "|---|---|",
+        f"| **Verdict** | **{t['verdict'].capitalize()}**: {t['reason']} |",
+        f"| **Order of magnitude, {w0}–{w1}** | {size} |",
+        *(
+            [
+                "| **Components** | "
+                + " · ".join(
+                    f"{c['role']}, {c['label']}: median {_oom(c['median'])} DALYs "
+                    f"{'averted' if c['role'] == 'benefit' else 'lost'} (90% range: "
+                    f"{_oom(c['p05'])} → {_oom(c['p95'])})"
+                    for c in s["components"].values()
+                )
+                + " |"
+            ]
+            if a["kind"] == "net"
+            else []
+        ),
+        f"| **Against the baselines** | {scale} |",
+        f"| **Decided by** | {decided} |",
+        f"| **Confidence** | {CONFIDENCE_ICON['low']} (triage)"
+        + (
+            (
+                ". **Tail-dominated** (D11): "
+                + (
+                    ", ".join(s["tail_dominated_components"]) + " (per component)"
+                    if a["kind"] == "net"
+                    else f"the top 5% of futures give {a['confidence']['top5_share_of_ev']:.0%} "
+                    "of the expected value"
+                )
+            )
+            if s["tail_dominated"]
+            else ""
+        )
+        + " |",
+        f"| **Compared with** | {a['counterfactual_label']} |",
+        "",
+    ]
+    if cs.sections.get("In short"):
+        L += [cs.sections["In short"], ""]
+    L += [
+        "## What it rests on",
+        "",
+        "| Parameter | What it is | Value | Evidence basis | Claims |",
+        "|---|---|---|---|---|",
+    ]
+    L += [
+        f"| `{p['param']}` | {p['description']} | {p['value']} | {p['basis']} | "
+        f"{', '.join(c.rsplit('-', 1)[1] for c in p['claims'])} |"
+        for p in a["params"]
+    ]
+    if a["assumptions"]:
+        L += [
+            "",
+            "⚠️ Assumptions (no source gives these values): "
+            + ", ".join(f"**{x['claim']}**" for x in a["assumptions"]),
+            "",
+        ]
+    L += ["", "## What a full card would add", ""]
+    L += [f"- {x}" for x in t["full_card_would_add"]] or ["- *not stated yet*"]
+    rule = t["rule"]
+    L += [
+        "",
+        f"*How the verdict is set (D18): **small** if even the upper end of the 90% interval is "
+        f"below 1/{round(1 / rule['large_share_of_smallest_baseline']):,} of the smallest "
+        f"baseline's burden over the same years; otherwise **unknown** if the interval spans "
+        f"three or more orders of magnitude"
+        + (
+            f", or if the net is harmful in {rule['net_sign_band'][0]:.0%}–"
+            f"{rule['net_sign_band'][1]:.0%} of futures"
+            if a["kind"] == "net"
+            else ""
+        )
+        + "; otherwise **plausibly large**.*",
+        "",
+    ]
+    top = d["param"] if d else "PARAM"
+    L += [
+        _commands(
+            [
+                (f"aiwelfare cruxes {ref}", "every parameter, by how much it moves the estimate"),
+                (f"aiwelfare whatif {ref} --set {top}=VALUE", "rerun with your own assumption"),
+                (f"aiwelfare claims {ref}", "every claim, with sources and quotes"),
+                (f"aiwelfare rerun {ref}", "reproduce every number here"),
+            ],
+        ),
+        "",
+        f"*Inputs as of commit `{a['provenance']['commit']}`"
+        + (
+            " **with uncommitted input changes**"
+            if a["provenance"]["uncommitted_input_changes"]
+            else ""
+        )
+        + f" · seed {a['provenance']['seed']}, {a['provenance']['draws']:,} draws*",
+        "",
+        TRIAGE_TOP,
+        "",
+    ]
+    return "\n".join(L)
+
+
+def render(a: dict, cs: CardSource) -> str:
+    if a.get("stage") == "triage":
+        return render_triage(a, cs)
+    s, rid = a["summary"], a["risk"]
+    w0, w1 = a["window"]
+    ref = f"risk/{rid}"
+    L: list[str] = [
         f"<!-- GENERATED by `aiwelfare build card {rid}`. Do not edit: change "
         f"{a['provenance']['card_source']}, the model or the claims, then rebuild. -->",
         "",
@@ -530,7 +744,7 @@ def render(a: dict, cs: CardSource) -> str:
         for cf in other
     ]
     if lines:
-        L += [_commands(lines, mock), ""]
+        L += [_commands(lines), ""]
     L += ["---", ""]
 
     # 2. Is this big?
@@ -580,7 +794,7 @@ def render(a: dict, cs: CardSource) -> str:
         (f"aiwelfare compare {ref} baseline/{b['id']}", "side by side, same window and units")
         for b in a["baselines"][:1]
     ]
-    L += [_commands(cmds, mock), ""]
+    L += [_commands(cmds), ""]
 
     # 3. Why it might be much bigger or smaller
     L += [
@@ -637,7 +851,7 @@ def render(a: dict, cs: CardSource) -> str:
                 "what must change for the ranking to flip",
             ),
         )
-    L += [_commands(cmds, mock), ""]
+    L += [_commands(cmds), ""]
 
     # 4. Which AI does it come from?
     L += ["## Which AI does it come from?", ""]
@@ -657,7 +871,6 @@ def render(a: dict, cs: CardSource) -> str:
                 (f"aiwelfare breakdown {ref} --by access-mode", "shares with intervals"),
                 (f"aiwelfare claims {ref} --tag access-mode", "the evidence behind each row"),
             ],
-            mock,
         ),
         "",
     ]
@@ -687,7 +900,6 @@ def render(a: dict, cs: CardSource) -> str:
                 (f"aiwelfare refs {ref} --work {first}", "sources for one kind of work only"),
                 (f"aiwelfare work --kind {first}", "every risk this kind of work targets"),
             ],
-            mock,
         ),
         "",
     ]
@@ -705,7 +917,6 @@ def render(a: dict, cs: CardSource) -> str:
                     "each excluded harm + the sources that discuss it",
                 )
             ],
-            mock,
         ),
         "",
         "---",
@@ -820,19 +1031,16 @@ def render(a: dict, cs: CardSource) -> str:
                 (f"aiwelfare rerun {ref}", "reproduce every number on this card"),
                 (f"aiwelfare log {ref}", "full change history with reasons"),
             ],
-            mock,
         ),
         "",
         "</details>",
         "",
     ]
-    if mock:
-        L += [MOCK_BOTTOM, ""]
     return "\n".join(L)
 
 
-def output_dir(ds, risk: str, mock: bool) -> Path:
-    return ds.root / ("mock/build" if mock else "results") / risk
+def output_dir(ds, risk: str) -> Path:
+    return ds.root / "results" / risk
 
 
 def build(
@@ -840,23 +1048,21 @@ def build(
 ) -> tuple[Path, dict]:
     a = analyse(ds, risk, counterfactual, seed=seed)
     cs = load_card_source(ds, risk)
-    out = output_dir(ds, risk, a["mock"])
+    out = output_dir(ds, risk)
     out.mkdir(parents=True, exist_ok=True)
     (out / "card.md").write_text(render(a, cs))
     title = f"{a['title']}: DALYs {a['window'][0]}–{a['window'][1]}, vs {a['counterfactual_label']}"
     if a["kind"] == "net":
         (out / "dotplot.svg").write_text(
-            dotplot.svg_signed(a["summary"]["dotplot_quantiles"], "Net: " + title, a["mock"])
+            dotplot.svg_signed(a["summary"]["dotplot_quantiles"], "Net: " + title)
         )
         for k, c in a["summary"]["components"].items():
             verb = "averted" if c["role"] == "benefit" else "lost"
             (out / f"dotplot-{k}.svg").write_text(
-                dotplot.svg(c["dotplot_quantiles"], f"{c['label']}: DALYs {verb}", a["mock"])
+                dotplot.svg(c["dotplot_quantiles"], f"{c['label']}: DALYs {verb}")
             )
     else:
-        (out / "dotplot.svg").write_text(
-            dotplot.svg(a["summary"]["dotplot_quantiles"], title, a["mock"])
-        )
+        (out / "dotplot.svg").write_text(dotplot.svg(a["summary"]["dotplot_quantiles"], title))
     (out / "card.json").write_text(
         json.dumps(a, indent=1, ensure_ascii=False, default=_jsonable) + "\n"
     )

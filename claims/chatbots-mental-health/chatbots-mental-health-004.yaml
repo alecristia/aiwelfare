@@ -1,0 +1,27 @@
+id: chatbots-mental-health-004
+risk: chatbots-mental-health
+claim_type: estimate
+source: perlis-2026-genai-depression
+locator:
+  table: Table, row "PHQ-9 score ≥10", column for less-than-daily AI use
+quote: 4797 (25.9)
+quantity: prevalence_moderate_depression_less_than_daily_users
+description: Share of respondents using generative AI less than daily with at least moderate depressive symptoms
+  (PHQ-9 of 10 or more).
+value:
+  point: 0.259
+units: share of respondents
+geography: US (nonprobability online sample)
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: not-applicable
+conditions: Unadjusted, unweighted descriptive table.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- baseline-rate
+notes: Columns are less than daily, at least daily (688, 32.0%; claim 005) and total (5485, 26.5%).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

@@ -1,4 +1,8 @@
-"""Tests for milestone 1: schemas, engine, CLI contract (D10), mock labelling (D13), cards."""
+"""Tests: schemas, engine, CLI contract (D10), cards (D4), net cards (D17), triage (D18), quotes.
+
+The invented mock data (D13) was removed on 2026-12-03; tests use real cards: air pollution
+(US, a full D4 card) and the triage cards, with bio misuse as the tail-dominated risk.
+"""
 
 from __future__ import annotations
 
@@ -12,11 +16,17 @@ import yaml
 from typer.testing import CliRunner
 
 from aiwelfare import card, data, engine
-from aiwelfare.cli import MOCK_BANNER, app
+from aiwelfare.cli import TRIAGE_BANNER, app
 
 ROOT = Path(__file__).resolve().parents[1]
-REAL = "risk/data-centre-air-pollution"
-MOCK = "risk/bio-misuse"
+REAL = "risk/data-centre-air-pollution"  # a full D4 card
+TAIL = "risk/bio-misuse"  # a triage card, tail-dominated
+TRIAGE_RISKS = (
+    "bio-misuse",
+    "chatbots-mental-health",
+    "autonomous-vehicles",
+    "labour-displacement",
+)
 runner = CliRunner()
 
 
@@ -30,7 +40,7 @@ def test_repository_is_valid():
 @pytest.fixture
 def scratch(tmp_path):
     """A copy of the repo's data tree, safe to break."""
-    for d in ("sources", "claims", "mock"):
+    for d in ("sources", "claims"):
         shutil.copytree(ROOT / d, tmp_path / d, ignore=shutil.ignore_patterns("*.pdf", "build"))
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "decisions.md").write_text("")
@@ -50,16 +60,10 @@ def test_rejects_long_quote(scratch):
     assert any("must be under 25" in p for p in data.validate(scratch))
 
 
-def test_rejects_mock_outside_mock_tree(scratch):
+def test_rejects_invented_data(scratch):
     f = scratch / "claims/data-centre-air-pollution/data-centre-air-pollution-001.yaml"
-    _edit(f, mock=True)
-    assert any("D13" in p for p in data.validate(scratch))
-
-
-def test_rejects_real_data_inside_mock_tree(scratch):
-    f = scratch / "mock/claims/bio-misuse/bio-misuse-001.yaml"
-    _edit(f, mock=False)
-    assert any("D13" in p for p in data.validate(scratch))
+    _edit(f, mock=True)  # the field D13 used; any unknown key is rejected
+    assert any("'mock' was unexpected" in p for p in data.validate(scratch))
 
 
 def test_rejects_assumption_without_rationale(scratch):
@@ -77,8 +81,8 @@ def test_rejects_unknown_source(scratch):
 
 
 def test_every_model_parameter_cites_existing_claims():
-    ds = data.load(ROOT, include_mock=True)
-    for risk in ("data-centre-air-pollution", "bio-misuse"):
+    ds = data.load(ROOT)
+    for risk in ("data-centre-air-pollution", *TRIAGE_RISKS):
         m = engine.Model.load(ds, risk)  # raises KeyError on unknown claims
         assert all(p.claims for p in m.params)
 
@@ -86,10 +90,9 @@ def test_every_model_parameter_cites_existing_claims():
 # ---- engine ----------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("risk,mock", [("data-centre-air-pollution", False), ("bio-misuse", True)])
-def test_seeded_runs_are_reproducible(risk, mock):
-    ds = data.load(ROOT, include_mock=mock)
-    m = engine.Model.load(ds, risk)
+@pytest.mark.parametrize("risk", ["data-centre-air-pollution", "bio-misuse"])
+def test_seeded_runs_are_reproducible(risk):
+    m = engine.Model.load(data.load(ROOT), risk)
     a, _ = m.run("frozen-2026", n=5000, seed=7)
     b, _ = m.run("frozen-2026", n=5000, seed=7)
     c, _ = m.run("frozen-2026", n=5000, seed=8)
@@ -113,11 +116,6 @@ def test_frozen_is_below_no_ai_for_air_pollution():
     assert m.run("frozen-2026", n=5000)[0].mean() < m.run("no-ai", n=5000)[0].mean()
 
 
-def test_mock_model_needs_include_mock():
-    with pytest.raises(FileNotFoundError):
-        engine.Model.load(data.load(ROOT), "bio-misuse")
-
-
 # ---- CLI contract ------------------------------------------------------------------
 
 JSON_COMMANDS = [
@@ -136,12 +134,15 @@ JSON_COMMANDS = [
     ["refs", REAL, "--work", "workload-scheduling"],
     ["not-captured", REAL, "--refs"],
     ["log", REAL],
-    ["show", MOCK, "--include-mock"],
-    ["dist", MOCK, "--include-mock"],
-    ["breakdown", MOCK, "--include-mock"],
-    ["compare", MOCK, "baseline/malaria", "--include-mock"],
-    ["compare", MOCK, REAL, "--include-mock"],
-    ["flip", MOCK, REAL, "--include-mock"],
+    ["check-quotes", TAIL],
+    ["show", TAIL],
+    ["dist", TAIL],
+    ["breakdown", TAIL],
+    ["compare", TAIL, "baseline/air-pollution"],
+    ["compare", TAIL, REAL],
+    ["flip", TAIL, REAL],
+    ["show", "risk/chatbots-mental-health"],
+    ["dist", "risk/chatbots-mental-health", "--component", "therapy"],
 ]
 
 
@@ -154,19 +155,11 @@ def test_every_command_supports_json(args):
 
 
 @pytest.mark.parametrize(
-    "args", [a for a in JSON_COMMANDS if "--include-mock" in a], ids=lambda a: " ".join(a[:2])
+    "args", [["dist", REAL], ["cruxes", REAL], ["show", REAL], ["show", TAIL], ["dist", TAIL]]
 )
-def test_mock_outputs_are_labelled(args):
+def test_real_outputs_are_not_labelled_invented(args):
     r = runner.invoke(app, args)
-    assert r.exit_code == 0, r.output
-    assert MOCK_BANNER in r.output or "INVENTED NUMBERS" in r.output
-    assert json.loads(runner.invoke(app, [*args, "--json"]).output)["mock"] is True
-
-
-@pytest.mark.parametrize("args", [["dist", REAL], ["cruxes", REAL], ["show", REAL]])
-def test_real_outputs_are_not_labelled_mock(args):
-    r = runner.invoke(app, args)
-    assert MOCK_BANNER not in r.output and "INVENTED" not in r.output
+    assert "INVENTED" not in r.output
 
 
 def test_numeric_outputs_state_counterfactual():
@@ -192,9 +185,9 @@ D4_HEADINGS = [
 ]
 
 
-@pytest.mark.parametrize("risk,mock", [("data-centre-air-pollution", False), ("bio-misuse", True)])
-def test_card_has_d4_sections_in_order_with_commands(risk, mock):
-    ds = data.load(ROOT, include_mock=mock)
+def test_card_has_d4_sections_in_order_with_commands():
+    ds = data.load(ROOT)
+    risk = "data-centre-air-pollution"
     a = card.analyse(ds, risk, with_changelog=False)
     text = card.render(a, card.load_card_source(ds, risk))
     pos = [text.index(h) for h in D4_HEADINGS]
@@ -202,25 +195,33 @@ def test_card_has_d4_sections_in_order_with_commands(risk, mock):
     # every section ends with dig-deeper commands
     sections = text.split("\n## ")[1:]
     assert all("```\naiwelfare " in s for s in sections)
-    assert text.startswith(card.MOCK_TOP) == mock
-    assert text.rstrip().endswith(card.MOCK_BOTTOM) == mock
 
 
-def test_committed_cards_are_current():
+@pytest.mark.parametrize("risk", ["data-centre-air-pollution", *TRIAGE_RISKS])
+def test_committed_cards_are_current(risk):
     """Generated cards are never hand-edited: committed outputs must match a fresh build."""
-    for risk, mock, folder in (
-        ("data-centre-air-pollution", False, "results"),
-        ("bio-misuse", True, "mock/build"),
-    ):
-        path = ROOT / folder / risk / "card.json"
-        if not path.exists():
-            pytest.skip(f"{path} not built yet")
-        ds = data.load(ROOT, include_mock=mock)
-        fresh = card.analyse(ds, risk, with_changelog=False)
-        stored = json.loads(path.read_text())["summary"]
-        new = json.loads(json.dumps(fresh["summary"]))
-        assert stored.pop("dotplot_quantiles") == pytest.approx(new.pop("dotplot_quantiles"))
-        assert stored == pytest.approx(new)
+    path = ROOT / "results" / risk / "card.json"
+    if not path.exists():
+        pytest.skip(f"{path} not built yet")
+    ds = data.load(ROOT)
+    fresh = card.analyse(ds, risk, with_changelog=False)
+    stored = json.loads(path.read_text())["summary"]
+    new = json.loads(json.dumps(fresh["summary"]))
+    if "components" in stored:  # net cards (D17): compare each component's numbers too
+        for k, c in stored.pop("components").items():
+            n = new["components"][k]
+            assert c.pop("dotplot_quantiles") == pytest.approx(n.pop("dotplot_quantiles"))
+            assert {k2: v for k2, v in c.items() if not isinstance(v, str)} == pytest.approx(
+                {k2: v for k2, v in n.items() if not isinstance(v, str)}
+            )
+        new.pop("components")
+    assert stored.pop("dotplot_quantiles") == pytest.approx(new.pop("dotplot_quantiles"))
+    assert {k: v for k, v in stored.items() if not isinstance(v, list | str)} == pytest.approx(
+        {k: v for k, v in new.items() if not isinstance(v, list | str)}
+    )
+    assert {k: v for k, v in stored.items() if isinstance(v, list | str)} == {
+        k: v for k, v in new.items() if isinstance(v, list | str)
+    }
 
 
 # ---- net cards (D17) -------------------------------------------------------------------
@@ -306,3 +307,105 @@ def test_signed_dotplot_mirrors_log_axis():
     assert "net benefit" in svg and "net harm" in svg
     assert "net benefit" in dotplot.text_signed(q)
     assert dotplot.fmt_net(-33000) == "33k averted" and dotplot.fmt_net(1200) == "1.2k lost"
+
+
+# ---- triage estimates (D18) ----------------------------------------------------------
+
+BASELINE = [{"dalys_window": 1e9}]  # threshold for "plausibly large": 1e9 / 1,000 = 1e6
+
+
+def _summary(p05, median, p95, share_net_harm=0.0):
+    return {"p05": p05, "median": median, "p95": p95, "share_net_harm": share_net_harm}
+
+
+@pytest.mark.parametrize(
+    "summary,is_net,verdict",
+    [
+        (_summary(1e2, 1e3, 1e4), False, "small"),  # upper end below the threshold
+        (_summary(1e5, 1e6, 1e7), False, "plausibly large"),  # spans two orders
+        (_summary(1e4, 1e6, 1e7), False, "unknown"),  # spans three orders
+        (_summary(0, 1e6, 1e7), False, "unknown"),  # nothing happens in 5%+ of futures
+        (_summary(1e1, 1e2, 1e3), False, "small"),  # small wins over a wide span
+        (_summary(-3e6, -1e6, 2e6, share_net_harm=0.3), True, "unknown"),  # direction unsettled
+        (_summary(-3e6, -1e6, -5e5, share_net_harm=0.02), True, "plausibly large"),
+    ],
+)
+def test_triage_verdict(summary, is_net, verdict):
+    assert card.triage_verdict(summary, BASELINE, is_net)["verdict"] == verdict
+
+
+@pytest.mark.parametrize("risk", TRIAGE_RISKS)
+def test_triage_card_is_one_screen_and_labelled(risk):
+    ds = data.load(ROOT)
+    assert card.card_stage(ds, risk) == "triage"
+    a = card.analyse(ds, risk, with_changelog=False)
+    assert a["stage"] == "triage" and a["confidence"]["level"] == "low"
+    assert a["triage"]["verdict"] in {"plausibly large", "small", "unknown"}
+    assert a["triage"]["deciding_assumption"]["param"] == a["cruxes"][0]["param"]
+    cs = card.load_card_source(ds, risk)
+    text = card.render(a, cs)
+    assert text.count(card.TRIAGE_TOP) == 2  # top and bottom
+    assert "(triage)" in text and cs.meta["full_card_would_add"][0] in text
+    assert "## Is this big?" not in text  # not a D4 card
+    assert ("Tail-dominated" in text) == a["summary"]["tail_dominated"]  # D11 stays visible
+    assert ("**Components**" in text) == (a["kind"] == "net")
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["dist", TAIL],
+        ["cruxes", TAIL],
+        ["whatif", TAIL, "--set", "progress_2031=0.5"],
+        ["claims", TAIL],
+        ["compare", TAIL, "baseline/air-pollution"],
+        ["flip", TAIL, REAL],
+    ],
+    ids=lambda a: a[0],
+)
+def test_triage_outputs_carry_the_banner(args):
+    r = runner.invoke(app, args)
+    assert r.exit_code == 0, r.output
+    assert TRIAGE_BANNER in r.output
+    assert json.loads(runner.invoke(app, [*args, "--json"]).output)["stage"] == "triage"
+
+
+def test_full_cards_carry_no_triage_banner():
+    for args in (["dist", REAL], ["show", REAL]):
+        assert TRIAGE_BANNER not in runner.invoke(app, args).output
+    assert json.loads(runner.invoke(app, ["dist", REAL, "--json"]).output)["stage"] == "full"
+
+
+# ---- quote checking ------------------------------------------------------------------
+
+
+def test_normalise_ignores_layout_but_not_wording():
+    from aiwelfare.quotes import normalise
+
+    page = "a 17% relative de-\n crease in “in-hospital”   mortality"
+    assert normalise('a 17% relative decrease in "in-hospital" mortality') in normalise(page)
+    assert normalise("a 18% relative decrease") not in normalise(page)
+    from aiwelfare.quotes import skeleton
+
+    assert skeleton("1.45 −2.13 near-facility") in skeleton("1.45−2.13 near-\nfacility")
+    assert skeleton("1.45 −2.14") not in skeleton("1.45−2.13")
+
+
+def _statuses(root, risk):
+    from aiwelfare import quotes
+
+    return {r["claim"]: r["status"] for r in quotes.check(data.load(root), risk)}
+
+
+def test_check_quotes_finds_missing_and_unchecked(scratch):
+    page = scratch / "sources" / "baidu-2026-apollo-go-uber-dubai" / "release.html"
+    page.unlink()  # copytree copied the annex symlink; replace it with plain text
+    page.write_text("<p>including over 240 million fully driverless autonomous kilometers</p>")
+    assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "found"
+    _edit(
+        scratch / "claims/autonomous-vehicles/autonomous-vehicles-005.yaml",
+        quote="including over 250 million fully driverless autonomous kilometers",
+    )
+    assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "missing"
+    page.unlink()
+    assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "unchecked"

@@ -1,0 +1,34 @@
+id: lancet-commission-ai-001
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health
+locator:
+  page: 1636 (PDF p. 34)
+  section: 5.11 Malicious use of AI, including creation of bioweapons using AI
+quote: the amenable DALYs related to malicious AI are estimated at 10·4 billion (95% UI 0·00–15·6), cumulatively
+  for 2025–2100
+quantity: amenable_dalys_malicious_ai_2025_2100
+description: 'The Commission''s cumulative expected amenable DALYs for malicious use of AI, 2025-2100: the plausible
+  worst scenario minus the plausible best (which has no AI burden).'
+value:
+  interval:
+    low: 0.0
+    mid: 10.4
+    high: 15.6
+    kind: ci95
+units: billion DALYs, cumulative
+geography: global
+time_window:
+  start: 2025
+  end: 2100
+  per: period
+counterfactual: unspecified
+conditions: 'Plausible worst scenario: the median plus three median absolute deviations of forecasters'' burden
+  draws. The lower bound of zero is set by assumption, not estimated (appendix p. 114).'
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- headline
+notes: Called 'qualitative and largely subjective' in the same paragraph.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

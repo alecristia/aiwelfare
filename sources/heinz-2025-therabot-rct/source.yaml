@@ -1,0 +1,25 @@
+id: heinz-2025-therabot-rct
+title: "Randomized Trial of a Generative AI Chatbot for Mental Health Treatment"
+authors: ["Michael V. Heinz", "et al."]
+publisher: "NEJM AI 2(4)"
+type: peer-reviewed
+evidence_date: "2024"
+published: "2025-03-27"
+version: "Abstract only, from the Europe PMC record (the full text is paywalled and has not been read)"
+accessed: 2026-12-03
+url: "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1056/AIoa2400802&format=json&resultType=core"
+landing_page: https://doi.org/10.1056/AIoa2400802
+doi: 10.1056/AIoa2400802
+redistribution: url-only
+sha256: 9b67ff2c6f354361269737c12f96a9086409a28e5d08edf3e32844aa8e8a0b37
+superseded_by: heinz-2025-therabot-rct-fulltext
+evidence_basis: [measured]
+author_interests:
+  - kind: industry-affiliation
+    note: The trial tests Therabot, developed by the authors' own group at Dartmouth; disclosures not read (full text not obtained).
+notes: >
+  Randomised trial, N=210 adults with clinically significant symptoms of major depressive disorder,
+  generalised anxiety disorder or clinically high risk for eating disorders; 4 weeks of Therabot
+  (N=106) vs waitlist control (N=104), follow-up at 8 weeks. Only the abstract has been read; the
+  symptom scale for depression is not named there. The full text is registered as
+  heinz-2025-therabot-rct-fulltext.

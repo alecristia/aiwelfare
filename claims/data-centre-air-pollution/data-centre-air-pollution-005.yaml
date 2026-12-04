@@ -1,5 +1,4 @@
 id: data-centre-air-pollution-005
-mock: false
 risk: data-centre-air-pollution
 claim_type: estimate
 source: han-2026-health-informed-computing

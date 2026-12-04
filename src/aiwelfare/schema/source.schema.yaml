@@ -6,16 +6,13 @@ description: >
   VISION.md, Sources.
 type: object
 additionalProperties: false
-required: [id, mock, title, authors, type, evidence_date, published, version,
+required: [id, title, authors, type, evidence_date, published, version,
            url, redistribution, evidence_basis, author_interests]
 properties:
   id:
     type: string
     pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
     description: <first-author>-<year>-<short-slug>. Never changes.
-  mock:
-    type: boolean
-    description: true only for invented sources under mock/ (D13).
   title: {type: string}
   authors:
     type: array

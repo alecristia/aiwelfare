@@ -1,0 +1,28 @@
+id: chatbots-mental-health-021
+risk: chatbots-mental-health
+claim_type: assumption
+source: null
+quantity: heavy_chatbot_use_growth_2031
+description: Heavy personal chatbot users in 2031 as a multiple of 2026.
+value:
+  interval:
+    low: 1.2
+    high: 3
+    kind: unqualified
+units: ratio (2031 / 2026)
+geography: global
+time_window:
+  start: 2031
+  end: 2031
+  per: year
+counterfactual: no-ai
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- exposure
+rationale: Chatbot use is still spreading, especially outside high-income countries and among companion apps, but
+  growth among already-heavy users may slow. A range similar to the clinical-AI card's growth of chatbot health
+  users (clinical-ai-023). Read as a 90% range.
+replace_with: A usage forecast to 2030 or later, or repeated provider disclosures of daily users.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

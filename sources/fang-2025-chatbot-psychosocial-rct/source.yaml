@@ -1,0 +1,22 @@
+id: fang-2025-chatbot-psychosocial-rct
+title: "How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use: A Longitudinal Randomized Controlled Study"
+authors: ["Cathy Mengying Fang", "Auren R. Liu", "et al. (MIT Media Lab and OpenAI)"]
+publisher: arXiv
+type: preprint
+evidence_date: "2025"
+published: "2025-10-02"
+version: "arXiv v2 (HTML), revised 2025-10-02"
+accessed: 2026-12-03
+url: https://arxiv.org/html/2503.17473v2
+landing_page: https://arxiv.org/abs/2503.17473v2
+license: "arXiv non-exclusive licence"
+redistribution: url-only
+sha256: c95d4f72f96b80519deb8f3c30ce53e51b2c7a11eb034635f22d181fea183c82
+evidence_basis: [measured]
+author_interests:
+  - kind: developer-self-report
+    note: Co-authored by OpenAI researchers; the chatbot studied is OpenAI's.
+notes: >
+  Four-week randomised trial (n=981, over 300,000 messages) crossing three interaction modes with
+  conversation types; outcomes loneliness, socialisation, emotional dependence and problematic use.
+  v1 and v2 differ in conclusions; v2 is cited. "Daily usage" means minutes per day.

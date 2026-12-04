@@ -94,7 +94,6 @@ class Model:
     module: object
     params: list[Param]
     path: Path
-    mock: bool = False
 
     @property
     def risk(self) -> str:
@@ -102,15 +101,9 @@ class Model:
 
     @classmethod
     def load(cls, ds, risk: str) -> Model:
-        name = f"{risk.replace('-', '_')}.py"
-        candidates = [(ds.root / "models" / name, False)]
-        if ds.include_mock:
-            candidates.insert(0, (ds.root / "mock" / "models" / name, True))
-        found = [(p, m) for p, m in candidates if p.exists()]
-        if not found:
-            hint = "" if ds.include_mock else " (add --include-mock for invented risks)"
-            raise FileNotFoundError(f"no model for {risk}{hint}")
-        path, is_mock = found[0]
+        path = ds.root / "models" / f"{risk.replace('-', '_')}.py"
+        if not path.exists():
+            raise FileNotFoundError(f"no model for {risk}")
         spec = importlib.util.spec_from_file_location(f"aiwelfare_models.{path.stem}", path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
@@ -123,7 +116,7 @@ class Model:
             # A parameter is as strong as its strongest claim (measured < modelled < …).
             p.basis = min(bases, key=BASIS_RANK.__getitem__)
             p.evidence_types = sorted({ds.claims[c]["evidence_type"] for c in p.claims})
-        return cls(mod, params, path, mock=is_mock)
+        return cls(mod, params, path)
 
     @property
     def counterfactuals(self) -> dict[str, str]:

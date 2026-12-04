@@ -1,0 +1,27 @@
+id: chatbots-mental-health-007
+risk: chatbots-mental-health
+claim_type: estimate
+source: openai-2025-sensitive-conversations
+locator:
+  section: What we found, "Psychosis, mania and other severe mental health symptoms"
+quote: around 0.07% of users active in a given week
+quantity: share_weekly_users_psychosis_mania_signs
+description: Share of weekly active ChatGPT users whose conversations show possible signs of mental health
+  emergencies related to psychosis or mania.
+value:
+  point: 0.0007
+units: share of weekly active users
+geography: global (ChatGPT users)
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: not-applicable
+conditions: OpenAI's initial estimate from its own classifiers; may change materially.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- prevalence-among-users
+notes: Prevalence among users, not an effect of use. Not used in the triage model; for the full card.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

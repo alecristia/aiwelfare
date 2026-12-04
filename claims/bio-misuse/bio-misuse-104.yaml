@@ -1,0 +1,24 @@
+id: bio-misuse-104
+risk: bio-misuse
+claim_type: qualitative
+source: anthropic-2025-asl3-activation
+locator:
+  section: Introduction
+quote: clearly ruling out ASL-3 risks is not possible for Claude Opus 4 in the way it was for every previous model
+quantity: developer_cannot_rule_out_bio_uplift_2025
+description: In May 2025 a frontier developer could no longer rule out that its newest model gives meaningful uplift
+  towards CBRN weapons, and deployed it with extra safeguards as a precaution.
+units: none
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: period
+counterfactual: not-applicable
+evidence_type: lab-evaluation
+evidence_basis: expert-judgement
+tags:
+- capability
+- work/misuse-safeguards
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'

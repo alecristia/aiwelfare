@@ -17,7 +17,7 @@ Do not copy content from these files into this one; point to them.
 
 ## Current status
 
-**Milestone 1 done (2026-11-27).** The package, schemas and CLI exist and are tested. Two cards are built end to end as demonstrations: data-centre air pollution (real data, but **US only**, so it is not shown until a global estimate exists) and bio misuse (invented data, `mock/`). The plan is nine cards defined top-down (D2) with global GBD risk-factor baselines (D16); see `docs/roadmap.md`. Run `uv run aiwelfare --help`; run `uv run pytest` and `uv run aiwelfare validate` before committing.
+**Milestone 1 done (2026-11-27); triage under way (2026-12-03).** The package, schemas and CLI exist and are tested. One full card is built: data-centre air pollution (real data, but **US only**, so it is not shown until a global estimate exists). Four cards have triage estimates (D18) in `results/`: bio misuse, chatbots and mental health, autonomous vehicles, labour displacement. Clinical AI is parked at about 75%. The invented mock data was removed on 2026-12-03 (D13, retired). The plan is nine cards defined top-down (D2) with global GBD risk-factor baselines (D16); see `docs/roadmap.md`, section "Pick up here". Run `uv run aiwelfare --help`; run `uv run pytest`, `uv run aiwelfare validate` and `uv run aiwelfare check-quotes` before committing.
 
 Self-contained task briefs for separate sessions live in `docs/tasks/`.
 
@@ -30,7 +30,6 @@ baselines/          Health baselines as <id>.yaml: global GBD risk factors (D16)
 models/<risk_id>.py One model per card (snake_case module, kebab-case risk ID), declared parameters
 cards/<risk-id>.md  Hand-written prose for each card (frontmatter + plain-language sections)
 results/<risk-id>/  Generated card.md, dotplot.svg, card.json. Only via `aiwelfare rerun` (datalad run)
-mock/               Invented data mirroring the tree above (D13); mock/build/ holds generated mock cards
 src/aiwelfare/      Python package and CLI (schema/, data.py, engine.py, card.py, dotplot.py, cli.py)
 site/               Generated static website (not started). Never hand-edited; built in CI
 docs/               VISION-level docs, decisions, roadmap, examples, related work; docs/tasks/ for task briefs
@@ -43,7 +42,8 @@ tests/
 ### Numbers and evidence
 - **Never invent a number.** Every numeric input traces to one or more claim IDs.
 - If a model needs a value that no source gives, record it as a claim of type `assumption` with a written rationale. It shows up flagged on the card.
-- **Mock data** (fixtures, examples, demos) must be labelled as invented, both in the data and in any rendered output.
+- **No invented data in the repo** (D13, retired 2026-12-03): the schemas reject the old `mock` field. Illustrative documents (e.g. `docs/examples/`) and test fixtures that use made-up numbers must say so visibly.
+- **Every quote is checked mechanically** against its source with `aiwelfare check-quotes` (needs `pdftotext` for PDFs).
 - **Claims are atomic.** Each claim records:
   - source ID and an exact locator (page, section, table)
   - a short supporting quote **under 25 words**; paraphrase anything longer

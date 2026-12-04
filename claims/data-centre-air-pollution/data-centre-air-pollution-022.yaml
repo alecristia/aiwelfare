@@ -1,5 +1,4 @@
 id: data-centre-air-pollution-022
-mock: false
 risk: data-centre-air-pollution
 claim_type: estimate
 source: shehabi-2024-us-data-center-energy

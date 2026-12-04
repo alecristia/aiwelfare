@@ -1,0 +1,20 @@
+id: waymo-2026-safety-hub-release-notes
+title: "Waymo Safety Impact Data Hub release notes"
+authors: [Waymo LLC]
+publisher: Waymo
+type: lab-disclosure
+evidence_date: "2026-06"
+published: "2026-10-02"
+version: "Release notes dated 2026-10-02"
+accessed: 2026-12-03
+url: https://storage.googleapis.com/waymo-uploads/files/documents/safety/safety-impact-data/Waymo_Safety_Impact_Data_Hub_Release_Notes_20261002.pdf
+landing_page: https://waymo.com/safety/impact/
+redistribution: url-only
+sha256: b3356ed2ee8bde3aa62229078fbedd325c45cfaf55ab4edf074fbc403a0a506c
+evidence_basis: [measured]
+author_interests:
+  - kind: developer-self-report
+    note: Waymo documents its own data releases and benchmark methods.
+notes: >
+  Methodology and data dictionary for the hub's CSV files (benchmarks, underreporting adjustment,
+  confidence intervals). Kept for reference; no claims yet.

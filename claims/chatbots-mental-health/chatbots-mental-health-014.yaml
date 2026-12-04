@@ -1,0 +1,31 @@
+id: chatbots-mental-health-014
+risk: chatbots-mental-health
+claim_type: assumption
+source: null
+quantity: causal_share_of_depression_association
+description: Share of the extra depression among heavy personal chatbot users that chatbot use causes (the rest
+  being people with depression turning to chatbots, or shared causes).
+value:
+  interval:
+    low: 0.02
+    high: 0.5
+    kind: unqualified
+units: share
+geography: global
+time_window:
+  start: 2026
+  end: 2031
+  per: year
+counterfactual: no-ai
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- causal-evidence
+rationale: The association is cross-sectional (claims 005, 006); people with depression may seek out chatbots. The
+  one randomised trial found no effect of how people were assigned to use a chatbot, while heavier voluntary use went
+  with worse outcomes (claims 010, 011), which fits selection at least as well as harm. So a small causal share is
+  likely and a large one possible. Read as a 90% range.
+replace_with: A randomised or quasi-experimental study of chatbot use (e.g. assigned access or time limits) with
+  depression measured as an outcome over months.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-03'
