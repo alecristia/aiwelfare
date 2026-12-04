@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | **Verdict** | **Small**: even the upper end of the 90% interval (19k DALYs) is below 1/1,000 of the smallest baseline |
-| **Order of magnitude, 2027–2031** | median ~10³ DALYs averted (90% range: ~10² → ~10⁴) |
+| **Order of magnitude, 2027–2031** | median ~10⁴ DALYs averted (90% range: ~10³ → ~10⁴) |
 | **Against the baselines** | about 1/230,000 of child and maternal malnutrition · about 1/51,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `growth_2031`: Global driverless miles in 2031 ÷ 2026 (speculation; claims 007) |
 | **Confidence** | 🔺 **Low** (triage) |
@@ -59,6 +59,6 @@ aiwelfare claims risk/autonomous-vehicles                          # every claim
 aiwelfare rerun risk/autonomous-vehicles                           # reproduce every number here
 ```
 
-*Inputs as of commit `36f101f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
