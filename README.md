@@ -79,6 +79,8 @@ uv run aiwelfare check-quotes    # every quote against its source file
 
 `check-quotes` reads the source files (see "Get the code"; it reports quotes whose file is absent as unchecked) and, for PDFs, needs `pdftotext` from poppler.
 
+A person also checks the work against its sources, following [`docs/human-check.md`](docs/human-check.md): a full audit of one card, a sample of claims weighted by how much they matter (`uv run aiwelfare sample-check --seed N`), and the assumption that decides each card. Records of each run go in `docs/checks/`.
+
 Questions that need a person, or a domain expert, to settle are listed in `docs/roadmap.md`, under "Open questions for human or expert review".
 
 ## Licence

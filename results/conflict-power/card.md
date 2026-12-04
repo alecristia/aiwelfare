@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | **Verdict** | **Plausibly large**: the upper end of the 90% interval (9.4M DALYs) reaches at least 1/1,000 of the smallest baseline |
-| **Order of magnitude, 2027–2031** | median ~10⁶ DALYs lost (90% range: ~10⁵ → ~10⁶) |
+| **Order of magnitude, 2027–2031** | median ~10⁶ DALYs lost (90% range: ~10⁵ → ~10⁷) |
 | **Against the baselines** | about 1/530 of child and maternal malnutrition · about 1/120 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `deaths_nuclear`: Deaths given a nuclear catastrophe (speculation; claims 015) |
 | **Confidence** | 🔺 **Low** (triage) |
@@ -66,6 +66,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `9f820b2` · seed 20261125, 100,000 draws*
+*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

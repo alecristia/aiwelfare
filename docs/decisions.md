@@ -242,7 +242,7 @@ Every card gets a quick order-of-magnitude estimate, so the whole picture exists
   - 1–3 sources per parameter, with no exhaustive search; the search log gets a short entry;
   - no net components unless essential (a net card can be triaged as one harm and one benefit, each with few parameters).
 - **A short output, not a D4 card.** The prose file `cards/<risk-id>.md` has `stage: triage` in its frontmatter. The generated output fits on one screen:
-  - the order of magnitude (median and 90% interval, rounded to the nearest power of ten);
+  - the order of magnitude (median and 90% interval, rounded to the nearest power of ten on a log scale, so the switch comes at about 3.16×10ⁿ; the code rounded down until 2026-12-04);
   - one verdict, by these rules (agreed with the maintainer 2026-12-03, and stated on every triage card):
     - **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years;
     - otherwise **unknown** if the 90% interval spans three or more orders of magnitude, or, for a net card, if the net is harmful in 10–90% of futures (its direction is unsettled);

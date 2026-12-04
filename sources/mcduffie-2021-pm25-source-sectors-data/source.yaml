@@ -1,0 +1,22 @@
+id: mcduffie-2021-pm25-source-sectors-data
+title: "Supplementary Data 1: PM2.5 exposure estimates, sectoral source contributions, total attributable mortality estimates, and fractional disease contributions"
+authors: [Erin E. McDuffie, Randall V. Martin, Michael Brauer, et al.]
+publisher: Nature Communications 12, 3594 (supplementary data)
+type: dataset
+evidence_date: "2017"
+published: "2021-06-14"
+version: "Data File 1, last updated 2021-03-23 (as stated in the file)"
+accessed: 2026-12-04
+url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-021-23853-y/MediaObjects/41467_2021_23853_MOESM4_ESM.xlsx
+landing_page: https://www.nature.com/articles/s41467-021-23853-y
+doi: 10.1038/s41467-021-23853-y
+license: CC BY 4.0
+redistribution: open
+sha256: 81a563fe2662bb81931efa0bcab204c7818410a80cd3c41f3e65c3b5ab7aed13
+evidence_basis: [modelled]
+author_interests:
+  - kind: funder
+    note: As for the article (mcduffie-2021-pm25-source-sectors).
+notes: >
+  Spreadsheet, so `check-quotes` cannot read it; claims quote the column or row label. Kept as
+  its own source so that its quotes are not searched for in the article's text.

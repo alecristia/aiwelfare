@@ -17,6 +17,7 @@ import numpy as np
 import typer
 
 from . import card as cardmod
+from . import check as checkmod
 from . import data, dotplot, engine, quotes
 from .dotplot import fmt, fmt_ratio
 
@@ -33,7 +34,7 @@ CfOpt = Annotated[
     str, typer.Option("--counterfactual", "-c", help="no-ai | frozen-2026 | open-only")
 ]
 SeedOpt = Annotated[int, typer.Option(help="Random seed.")]
-RiskArg = Annotated[str, typer.Argument(help="e.g. risk/data-centre-air-pollution")]
+RiskArg = Annotated[str, typer.Argument(help="e.g. risk/environmental-footprint")]
 ComponentOpt = Annotated[
     str | None,
     typer.Option(help="Net cards (D17): one component instead of the net; see `model`."),
@@ -158,9 +159,42 @@ def check_quotes(
     raise typer.Exit(1 if counts["missing"] else 0)
 
 
+@app.command(name="sample-check")
+def sample_check(
+    seed: Annotated[int, typer.Option(help="Fixed seed, recorded with the run (e.g. its date)")],
+    size: Annotated[int, typer.Option(help="Number of claims to draw")] = 10,
+    counterfactual: CfOpt = DEFAULT_CF,
+    as_json: JsonOpt = False,
+) -> None:
+    """Draw claims for the human check, weighted by how much they move their card (docs/human-check.md)."""
+    ds = data.load()
+    rows = checkmod.sample(ds, size, seed, counterfactual)
+    lines = [
+        f"Claims for the human check: seed {seed}, {len(rows)} claims, "
+        f"weights under '{counterfactual}' (docs/human-check.md, part 2).",
+        "",
+    ]
+    for i, r in enumerate(rows, 1):
+        loc = ", ".join(f"{k} {v}" for k, v in (r["locator"] or {}).items())
+        lines += [
+            f"{i}. {r['claim']}  (weight {r['weight']:.3f}; risk/{r['risk']}, "
+            f"parameter {', '.join(r['params'])})",
+            f"   source {r['source']}: {loc}",
+            f"   quote: \"{r['quote']}\"",
+            f"   value: {json.dumps(r['value'], ensure_ascii=False)} {r['units'] or ''}".rstrip(),
+            f"   check: aiwelfare claims risk/{r['risk']} --param {r['params'][0]}",
+            "",
+        ]
+    _emit(
+        {"seed": seed, "size": size, "counterfactual": counterfactual, "rows": rows},
+        as_json,
+        "\n".join(lines).rstrip(),
+    )
+
+
 @app.command()
 def sources(
-    risk: Annotated[str | None, typer.Argument(help="e.g. risk/data-centre-air-pollution")] = None,
+    risk: Annotated[str | None, typer.Argument(help="e.g. risk/environmental-footprint")] = None,
     as_json: JsonOpt = False,
 ) -> None:
     """List sources, optionally only those cited by one risk's claims."""

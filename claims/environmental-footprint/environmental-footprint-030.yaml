@@ -1,0 +1,26 @@
+id: environmental-footprint-030
+risk: environmental-footprint
+claim_type: qualitative
+source: iea-2025-energy-and-ai
+locator:
+  page: 87
+  section: 2.5, Global outlook
+quote: Natural gas and coal together are expected to meet over 40% of the additional electricity demand from data
+  centres until 2030.
+quantity: fossil_share_of_new_dc_supply
+description: Gas and coal are projected to meet over 40% of the growth in data-centre electricity to 2030.
+units: none
+time_window:
+  start: 2024
+  end: 2030
+  per: period
+evidence_basis: modelled
+tags:
+- electricity
+- global
+- grid-mix
+geography: global
+counterfactual: not-applicable
+evidence_type: energy-model
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

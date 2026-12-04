@@ -1,0 +1,28 @@
+id: environmental-footprint-027
+risk: environmental-footprint
+claim_type: estimate
+source: iea-2025-energy-and-ai
+locator:
+  page: 56
+  section: 2.2, Box 2.1
+quote: Accelerated servers accounted for 24% of server electricity demand
+quantity: accelerated_share_of_server_electricity
+description: Accelerated servers' share of global server electricity, 2024 (the IEA's proxy for AI).
+value:
+  point: 0.24
+units: share of server electricity
+time_window:
+  start: 2024
+  end: 2024
+  per: year
+evidence_basis: modelled
+tags:
+- electricity
+- global
+- ai-share
+conditions: Accelerated servers as a proxy for AI, which the IEA calls a second-best approach.
+geography: global
+counterfactual: not-applicable
+evidence_type: energy-model
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

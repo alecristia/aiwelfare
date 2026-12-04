@@ -20,7 +20,7 @@ Nine cards, defined from the top down (D2, amended 2026-11-27). The pathways lis
 | Malfunctions and everyday use | **Clinical AI (net)** | Benefit: diagnostics and monitoring. Harm: errors in clinical care, hallucinations entering clinical guidelines, consumer chatbot medical-advice errors, biased clinical algorithms | Triage built: **unknown**, net harmful in 15% of futures (early warning vs chatbot advice and device errors; diagnostics not modelled) |
 | | **Chatbots and mental health (net)** | Harm: worse mental health from heavy use. Benefit: therapy chatbots | Triage built: **unknown**, sign unsettled |
 | | **Autonomous vehicles (net)** | Road injuries averted and caused | Triage built: **small** |
-| Systemic | **Environmental footprint** | Air pollution from data-centre electricity (more components possible, e.g. water) | US-only version built; to be **redone at the global level** (maintainer, 2026-12-04) |
+| Systemic | **Environmental footprint** | Air pollution from data-centre electricity (more components possible, e.g. water) | Triage built (global, 2026-12-04): **plausibly large**, only just (upper end 330k against a line of 307k); replaced the US-only card |
 | | **Labour displacement** | Job loss → mortality | Triage built: **borderline** (small vs frozen-2026, plausibly large vs no AI) |
 | Benefits | **Faster biomedical research** | AI-accelerated drug discovery and research | Triage built: **small**. AI-discovered drugs barely reach patients by 2031; faster trials, repurposing and vaccines not modelled |
 
@@ -64,22 +64,23 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 
 | Card | Triage verdict (vs AI frozen at 2026) | Decided by |
 |---|---|---|
-| Autonomous vehicles | small: median ~10³ DALYs averted | growth in driverless miles |
+| Autonomous vehicles | small: median ~10⁴ DALYs averted (nearest power of ten since 2026-12-04; ~10³ before) | growth in driverless miles |
 | Labour displacement | borderline: upper end 300k (line: 307k); plausibly large vs no AI | transfer of the Finnish job-loss effect |
 | Chatbots and mental health (net) | unknown: net harmful in 68% of futures | causal share of the depression link |
 | Bio misuse | plausibly large, tail-dominated: up to 4.8M | uplift realised past safeguards by 2031 |
 | Cyberattacks (built 2026-12-04) | small: median ~10³ DALYs, upper end 19k (also small vs no AI) | AI growth in successful attacks on hospitals after 2026. Only hospital ransomware is modelled: attacks on grids and other infrastructure have no death estimate, so they are listed under "What a full card would add" (maintainer, 2026-12-04) |
 | Conflict and power concentration (built 2026-12-04) | plausibly large: median ~10⁶ DALYs, 90% range 200k–9.4M (vs no AI: median 3.7M) | deaths given a nuclear catastrophe; then experts vs superforecasters. Nuclear escalation dominates; AI targeting and autocratisation add little within the window. Three pathways modelled (maintainer, 2026-12-04) |
-| Clinical AI, net (finished as triage 2026-12-04) | unknown: median ~10⁵ DALYs averted, 90% range 3.5M averted → 320k lost; net harmful in 15% of futures | AI early-warning coverage of global sepsis deaths in 2026, then its growth to 2031 (both assumptions). The coverage artefact was fixed (claim 042 replaces 011, maintainer 2026-12-04); the five supplied papers are listed under 'What a full card would add' |
+| Clinical AI, net (finished as triage 2026-12-04) | unknown: median ~10⁶ DALYs averted (370k), 90% range 3.5M averted → 320k lost; net harmful in 15% of futures | AI early-warning coverage of global sepsis deaths in 2026, then its growth to 2031 (both assumptions). The coverage artefact was fixed (claim 042 replaces 011, maintainer 2026-12-04); the five supplied papers are listed under 'What a full card would add' |
+| Environmental footprint (built 2026-12-04, global) | plausibly large, only just: median ~7×10⁴ DALYs, 90% range 9k–330k (line: 307k); vs no AI: median 150k | how fast data-centre electricity grows across the IEA's cases; then whether the world-average power sector or the US data-centre studies give the right deaths per TWh (equal mix, maintainer 2026-12-04). Air pollution only; climate and water listed under 'What a full card would add' |
 | Faster biomedical research (built 2026-12-04) | small: median ~6k DALYs averted, 90% range 380–94k (vs no AI: median 77k, upper end 850k) | which diseases the AI-discovered drugs treat; then AI progress after 2026, and how many drugs launch. One measured input (Lichtenberg's effect of a new drug on premature deaths); five assumptions |
 
 **Next, in order:**
 1. ~~Finish removing mock code~~ **Done 2026-12-04** (code paths, schema field, the field in all source, claim and baseline files; cards rebuilt).
 2. ~~Open the pull request~~ **Done 2026-12-04:** PR #3 (`triage` → `main`), merged the same day.
 3. ~~*Lancet* reference page~~ **Done 2026-12-04:** `docs/reference/lancet-commission-ai.md`, 21 claims in `claims/lancet-commission-ai/` (a reference set, not a card). Main finding: the "malicious use of AI" figure is built from forecasts of AI-caused catastrophe in general, including loss of control.
-4. **Remaining triage cards** (Now, 2): ~~cyberattacks~~, ~~conflict and power concentration~~ ~~faster biomedical research~~ (all done 2026-12-04), ~~clinical AI~~ (finished as triage 2026-12-04), environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card move to a test fixture: a full-card prose file under `tests/fixtures/`, rendered over the new global model, so the D4 renderer stays tested for phase 2.
-5. **Human-check procedure** (Now, 3): written once all four remaining triage cards are built (maintainer, 2026-12-04), so it covers the whole triage set.
-6. **Maintainer runs the human check** on the finished triage set (Now, 3).
+4. **Remaining triage cards** (Now, 2): ~~cyberattacks~~, ~~conflict and power concentration~~ ~~faster biomedical research~~ (all done 2026-12-04), ~~clinical AI~~ (finished as triage 2026-12-04), ~~environmental footprint~~ (global, built 2026-12-04). **All nine triage cards are built.** **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. **Done 2026-12-04:** the US card is removed (it stays in git history); the tests that used it as the full D4 card now render the environmental-footprint card's own prose with its stage set to full in the test only (fixture `as_full_card` in `tests/test_aiwelfare.py`), so the D4 renderer stays tested for phase 2.
+5. ~~**Human-check procedure**~~ **Done 2026-12-04:** `docs/human-check.md`, the record template `docs/checks/TEMPLATE.md`, and `aiwelfare sample-check --seed N`. Agreed with the maintainer: the first full audit is **conflict and power concentration**; **10 claims** per sample; **no mark** on the cards (records only).
+6. **Maintainer runs the human check** on the finished triage set (Now, 3), following `docs/human-check.md`: about 3.5–5 h.
 7. **Then stop for reader feedback** (Now, 4).
 
 **Waiting on the maintainer:** contacts' feedback; later, running the human check. Questions that need a human or an expert are logged under "Open questions for human or expert review" below.
@@ -103,14 +104,16 @@ Read the appendix's AI method (section 3.11, from PDF page 110; source `lancet-2
 ### 2. Triage: an order of magnitude for every card
 For each card without a real estimate, a quick estimate from 3–5 parameters, each traced to a claim or a flagged assumption as usual, reusing existing published numbers where they exist (Righetti for bio misuse, IIHS and Waymo for autonomous vehicles, the air-pollution studies for the environmental footprint). Output: for each card, plausibly large, small or unknown, and which single assumption decides it. Labour displacement is triaged with the others rather than built first. About one working day for all eight.
 - **Format:** D18 (agreed 2026-12-03): same pipeline, a one-screen output with a verdict and the deciding assumption, a triage banner everywhere, shown on the website with a distinct tag. Template built.
-- **Done 2026-12-03:** autonomous vehicles, labour displacement, chatbots and mental health, bio misuse (see "Pick up here"). **Done 2026-12-04:** cyberattacks, conflict and power concentration, faster biomedical research, clinical AI (finished as triage). **Left:** environmental footprint (global).
+- **Done 2026-12-03:** autonomous vehicles, labour displacement, chatbots and mental health, bio misuse (see "Pick up here"). **Done 2026-12-04:** cyberattacks, conflict and power concentration, faster biomedical research, clinical AI (finished as triage). environmental footprint (global). **Nothing left.**
 
 ### 2b. Remove the mock data (agreed 2026-12-03): data removed, code next
 **Done 2026-12-03:** `mock/` deleted; tests moved onto real cards; D13 retired; CLAUDE.md and task briefs updated. **Done 2026-12-04:** the code paths and the `mock` field.
 
 Original plan: real cards now replace the invented bio-misuse card, so the mock tree goes, after the real bio-misuse triage card is built, so tests that need a tail-dominated risk can use it. One focused change: retire or amend D13 and the CLAUDE.md mock-labelling rule; delete `mock/` and the mock code paths (`--include-mock`, banners, validator rules); move tests onto real cards; replace `docs/examples/risk-card-bio-misuse.md` with a real example or a note. The parked `website-explorer` branch uses mock data (`site.py`, `explorer.py`, `tests/test_site.py`) and is adapted when it resumes. Everything stays in git history.
 
-### 3. A procedure for a human check (added 2026-12-04)
+### 3. A procedure for a human check (added 2026-12-04; written 2026-12-04, see `docs/human-check.md`)
+The parts below were the proposal; the written procedure follows them, with the maintainer's choices (first audit: conflict and power concentration; 10 claims; no mark on the cards). The sample weights every card equally; within a card, a claim's weight is its parameter's share of the card's crux swing, and fixed inputs are weighted by the swing a factor-of-two error would cause.
+
 Every number is traced and every quote is checked mechanically, but nothing yet checks that a claim says what its source means, or that a model does what its card says. The goal is a written procedure (`docs/human-check.md`) that a person can follow in a few hours, and a record of each run. Proposed parts, to agree with the maintainer when it is written:
 - **Full audit of one card.** Follow every parameter of one card to its claims and the source passage: value, units, population, scenario and time window; the fit choice (`Param.fit`) against what the claim says; the docstring formula against `simulate()`; `aiwelfare rerun` reproduces the numbers; the prose says what the numbers say. Which card: the one most likely to change a reader's decision (bio misuse is the candidate), or one drawn at random; the maintainer decides.
 - **Importance-weighted random sample of claims.** Draw about 20 claims across all cards with a fixed seed, each with probability proportional to how much its parameter moves its card's estimate (`aiwelfare cruxes`), so the check falls where an error would change a verdict. For each claim, check it against the source for the usual extraction errors: wrong units or denominator, the wrong scenario or row, a population or region swapped, a rate read as a total, a range read as a CI. A small CLI command (`aiwelfare sample-check --seed N --json`) would make the draw reproducible.
@@ -144,11 +147,11 @@ Data points so far: the clinical-AI card reached about 75% in about 70 minutes; 
 | ~~Cyberattacks, conflict, biomedical research triage cards~~ | done (~15–20 min each) | review the verdicts: ~20 min |
 | ~~Two-phase scope (VISION.md, decisions, docs)~~ | done (~30 min) | review: ~15 min |
 | ~~Clinical AI, finished as a triage card~~ | done (~30 min) | two decisions taken |
-| Environmental footprint triage card (global) | ~1 h (the US card is replaced and tests move to a fixture) | decisions as they come up: ~15 min |
-| Human-check procedure and sampling command | 1–1.5 h | agree the procedure: ~20 min |
+| ~~Environmental footprint triage card (global)~~ | done (~1 h) | four decisions taken |
+| ~~Human-check procedure and sampling command~~ | done (~45 min) | three decisions taken |
 | Running the human check | n/a | 3–5 h |
 | Reader feedback | n/a | elapsed time, depends on contacts |
-| **Total left** | **~2–2.5 h** (environmental footprint, human-check procedure) | **~4.5–6.5 h, plus waiting for feedback** |
+| **Total left** | **none for sessions** (fixes from the human check as they come) | **~4.5–6.5 h, plus waiting for feedback** |
 
 **Phase 2: if every card were built in full** (the upper bound; the feedback may cut it). Not part of phase 1:
 
@@ -199,7 +202,7 @@ Rounds 1–5 are done and merged (PRs #1, #2). Open items:
 Every entry goes to a card, a card's "leaves out" list, or the scope cuts above. Unmapped entries are coverage gaps.
 
 ### Environmental footprint: from US to global
-**Decided 2026-12-04 (maintainer):** redo it globally and keep nothing US-specific. The built card covers the contiguous US only and is replaced by the global one. Its other known gaps (the `open-only` counterfactual, the access-mode breakdown, a source for energy-efficient ML) are listed on the card. GBD 2023 deaths and DALYs attributable to ambient particulate matter (global) are now claims 036–037: about 25 DALYs per death globally, against the US model's assumed 8–15. The global card should use the GBD ratio; the US model keeps its assumption, since a global ratio does not fit a US population.
+**Done 2026-12-04.** The global triage card replaced the US-only card (maintainer's decision; the US card stays in git history). For a full card: regional deaths per TWh (China, Europe), ozone and illness in the global variant, a grid-emissions projection to 2031, and climate and water (listed on the card).
 
 ### Overview chart details (D7)
 Row counts, colours and layout: deferred by D7 until real estimates exist.

@@ -1,0 +1,29 @@
+id: environmental-footprint-023
+risk: environmental-footprint
+claim_type: estimate
+source: iea-2025-energy-and-ai
+locator:
+  page: 49
+  section: Chapter 2, Summary
+quote: In this case, consumption reaches over 1 260 TWh by 2030
+quantity: global_dc_electricity
+description: Global data-centre electricity consumption, 2030, Lift-Off Case.
+value:
+  point: 1260
+units: TWh per year
+time_window:
+  start: 2030
+  end: 2030
+  per: year
+conditions: Lift-Off Case (stronger AI uptake, limited local constraints). The IEA gives no likelihoods for its
+  cases.
+evidence_basis: modelled
+tags:
+- electricity
+- global
+- projection
+geography: global
+counterfactual: not-applicable
+evidence_type: energy-model
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

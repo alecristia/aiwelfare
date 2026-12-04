@@ -1,0 +1,31 @@
+id: environmental-footprint-040
+risk: environmental-footprint
+claim_type: assumption
+source: null
+geography: global
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+quantity: deaths_per_twh_trend_2031
+description: Deaths per TWh in 2031 relative to the study year (2017 for the global variant, 2023 for the US studies).
+value:
+  interval:
+    low: 0.4
+    high: 1.0
+    kind: unqualified
+units: ratio
+time_window:
+  start: 2017
+  end: 2031
+  per: period
+tags:
+- global
+- grid-health
+- trend
+rationale: Grids get cleaner per TWh as coal's share falls and emission controls spread, so deaths per TWh fall;
+  the low end allows for a large fall over the 14 years from 2017 for the global variant. The high end keeps today's
+  rate, since gas and coal meet over 40% of the growth in data-centre electricity to 2030 (claim 030). Linear in
+  time from the study year.
+replace_with: Projected deaths or emissions per TWh of power generation to 2031, by region.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,21 @@
+id: ember-2026-yearly-electricity
+title: "Yearly electricity data: generation, global release"
+authors: [Ember]
+publisher: Ember (Ember Energy Research CIC), London
+type: dataset
+evidence_date: "2017"
+published: "2026"
+version: "release_generation_yearly_global.csv, downloaded 2026-12-04 (the file is updated in place; the checksum pins this copy)"
+accessed: 2026-12-04
+url: https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv
+landing_page: https://ember-energy.org/data/yearly-electricity-data/
+license: CC BY 4.0
+redistribution: open
+sha256: 130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81
+evidence_basis: [measured]
+author_interests:
+  - kind: advocacy
+    note: Ember describes itself as an energy think tank that aims to accelerate the clean energy transition with data and policy.
+notes: >
+  Compiled from multi-country datasets (EIA, Eurostat, BP, UN) and national sources, per the
+  landing page. Used for world electricity generation in 2017, the year of McDuffie et al.

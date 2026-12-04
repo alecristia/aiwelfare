@@ -1,0 +1,1251 @@
+{
+ "risk": "environmental-footprint",
+ "title": "Environmental footprint: air pollution from AI's electricity",
+ "kind": "risk",
+ "stage": "triage",
+ "triage": {
+  "threshold_dalys": 307502.895,
+  "upper_magnitude": 326661.01702686446,
+  "verdict": "plausibly large",
+  "reason": "the upper end of the 90% interval (330k DALYs) reaches at least 1/1,000 of the smallest baseline",
+  "deciding_assumption": {
+   "param": "dc_case",
+   "description": "Where global data-centre electricity falls in the range of the IEA's cases",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-022",
+    "environmental-footprint-023",
+    "environmental-footprint-024",
+    "environmental-footprint-025",
+    "environmental-footprint-026",
+    "environmental-footprint-041"
+   ]
+  },
+  "full_card_would_add": [
+   "Deaths per TWh of data-centre electricity by region (China, Europe and the rest of Asia, not only the US and a world average), weighted by where data centres are: the two variants used here probably understate the coal-heavy grids where much of the growth happens.",
+   "Climate damage from the same electricity's greenhouse-gas emissions; most of the resulting deaths fall after 2031, but a full card would say how many fall inside the window.",
+   "Ozone as well as fine particles in the global variant, and illness as well as deaths.",
+   "Water use by data centres and their power plants, and pollution from manufacturing chips and servers.",
+   "A projection of how much cleaner the world's grids get per TWh by 2031, replacing the grid-trend assumption."
+  ],
+  "rule": {
+   "unknown_span": 1000.0,
+   "large_share_of_smallest_baseline": 0.001,
+   "net_sign_band": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "one_line": "Power plants that supply AI data centres burn coal and gas, and the fine particles they emit cause premature deaths downwind. The toll grows with AI's electricity use.",
+ "scope_note": "Global. Air pollution from the electricity that AI uses in data centres, from power plants and backup generators. Climate damage from the same electricity, water use, chip manufacturing and the electricity used by AI outside data centres are not modelled.",
+ "geography": "global",
+ "window": [
+  2027,
+  2031
+ ],
+ "counterfactual": "frozen-2026",
+ "counterfactual_label": "AI frozen at 2026 levels",
+ "summary": {
+  "expected_value": 109021.33720389515,
+  "median": 72611.37075729555,
+  "p05": 9181.497804880864,
+  "p95": 326661.01702686446,
+  "share_zero": 0.0,
+  "top5_share_of_ev": 0.18414576921160666,
+  "tail_dominated": false,
+  "dotplot_quantiles": [
+   5869.306686338755,
+   12532.24545075317,
+   18776.463698451756,
+   25296.12549864081,
+   32022.81124220504,
+   38637.81591202636,
+   45446.65718054153,
+   52476.020404288465,
+   59922.25316985232,
+   68155.3386740655,
+   77335.8128116869,
+   87898.73089919654,
+   101082.84799287932,
+   117809.60648220658,
+   139336.1759148687,
+   166749.48044021302,
+   199582.0787065124,
+   237765.25443898875,
+   289010.69908047304,
+   383631.3258320464
+  ]
+ },
+ "confidence": {
+  "level": "low",
+  "tail_dominated": false,
+  "top5_share_of_ev": 0.18414576921160666,
+  "swing_share_expert_or_speculation": 0.11783451790235139,
+  "swing_share_measured": 0.0,
+  "triage": true
+ },
+ "by_counterfactual": {
+  "no-ai": {
+   "label": "No modern AI",
+   "modelled": true,
+   "expected_value": 211172.80744516358,
+   "median": 150335.2764770497,
+   "p05": 38186.96033598196,
+   "p95": 565975.7807719142,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.16190993949505667,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    30493.924771862166,
+    44920.569498735495,
+    57182.94145002934,
+    68645.04861663004,
+    79658.47123732258,
+    90914.06636693448,
+    102297.61019522444,
+    114269.68231086682,
+    127674.07304088057,
+    142277.75889821257,
+    159302.83493370283,
+    179651.7981340839,
+    205391.94921348803,
+    236643.86736918,
+    275743.3025172278,
+    319230.25563495816,
+    368042.46998811845,
+    427175.2874997151,
+    506725.894110597,
+    654441.7159954216
+   ]
+  },
+  "frozen-2026": {
+   "label": "AI frozen at 2026 levels",
+   "modelled": true,
+   "expected_value": 109021.33720389515,
+   "median": 72611.37075729555,
+   "p05": 9181.497804880864,
+   "p95": 326661.01702686446,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.18414576921160666,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    5869.306686338755,
+    12532.24545075317,
+    18776.463698451756,
+    25296.12549864081,
+    32022.81124220504,
+    38637.81591202636,
+    45446.65718054153,
+    52476.020404288465,
+    59922.25316985232,
+    68155.3386740655,
+    77335.8128116869,
+    87898.73089919654,
+    101082.84799287932,
+    117809.60648220658,
+    139336.1759148687,
+    166749.48044021302,
+    199582.0787065124,
+    237765.25443898875,
+    289010.69908047304,
+    383631.3258320464
+   ]
+  },
+  "open-only": {
+   "label": "Only open-weight / older models advance",
+   "modelled": false,
+   "reason": "Needs the share of AI electricity used by frontier versus open-weight or older models; no source read gives it."
+  }
+ },
+ "cruxes": [
+  {
+   "param": "dc_case",
+   "description": "Where global data-centre electricity falls in the range of the IEA's cases",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-022",
+    "environmental-footprint-023",
+    "environmental-footprint-024",
+    "environmental-footprint-025",
+    "environmental-footprint-026",
+    "environmental-footprint-041"
+   ],
+   "ev_low": 14460.672155281269,
+   "ev_high": 204350.69552756613,
+   "settings": {
+    "low": 0.05174576614620556,
+    "high": 0.948135501754251
+   },
+   "swing": 14.13147973574202,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "rate_source",
+   "description": "Which deaths-per-TWh variant this future uses",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-033",
+    "environmental-footprint-001",
+    "environmental-footprint-039"
+   ],
+   "ev_low": 49990.789376948574,
+   "ev_high": 168928.40941969576,
+   "settings": {
+    "low": "US studies of data centres, transferred (Han, Chen, Muller)",
+    "high": "Global average of the power sector (McDuffie et al., Ember)"
+   },
+   "swing": 3.379190677424888,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "grid_trend_2031",
+   "description": "Deaths per TWh in 2031 relative to the study year",
+   "basis": "speculation",
+   "claims": [
+    "environmental-footprint-040"
+   ],
+   "ev_low": 73693.57743452168,
+   "ev_high": 145270.0706736441,
+   "settings": {
+    "low": 0.4305343002414285,
+    "high": 0.9696013684674848
+   },
+   "swing": 1.9712717950586627,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "energy_share",
+   "description": "Share of global PM2.5 deaths from power generation, global variant",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-035",
+    "environmental-footprint-036",
+    "environmental-footprint-034"
+   ],
+   "ev_low": 84334.74768306351,
+   "ev_high": 134915.93277969403,
+   "settings": {
+    "low": 0.05370866406675348,
+    "high": 0.09943285594027729
+   },
+   "swing": 1.599766839722086,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "pm_deaths_2017",
+   "description": "Global deaths from ambient PM2.5, 2017 (McDuffie et al.)",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-037"
+   ],
+   "ev_low": 89776.95631111319,
+   "ev_high": 132442.19220246086,
+   "settings": {
+    "low": 2848367.123993608,
+    "high": 4722152.798425554
+   },
+   "swing": 1.475235936307481,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "us_study",
+   "description": "Which US study's rate the US-transfer variant uses",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-001",
+    "environmental-footprint-005",
+    "environmental-footprint-008"
+   ],
+   "ev_low": 103526.49322389171,
+   "ev_high": 115135.21403389478,
+   "settings": {
+    "low": "COBRA (Han et al.)",
+    "high": "GEOS-Chem (Chen et al.)"
+   },
+   "swing": 1.112132850717714,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "dalys_per_death",
+   "description": "DALYs per death from ambient PM2.5, global",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-019",
+    "environmental-footprint-020"
+   ],
+   "ev_low": 105313.60324884589,
+   "ev_high": 113550.43324788669,
+   "settings": {
+    "low": 24.169051766886696,
+    "high": 26.059371388478834
+   },
+   "swing": 1.078212403193327,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "ai_share_2024",
+   "description": "AI's share of global data-centre electricity, 2024",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-027",
+    "environmental-footprint-028"
+   ],
+   "ev_low": 105490.7536507145,
+   "ev_high": 113372.97277891266,
+   "settings": {
+    "low": 0.15467765126011992,
+    "high": 0.23541418906806416
+   },
+   "swing": 1.0747195261709535,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "rate_ap4",
+   "description": "Deaths per TWh, AP4 (Muller), grid only",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-007",
+    "environmental-footprint-008",
+    "environmental-footprint-009",
+    "environmental-footprint-010",
+    "environmental-footprint-011"
+   ],
+   "ev_low": 106565.9225479258,
+   "ev_high": 112253.82853848104,
+   "settings": {
+    "low": 1.9534610019450487,
+    "high": 4.139723992710141
+   },
+   "swing": 1.0533745296297437,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "rate_cobra",
+   "description": "Deaths per TWh, COBRA (Han et al.), incl. backup generators",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-001",
+    "environmental-footprint-002",
+    "environmental-footprint-004"
+   ],
+   "ev_low": 107977.56019149687,
+   "ev_high": 110928.26268284139,
+   "settings": {
+    "low": 1.881592177557679,
+    "high": 3.0285036705497865
+   },
+   "swing": 1.0273269972586108,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "rate_geoschem",
+   "description": "Deaths per TWh, GEOS-Chem (Chen et al.), grid only",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-005",
+    "environmental-footprint-006"
+   ],
+   "ev_low": 108329.16798419562,
+   "ev_high": 110621.12118949923,
+   "settings": {
+    "low": 3.3406952777668164,
+    "high": 4.227191208972945
+   },
+   "swing": 1.0211573046110536,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "rate_backup",
+   "description": "Deaths per TWh from backup generators (added to the grid-only US studies)",
+   "basis": "modelled",
+   "claims": [
+    "environmental-footprint-003"
+   ],
+   "ev_low": 109289.81426663608,
+   "ev_high": 109580.6872548656,
+   "settings": {
+    "low": 0.15056133528208474,
+    "high": 0.206637946745085
+   },
+   "swing": 1.002661483050194,
+   "swing_kind": "ratio"
+  }
+ ],
+ "variants": [
+  {
+   "param": "rate_source",
+   "variant": "Global average of the power sector (McDuffie et al., Ember)",
+   "expected_value": 167405.06732929725,
+   "median": 149877.0019397252,
+   "p05": 19819.06083246126,
+   "p95": 381698.08109508146,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.13403101893578945,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    13878.225050082096,
+    26220.15644896537,
+    40240.60792424176,
+    54376.792010229634,
+    68926.51489148523,
+    83427.93407016876,
+    98106.32492323559,
+    112778.82155061269,
+    127272.42239033029,
+    142303.88129654937,
+    157803.68592043017,
+    173604.75149483368,
+    189921.64861178474,
+    207195.63589474032,
+    226798.42210647167,
+    247768.04573595186,
+    272734.342882334,
+    304616.2338166301,
+    349239.8021257782,
+    432719.560051376
+   ]
+  },
+  {
+   "param": "rate_source",
+   "variant": "US studies of data centres, transferred (Han, Chen, Muller)",
+   "expected_value": 49648.22464819571,
+   "median": 44611.75122315758,
+   "p05": 5976.043018164927,
+   "p95": 112361.39826706858,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.13044441699413076,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    4132.275626671547,
+    7884.768590748952,
+    12040.80766099808,
+    16238.910085305997,
+    20520.21341741675,
+    24931.829971671476,
+    29387.5826387169,
+    33721.62561400483,
+    38072.37984349762,
+    42392.55061898881,
+    46875.162183074994,
+    51582.13975362053,
+    56529.57304205521,
+    61797.417005654985,
+    67555.30532489423,
+    74109.97937799258,
+    81324.8705144421,
+    90508.33146027666,
+    103181.72584774153,
+    126271.8660049037
+   ]
+  },
+  {
+   "param": "us_study",
+   "variant": "COBRA (Han et al.)",
+   "expected_value": 103255.2372375411,
+   "median": 59946.312632304296,
+   "p05": 7675.890202935616,
+   "p95": 326661.01702686446,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.19442905306298733,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    4676.467979606686,
+    10527.051996367372,
+    15870.941214036688,
+    21254.979272699515,
+    26814.49037123368,
+    32382.329084388948,
+    38041.94145615958,
+    43751.35371004738,
+    49740.637551704174,
+    56318.207404570174,
+    63819.97101273475,
+    73355.9364323982,
+    86982.05132623293,
+    107660.8430967075,
+    136077.94203202613,
+    166593.00794673132,
+    199582.0787065124,
+    237765.25443898875,
+    289010.69908047304,
+    383631.3258320464
+   ]
+  },
+  {
+   "param": "us_study",
+   "variant": "GEOS-Chem (Chen et al.)",
+   "expected_value": 114735.94250345665,
+   "median": 84430.41807809813,
+   "p05": 11411.694064347366,
+   "p95": 326661.01702686446,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.17497409758310392,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    7300.665708409186,
+    15191.116899352126,
+    22785.71549506679,
+    30774.60325682886,
+    38820.26216868777,
+    47065.63930396735,
+    55334.14420142754,
+    63539.279451053466,
+    71784.4528537151,
+    80191.88190510684,
+    89012.11493720389,
+    98728.76567648709,
+    110174.61799817016,
+    124031.68512052555,
+    141814.10107371712,
+    166892.76232421154,
+    199582.0787065124,
+    237765.25443898875,
+    289010.69908047304,
+    383631.3258320464
+   ]
+  },
+  {
+   "param": "us_study",
+   "variant": "AP4 (Muller)",
+   "expected_value": 109204.53039699889,
+   "median": 73002.41313375114,
+   "p05": 9344.015251105538,
+   "p95": 326661.01702686446,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.183836860310705,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    5964.03030386426,
+    12693.38765904114,
+    19052.84431830293,
+    25643.506374084183,
+    32502.350703616306,
+    39161.993820864554,
+    46010.83084249734,
+    53087.72241120112,
+    60601.865246132795,
+    68700.39180813402,
+    77594.20968995843,
+    87990.65027540442,
+    100927.9661742291,
+    117358.13802036249,
+    139005.6912599761,
+    166709.10956681203,
+    199582.0787065124,
+    237765.25443898875,
+    289010.69908047304,
+    383631.3258320464
+   ]
+  }
+ ],
+ "breakdown": null,
+ "breakdown_not_modelled": "No source read splits AI data-centre electricity by access mode (open-weight, API frontier, locally-run frontier).",
+ "baselines": [
+  {
+   "id": "air-pollution",
+   "label": "air pollution",
+   "geography": "global",
+   "dalys_window": 1161541885,
+   "ratio": 9.38591527449698e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "child-maternal-malnutrition",
+   "label": "child and maternal malnutrition",
+   "geography": "global",
+   "dalys_window": 1379280170,
+   "ratio": 7.904219865924351e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-fasting-plasma-glucose",
+   "label": "high fasting plasma glucose",
+   "geography": "global",
+   "dalys_window": 808901880,
+   "ratio": 0.0001347769610869184,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-systolic-blood-pressure",
+   "label": "high systolic blood pressure",
+   "geography": "global",
+   "dalys_window": 1167556255,
+   "ratio": 9.337566111869715e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "tobacco",
+   "label": "tobacco",
+   "geography": "global",
+   "dalys_window": 1018669645,
+   "ratio": 0.00010702325109912856,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "unsafe-wash",
+   "label": "unsafe water, sanitation and handwashing",
+   "geography": "global",
+   "dalys_window": 307502895,
+   "ratio": 0.0003545375961546481,
+   "source": "ihme-gbd-2023-risk-factors"
+  }
+ ],
+ "params": [
+  {
+   "param": "rate_source",
+   "description": "Which deaths-per-TWh variant this future uses",
+   "value": "Global average of the power sector (McDuffie et al., Ember) · US studies of data centres, transferred (Han, Chen, Muller) (equal weight)",
+   "fixed": false,
+   "categorical": true,
+   "basis": "modelled",
+   "evidence_types": [
+    "assumption",
+    "epidemiological-model"
+   ],
+   "claims": [
+    "environmental-footprint-033",
+    "environmental-footprint-001",
+    "environmental-footprint-039"
+   ],
+   "fit": "Equal-weight mixture of the global power-sector average and the US studies transferred to the world (D14; agreed with the maintainer)."
+  },
+  {
+   "param": "energy_share",
+   "description": "Share of global PM2.5 deaths from power generation, global variant",
+   "value": "0.054 – 0.099",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "epidemiological-model"
+   ],
+   "claims": [
+    "environmental-footprint-035",
+    "environmental-footprint-036",
+    "environmental-footprint-034"
+   ],
+   "fit": "Uniform from the energy sector's coal share (power from gas and oil left out) to the whole energy sector (which also counts fuel production, flaring and fires, claim 034)."
+  },
+  {
+   "param": "pm_deaths_2017",
+   "description": "Global deaths from ambient PM2.5, 2017 (McDuffie et al.)",
+   "value": "2.8M – 4.7M",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "epidemiological-model"
+   ],
+   "claims": [
+    "environmental-footprint-037"
+   ],
+   "fit": "Lognormal through the concentration-response interval, read as a 95% range."
+  },
+  {
+   "param": "generation_2017",
+   "description": "World electricity generation, 2017 (TWh)",
+   "value": "25k",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "environmental-footprint-038"
+   ],
+   "fit": "Taken as stated."
+  },
+  {
+   "param": "us_study",
+   "description": "Which US study's rate the US-transfer variant uses",
+   "value": "COBRA (Han et al.) · GEOS-Chem (Chen et al.) · AP4 (Muller) (equal weight)",
+   "fixed": false,
+   "categorical": true,
+   "basis": "modelled",
+   "evidence_types": [
+    "epidemiological-model"
+   ],
+   "claims": [
+    "environmental-footprint-001",
+    "environmental-footprint-005",
+    "environmental-footprint-008"
+   ],
+   "fit": "Equal-weight mixture of the three independent US models (D14)."
+  },
+  {
+   "param": "rate_cobra",
+   "description": "Deaths per TWh, COBRA (Han et al.), incl. backup generators",
+   "value": "1.9 – 3.0",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "energy-model",
+    "epidemiological-model"
+   ],
+   "claims": [
+    "environmental-footprint-001",
+    "environmental-footprint-002",
+    "environmental-footprint-004"
+   ],
+   "fit": "Uniform between the low and high CRF results for 2023 divided by 2023 TWh."
+  },
+  {
+   "param": "rate_geoschem",
+   "description": "Deaths per TWh, GEOS-Chem (Chen et al.), grid only",
+   "value": "3.3 – 4.2",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "energy-model",
+    "epidemiological-model"
+   ],
+   "claims": [
+    "environmental-footprint-005",
+    "environmental-footprint-006"
+   ],
+   "fit": "Lognormal through the 95% CI for 2023 divided by 2023 generation."
+  },
+  {
+   "param": "rate_ap4",
+   "description": "Deaths per TWh, AP4 (Muller), grid only",
+   "value": "1.9 – 4.1",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "energy-model",
+    "epidemiological-model"
+   ],
+   "claims": [
+    "environmental-footprint-007",
+    "environmental-footprint-008",
+    "environmental-footprint-009",
+    "environmental-footprint-010",
+    "environmental-footprint-011"
+   ],
+   "fit": "Local-air-pollution damages ÷ VSL ÷ TWh (AP4 counts mortality only); uniform between the default and high dose-response runs."
+  },
+  {
+   "param": "rate_backup",
+   "description": "Deaths per TWh from backup generators (added to the grid-only US studies)",
+   "value": "0.15 – 0.21",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "epidemiological-model"
+   ],
+   "claims": [
+    "environmental-footprint-003"
+   ],
+   "fit": "Han et al.'s backup-generator deaths per 2023 TWh, uniform between CRF results."
+  },
+  {
+   "param": "us_transfer",
+   "description": "Deaths per TWh worldwide ÷ the US studies' rate (US-transfer variant)",
+   "value": "1.0",
+   "fixed": true,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "environmental-footprint-039"
+   ],
+   "fit": "Taken as the assumption states (1: no adjustment)."
+  },
+  {
+   "param": "grid_trend_2031",
+   "description": "Deaths per TWh in 2031 relative to the study year",
+   "value": "0.43 – 0.97",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "environmental-footprint-040"
+   ],
+   "fit": "Uniform over the assumption's range; linear in time from the study year (2017 global, 2023 US)."
+  },
+  {
+   "param": "dalys_per_death",
+   "description": "DALYs per death from ambient PM2.5, global",
+   "value": "24 – 26",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "epidemiological-model"
+   ],
+   "claims": [
+    "environmental-footprint-019",
+    "environmental-footprint-020"
+   ],
+   "fit": "GBD 2023 global DALYs ÷ deaths; uniform between the ratios of the lower bounds, central values and upper bounds."
+  },
+  {
+   "param": "dc_case",
+   "description": "Where global data-centre electricity falls in the range of the IEA's cases",
+   "value": "0.050 – 0.95",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "assumption",
+    "energy-model"
+   ],
+   "claims": [
+    "environmental-footprint-022",
+    "environmental-footprint-023",
+    "environmental-footprint-024",
+    "environmental-footprint-025",
+    "environmental-footprint-026",
+    "environmental-footprint-041"
+   ],
+   "fit": "0 = Headwinds, 1 = Lift-Off, in both 2030 and 2035; uniform in between (the IEA gives no likelihoods). Geometric paths from 2024 to 2030 and from 2030 to 2035."
+  },
+  {
+   "param": "ai_share_2024",
+   "description": "AI's share of global data-centre electricity, 2024",
+   "value": "0.15 – 0.24",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "energy-model"
+   ],
+   "claims": [
+    "environmental-footprint-027",
+    "environmental-footprint-028"
+   ],
+   "fit": "Uniform from accelerated servers' share of all data-centre electricity (no overhead attributed to AI) to their share of server electricity (cooling and other overhead in proportion)."
+  },
+  {
+   "param": "conventional_growth",
+   "description": "Annual growth of non-AI data-centre electricity",
+   "value": "0.090",
+   "fixed": true,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "energy-model"
+   ],
+   "claims": [
+    "environmental-footprint-029"
+   ],
+   "fit": "IEA Base Case growth of conventional servers, 2024–2030, applied to all non-AI electricity and continued to 2031."
+  },
+  {
+   "param": "e2024",
+   "description": "Global data-centre electricity, 2024 (TWh)",
+   "value": "420",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "environmental-footprint-021"
+   ],
+   "fit": "Taken as stated."
+  },
+  {
+   "param": "e2030_low",
+   "description": "Global data-centre electricity, 2030, Headwinds Case (TWh)",
+   "value": "670",
+   "fixed": true,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "energy-model"
+   ],
+   "claims": [
+    "environmental-footprint-024"
+   ],
+   "fit": "Lowest of the IEA's four cases."
+  },
+  {
+   "param": "e2030_high",
+   "description": "Global data-centre electricity, 2030, Lift-Off Case (TWh)",
+   "value": "1.3k",
+   "fixed": true,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "energy-model"
+   ],
+   "claims": [
+    "environmental-footprint-023"
+   ],
+   "fit": "Highest of the IEA's four cases."
+  },
+  {
+   "param": "e2035_low",
+   "description": "Global data-centre electricity, 2035, lowest case (TWh)",
+   "value": "700",
+   "fixed": true,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "energy-model"
+   ],
+   "claims": [
+    "environmental-footprint-026"
+   ],
+   "fit": "Low end of the IEA's 2035 range."
+  },
+  {
+   "param": "e2035_high",
+   "description": "Global data-centre electricity, 2035, highest case (TWh)",
+   "value": "1.7k",
+   "fixed": true,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "energy-model"
+   ],
+   "claims": [
+    "environmental-footprint-026"
+   ],
+   "fit": "High end of the IEA's 2035 range."
+  }
+ ],
+ "evidence": {
+  "assumption": {
+   "claims": [
+    "environmental-footprint-039",
+    "environmental-footprint-040",
+    "environmental-footprint-041"
+   ],
+   "sources": [],
+   "basis": [
+    "speculation"
+   ]
+  },
+  "energy-model": {
+   "claims": [
+    "environmental-footprint-002",
+    "environmental-footprint-006",
+    "environmental-footprint-007",
+    "environmental-footprint-022",
+    "environmental-footprint-023",
+    "environmental-footprint-024",
+    "environmental-footprint-025",
+    "environmental-footprint-026",
+    "environmental-footprint-027",
+    "environmental-footprint-028",
+    "environmental-footprint-029",
+    "environmental-footprint-031",
+    "environmental-footprint-032"
+   ],
+   "sources": [
+    "chen-2026-data-center-air-quality",
+    "han-2026-health-informed-computing",
+    "iea-2025-energy-and-ai",
+    "muller-2026-data-center-damages"
+   ],
+   "basis": [
+    "modelled"
+   ]
+  },
+  "epidemiological-model": {
+   "claims": [
+    "environmental-footprint-001",
+    "environmental-footprint-003",
+    "environmental-footprint-005",
+    "environmental-footprint-008",
+    "environmental-footprint-009",
+    "environmental-footprint-010",
+    "environmental-footprint-019",
+    "environmental-footprint-020",
+    "environmental-footprint-033",
+    "environmental-footprint-035",
+    "environmental-footprint-036",
+    "environmental-footprint-037"
+   ],
+   "sources": [
+    "chen-2026-data-center-air-quality",
+    "han-2026-health-informed-computing",
+    "ihme-gbd-2023-ambient-pm",
+    "mcduffie-2021-pm25-source-sectors",
+    "mcduffie-2021-pm25-source-sectors-data",
+    "muller-2026-data-center-damages"
+   ],
+   "basis": [
+    "modelled"
+   ]
+  },
+  "measured-data": {
+   "claims": [
+    "environmental-footprint-021",
+    "environmental-footprint-038"
+   ],
+   "sources": [
+    "ember-2026-yearly-electricity",
+    "iea-2025-energy-and-ai"
+   ],
+   "basis": [
+    "measured"
+   ]
+  }
+ },
+ "assumptions": [
+  {
+   "claim": "environmental-footprint-039",
+   "description": "Deaths per TWh of electricity worldwide, relative to the US studies' rates, in the US-transfer variant.",
+   "rationale": "The US studies (claims 001-011) are the only ones that model data-centre electricity specifically. The US-transfer variant applies their deaths per TWh to the world unchanged (agreed with the maintainer, 2026-12-04). It probably understates: coal supplies about 30% of data-centre electricity worldwide (claim 031), against about 15% in the US (IEA, p. 87) and about 70% in China, the second-largest market (IEA, p. 88). The global-average variant (claims 033-038) is the other view.",
+   "replace_with": "Deaths per TWh of data-centre electricity modelled for China, Europe and other regions, weighted by where data centres are."
+  },
+  {
+   "claim": "environmental-footprint-040",
+   "description": "Deaths per TWh in 2031 relative to the study year (2017 for the global variant, 2023 for the US studies).",
+   "rationale": "Grids get cleaner per TWh as coal's share falls and emission controls spread, so deaths per TWh fall; the low end allows for a large fall over the 14 years from 2017 for the global variant. The high end keeps today's rate, since gas and coal meet over 40% of the growth in data-centre electricity to 2030 (claim 030). Linear in time from the study year.",
+   "replace_with": "Projected deaths or emissions per TWh of power generation to 2031, by region."
+  },
+  {
+   "claim": "environmental-footprint-041",
+   "description": "Electricity growth from 2030 to 2031 follows the IEA's 2030-2035 path in the same case.",
+   "rationale": "The IEA gives 2030 and 2035 but not 2031. The model takes the 2030-2035 average annual growth of the same case (claims 022-026) for the step from 2030 to 2031.",
+   "replace_with": "An IEA (or other) projection for 2031."
+  }
+ ],
+ "work": [
+  {
+   "slug": "energy-efficient-ml",
+   "name": "More energy-efficient training and inference (hardware, models, serving)",
+   "close_to_ml": "very",
+   "where": "AI labs, chip makers, academia",
+   "refs": []
+  },
+  {
+   "slug": "workload-scheduling",
+   "name": "Shifting AI workloads in time to cleaner hours",
+   "close_to_ml": "yes",
+   "where": "AI labs and cloud providers (scheduling and serving teams)",
+   "refs": [
+    {
+     "claim": "environmental-footprint-015",
+     "source": "han-2026-health-informed-computing",
+     "locator": {
+      "page": 10,
+      "section": "5"
+     },
+     "quote": "actionable strategies for siting, energy procurement, workload scheduling, and backup-generation management",
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
+    }
+   ]
+  },
+  {
+   "slug": "health-informed-siting-and-load-shifting",
+   "name": "Health-informed siting of data centres and shifting load between regions",
+   "close_to_ml": "partly",
+   "where": "Cloud providers, academia (computing systems), grid operators",
+   "refs": [
+    {
+     "claim": "environmental-footprint-012",
+     "source": "han-2026-health-informed-computing",
+     "locator": {
+      "page": 2,
+      "section": "1"
+     },
+     "quote": "explicitly incorporates public health costs into siting and resource management decisions",
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
+    },
+    {
+     "claim": "environmental-footprint-015",
+     "source": "han-2026-health-informed-computing",
+     "locator": {
+      "page": 10,
+      "section": "5"
+     },
+     "quote": "actionable strategies for siting, energy procurement, workload scheduling, and backup-generation management",
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
+    }
+   ]
+  },
+  {
+   "slug": "clean-energy-procurement",
+   "name": "Clean-energy procurement for data centres",
+   "close_to_ml": "no",
+   "where": "Cloud providers, utilities",
+   "refs": [
+    {
+     "claim": "environmental-footprint-015",
+     "source": "han-2026-health-informed-computing",
+     "locator": {
+      "page": 10,
+      "section": "5"
+     },
+     "quote": "actionable strategies for siting, energy procurement, workload scheduling, and backup-generation management",
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
+    }
+   ]
+  },
+  {
+   "slug": "cleaner-backup-generation",
+   "name": "Cleaner backup generation (newer-tier diesel, alternatives to diesel)",
+   "close_to_ml": "no",
+   "where": "Data-centre operators, air regulators",
+   "refs": [
+    {
+     "claim": "environmental-footprint-013",
+     "source": "han-2026-health-informed-computing",
+     "locator": {
+      "page": 4,
+      "section": "2.3.1"
+     },
+     "quote": "Tier 4 generators use more advanced exhaust aftertreatment and therefore have lower emission rates than Tier 2 units",
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
+    },
+    {
+     "claim": "environmental-footprint-015",
+     "source": "han-2026-health-informed-computing",
+     "locator": {
+      "page": 10,
+      "section": "5"
+     },
+     "quote": "actionable strategies for siting, energy procurement, workload scheduling, and backup-generation management",
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
+    }
+   ]
+  },
+  {
+   "slug": "health-impact-reporting",
+   "name": "Reporting air pollutants and health impacts alongside energy use",
+   "close_to_ml": "no",
+   "where": "AI companies' sustainability teams, regulators",
+   "refs": [
+    {
+     "claim": "environmental-footprint-014",
+     "source": "han-2026-health-informed-computing",
+     "locator": {
+      "page": 10,
+      "section": "5"
+     },
+     "quote": "We therefore recommend extending existing energy reporting practices to include criteria air pollutants and associated public health impacts across regions.",
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
+    }
+   ]
+  }
+ ],
+ "not_captured": [
+  {
+   "slug": "climate",
+   "text": "Climate damage from the same electricity's greenhouse-gas emissions",
+   "refs": [
+    {
+     "claim": "environmental-footprint-018",
+     "source": "muller-2026-data-center-damages",
+     "locator": {
+      "section": "Abstract"
+     },
+     "quote": "focusing on damages from local air pollution and greenhouse gas (GHG) emissions",
+     "source_title": "Measuring the Impact of Data Centers in the United States Economy: Monetary Damage from Air Pollution and Greenhouse Gas Emissions"
+    },
+    {
+     "claim": "environmental-footprint-032",
+     "source": "iea-2025-energy-and-ai",
+     "locator": {
+      "page": 87,
+      "section": "2.5, Global outlook"
+     },
+     "quote": "CO2 emissions from electricity generation for data centres peak at around 320 Mt CO2 by 2030",
+     "source_title": "Energy and AI"
+    }
+   ]
+  },
+  {
+   "slug": "morbidity",
+   "text": "Asthma symptoms and other illness, which the DALY conversion treats as small",
+   "refs": [
+    {
+     "claim": "environmental-footprint-016",
+     "source": "han-2026-health-informed-computing",
+     "locator": {
+      "page": 8,
+      "section": "3.3"
+     },
+     "quote": "approximately 600,000 asthma symptom cases and 1,300 premature deaths, along with other morbidity outcomes",
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
+    }
+   ]
+  },
+  {
+   "slug": "near-facility-and-equity",
+   "text": "Local exposure near facilities, and who bears it",
+   "refs": [
+    {
+     "claim": "environmental-footprint-017",
+     "source": "chen-2026-data-center-air-quality",
+     "locator": {
+      "page": 10,
+      "section": "4"
+     },
+     "quote": "Our findings therefore likely underestimate near-facility air quality and health impacts surrounding large data centers",
+     "source_title": "Spatially distributed air quality and health impacts of data center electricity demand in the United States"
+    }
+   ]
+  },
+  {
+   "slug": "water",
+   "text": "Water drawn by data centres and their power plants",
+   "refs": []
+  },
+  {
+   "slug": "after-2031",
+   "text": "Anything after 2031",
+   "refs": []
+  }
+ ],
+ "flip": null,
+ "neighbour": null,
+ "extras": {
+  "deaths": {
+   "expected_value": 4340.999455530722,
+   "p05": 365.68655010419326,
+   "p95": 13002.191849931281
+  }
+ },
+ "limitations": [
+  "Neither variant is measured for data-centre electricity worldwide. One is the world's average power sector; the other applies US studies of data centres to the world.",
+  "The global variant counts fine particles only, not ozone, and its energy sector is wider than electricity (it also counts fuel production, flaring and fires); it is from 2017.",
+  "AI's share of data-centre electricity is proxied by accelerated servers, which the IEA calls a second-best approach.",
+  "The IEA's cases have no likelihoods; the model spreads futures evenly between the lowest and highest.",
+  "How much cleaner grids get by 2031 is an assumption."
+ ],
+ "index_entries": [],
+ "sources": [
+  "chen-2026-data-center-air-quality",
+  "ember-2026-yearly-electricity",
+  "han-2026-health-informed-computing",
+  "iea-2025-energy-and-ai",
+  "ihme-gbd-2023-ambient-pm",
+  "mcduffie-2021-pm25-source-sectors",
+  "mcduffie-2021-pm25-source-sectors-data",
+  "muller-2026-data-center-damages"
+ ],
+ "provenance": {
+  "model": "models/environmental_footprint.py",
+  "card_source": "cards/environmental-footprint.md",
+  "commit": "100d90f",
+  "uncommitted_input_changes": false,
+  "seed": 20261125,
+  "draws": 100000
+ },
+ "changelog": [
+  {
+   "commit": "69aec14",
+   "date": "2026-12-04",
+   "change": "Environmental footprint (triage): plausibly large, but only just; replaces the US-only air-pollution card",
+   "why": "The maintainer decided (2026-12-04) to redo this card globally and keep nothing US-specific. AI's extra electricity comes from the IEA's global projections (2024 estimate, four cases for 2030 and 2035; accelerated servers as the AI proxy). Deaths per TWh mix two views equally (agreed with the maintainer): the world's average power sector (McDuffie et al. 2021 energy-sector PM2.5 deaths over Ember's 2017 generation) and the three US data-centre studies transferred to the world (flagged assumption 039). Only air pollution is modelled; climate and water are listed for a full card."
+  }
+ ]
+}

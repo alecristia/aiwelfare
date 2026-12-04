@@ -7,6 +7,7 @@ one a benefit, and the US-only air-pollution card, which must not appear.
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import re
 import shlex
@@ -269,7 +270,7 @@ def test_overview_lists_scope_cuts_and_not_captured(built):
     cards = _spec(built)["cards"]
     with_items = [c for c in cards if c["not_captured"]]
     for c in with_items:
-        assert c["not_captured"][0]["text"] in index
+        assert html.escape(c["not_captured"][0]["text"]) in index
     if not with_items:  # triage cards (D18) list what a full card would add instead
         assert "do not list these yet" in index
     assert "<strong>Chatbots and mental health (net)</strong>: (" not in index  # no empty items

@@ -749,7 +749,7 @@
  "provenance": {
   "model": "models/conflict_power.py",
   "card_source": "cards/conflict-power.md",
-  "commit": "9f820b2",
+  "commit": "100d90f",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000

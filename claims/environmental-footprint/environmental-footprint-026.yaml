@@ -1,0 +1,32 @@
+id: environmental-footprint-026
+risk: environmental-footprint
+claim_type: estimate
+source: iea-2025-energy-and-ai
+locator:
+  page: 49
+  section: Chapter 2, Summary
+quote: By 2035, the spread of uncertainty widens further, spanning 700 TWh to 1 720 TWh across the four cases.
+quantity: global_dc_electricity
+description: Global data-centre electricity consumption, 2035, range across the IEA's four cases.
+value:
+  interval:
+    low: 700
+    high: 1720
+    kind: scenario-range
+units: TWh per year
+time_window:
+  start: 2035
+  end: 2035
+  per: year
+conditions: 'Low end: Headwinds Case (p. 68); high end: Lift-Off Case (p. 67).'
+evidence_basis: modelled
+tags:
+- electricity
+- global
+- projection
+geography: global
+counterfactual: not-applicable
+evidence_type: energy-model
+notes: The Base Case reaches around 1,200 TWh by 2035 (p. 14, not used).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

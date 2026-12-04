@@ -11,8 +11,8 @@
 | | |
 |---|---|
 | **Verdict** | **Unknown**: the net is harmful in 15% of futures, so even its direction is unsettled |
-| **Order of magnitude, 2027–2031** | median ~10⁵ DALYs averted (90% range: 3.5M averted → 320k lost); net harmful in 15% of futures |
-| **Components** | benefit, AI early warning in hospitals: median ~10⁵ DALYs averted (90% range: ~10⁴ → ~10⁶) · harm, unsafe chatbot medical advice, beyond usual sources: median ~10⁴ DALYs lost (90% range: ~10² → ~10⁵) · harm, errors from AI medical devices: median ~10² DALYs lost (90% range: ~10¹ → ~10³) |
+| **Order of magnitude, 2027–2031** | median ~10⁶ DALYs averted (90% range: 3.5M averted → 320k lost); net harmful in 15% of futures |
+| **Components** | benefit, AI early warning in hospitals: median ~10⁶ DALYs averted (90% range: ~10⁴ → ~10⁷) · harm, unsafe chatbot medical advice, beyond usual sources: median ~10⁴ DALYs lost (90% range: ~10³ → ~10⁶) · harm, errors from AI medical devices: median ~10³ DALYs lost (90% range: ~10² → ~10³) |
 | **Against the baselines** | about 1/1,700 of child and maternal malnutrition · about 1/380 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `coverage_2026`: Share of global sepsis deaths under AI early warning, 2026 (speculation; claims 010) |
 | **Confidence** | 🔺 **Low** (triage). **Tail-dominated** (D11): chatbot-advice (per component) |
@@ -79,6 +79,6 @@ aiwelfare claims risk/clinical-ai                            # every claim, with
 aiwelfare rerun risk/clinical-ai                             # reproduce every number here
 ```
 
-*Inputs as of commit `7221e53` · seed 20261125, 100,000 draws*
+*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

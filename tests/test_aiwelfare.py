@@ -1,11 +1,14 @@
 """Tests: schemas, engine, CLI contract (D10), cards (D4), net cards (D17), triage (D18), quotes.
 
-The invented mock data (D13) was removed on 2026-12-03; tests use real cards: air pollution
-(US, a full D4 card) and the triage cards, with bio misuse as the tail-dominated risk.
+The invented mock data (D13) was removed on 2026-12-03; tests use real cards, all triage
+estimates (D18), with bio misuse as the tail-dominated risk. Full cards (D4) are phase 2
+(VISION.md, scope decision 6): the D4 renderer is tested on the environmental-footprint card
+with its stage set to full in the test only (fixture `as_full_card`).
 """
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import shutil
 from pathlib import Path
@@ -15,11 +18,11 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from aiwelfare import card, data, engine
+from aiwelfare import card, check, data, dotplot, engine
 from aiwelfare.cli import TRIAGE_BANNER, app
 
 ROOT = Path(__file__).resolve().parents[1]
-REAL = "risk/data-centre-air-pollution"  # a full D4 card
+REAL = "risk/environmental-footprint"  # a triage card; rendered as a full D4 card by `as_full_card`
 TAIL = "risk/bio-misuse"  # a triage card, tail-dominated
 TRIAGE_RISKS = (
     "bio-misuse",
@@ -30,6 +33,7 @@ TRIAGE_RISKS = (
     "conflict-power",
     "biomedical-research",
     "clinical-ai",
+    "environmental-footprint",
 )
 runner = CliRunner()
 
@@ -59,19 +63,19 @@ def _edit(path: Path, **changes):
 
 
 def test_rejects_long_quote(scratch):
-    f = scratch / "claims/data-centre-air-pollution/data-centre-air-pollution-001.yaml"
+    f = scratch / "claims/environmental-footprint/environmental-footprint-001.yaml"
     _edit(f, quote=" ".join(["word"] * 25))
     assert any("must be under 25" in p for p in data.validate(scratch))
 
 
 def test_rejects_invented_data(scratch):
-    f = scratch / "claims/data-centre-air-pollution/data-centre-air-pollution-001.yaml"
+    f = scratch / "claims/environmental-footprint/environmental-footprint-001.yaml"
     _edit(f, mock=True)  # the field D13 used; any unknown key is rejected
     assert any("'mock' was unexpected" in p for p in data.validate(scratch))
 
 
 def test_rejects_assumption_without_rationale(scratch):
-    f = scratch / "claims/data-centre-air-pollution/data-centre-air-pollution-025.yaml"
+    f = scratch / "claims/environmental-footprint/environmental-footprint-040.yaml"
     d = yaml.safe_load(f.read_text())
     del d["rationale"]
     f.write_text(yaml.safe_dump(d, sort_keys=False))
@@ -79,14 +83,14 @@ def test_rejects_assumption_without_rationale(scratch):
 
 
 def test_rejects_unknown_source(scratch):
-    f = scratch / "claims/data-centre-air-pollution/data-centre-air-pollution-001.yaml"
+    f = scratch / "claims/environmental-footprint/environmental-footprint-001.yaml"
     _edit(f, source="no-such-source")
     assert any("unknown source" in p for p in data.validate(scratch))
 
 
 def test_every_model_parameter_cites_existing_claims():
     ds = data.load(ROOT)
-    for risk in ("data-centre-air-pollution", *TRIAGE_RISKS):
+    for risk in TRIAGE_RISKS:
         m = engine.Model.load(ds, risk)  # raises KeyError on unknown claims
         assert all(p.claims for p in m.params)
 
@@ -94,7 +98,7 @@ def test_every_model_parameter_cites_existing_claims():
 # ---- engine ----------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("risk", ["data-centre-air-pollution", "bio-misuse"])
+@pytest.mark.parametrize("risk", ["environmental-footprint", "bio-misuse"])
 def test_seeded_runs_are_reproducible(risk):
     m = engine.Model.load(data.load(ROOT), risk)
     a, _ = m.run("frozen-2026", n=5000, seed=7)
@@ -102,6 +106,14 @@ def test_seeded_runs_are_reproducible(risk):
     c, _ = m.run("frozen-2026", n=5000, seed=8)
     assert np.array_equal(a, b)
     assert not np.array_equal(a, c)
+
+
+@pytest.mark.parametrize(
+    "v, expected", [(1, "10⁰"), (3_000, "10³"), (3_200, "10⁴"), (72_611, "10⁵"), (0.002, "10⁻³")]
+)
+def test_power_of_ten_rounds_to_nearest_on_a_log_scale(v, expected):
+    """D18: the order of magnitude is the nearest power of ten (switching at about 3.16×10ⁿ)."""
+    assert dotplot.power_of_ten(v) == expected
 
 
 def test_tail_flag_and_confidence():
@@ -116,7 +128,7 @@ def test_tail_flag_and_confidence():
 
 def test_frozen_is_below_no_ai_for_air_pollution():
     ds = data.load(ROOT)
-    m = engine.Model.load(ds, "data-centre-air-pollution")
+    m = engine.Model.load(ds, "environmental-footprint")
     assert m.run("frozen-2026", n=5000)[0].mean() < m.run("no-ai", n=5000)[0].mean()
 
 
@@ -126,11 +138,11 @@ JSON_COMMANDS = [
     ["validate"],
     ["sources", REAL],
     ["claims", REAL],
-    ["claims", REAL, "--param", "e2028"],
+    ["claims", REAL, "--param", "dc_case"],
     ["show", REAL],
     ["dist", REAL],
     ["cruxes", REAL],
-    ["whatif", REAL, "--set", "e2028=400"],
+    ["whatif", REAL, "--set", "dc_case=0.5"],
     ["breakdown", REAL],
     ["model", REAL],
     ["work", REAL, "--refs"],
@@ -139,6 +151,7 @@ JSON_COMMANDS = [
     ["not-captured", REAL, "--refs"],
     ["log", REAL],
     ["check-quotes", TAIL],
+    ["sample-check", "--seed", "1", "--size", "3"],
     ["show", TAIL],
     ["dist", TAIL],
     ["breakdown", TAIL],
@@ -166,8 +179,30 @@ def test_real_outputs_are_not_labelled_invented(args):
     assert "INVENTED" not in r.output
 
 
+def test_sample_check_is_reproducible_and_draws_sourced_claims():
+    """The human check's sample (docs/human-check.md): same seed, same claims; no assumptions."""
+    args = ["sample-check", "--seed", "7", "--size", "5", "--json"]
+    a = json.loads(runner.invoke(app, args).output)["rows"]
+    b = json.loads(runner.invoke(app, args).output)["rows"]
+    c = json.loads(runner.invoke(app, [*args[:2], "8", *args[3:]]).output)["rows"]
+    ids = [r["claim"] for r in a]
+    assert ids == [r["claim"] for r in b] and ids != [r["claim"] for r in c]
+    assert len(set(ids)) == 5
+    ds = data.load(ROOT)
+    assert all(ds.claims[i]["source"] and ds.claims[i]["claim_type"] != "assumption" for i in ids)
+
+
+def test_sample_check_weights_cards_equally():
+    w = check.weights(data.load(ROOT), "frozen-2026", n=2_000, seed=1)
+    per_card = {}
+    for row in w.values():
+        per_card[row["risk"]] = per_card.get(row["risk"], 0) + row["weight"]
+    assert set(per_card) == set(check.risks(data.load(ROOT)))
+    assert all(abs(v - 1 / len(per_card)) < 1e-9 for v in per_card.values())
+
+
 def test_numeric_outputs_state_counterfactual():
-    for cmd in (["dist", REAL], ["cruxes", REAL], ["whatif", REAL, "--set", "e2028=400"]):
+    for cmd in (["dist", REAL], ["cruxes", REAL], ["whatif", REAL, "--set", "dc_case=0.5"]):
         out = runner.invoke(app, cmd).output
         assert "Compared with: AI frozen at 2026 levels" in out
 
@@ -189,9 +224,26 @@ D4_HEADINGS = [
 ]
 
 
-def test_card_has_d4_sections_in_order_with_commands():
+@pytest.fixture
+def as_full_card(monkeypatch):
+    """Phase 2 (VISION.md, scope decision 6): no published card is a full D4 card yet. To keep
+    the D4 renderer tested, this fixture serves the environmental-footprint card's own prose with
+    its stage set to full. The repository's card stays triage."""
+    real = card.load_card_source
+
+    def full(ds, risk):
+        cs = real(ds, risk)
+        if risk == REAL.removeprefix("risk/"):
+            cs = dataclasses.replace(cs, meta={**cs.meta, "stage": "full"})
+        return cs
+
+    monkeypatch.setattr(card, "load_card_source", full)
+
+
+def test_card_has_d4_sections_in_order_with_commands(as_full_card):
     ds = data.load(ROOT)
-    risk = "data-centre-air-pollution"
+    risk = REAL.removeprefix("risk/")
+    assert card.card_stage(ds, risk) == "full"
     a = card.analyse(ds, risk, with_changelog=False)
     text = card.render(a, card.load_card_source(ds, risk))
     pos = [text.index(h) for h in D4_HEADINGS]
@@ -201,7 +253,7 @@ def test_card_has_d4_sections_in_order_with_commands():
     assert all("```\naiwelfare " in s for s in sections)
 
 
-@pytest.mark.parametrize("risk", ["data-centre-air-pollution", *TRIAGE_RISKS])
+@pytest.mark.parametrize("risk", TRIAGE_RISKS)
 def test_committed_cards_are_current(risk):
     """Generated cards are never hand-edited: committed outputs must match a fresh build."""
     path = ROOT / "results" / risk / "card.json"
@@ -374,7 +426,7 @@ def test_triage_outputs_carry_the_banner(args):
     assert json.loads(runner.invoke(app, [*args, "--json"]).output)["stage"] == "triage"
 
 
-def test_full_cards_carry_no_triage_banner():
+def test_full_cards_carry_no_triage_banner(as_full_card):
     for args in (["dist", REAL], ["show", REAL]):
         assert TRIAGE_BANNER not in runner.invoke(app, args).output
     assert json.loads(runner.invoke(app, ["dist", REAL, "--json"]).output)["stage"] == "full"
