@@ -1,0 +1,30 @@
+id: biomedical-research-010
+risk: biomedical-research
+claim_type: assumption
+source: null
+quantity: global_reach_factor
+description: Years of life saved worldwide by a new drug, as a multiple of those saved in the 22 countries of Lichtenberg's
+  sample, in its first years on the market.
+value:
+  interval:
+    low: 1
+    high: 3
+    kind: unqualified
+units: ratio (worldwide ÷ 22 sample countries)
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- geography
+rationale: The 22 countries (claim 003) are mostly high-income and hold a minority of the world's people, but they are where
+  new drugs launch first and are bought most. In its first years a new, patented drug reaches few patients in low- and
+  middle-income countries, so the worldwide benefit is at least the sample's and at most a few times it. Read as a 90%
+  range.
+replace_with: Uptake of recently launched drugs by country income group (e.g. IQVIA launch-access data), applied to GBD
+  years of life lost.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

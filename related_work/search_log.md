@@ -184,3 +184,14 @@ Components agreed with the maintainer: all three pathways (nuclear escalation, A
 | UCDP organised violence 2024 | The *Journal of Peace Research* article returned 403; Uppsala University's release of the data has the totals. Registered |
 
 Not searched, for a full card: casualty estimates for nuclear-war scenarios; studies of deaths from AI targeting (Gaza, Ukraine); AI's role in autocratisation (surveillance exports, disinformation); Bollyky et al. 2019 as a second autocratisation estimate.
+
+### Faster biomedical research (triage, 2026-12-04)
+
+| Search | What it found |
+|---|---|
+| Catalogue entry `fri-leap-wave10-benefits-2026` | Expert forecasts of fewer deaths from disease, dated 2050: outside the window. Not used |
+| Effect of new drugs on premature deaths (Lichtenberg) | NBER working paper 25483: each new drug launch lowers its disease's years of life lost before 85, by country, 66 diseases in 27 countries. Registered; the core of the model |
+| Success rates of AI-discovered drugs in trials (Jayatunga et al. 2024, *Drug Discovery Today*) | Paywalled; BCG's summary page gives no figures. Added to the maintainer fetch list |
+| Status of AI-discovered drugs (zasocitinib, rentosertib) | None approved by late 2026. Takeda's zasocitinib is under FDA review (decision due early 2027), but whether it counts as AI-discovered is disputed and Takeda's release does not say so: not registered. Insilico's rentosertib began Phase III in July 2026: registered for timing |
+
+Not searched, for a full card: AI in clinical-trial design and recruitment; drug repurposing; vaccine design; a pipeline count of AI-discovered drugs across developers.

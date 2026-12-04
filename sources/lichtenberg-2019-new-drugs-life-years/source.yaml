@@ -1,0 +1,24 @@
+id: lichtenberg-2019-new-drugs-life-years
+title: "How Many Life-Years Have New Drugs Saved? A 3-Way Fixed-Effects Analysis of 66 Diseases in 27 Countries, 2000-2013"
+authors: ["Frank R. Lichtenberg"]
+publisher: National Bureau of Economic Research (Working Paper 25483)
+type: preprint
+evidence_date: "2013"            # YLL rates 2000-2013; drug launches 1982-2013
+published: "2019-01"
+version: "NBER Working Paper 25483, January 2019, accessed 2026-12-04. A version is published in International Health (2019), not read."
+accessed: 2026-12-04
+url: https://www.nber.org/papers/w25483.pdf
+landing_page: https://www.nber.org/papers/w25483
+redistribution: url-only
+sha256: 2e4b463150455b623132391e79dbb19a43799794c91bb9768cc35be2da0049f8
+evidence_basis: [measured]
+author_interests:
+  - kind: funder
+    note: Supported by AFIDRO (Asociación de Laboratorios Farmacéuticos de Investigación y Desarrollo), an association of research-based drug companies (title page). Academic author (Columbia University).
+peer_review: "Working paper, not peer-reviewed (title page); a version is published in International Health."
+notes: >
+  Econometric (fixed-effects) estimate of how new drug launches reduced years of life lost before
+  ages 85, 70 and 55, for 66 diseases in 27 countries, 2000-2013, using the number of new
+  chemical entities launched for each disease in each country. Observational: the effect per
+  launch is an average over all drugs and diseases in the sample, which is mostly high- and
+  middle-income countries.

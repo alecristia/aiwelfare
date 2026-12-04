@@ -1,0 +1,29 @@
+id: biomedical-research-009
+risk: biomedical-research
+claim_type: assumption
+source: null
+quantity: target_disease_burden_ratio
+description: Years of life lost from the diseases AI-discovered drugs treat, relative to the average disease in Lichtenberg's
+  set of 66.
+value:
+  interval:
+    low: 0.05
+    high: 1.5
+    kind: unqualified
+units: ratio (target disease's YLL ÷ average disease's YLL)
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- severity
+rationale: Late-stage AI-discovered drugs target conditions such as psoriasis, which causes few deaths, rare cancers and
+  idiopathic pulmonary fibrosis, which is deadly but uncommon; few target the leading causes of lost life years. So the
+  ratio is probably below 1, unless a drug for a common cancer or heart disease launches. Read as a 90% range.
+replace_with: The indications of AI-discovered drugs in Phase III or under review, each matched to its GBD years of life
+  lost.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

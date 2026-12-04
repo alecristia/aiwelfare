@@ -28,6 +28,7 @@ TRIAGE_RISKS = (
     "labour-displacement",
     "cyber-health-infrastructure",
     "conflict-power",
+    "biomedical-research",
 )
 runner = CliRunner()
 

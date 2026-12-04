@@ -1,0 +1,25 @@
+id: biomedical-research-005
+risk: biomedical-research
+claim_type: estimate
+source: insilico-2026-rentosertib-phase-3
+locator:
+  section: Press release, paragraph on the Phase III study design
+quote: is designed to systematically evaluate the efficacy and safety of once-daily Rentosertib administered over 52 weeks
+quantity: phase_3_trial_duration_rentosertib
+description: The Phase III trial of rentosertib, begun in July 2026, treats each patient for 52 weeks.
+value:
+  point: 52
+units: weeks of treatment per patient
+geography: China
+time_window:
+  start: 2026
+  end: 2026
+counterfactual: not-applicable
+conditions: 320 patients with idiopathic pulmonary fibrosis. Enrolment, follow-up, analysis and regulatory review come on top
+  of the treatment period, so approval is unlikely before the late 2020s.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- timing
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

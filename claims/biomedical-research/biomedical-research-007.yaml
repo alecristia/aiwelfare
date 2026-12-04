@@ -1,0 +1,31 @@
+id: biomedical-research-007
+risk: biomedical-research
+claim_type: assumption
+source: null
+quantity: ai_discovered_drug_launches_2027_2031
+description: Number of new drugs discovered or designed with AI that are launched (approved and on sale) somewhere in the
+  world during 2027-2031.
+value:
+  interval:
+    low: 1
+    high: 12
+    kind: unqualified
+units: drugs launched over 2027-2031
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- frequency
+rationale: No drug discovered with AI had been approved by late 2026. The leading generative-AI developer's first drug only
+  entered Phase III in mid-2026, with a year of treatment per patient (claim 005), and its other candidates are in Phase I
+  (claim 006). Counting all AI-native developers and drug companies that used AI in discovery, a few drugs could launch by
+  2031, plausibly about ten at most. Read as a 90% range. What counts as "discovered with AI" is itself contested.
+replace_with: A count of AI-discovered drugs in late-stage trials and under regulatory review (e.g. the Phase I and II
+  success rates of Jayatunga et al. 2024, Drug Discovery Today, applied to a current pipeline count), or a forecast of
+  approvals to 2031.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

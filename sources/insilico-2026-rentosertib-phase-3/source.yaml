@@ -1,0 +1,21 @@
+id: insilico-2026-rentosertib-phase-3
+title: "Insilico Initiates Phase III Clinical Trial for Rentosertib, Its AI-Empowered TNIK Inhibitor for Idiopathic Pulmonary Fibrosis"
+authors: ["Insilico Medicine"]
+publisher: Insilico Medicine (press release)
+type: lab-disclosure
+evidence_date: "2026-07"
+published: "2026-07-07"
+version: "Web page as accessed 2026-12-04"
+accessed: 2026-12-04
+url: https://insilico.com/news/xmjsn4l091-insilico-initiates-phase-iii-clinical-tr
+redistribution: url-only
+sha256: 4d2f6f438a591d58e4a287e20010254b6e5274dc3230520a836ff2fb6239f1c3
+evidence_basis: [measured]
+author_interests:
+  - kind: developer-self-report
+    note: The developer announcing its own drug and pipeline; it sells AI drug-discovery services and has an interest in presenting AI-discovered drugs as advancing.
+notes: >
+  The first drug whose target was found and whose molecule was designed with generative AI to
+  enter a Phase III trial (per the developer): a 52-week trial in China, so approval is
+  unlikely before the late 2020s. Also gives the developer's own pipeline counts. Used for the
+  timing of AI-discovered drugs reaching patients, not for any health effect.
