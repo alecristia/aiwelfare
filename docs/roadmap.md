@@ -79,8 +79,8 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 2. ~~Open the pull request~~ **Done 2026-12-04:** PR #3 (`triage` → `main`), merged the same day.
 3. ~~*Lancet* reference page~~ **Done 2026-12-04:** `docs/reference/lancet-commission-ai.md`, 21 claims in `claims/lancet-commission-ai/` (a reference set, not a card). Main finding: the "malicious use of AI" figure is built from forecasts of AI-caused catastrophe in general, including loss of control.
 4. **Remaining triage cards** (Now, 2): ~~cyberattacks~~, ~~conflict and power concentration~~ ~~faster biomedical research~~ (all done 2026-12-04), ~~clinical AI~~ (finished as triage 2026-12-04), ~~environmental footprint~~ (global, built 2026-12-04). **All nine triage cards are built.** **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. **Done 2026-12-04:** the US card is removed (it stays in git history); the tests that used it as the full D4 card now render the environmental-footprint card's own prose with its stage set to full in the test only (fixture `as_full_card` in `tests/test_aiwelfare.py`), so the D4 renderer stays tested for phase 2.
-5. **Human-check procedure** (Now, 3): written once all four remaining triage cards are built (maintainer, 2026-12-04), so it covers the whole triage set.
-6. **Maintainer runs the human check** on the finished triage set (Now, 3).
+5. ~~**Human-check procedure**~~ **Done 2026-12-04:** `docs/human-check.md`, the record template `docs/checks/TEMPLATE.md`, and `aiwelfare sample-check --seed N`. Agreed with the maintainer: the first full audit is **conflict and power concentration**; **10 claims** per sample; **no mark** on the cards (records only).
+6. **Maintainer runs the human check** on the finished triage set (Now, 3), following `docs/human-check.md`: about 3.5–5 h.
 7. **Then stop for reader feedback** (Now, 4).
 
 **Waiting on the maintainer:** contacts' feedback; later, running the human check. Questions that need a human or an expert are logged under "Open questions for human or expert review" below.
@@ -111,7 +111,9 @@ For each card without a real estimate, a quick estimate from 3–5 parameters, e
 
 Original plan: real cards now replace the invented bio-misuse card, so the mock tree goes, after the real bio-misuse triage card is built, so tests that need a tail-dominated risk can use it. One focused change: retire or amend D13 and the CLAUDE.md mock-labelling rule; delete `mock/` and the mock code paths (`--include-mock`, banners, validator rules); move tests onto real cards; replace `docs/examples/risk-card-bio-misuse.md` with a real example or a note. The parked `website-explorer` branch uses mock data (`site.py`, `explorer.py`, `tests/test_site.py`) and is adapted when it resumes. Everything stays in git history.
 
-### 3. A procedure for a human check (added 2026-12-04)
+### 3. A procedure for a human check (added 2026-12-04; written 2026-12-04, see `docs/human-check.md`)
+The parts below were the proposal; the written procedure follows them, with the maintainer's choices (first audit: conflict and power concentration; 10 claims; no mark on the cards). The sample weights every card equally; within a card, a claim's weight is its parameter's share of the card's crux swing, and fixed inputs are weighted by the swing a factor-of-two error would cause.
+
 Every number is traced and every quote is checked mechanically, but nothing yet checks that a claim says what its source means, or that a model does what its card says. The goal is a written procedure (`docs/human-check.md`) that a person can follow in a few hours, and a record of each run. Proposed parts, to agree with the maintainer when it is written:
 - **Full audit of one card.** Follow every parameter of one card to its claims and the source passage: value, units, population, scenario and time window; the fit choice (`Param.fit`) against what the claim says; the docstring formula against `simulate()`; `aiwelfare rerun` reproduces the numbers; the prose says what the numbers say. Which card: the one most likely to change a reader's decision (bio misuse is the candidate), or one drawn at random; the maintainer decides.
 - **Importance-weighted random sample of claims.** Draw about 20 claims across all cards with a fixed seed, each with probability proportional to how much its parameter moves its card's estimate (`aiwelfare cruxes`), so the check falls where an error would change a verdict. For each claim, check it against the source for the usual extraction errors: wrong units or denominator, the wrong scenario or row, a population or region swapped, a rate read as a total, a range read as a CI. A small CLI command (`aiwelfare sample-check --seed N --json`) would make the draw reproducible.
@@ -146,10 +148,10 @@ Data points so far: the clinical-AI card reached about 75% in about 70 minutes; 
 | ~~Two-phase scope (VISION.md, decisions, docs)~~ | done (~30 min) | review: ~15 min |
 | ~~Clinical AI, finished as a triage card~~ | done (~30 min) | two decisions taken |
 | ~~Environmental footprint triage card (global)~~ | done (~1 h) | four decisions taken |
-| Human-check procedure and sampling command | 1–1.5 h | agree the procedure: ~20 min |
+| ~~Human-check procedure and sampling command~~ | done (~45 min) | three decisions taken |
 | Running the human check | n/a | 3–5 h |
 | Reader feedback | n/a | elapsed time, depends on contacts |
-| **Total left** | **~1–1.5 h** (human-check procedure) | **~4.5–6.5 h, plus waiting for feedback** |
+| **Total left** | **none for sessions** (fixes from the human check as they come) | **~4.5–6.5 h, plus waiting for feedback** |
 
 **Phase 2: if every card were built in full** (the upper bound; the feedback may cut it). Not part of phase 1:
 

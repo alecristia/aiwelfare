@@ -18,7 +18,7 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from aiwelfare import card, data, dotplot, engine
+from aiwelfare import card, check, data, dotplot, engine
 from aiwelfare.cli import TRIAGE_BANNER, app
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -151,6 +151,7 @@ JSON_COMMANDS = [
     ["not-captured", REAL, "--refs"],
     ["log", REAL],
     ["check-quotes", TAIL],
+    ["sample-check", "--seed", "1", "--size", "3"],
     ["show", TAIL],
     ["dist", TAIL],
     ["breakdown", TAIL],
@@ -176,6 +177,28 @@ def test_every_command_supports_json(args):
 def test_real_outputs_are_not_labelled_invented(args):
     r = runner.invoke(app, args)
     assert "INVENTED" not in r.output
+
+
+def test_sample_check_is_reproducible_and_draws_sourced_claims():
+    """The human check's sample (docs/human-check.md): same seed, same claims; no assumptions."""
+    args = ["sample-check", "--seed", "7", "--size", "5", "--json"]
+    a = json.loads(runner.invoke(app, args).output)["rows"]
+    b = json.loads(runner.invoke(app, args).output)["rows"]
+    c = json.loads(runner.invoke(app, [*args[:2], "8", *args[3:]]).output)["rows"]
+    ids = [r["claim"] for r in a]
+    assert ids == [r["claim"] for r in b] and ids != [r["claim"] for r in c]
+    assert len(set(ids)) == 5
+    ds = data.load(ROOT)
+    assert all(ds.claims[i]["source"] and ds.claims[i]["claim_type"] != "assumption" for i in ids)
+
+
+def test_sample_check_weights_cards_equally():
+    w = check.weights(data.load(ROOT), "frozen-2026", n=2_000, seed=1)
+    per_card = {}
+    for row in w.values():
+        per_card[row["risk"]] = per_card.get(row["risk"], 0) + row["weight"]
+    assert set(per_card) == set(check.risks(data.load(ROOT)))
+    assert all(abs(v - 1 / len(per_card)) < 1e-9 for v in per_card.values())
 
 
 def test_numeric_outputs_state_counterfactual():
