@@ -1,0 +1,765 @@
+{
+ "risk": "conflict-power",
+ "title": "Conflict and power concentration",
+ "kind": "risk",
+ "stage": "triage",
+ "triage": {
+  "threshold_dalys": 307502.895,
+  "upper_magnitude": 9447734.671463294,
+  "verdict": "plausibly large",
+  "reason": "the upper end of the 90% interval (9.4M DALYs) reaches at least 1/1,000 of the smallest baseline",
+  "deciding_assumption": {
+   "param": "deaths_nuclear",
+   "description": "Deaths given a nuclear catastrophe",
+   "basis": "speculation",
+   "claims": [
+    "conflict-power-015"
+   ]
+  },
+  "full_card_would_add": [
+   "Casualty estimates for nuclear-war scenarios by adversarial pair, including famine, replacing the deaths-given-catastrophe assumption.",
+   "AI's share of nuclear risk beyond AI in command and control (e.g. AI-driven conventional escalation, or AI that erodes second-strike confidence), which the survey's policy question does not cover.",
+   "Evidence on how many deaths AI targeting adds or averts in current wars, which could change the sign of that pathway.",
+   "A study attributing autocratisation to AI-enabled surveillance and disinformation, and the health effect by year since onset in DALYs, replacing two assumptions.",
+   "Mass political deepfakes and the loss of rights under autocracy, which DALYs do not capture."
+  ],
+  "rule": {
+   "unknown_span": 1000.0,
+   "large_share_of_smallest_baseline": 0.001,
+   "net_sign_band": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "one_line": "AI in nuclear command and control, on the battlefield and in the hands of governments that erode democracy could each cost lives; the expected toll is dominated by a small chance of nuclear war, and by how much of that chance AI adds.",
+ "scope_note": "Global. Three pathways, summed within this card: AI's share of the risk of a nuclear catastrophe (at least 10 million deaths), as nuclear experts and superforecasters judged it; deaths in wars caused by AI targeting and AI-guided weapons; and the health lost in countries whose autocratisation AI causes. Fewer civilian deaths from more precise targeting are not credited, and most of autocratisation's health effects fall after 2031. Mass political deepfakes are not modelled.",
+ "geography": "global",
+ "window": [
+  2027,
+  2031
+ ],
+ "counterfactual": "frozen-2026",
+ "counterfactual_label": "AI frozen at 2026 levels",
+ "summary": {
+  "expected_value": 2596841.2815175625,
+  "median": 1082579.6391048478,
+  "p05": 198525.83520147143,
+  "p95": 9447734.671463294,
+  "share_zero": 0.0,
+  "top5_share_of_ev": 0.3809497152011241,
+  "tail_dominated": false,
+  "dotplot_quantiles": [
+   149520.5070621396,
+   241178.37346915214,
+   316899.214328373,
+   392855.86856975185,
+   471828.7902818546,
+   557523.7958149504,
+   650995.1159520803,
+   754949.3712748799,
+   873281.093087598,
+   1006394.0145297328,
+   1166208.6272342382,
+   1359483.771391773,
+   1595470.3001854555,
+   1896254.272018151,
+   2280224.6333369105,
+   2794865.1679989756,
+   3541658.8805334684,
+   4746355.634167805,
+   7103528.268588489,
+   14417534.617937442
+  ]
+ },
+ "confidence": {
+  "level": "low",
+  "tail_dominated": false,
+  "top5_share_of_ev": 0.3809497152011241,
+  "swing_share_expert_or_speculation": 1.0,
+  "swing_share_measured": 0.0,
+  "triage": true
+ },
+ "by_counterfactual": {
+  "no-ai": {
+   "label": "No modern AI",
+   "modelled": true,
+   "expected_value": 8238895.555439761,
+   "median": 3665597.0702938726,
+   "p05": 787915.6365214346,
+   "p95": 29517226.49714416,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.3601114857419301,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    614859.8227809235,
+    929246.8962158563,
+    1195304.5714979582,
+    1449611.5074936084,
+    1706133.7638975475,
+    1982600.9748655318,
+    2275155.1107098414,
+    2603330.671433356,
+    2976424.201549042,
+    3418883.1481526443,
+    3927375.6785338214,
+    4535472.222012399,
+    5287260.84837953,
+    6223055.962361194,
+    7438047.641399846,
+    9089255.059861995,
+    11457129.680706121,
+    15138012.758195762,
+    22545604.419026963,
+    44512848.35563195
+   ]
+  },
+  "frozen-2026": {
+   "label": "AI frozen at 2026 levels",
+   "modelled": true,
+   "expected_value": 2596841.2815175625,
+   "median": 1082579.6391048478,
+   "p05": 198525.83520147143,
+   "p95": 9447734.671463294,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.3809497152011241,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    149520.5070621396,
+    241178.37346915214,
+    316899.214328373,
+    392855.86856975185,
+    471828.7902818546,
+    557523.7958149504,
+    650995.1159520803,
+    754949.3712748799,
+    873281.093087598,
+    1006394.0145297328,
+    1166208.6272342382,
+    1359483.771391773,
+    1595470.3001854555,
+    1896254.272018151,
+    2280224.6333369105,
+    2794865.1679989756,
+    3541658.8805334684,
+    4746355.634167805,
+    7103528.268588489,
+    14417534.617937442
+   ]
+  },
+  "open-only": {
+   "label": "Only open-weight / older models advance",
+   "modelled": false,
+   "reason": "States and militaries mostly build or buy their own systems; how much of AI's share would remain with only open-weight models is not attempted in triage."
+  }
+ },
+ "cruxes": [
+  {
+   "param": "deaths_nuclear",
+   "description": "Deaths given a nuclear catastrophe",
+   "basis": "speculation",
+   "claims": [
+    "conflict-power-015"
+   ],
+   "ev_low": 759659.6227459502,
+   "ev_high": 7175730.113757571,
+   "settings": {
+    "low": 11838005.275685677,
+    "high": 491351658.11218137
+   },
+   "swing": 9.445980672000676,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "survey_group",
+   "description": "Whose nuclear forecasts this future uses",
+   "basis": "expert-judgement",
+   "claims": [
+    "conflict-power-001",
+    "conflict-power-002",
+    "conflict-power-004",
+    "conflict-power-005"
+   ],
+   "ev_low": 910534.6008585327,
+   "ev_high": 4194113.5392800504,
+   "settings": {
+    "low": "Superforecasters",
+    "high": "Nuclear-policy experts"
+   },
+   "swing": 4.606209951083098,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "post_2026_share",
+   "description": "Share of AI's 2031 contribution due to progress after 2026",
+   "basis": "speculation",
+   "claims": [
+    "conflict-power-016"
+   ],
+   "ev_low": 1166878.1849848817,
+   "ev_high": 4726675.885936066,
+   "settings": {
+    "low": 0.19794383359582368,
+    "high": 0.8018114976065331
+   },
+   "swing": 4.050702075638945,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "ai_share_nuclear_experts",
+   "description": "AI's share of nuclear risk, experts",
+   "basis": "expert-judgement",
+   "claims": [
+    "conflict-power-004"
+   ],
+   "ev_low": 1241753.9430772613,
+   "ev_high": 3910566.0667812712,
+   "settings": {
+    "low": 0.059119981647671696,
+    "high": 0.3818789831078397
+   },
+   "swing": 3.149227822937509,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "dalys_per_death",
+   "description": "DALYs per death in war or nuclear catastrophe",
+   "basis": "speculation",
+   "claims": [
+    "conflict-power-018"
+   ],
+   "ev_low": 1920726.84493254,
+   "ev_high": 3371315.241922666,
+   "settings": {
+    "low": 24.952210693354075,
+    "high": 50.06596260436568
+   },
+   "swing": 1.7552288868233492,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "ai_share_autocratisation",
+   "description": "Share of that autocratisation caused by AI",
+   "basis": "speculation",
+   "claims": [
+    "conflict-power-013"
+   ],
+   "ev_low": 2175752.241387672,
+   "ev_high": 3407524.6226806263,
+   "settings": {
+    "low": 0.009745014234765394,
+    "high": 0.14835721774294372
+   },
+   "swing": 1.5661363264906225,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "dalys_per_person_year",
+   "description": "DALYs per person-year in early autocratisation",
+   "basis": "speculation",
+   "claims": [
+    "conflict-power-014"
+   ],
+   "ev_low": 2209048.7817971315,
+   "ev_high": 3279802.021907588,
+   "settings": {
+    "low": 0.0005020252431482429,
+    "high": 0.004985481505071818
+   },
+   "swing": 1.484712356256508,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "ai_share_violence",
+   "description": "Share of those deaths caused by AI",
+   "basis": "speculation",
+   "claims": [
+    "conflict-power-017"
+   ],
+   "ev_low": 2461834.480812938,
+   "ev_high": 2827150.7351267072,
+   "settings": {
+    "low": 0.001998717358852381,
+    "high": 0.0506590822011698
+   },
+   "swing": 1.148391883029088,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "ai_share_nuclear_superforecasters",
+   "description": "AI's share of nuclear risk, superforecasters",
+   "basis": "expert-judgement",
+   "claims": [
+    "conflict-power-005"
+   ],
+   "ev_low": 2461720.0363277635,
+   "ev_high": 2678317.4720688798,
+   "settings": {
+    "low": 0.027788425468297545,
+    "high": 0.1623177219935332
+   },
+   "swing": 1.0879862179877378,
+   "swing_kind": "ratio"
+  }
+ ],
+ "variants": [
+  {
+   "param": "survey_group",
+   "variant": "Nuclear-policy experts",
+   "expected_value": 4218429.394440472,
+   "median": 2140249.385536125,
+   "p05": 412763.7595915696,
+   "p95": 14221778.87713696,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.3245483619645446,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    306644.1235727379,
+    497774.2566567241,
+    659662.9163399218,
+    817010.3942065841,
+    975751.653132821,
+    1145270.3538118687,
+    1326391.216547525,
+    1525888.5833627156,
+    1748938.8801211766,
+    2000991.3726935145,
+    2293419.0620837803,
+    2625858.882079121,
+    3019413.727047149,
+    3518371.4271680983,
+    4130727.803865054,
+    4944609.124199632,
+    6093728.63310449,
+    7904921.720770046,
+    11160891.967101341,
+    21038064.493068393
+   ]
+  },
+  {
+   "param": "survey_group",
+   "variant": "Superforecasters",
+   "expected_value": 922333.5477700878,
+   "median": 609529.7708216144,
+   "p05": 153176.5000142684,
+   "p95": 2666990.132648853,
+   "share_zero": 0.0,
+   "top5_share_of_ev": 0.2388743082760371,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    118109.50991540612,
+    181452.00245606416,
+    230599.66761481174,
+    275223.9706406188,
+    319564.91580976086,
+    364503.92320745887,
+    411790.7141488118,
+    462361.71275617275,
+    517544.6075242097,
+    578033.9166749442,
+    643404.6340881006,
+    717378.363262422,
+    804082.2365699129,
+    905542.6905151634,
+    1025949.2729937693,
+    1177331.6832712393,
+    1380274.6494315474,
+    1686838.4156750266,
+    2201346.349150291,
+    3570744.019412547
+   ]
+  }
+ ],
+ "breakdown": null,
+ "breakdown_not_modelled": "Not attempted in triage (D18).",
+ "baselines": [
+  {
+   "id": "air-pollution",
+   "label": "air pollution",
+   "geography": "global",
+   "dalys_window": 1161541885,
+   "ratio": 0.002235684580171263,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "child-maternal-malnutrition",
+   "label": "child and maternal malnutrition",
+   "geography": "global",
+   "dalys_window": 1379280170,
+   "ratio": 0.0018827511175757443,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-fasting-plasma-glucose",
+   "label": "high fasting plasma glucose",
+   "geography": "global",
+   "dalys_window": 808901880,
+   "ratio": 0.003210329145875594,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-systolic-blood-pressure",
+   "label": "high systolic blood pressure",
+   "geography": "global",
+   "dalys_window": 1167556255,
+   "ratio": 0.0022241680179406536,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "tobacco",
+   "label": "tobacco",
+   "geography": "global",
+   "dalys_window": 1018669645,
+   "ratio": 0.002549247731356089,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "unsafe-wash",
+   "label": "unsafe water, sanitation and handwashing",
+   "geography": "global",
+   "dalys_window": 307502895,
+   "ratio": 0.008444932791665465,
+   "source": "ihme-gbd-2023-risk-factors"
+  }
+ ],
+ "params": [
+  {
+   "param": "survey_group",
+   "description": "Whose nuclear forecasts this future uses",
+   "value": "Nuclear-policy experts · Superforecasters (equal weight)",
+   "fixed": false,
+   "categorical": true,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "conflict-power-001",
+    "conflict-power-002",
+    "conflict-power-004",
+    "conflict-power-005"
+   ],
+   "fit": "Equal-weight choice between the experts' and the superforecasters' forecasts (D14); each future takes the probability and the AI share from the same group."
+  },
+  {
+   "param": "p_nuclear_experts",
+   "description": "P(nuclear catastrophe before 2045), experts",
+   "value": "0.050",
+   "fixed": true,
+   "categorical": false,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "conflict-power-001"
+   ],
+   "fit": "The experts' median."
+  },
+  {
+   "param": "p_nuclear_superforecasters",
+   "description": "P(nuclear catastrophe before 2045), superforecasters",
+   "value": "0.010",
+   "fixed": true,
+   "categorical": false,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "conflict-power-002"
+   ],
+   "fit": "The superforecasters' median."
+  },
+  {
+   "param": "survey_years",
+   "description": "Years in the survey's horizon",
+   "value": "21",
+   "fixed": true,
+   "categorical": false,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "conflict-power-001"
+   ],
+   "fit": "From the survey year to 2045; the probability is spread evenly over these years."
+  },
+  {
+   "param": "ai_share_nuclear_experts",
+   "description": "AI's share of nuclear risk, experts",
+   "value": "0.058 – 0.38",
+   "fixed": false,
+   "categorical": false,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "conflict-power-004"
+   ],
+   "fit": "One minus the relative risk under the AI policy; uniform across the experts' interquartile range, i.e. the middle half of experts (the outer quarters' values are not reported)."
+  },
+  {
+   "param": "ai_share_nuclear_superforecasters",
+   "description": "AI's share of nuclear risk, superforecasters",
+   "value": "0.028 – 0.16",
+   "fixed": false,
+   "categorical": false,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "expert-forecast"
+   ],
+   "claims": [
+    "conflict-power-005"
+   ],
+   "fit": "One minus the relative risk under the AI policy; uniform across the superforecasters' interquartile range (the middle half of them)."
+  },
+  {
+   "param": "deaths_nuclear",
+   "description": "Deaths given a nuclear catastrophe",
+   "value": "12M – 500M",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "conflict-power-015"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  },
+  {
+   "param": "people_autocratising",
+   "description": "People living in autocratising countries",
+   "value": "3.4B",
+   "fixed": true,
+   "categorical": false,
+   "basis": "expert-judgement",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "conflict-power-008"
+   ],
+   "fit": "The 2025 count, held through 2031."
+  },
+  {
+   "param": "ai_share_autocratisation",
+   "description": "Share of that autocratisation caused by AI",
+   "value": "0.010 – 0.15",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "conflict-power-013"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1."
+  },
+  {
+   "param": "dalys_per_person_year",
+   "description": "DALYs per person-year in early autocratisation",
+   "value": "0.00050 – 0.0050",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "conflict-power-014"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  },
+  {
+   "param": "deaths_violence",
+   "description": "Deaths in organised violence per year",
+   "value": "160k",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "incident-data"
+   ],
+   "claims": [
+    "conflict-power-011"
+   ],
+   "fit": "The 2024 count, held through 2031."
+  },
+  {
+   "param": "ai_share_violence",
+   "description": "Share of those deaths caused by AI",
+   "value": "0.0020 – 0.050",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "conflict-power-017"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1."
+  },
+  {
+   "param": "post_2026_share",
+   "description": "Share of AI's 2031 contribution due to progress after 2026",
+   "value": "0.20 – 0.80",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "conflict-power-016"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1."
+  },
+  {
+   "param": "dalys_per_death",
+   "description": "DALYs per death in war or nuclear catastrophe",
+   "value": "25 – 50",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "conflict-power-018"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  }
+ ],
+ "evidence": {
+  "assumption": {
+   "claims": [
+    "conflict-power-013",
+    "conflict-power-014",
+    "conflict-power-015",
+    "conflict-power-016",
+    "conflict-power-017",
+    "conflict-power-018"
+   ],
+   "sources": [],
+   "basis": [
+    "speculation"
+   ]
+  },
+  "expert-forecast": {
+   "claims": [
+    "conflict-power-001",
+    "conflict-power-002",
+    "conflict-power-003",
+    "conflict-power-004",
+    "conflict-power-005"
+   ],
+   "sources": [
+    "fri-2024-forecasting-nuclear-risk"
+   ],
+   "basis": [
+    "expert-judgement"
+   ]
+  },
+  "incident-data": {
+   "claims": [
+    "conflict-power-011",
+    "conflict-power-012"
+   ],
+   "sources": [
+    "ucdp-2025-organised-violence-2024"
+   ],
+   "basis": [
+    "measured"
+   ]
+  },
+  "measured-data": {
+   "claims": [
+    "conflict-power-008",
+    "conflict-power-009",
+    "conflict-power-010"
+   ],
+   "sources": [
+    "vdem-2026-democracy-report",
+    "wigley-2020-autocratisation-uhc"
+   ],
+   "basis": [
+    "expert-judgement",
+    "measured"
+   ]
+  }
+ },
+ "assumptions": [
+  {
+   "claim": "conflict-power-013",
+   "description": "Share of the people living in autocratising countries whose country's autocratisation is caused by AI (it would not be autocratising without modern AI) by 2031.",
+   "rationale": "The current wave of autocratisation began long before modern AI (the V-Dem report behind claim 008 traces it over decades), so most of it is not caused by AI. AI can speed it up through surveillance, censorship and disinformation, and freedom of expression is the attribute declining most widely; but no study attributes any country's autocratisation to AI. Read as a 90% range.",
+   "replace_with": "A study attributing changes in V-Dem indices to AI-enabled surveillance or disinformation (e.g. comparing countries by adoption of AI surveillance), or an expert elicitation of AI's share of autocratisation."
+  },
+  {
+   "claim": "conflict-power-014",
+   "description": "DALYs lost per person per year in a country whose autocratisation began in the last few years, averaged over 2027-2031.",
+   "rationale": "Wigley et al. measure a shortfall in life expectancy at age 5 that grows to 1.3%, about 10 months, ten years after onset (claims 009, 010); AI-driven autocratisation would be in its first years within the window, when the shortfall is smaller. Turning a life-expectancy gap into DALYs per person-year depends on the age pattern of the extra deaths; a gap of a few months implies mortality a few percent higher, which in low- and middle-income countries is of the order of a thousandth to a hundredth of a DALY per person per year. Illness and the effect of lost health coverage are included only through mortality. The measured countries are low- and middle-income; today's autocratisers include the USA and India. Read as a 90% range.",
+   "replace_with": "The same synthetic-control analysis with DALYs (GBD) as the outcome and effects by year since onset, or a demographic conversion of the life-expectancy gap using GBD life tables for the autocratising countries."
+  },
+  {
+   "claim": "conflict-power-015",
+   "description": "Deaths in a nuclear catastrophe, given that one happens (at least 10 million deaths by the survey's definition).",
+   "rationale": "The survey counts only events with at least 10 million deaths (claim 003), so the range starts just above that. A regional exchange (e.g. India-Pakistan) would kill tens of millions; a war between Russia and NATO or the USA and China, which respondents thought as likely as regional wars, hundreds of millions, more with famine after a nuclear winter, which this range does not fully cover. Read as a 90% range.",
+   "replace_with": "Published casualty estimates for nuclear-war scenarios by adversarial pair (direct deaths and famine), weighted by the survey's split of risk across pairs."
+  },
+  {
+   "claim": "conflict-power-016",
+   "description": "Share of AI's contribution to conflict and autocratisation in 2031 that comes from AI progress after 2026 (the rest is already possible with 2026 AI).",
+   "rationale": "AI-enabled surveillance, disinformation and drone targeting are already in use with 2026 systems, so part of AI's contribution exists without further progress; more capable models and wider military adoption raise it over the window. Used for all three pathways and taken to rise linearly from 2026. Read as a 90% range.",
+   "replace_with": "Pathway-specific evidence on how much the harms depend on capabilities beyond 2026's (e.g. trends in military AI adoption, or forecasts conditional on capability levels)."
+  },
+  {
+   "claim": "conflict-power-017",
+   "description": "Share of deaths in organised violence in 2031 that would not happen without modern AI (AI targeting, autonomous and AI-guided weapons).",
+   "rationale": "AI-assisted targeting and drones with autonomous functions are in use in the two deadliest recent wars (Ukraine, and Gaza and Lebanon; claims 011, 012), but no source estimates how many deaths they add. Faster targeting can raise the death toll; more precise targeting could lower civilian deaths, which this harm-only range does not allow. Most deaths in organised violence come from weapons and decisions that do not depend on AI. Read as a 90% range.",
+   "replace_with": "Casualty analyses comparing strikes with and without AI-assisted target generation, or an expert elicitation on AI's share of conflict deaths."
+  },
+  {
+   "claim": "conflict-power-018",
+   "description": "DALYs lost per death in war or in a nuclear catastrophe, including illness among survivors.",
+   "rationale": "Combatants are mostly young men and civilian deaths span all ages, so years lost per death are high; nuclear deaths span the whole population, and survivors' injuries, radiation illness and mental illness add disability. Read as a 90% range.",
+   "replace_with": "GBD years of life lost per death for conflict and terrorism by age, and published estimates of injury and radiation illness among survivors of nuclear detonations."
+  }
+ ],
+ "work": [],
+ "not_captured": [],
+ "flip": null,
+ "neighbour": null,
+ "extras": {},
+ "limitations": [],
+ "index_entries": [],
+ "sources": [
+  "fri-2024-forecasting-nuclear-risk",
+  "ucdp-2025-organised-violence-2024",
+  "vdem-2026-democracy-report",
+  "wigley-2020-autocratisation-uhc"
+ ],
+ "provenance": {
+  "model": "models/conflict_power.py",
+  "card_source": "cards/conflict-power.md",
+  "commit": "9f820b2",
+  "uncommitted_input_changes": false,
+  "seed": 20261125,
+  "draws": 100000
+ },
+ "changelog": [
+  {
+   "commit": "9f820b2",
+   "date": "2026-12-04",
+   "change": "Conflict and power concentration (triage): plausibly large, driven by AI's share of nuclear risk",
+   "why": "Three pathways, agreed with the maintainer: nuclear escalation, AI targeting in wars, and AI-driven autocratisation. Nuclear dominates. FRI's 2024 survey gives the chance of a nuclear catastrophe (10M+ deaths) before 2045, 5% from experts and 1% from superforecasters, and how much a framework and moratorium on high-risk AI in nuclear command and control would cut it (to 0.8x and 0.93x at the medians): read as AI's share of the risk, one variant per group (D14). A small share of a small chance of tens to hundreds of millions of deaths gives about 10^6 DALYs over 2027-2031 against AI frozen at 2026. The top crux is deaths given a catastrophe (an assumption)."
+  }
+ ]
+}

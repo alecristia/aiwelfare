@@ -1,0 +1,31 @@
+id: conflict-power-016
+risk: conflict-power
+claim_type: assumption
+source: null
+quantity: ai_contribution_post_2026_share
+description: Share of AI's contribution to conflict and autocratisation in 2031 that comes from AI progress after 2026
+  (the rest is already possible with 2026 AI).
+value:
+  interval:
+    low: 0.2
+    high: 0.8
+    kind: unqualified
+units: share
+geography: global
+time_window:
+  start: 2031
+  end: 2031
+  per: year
+counterfactual: frozen-2026
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- capability
+- counterfactual
+rationale: AI-enabled surveillance, disinformation and drone targeting are already in use with 2026 systems, so part of
+  AI's contribution exists without further progress; more capable models and wider military adoption raise it over the
+  window. Used for all three pathways and taken to rise linearly from 2026. Read as a 90% range.
+replace_with: Pathway-specific evidence on how much the harms depend on capabilities beyond 2026's (e.g. trends in
+  military AI adoption, or forecasts conditional on capability levels).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,24 @@
+id: biomedical-research-004
+risk: biomedical-research
+claim_type: estimate
+source: lichtenberg-2019-new-drugs-life-years
+locator:
+  page: 2
+  section: Abstract
+quote: due to 66 diseases in 27 countries.
+quantity: number_of_diseases
+description: The study covers years of life lost from 66 diseases.
+value:
+  point: 66
+units: diseases
+geography: 27 countries
+time_window:
+  start: 2000
+  end: 2013
+counterfactual: not-applicable
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- baseline
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

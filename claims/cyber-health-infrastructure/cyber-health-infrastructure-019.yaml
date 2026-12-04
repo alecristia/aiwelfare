@@ -1,0 +1,30 @@
+id: cyber-health-infrastructure-019
+risk: cyber-health-infrastructure
+claim_type: assumption
+source: null
+quantity: dalys_per_in_hospital_death
+description: DALYs lost per in-hospital death caused by a ransomware attack.
+value:
+  interval:
+    low: 3
+    high: 12
+    kind: unqualified
+units: DALYs per death
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- severity
+rationale: The measured deaths are of inpatients who are old (Medicare inpatients at attacked hospitals average about 74,
+  claim 020) and already ill enough to be admitted, so each death loses fewer years of life than an
+  average death at that age; younger patients outside Medicare lose more. Illness among survivors is not counted. Read as a
+  90% range.
+replace_with: Years of life lost per death among hospital inpatients by age and diagnosis (e.g. from life tables applied to
+  the age mix of in-hospital deaths), from GBD or a cohort study.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

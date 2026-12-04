@@ -1,0 +1,22 @@
+id: wigley-2020-autocratisation-uhc
+title: "Autocratisation and universal health coverage: synthetic control study"
+authors: ["Simon Wigley", "Joseph L. Dieleman", "Tara Templin", "John Everett Mumford", "Thomas J. Bollyky"]
+publisher: BMJ
+type: peer-reviewed
+evidence_date: "2019"
+published: "2020-10-23"
+version: "BMJ 2020;371:m4040 (doi:10.1136/bmj.m4040), full text XML from Europe PMC (PMC7582133), as accessed 2026-12-04"
+accessed: 2026-12-04
+url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7582133/fullTextXML
+landing_page: https://doi.org/10.1136/bmj.m4040
+redistribution: url-only
+sha256: ee0d0f468720e133d0d89407fb2e096b1bd0a498e13b6175b3d26d6eb9935cac
+evidence_basis: [measured]
+author_interests:
+  - kind: none-identified
+    note: Academic authors (Bilkent University, IHME, Council on Foreign Relations); funding not checked.
+notes: >
+  Synthetic control study of 17 countries that began autocratising in 2000-2010, against 119
+  never-autocratising controls, 1989-2019. Outcomes 10 years after onset: HIV-free life
+  expectancy at age 5 (GBD 2019), the UHC effective coverage index, and out-of-pocket health
+  spending.

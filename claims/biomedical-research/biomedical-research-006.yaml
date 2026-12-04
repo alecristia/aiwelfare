@@ -1,0 +1,25 @@
+id: biomedical-research-006
+risk: biomedical-research
+claim_type: estimate
+source: insilico-2026-rentosertib-phase-3
+locator:
+  section: Press release, paragraph on pipeline productivity
+quote: 31 preclinical candidate (PCC) nominations, 13 of them received IND clearances and 8 of them ongoing Phase I trials
+quantity: ai_native_developer_phase_1_trials
+description: Besides rentosertib (its first drug in Phase III), the leading generative-AI drug developer had 8 drug
+  candidates in Phase I trials in mid-2026.
+value:
+  point: 8
+units: drug candidates in Phase I trials
+geography: global (one developer)
+time_window:
+  start: 2026
+  end: 2026
+counterfactual: not-applicable
+conditions: One developer's own count; other AI-native developers and drug companies using AI are not included.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- timing
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,28 @@
+id: conflict-power-008
+risk: conflict-power
+claim_type: estimate
+source: vdem-2026-democracy-report
+locator:
+  page: 4
+  section: Key findings
+quote: A record of 41% (3.4 billion) of the world population currently reside in autocratizing countries.
+quantity: population_in_autocratizing_countries
+description: People living in the 44 countries V-Dem classes as autocratising in 2025.
+value:
+  point: 3400000000
+units: people
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: unspecified
+conditions: Countries in an ongoing episode of autocratisation (a substantial decline on the Liberal Democracy Index), as
+  of 2025; includes India and the USA.
+evidence_type: measured-data
+evidence_basis: expert-judgement
+tags:
+- exposure
+- pathway/autocratisation
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

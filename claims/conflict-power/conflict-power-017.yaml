@@ -1,0 +1,34 @@
+id: conflict-power-017
+risk: conflict-power
+claim_type: assumption
+source: null
+quantity: ai_share_organised_violence_deaths
+description: Share of deaths in organised violence in 2031 that would not happen without modern AI (AI targeting,
+  autonomous and AI-guided weapons).
+value:
+  interval:
+    low: 0.002
+    high: 0.05
+    kind: unqualified
+units: share of deaths
+geography: global
+time_window:
+  start: 2031
+  end: 2031
+  per: year
+counterfactual: no-ai
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- probability
+- counterfactual
+- pathway/ai-targeting
+rationale: AI-assisted targeting and drones with autonomous functions are in use in the two deadliest recent wars
+  (Ukraine, and Gaza and Lebanon; claims 011, 012), but no source estimates how many deaths they add. Faster targeting
+  can raise the death toll; more precise targeting could lower civilian deaths, which this harm-only range does not
+  allow. Most deaths in organised violence come from weapons and decisions that do not depend on AI. Read as a 90%
+  range.
+replace_with: Casualty analyses comparing strikes with and without AI-assisted target generation, or an expert
+  elicitation on AI's share of conflict deaths.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

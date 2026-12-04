@@ -1,0 +1,28 @@
+id: conflict-power-001
+risk: conflict-power
+claim_type: estimate
+source: fri-2024-forecasting-nuclear-risk
+locator:
+  page: 2
+  section: Abstract
+quote: Experts assigned a median 5% probability of a nuclear catastrophe by 2045
+quantity: probability_nuclear_catastrophe_by_2045
+description: Median expert probability that nuclear weapons kill at least 10 million people before 2045.
+value:
+  point: 0.05
+units: probability
+geography: global
+time_window:
+  start: 2024
+  end: 2045
+  per: period
+counterfactual: unspecified
+conditions: 110 nuclear-policy experts surveyed March-June 2024. Catastrophe means one or more incidents involving
+  nuclear weapons killing at least 10 million people within a five-year period.
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- probability
+- pathway/nuclear-escalation
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

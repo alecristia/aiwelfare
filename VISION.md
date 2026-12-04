@@ -51,6 +51,15 @@ Welfare is net. AI also *reduces* DALYs, through diagnostics, drug discovery, he
 
 All estimates and baselines are **global**. The current readers are mostly outside the United States, so a pathway estimated only for one country is used as evidence towards a global estimate, not shown as a result. The cost: much of the best-measured evidence (e.g. on data-centre air pollution) is from the United States, and extrapolating it adds assumptions.
 
+### 6. Depth: triage first, full cards in a later phase
+
+The project runs in two phases (decided 2026-12-04).
+
+- **Phase 1, the current one, is a minimum viable product at triage depth.** Every card gets an order-of-magnitude estimate from a handful of parameters, with the same sourcing rules as everything else: every number traces to a claim, and every gap is a flagged assumption (decision D18 in `docs/decisions.md`). Each card names the one assumption that decides its verdict, and says what a full card would add. Phase 1 ends when every card has a triage estimate, a person has checked them against their sources, and readers have said which cards they would need in more depth.
+- **Phase 2, later, builds full cards.** These are the complete risk cards of D4: exhaustive searches, more components, the breakdown by access mode, and confidence ratings that can rise above "low". Reader feedback from phase 1 decides which cards come first. The rendering code and tests for full cards already exist, so phase 2 starts from them.
+
+The cost: a triage estimate is an order of magnitude, not a measurement. Its confidence is always low. It may miss a component that would change its verdict; each card lists the ones it knows of. Some of the reader questions below are answered only in part until phase 2 (see "What 'interrogate' means").
+
 ## Sources
 
 Every estimate in this repo rests on four bodies of evidence. They differ a lot in maturity, so they are kept separate and treated differently.
@@ -127,6 +136,11 @@ A reader should be able to answer questions like these in minutes rather than we
 
 Every answer should be traceable to the claims behind it, and every claim to a specific passage in a specific source. These questions double as **acceptance tests**: each interface layer below must answer some of them, and together they must answer all of them.
 
+**At triage depth (phase 1; scope decision 6):**
+- Questions 1, 2, 5 and 6 are answered, as an order of magnitude.
+- Questions 3, 7 and 8 are answered in part. Each triage card cites only a few sources, so it says little about which risks the literature discusses most. Its evidence basis is shown, but its confidence is always low. Its changelog is short.
+- Question 4 (open-weight, locally run or API models) waits for phase 2. No triage card breaks its estimate down by access mode.
+
 ### How: four layers built from one dataset
 
 There is a single source of truth: the claims, models and results in the repo. Every interface is generated from it, so no layer can drift from the others or from the sources.
@@ -138,7 +152,7 @@ There is a single source of truth: the claims, models and results in the repo. E
 - **One risk card per risk or benefit**, modelled on the *model cards* ML engineers already know: the estimate and interval; its probability and severity components; key sources and evidence types; harms not captured in DALYs; known limitations; date of last change.
 *Answers questions 1, 2, 3 and 6 at a glance.*
 
-**3. Parameter explorer and crux views: for the most important risks.**
+**3. Parameter explorer and crux views: for every card** (originally planned for the most important risks only; at triage depth, every card has them).
 - **Parameter explorer:** sliders for each model's key inputs, with results updating live. This is the *contested choices become parameters* principle made usable.
 - **Crux views:** sensitivity analysis showing which few assumptions drive each estimate, and which assumption would flip the ranking between any two risks. For a career decision, knowing *what you would have to believe* is often more useful than the ranking itself.
 *Answers question 5 directly, and question 7 by showing where evidence is weak but influential.*

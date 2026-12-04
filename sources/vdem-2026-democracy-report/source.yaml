@@ -1,0 +1,21 @@
+id: vdem-2026-democracy-report
+title: "Democracy Report 2026: Unraveling the Democratic Era?"
+authors: [V-Dem Institute]
+publisher: V-Dem Institute, University of Gothenburg
+type: dataset
+evidence_date: "2025"
+published: "2026-03"
+version: "Democracy Report 2026, low-resolution PDF (V-Dem dataset v16), as accessed 2026-12-04"
+accessed: 2026-12-04
+url: https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf
+landing_page: https://www.v-dem.net/publications/democracy-reports/
+redistribution: url-only
+sha256: ac69482da0b1ce321435128cdecf311aba03703c6062f205581a76a2edfadc21
+evidence_basis: [measured, expert-judgement]
+author_interests:
+  - kind: none-identified
+    note: Academic institute; the indices are built from expert coding of each country.
+notes: >
+  Annual report on the V-Dem indices: regime types, and countries democratising or autocratising
+  (episodes of regime transformation), with the share of the world population living in each,
+  as of 2025.

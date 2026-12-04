@@ -1,0 +1,33 @@
+id: conflict-power-005
+risk: conflict-power
+claim_type: estimate
+source: fri-2024-forecasting-nuclear-risk
+locator:
+  page: 49
+  table: "Table 7, row 'AI risk assessment', Superforecaster columns"
+quote: "Table 7: Views on effects of policies on probability of nuclear catastrophe."
+quantity: relative_risk_nuclear_catastrophe_ai_nc3_policy
+description: Superforecasters' median relative risk of a nuclear catastrophe by 2045 under the same AI policy as claim
+  004.
+value:
+  quantiles:
+    '0.25': 0.83
+    '0.5': 0.93
+    '0.75': 0.98
+units: relative risk (risk with the policy ÷ risk without it)
+geography: global
+time_window:
+  start: 2024
+  end: 2045
+  per: period
+counterfactual: unspecified
+conditions: 37 superforecasters; the 0.25 and 0.75 quantiles are the interquartile range. The median absolute change is
+  0.04 percentage points (IQR 0.004-0.2).
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- probability
+- pathway/nuclear-escalation
+- work/ai-in-nuclear-command
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

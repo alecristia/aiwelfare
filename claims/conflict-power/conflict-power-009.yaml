@@ -1,0 +1,32 @@
+id: conflict-power-009
+risk: conflict-power
+claim_type: estimate
+source: wigley-2020-autocratisation-uhc
+locator:
+  section: Discussion, first paragraph
+quote: HIV-free life expectancy at age 5 years was on average 1.3% (95% confidence interval 1.1% to 1.4%, P<0.001) lower
+quantity: life_expectancy_shortfall_after_autocratisation
+description: Ten years after autocratisation began, HIV-free life expectancy at age 5 was 1.3% lower than its synthetic
+  control.
+value:
+  interval:
+    low: 1.1
+    mid: 1.3
+    high: 1.4
+    kind: ci95
+units: percent of life expectancy at age 5
+geography: 17 low- and middle-income countries that began autocratising in 2000-2010
+time_window:
+  start: 2000
+  end: 2019
+  per: period
+counterfactual: not-applicable
+conditions: Measured 10 years after onset, against a synthetic control built from 119 never-autocratising countries.
+  The shortfall at birth was smaller (0.5%) and at age 15 larger (1.6%).
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- severity
+- pathway/autocratisation
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

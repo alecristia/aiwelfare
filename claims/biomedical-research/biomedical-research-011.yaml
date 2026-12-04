@@ -1,0 +1,28 @@
+id: biomedical-research-011
+risk: biomedical-research
+claim_type: assumption
+source: null
+quantity: post_2026_share_drug_benefit
+description: Share of AI's contribution to drugs launched in 2027-2031 that is due to AI progress after 2026.
+value:
+  interval:
+    low: 0.02
+    high: 0.3
+    kind: unqualified
+units: share (0-1)
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+counterfactual: frozen-2026
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- attribution
+rationale: A drug launched by 2031 is in clinical trials by about 2028, and was discovered years before (claims 005, 006).
+  AI progress after 2026 can only speed late trials, regulatory work and manufacturing for these drugs, not discover them.
+  So the share is small. Read as a 90% range.
+replace_with: Evidence on how much AI shortens clinical trials and regulatory review (e.g. trial recruitment and design
+  studies).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

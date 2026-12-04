@@ -1,0 +1,28 @@
+id: cyber-health-infrastructure-003
+risk: cyber-health-infrastructure
+claim_type: estimate
+source: comparitech-2026-healthcare-ransomware-2025
+locator:
+  section: 'Key findings for 2025 ransomware attacks on the healthcare sector: Healthcare providers'
+quote: The United States saw the most attacks (292), followed by Australia (16), the United Kingdom (12)
+quantity: ransomware_attacks_on_healthcare_providers_per_year_us
+description: Of the 445 recorded ransomware attacks on healthcare providers worldwide in 2025, 292 were in the United
+  States.
+value:
+  point: 292
+units: attacks per year (publicly known)
+geography: United States
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: unspecified
+conditions: Same counting rules as claim 001. The next countries have 16 or fewer each, so recorded attacks are heavily
+  concentrated in the US, where breaches of health data must be reported.
+evidence_type: incident-data
+evidence_basis: measured
+tags:
+- frequency
+- geography
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

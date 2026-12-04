@@ -1,0 +1,33 @@
+id: conflict-power-013
+risk: conflict-power
+claim_type: assumption
+source: null
+quantity: ai_share_autocratisation
+description: Share of the people living in autocratising countries whose country's autocratisation is caused by AI (it
+  would not be autocratising without modern AI) by 2031.
+value:
+  interval:
+    low: 0.01
+    high: 0.15
+    kind: unqualified
+units: share of people in autocratising countries
+geography: global
+time_window:
+  start: 2031
+  end: 2031
+  per: year
+counterfactual: no-ai
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- probability
+- counterfactual
+- pathway/autocratisation
+rationale: The current wave of autocratisation began long before modern AI (the V-Dem report behind claim 008 traces it
+  over decades), so most of it is not caused by AI. AI can speed it up through surveillance, censorship and disinformation, and
+  freedom of expression is the attribute declining most widely; but no study attributes any country's autocratisation to
+  AI. Read as a 90% range.
+replace_with: A study attributing changes in V-Dem indices to AI-enabled surveillance or disinformation (e.g. comparing
+  countries by adoption of AI surveillance), or an expert elicitation of AI's share of autocratisation.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

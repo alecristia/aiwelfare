@@ -1,0 +1,25 @@
+id: biomedical-research-002
+risk: biomedical-research
+claim_type: estimate
+source: lichtenberg-2019-new-drugs-life-years
+locator:
+  page: 31
+  section: 'Table 2, row 7 (model 4, YLL before age 85), column "Std. Error."'
+quote: "∆LAUNCHES_0_5 -0.035 0.009 -3.93 <.0001"
+quantity: log_change_yll85_per_drug_launch_0_5_years_standard_error
+description: Standard error of the effect in claim 001.
+value:
+  point: 0.009
+units: change in log(YLL85 rate) per additional drug launched 0-5 years before
+geography: 27 countries (mostly high- and middle-income)
+time_window:
+  start: 2000
+  end: 2013
+counterfactual: unspecified
+conditions: Same model as claim 001.
+evidence_type: epidemiological-model
+evidence_basis: measured
+tags:
+- severity
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

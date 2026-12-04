@@ -17,7 +17,7 @@ Do not copy content from these files into this one; point to them.
 
 ## Current status
 
-**Milestone 1 done (2026-11-27); triage under way (2026-12-03).** The package, schemas and CLI exist and are tested. One full card is built: data-centre air pollution (real data, but **US only**, so it is not shown until a global estimate exists). Four cards have triage estimates (D18) in `results/`: bio misuse, chatbots and mental health, autonomous vehicles, labour displacement. Clinical AI is parked at about 75%. The invented mock data was removed on 2026-12-03 (D13, retired). The plan is nine cards defined top-down (D2) with global GBD risk-factor baselines (D16); see `docs/roadmap.md`, section "Pick up here". Run `uv run aiwelfare --help`; run `uv run pytest`, `uv run aiwelfare validate` and `uv run aiwelfare check-quotes` before committing.
+**Two phases (2026-12-04; VISION.md, scope decision 6): phase 1, now, ends at a triage estimate (D18) for every card; full cards (D4) are phase 2, later.** **Milestone 1 done (2026-11-27); triage under way (2026-12-03).** The package, schemas and CLI exist and are tested. One full card is built: data-centre air pollution (real data, but **US only**, so it is not shown until a global estimate exists). Eight cards have triage estimates (D18) in `results/`: bio misuse, chatbots and mental health, autonomous vehicles, labour displacement, cyberattacks (2026-12-04, hospital ransomware only), conflict and power concentration (2026-12-04), faster biomedical research (2026-12-04, AI-discovered drugs only), clinical AI (2026-12-04, finished as triage; diagnostics not modelled). The invented mock data was removed on 2026-12-03 (D13, retired). The plan is nine cards defined top-down (D2) with global GBD risk-factor baselines (D16); see `docs/roadmap.md`, section "Pick up here". The website is integrated: `uv run aiwelfare build site`, then open `site/index.html`. Run `uv run aiwelfare --help`; run `uv run pytest`, `uv run aiwelfare validate` and `uv run aiwelfare check-quotes` before committing.
 
 Self-contained task briefs for separate sessions live in `docs/tasks/`.
 
@@ -31,7 +31,7 @@ models/<risk_id>.py One model per card (snake_case module, kebab-case risk ID), 
 cards/<risk-id>.md  Hand-written prose for each card (frontmatter + plain-language sections)
 results/<risk-id>/  Generated card.md, dotplot.svg, card.json. Only via `aiwelfare rerun` (datalad run)
 src/aiwelfare/      Python package and CLI (schema/, data.py, engine.py, card.py, dotplot.py, cli.py)
-site/               Generated static website (not started). Never hand-edited; built in CI
+site/               Generated static website: `aiwelfare build site` (not committed; open site/index.html). Never hand-edited
 docs/               VISION-level docs, decisions, roadmap, examples, related work; docs/tasks/ for task briefs
 related_work/       Prior-work catalogue and search log
 tests/

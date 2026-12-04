@@ -1,0 +1,29 @@
+id: cyber-health-infrastructure-007
+risk: cyber-health-infrastructure
+claim_type: estimate
+source: mcglave-2023-ransomware-hospitals
+locator:
+  page: 14
+  section: IV. Results, Effect of Ransomware Attacks on Patient Health Outcomes; Table 2, Panel A
+quote: differential increase in in-hospital mortality of 0.77 percentage points for patients of ransomware-attacked hospitals
+quantity: in_hospital_mortality_increase_ransomware
+description: In-hospital mortality of Medicare patients already admitted when a ransomware attack starts rises by 0.77
+  percentage points (20.7% relative), against same-state hospitals not attacked.
+value:
+  point: 0.77
+units: percentage points of in-hospital mortality
+geography: United States
+time_window:
+  start: 2016
+  end: 2021
+  per: period
+counterfactual: not-applicable
+conditions: Medicare fee-for-service patients hospitalised at the time of attack; difference-in-differences against
+  same-state hospitals outside the attacked hospital's referral region. Marginally significant (P=0.07). No increase in
+  30-day mortality.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- severity
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

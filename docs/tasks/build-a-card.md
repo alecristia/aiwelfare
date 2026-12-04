@@ -4,6 +4,8 @@ A self-contained brief for a separate session that builds **one** card end to en
 
 > Read `docs/tasks/build-a-card.md` and build the card **Clinical AI (net)**.
 
+**Phase 1 (decided 2026-12-04; `VISION.md`, scope decision 6): build cards as triage estimates (D18), not full D4 cards.** The steps below describe a full card. For a triage card, follow them at D18's lighter depth, set `stage: triage` in the prose frontmatter, and copy the shape of an existing triage card (e.g. `cards/cyber-health-infrastructure.md`, `models/cyber_health_infrastructure.py`) instead of the US air-pollution card. Full cards are phase 2.
+
 Written 2026-11-27. Work on a branch named after the card (`git switch -c card/<risk-id>`) and open a pull request; do not merge it.
 
 ## Read first
@@ -107,6 +109,7 @@ Copy the frontmatter keys of `cards/data-centre-air-pollution.md`: `one_line`, `
   - Is the tail flag right?
   - Do the "dig deeper" commands work?
 - Add tests for anything new you built (e.g. the net-card support).
+- Rebuild the website, `uv run aiwelfare build site`, and open `site/index.html`: the card should appear on the overview chart (global cards only; triage rows hollow and tagged "triage") and have its own page. `site/` is not committed. The site tests (`tests/test_site.py`) run on whatever is in `results/`, so they check the new card too.
 
 ### 7. Update the docs
 - `docs/roadmap.md`: the card's status; anything you are parking goes under "Circle back to".
@@ -125,6 +128,7 @@ Copy the frontmatter keys of `cards/data-centre-air-pollution.md`: `one_line`, `
 
 - The card builds through `aiwelfare rerun`, with every number traceable to claims and every assumption flagged.
 - Its estimate is global and labelled with its counterfactual.
+- It shows on the website (`uv run aiwelfare build site`).
 - Tests, validation and lint pass.
 - The pull request explains what drives the estimate, what the main assumptions are, and what is parked.
 

@@ -1,0 +1,532 @@
+{
+ "risk": "biomedical-research",
+ "title": "Faster biomedical research",
+ "kind": "benefit",
+ "stage": "triage",
+ "triage": {
+  "threshold_dalys": 307502.895,
+  "upper_magnitude": 94065.79026611125,
+  "verdict": "small",
+  "reason": "even the upper end of the 90% interval (94k DALYs) is below 1/1,000 of the smallest baseline",
+  "deciding_assumption": {
+   "param": "target_burden_ratio",
+   "description": "Burden of the diseases AI drugs treat, relative to the average disease",
+   "basis": "speculation",
+   "claims": [
+    "biomedical-research-009"
+   ]
+  },
+  "full_card_would_add": [
+   "A sourced count of AI-discovered drugs likely to launch by 2031, from the late-stage pipeline and AI-discovered drugs' success rates in trials (Jayatunga et al. 2024, paywalled), replacing the launch assumption.",
+   "The diseases those drugs treat, each matched to its global burden, replacing the target-burden assumption.",
+   "Other routes: AI that shortens clinical trials, finds new uses for existing drugs, or speeds vaccine design, which could act within the window for drugs AI did not discover.",
+   "Years lived with illness or disability that new drugs avert, and deaths after age 85, which the measured effect leaves out.",
+   "The longer view: expert forecasts of AI's effect on deaths from disease (e.g. the Forecasting Research Institute's 2050 forecasts), which fall outside this window."
+  ],
+  "rule": {
+   "unknown_span": 1000.0,
+   "large_share_of_smallest_baseline": 0.001,
+   "net_sign_band": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "one_line": "AI is helping to discover new drugs, but drugs take most of a decade to reach patients, so only the few already in late trials can save lives before 2031; the larger benefit, if it comes, falls after the window.",
+ "scope_note": "Global. Years of life saved by new drugs discovered or designed with AI that reach the market in 2027-2031, using a measured average effect of new drugs on premature deaths. Faster trials, repurposed drugs, vaccines, diagnostics and basic research tools (such as protein-structure prediction) are not modelled separately; disability averted is not counted.",
+ "geography": "global",
+ "window": [
+  2027,
+  2031
+ ],
+ "counterfactual": "frozen-2026",
+ "counterfactual_label": "AI frozen at 2026 levels",
+ "summary": {
+  "expected_value": 24275.51675918818,
+  "median": 5995.713369578829,
+  "p05": 382.1545951265016,
+  "p95": 94065.79026611125,
+  "share_zero": 1e-05,
+  "top5_share_of_ev": 0.5122943379356975,
+  "tail_dominated": true,
+  "dotplot_quantiles": [
+   221.58544629183962,
+   534.7729501602126,
+   877.3367849098076,
+   1253.7007182583056,
+   1696.7379591996971,
+   2202.1553454737445,
+   2797.0403936406688,
+   3497.536074084015,
+   4345.544936044589,
+   5400.958066649184,
+   6656.012673727256,
+   8193.113857457698,
+   10200.52736647754,
+   12739.757480158823,
+   16238.092083475738,
+   21106.536243977116,
+   28626.334616978507,
+   41008.2822777938,
+   66424.16940049795,
+   159120.48053711967
+  ]
+ },
+ "confidence": {
+  "level": "low",
+  "tail_dominated": true,
+  "top5_share_of_ev": 0.5122943379356975,
+  "swing_share_expert_or_speculation": 0.9278375604554875,
+  "swing_share_measured": 0.07216243954451249,
+  "triage": true
+ },
+ "by_counterfactual": {
+  "no-ai": {
+   "label": "No modern AI",
+   "modelled": true,
+   "expected_value": 219849.49039793422,
+   "median": 77423.59422162152,
+   "p05": 6919.7419645562195,
+   "p95": 851392.677741009,
+   "share_zero": 1e-05,
+   "top5_share_of_ev": 0.4186232791950656,
+   "tail_dominated": false,
+   "dotplot_quantiles": [
+    4378.772409429557,
+    9382.323051819936,
+    14386.349824239605,
+    19715.103782279268,
+    25690.80861754771,
+    32370.503826340024,
+    39854.435463192225,
+    48505.60570272866,
+    58549.71901049592,
+    70434.93490868228,
+    84984.80047889428,
+    101663.18500264123,
+    122555.52624293523,
+    148946.67813636706,
+    183509.18938731297,
+    230396.48700943505,
+    300007.87685087544,
+    409580.981007777,
+    627443.7809390775,
+    1349297.5043182834
+   ]
+  },
+  "frozen-2026": {
+   "label": "AI frozen at 2026 levels",
+   "modelled": true,
+   "expected_value": 24275.51675918818,
+   "median": 5995.713369578829,
+   "p05": 382.1545951265016,
+   "p95": 94065.79026611125,
+   "share_zero": 1e-05,
+   "top5_share_of_ev": 0.5122943379356975,
+   "tail_dominated": true,
+   "dotplot_quantiles": [
+    221.58544629183962,
+    534.7729501602126,
+    877.3367849098076,
+    1253.7007182583056,
+    1696.7379591996971,
+    2202.1553454737445,
+    2797.0403936406688,
+    3497.536074084015,
+    4345.544936044589,
+    5400.958066649184,
+    6656.012673727256,
+    8193.113857457698,
+    10200.52736647754,
+    12739.757480158823,
+    16238.092083475738,
+    21106.536243977116,
+    28626.334616978507,
+    41008.2822777938,
+    66424.16940049795,
+    159120.48053711967
+   ]
+  },
+  "open-only": {
+   "label": "Only open-weight / older models advance",
+   "modelled": false,
+   "reason": "Drug developers mostly use their own or specialised models, not general open-weight ones; not attempted in triage."
+  }
+ },
+ "cruxes": [
+  {
+   "param": "target_burden_ratio",
+   "description": "Burden of the diseases AI drugs treat, relative to the average disease",
+   "basis": "speculation",
+   "claims": [
+    "biomedical-research-009"
+   ],
+   "ev_low": 2529.7989651541675,
+   "ev_high": 75947.3012446291,
+   "settings": {
+    "low": 0.049878373505691596,
+    "high": 1.4974027226697184
+   },
+   "swing": 30.021081631678516,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "post_2026_share",
+   "description": "Share of AI's contribution due to progress after 2026",
+   "basis": "speculation",
+   "claims": [
+    "biomedical-research-011"
+   ],
+   "ev_low": 4353.453209030631,
+   "ev_high": 66453.04163990264,
+   "settings": {
+    "low": 0.02004528824140238,
+    "high": 0.3059801748705071
+   },
+   "swing": 15.26444375284776,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "n_launches",
+   "description": "AI-discovered drugs launched in 2027–2031",
+   "basis": "speculation",
+   "claims": [
+    "biomedical-research-007"
+   ],
+   "ev_low": 5064.11783854849,
+   "ev_high": 60130.41645885393,
+   "settings": {
+    "low": 0.9938763253828663,
+    "high": 11.801107173879783
+   },
+   "swing": 11.873818575297785,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "ai_share",
+   "description": "Share of these drugs' benefit due to AI",
+   "basis": "speculation",
+   "claims": [
+    "biomedical-research-008"
+   ],
+   "ev_low": 8297.599735343361,
+   "ev_high": 49685.19139719037,
+   "settings": {
+    "low": 0.09941732476036691,
+    "high": 0.5953009263480772
+   },
+   "swing": 5.9878992699006535,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "global_reach",
+   "description": "Life-years saved worldwide per life-year saved in the 22 countries",
+   "basis": "speculation",
+   "claims": [
+    "biomedical-research-010"
+   ],
+   "ev_low": 12628.029216150271,
+   "ev_high": 37950.84277758023,
+   "settings": {
+    "low": 0.9954644294318317,
+    "high": 2.9916555786650383
+   },
+   "swing": 3.0052862666047715,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "reduction_per_launch",
+   "description": "Fall in log years of life lost per new drug (launched 0–5 years before)",
+   "basis": "measured",
+   "claims": [
+    "biomedical-research-001",
+    "biomedical-research-002"
+   ],
+   "ev_low": 13318.686516816178,
+   "ev_high": 32555.524826667883,
+   "settings": {
+    "low": 0.020073480772180297,
+    "high": 0.04979695425267344
+   },
+   "swing": 2.444349507405499,
+   "swing_kind": "ratio"
+  }
+ ],
+ "variants": [],
+ "breakdown": null,
+ "breakdown_not_modelled": "Not attempted in triage (D18).",
+ "baselines": [
+  {
+   "id": "air-pollution",
+   "label": "air pollution",
+   "geography": "global",
+   "dalys_window": 1161541885,
+   "ratio": 2.089938991669524e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "child-maternal-malnutrition",
+   "label": "child and maternal malnutrition",
+   "geography": "global",
+   "dalys_window": 1379280170,
+   "ratio": 1.760013468415788e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-fasting-plasma-glucose",
+   "label": "high fasting plasma glucose",
+   "geography": "global",
+   "dalys_window": 808901880,
+   "ratio": 3.0010459067282895e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-systolic-blood-pressure",
+   "label": "high systolic blood pressure",
+   "geography": "global",
+   "dalys_window": 1167556255,
+   "ratio": 2.0791732008825714e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "tobacco",
+   "label": "tobacco",
+   "geography": "global",
+   "dalys_window": 1018669645,
+   "ratio": 2.3830607771951602e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "unsafe-wash",
+   "label": "unsafe water, sanitation and handwashing",
+   "geography": "global",
+   "dalys_window": 307502895,
+   "ratio": 7.894402671944985e-05,
+   "source": "ihme-gbd-2023-risk-factors"
+  }
+ ],
+ "params": [
+  {
+   "param": "reduction_per_launch",
+   "description": "Fall in log years of life lost per new drug (launched 0–5 years before)",
+   "value": "0.020 – 0.050",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "epidemiological-model"
+   ],
+   "claims": [
+    "biomedical-research-001",
+    "biomedical-research-002"
+   ],
+   "fit": "Normal with the regression's estimate (sign flipped, so higher means more benefit) and standard error."
+  },
+  {
+   "param": "yll85_sample",
+   "description": "Years of life lost before 85 in Lichtenberg's 22 countries, per year",
+   "value": "130M",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "biomedical-research-003"
+   ],
+   "fit": "The 2013 total, taken as stated."
+  },
+  {
+   "param": "n_diseases",
+   "description": "Diseases in Lichtenberg's set",
+   "value": "66",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "biomedical-research-004"
+   ],
+   "fit": "Taken as stated; years of life lost per average disease = total ÷ this."
+  },
+  {
+   "param": "target_burden_ratio",
+   "description": "Burden of the diseases AI drugs treat, relative to the average disease",
+   "value": "0.049 – 1.5",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "biomedical-research-009"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  },
+  {
+   "param": "global_reach",
+   "description": "Life-years saved worldwide per life-year saved in the 22 countries",
+   "value": "1.0 – 3.0",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "biomedical-research-010"
+   ],
+   "fit": "Lognormal through the assumption's range (90%)."
+  },
+  {
+   "param": "n_launches",
+   "description": "AI-discovered drugs launched in 2027–2031",
+   "value": "1.0 – 12",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "biomedical-research-007"
+   ],
+   "fit": "Lognormal through the assumption's range (90%); continuous, read as an expected count."
+  },
+  {
+   "param": "ai_share",
+   "description": "Share of these drugs' benefit due to AI",
+   "value": "0.10 – 0.60",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "biomedical-research-008"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1."
+  },
+  {
+   "param": "post_2026_share",
+   "description": "Share of AI's contribution due to progress after 2026",
+   "value": "0.020 – 0.30",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "biomedical-research-011"
+   ],
+   "fit": "Lognormal through the assumption's range (90%), capped at 1."
+  }
+ ],
+ "evidence": {
+  "assumption": {
+   "claims": [
+    "biomedical-research-007",
+    "biomedical-research-008",
+    "biomedical-research-009",
+    "biomedical-research-010",
+    "biomedical-research-011"
+   ],
+   "sources": [],
+   "basis": [
+    "speculation"
+   ]
+  },
+  "epidemiological-model": {
+   "claims": [
+    "biomedical-research-001",
+    "biomedical-research-002"
+   ],
+   "sources": [
+    "lichtenberg-2019-new-drugs-life-years"
+   ],
+   "basis": [
+    "measured"
+   ]
+  },
+  "measured-data": {
+   "claims": [
+    "biomedical-research-003",
+    "biomedical-research-004",
+    "biomedical-research-005",
+    "biomedical-research-006"
+   ],
+   "sources": [
+    "insilico-2026-rentosertib-phase-3",
+    "lichtenberg-2019-new-drugs-life-years"
+   ],
+   "basis": [
+    "measured"
+   ]
+  }
+ },
+ "assumptions": [
+  {
+   "claim": "biomedical-research-007",
+   "description": "Number of new drugs discovered or designed with AI that are launched (approved and on sale) somewhere in the world during 2027-2031.",
+   "rationale": "No drug discovered with AI had been approved by late 2026. The leading generative-AI developer's first drug only entered Phase III in mid-2026, with a year of treatment per patient (claim 005), and its other candidates are in Phase I (claim 006). Counting all AI-native developers and drug companies that used AI in discovery, a few drugs could launch by 2031, plausibly about ten at most. Read as a 90% range. What counts as \"discovered with AI\" is itself contested.",
+   "replace_with": "A count of AI-discovered drugs in late-stage trials and under regulatory review (e.g. the Phase I and II success rates of Jayatunga et al. 2024, Drug Discovery Today, applied to a current pipeline count), or a forecast of approvals to 2031."
+  },
+  {
+   "claim": "biomedical-research-008",
+   "description": "Share of an AI-discovered drug's health benefit in 2027-2031 that is due to AI, i.e. that would be missing in a world without modern AI (where a similar drug might come later, or not at all).",
+   "rationale": "Most AI-discovered drugs so far act on targets that others were also pursuing, so without AI a similar drug would often have come a few years later; within a five-year window that delay is most of the benefit, but not all of it. Drugs with a target found by AI (as the developer says of rentosertib) are the stronger case. Read as a 90% range.",
+   "replace_with": "An estimate of how much AI shortened discovery or raised success rates for drugs that reached the market (e.g. time from target to clinic, compared with matched conventional programmes)."
+  },
+  {
+   "claim": "biomedical-research-009",
+   "description": "Years of life lost from the diseases AI-discovered drugs treat, relative to the average disease in Lichtenberg's set of 66.",
+   "rationale": "Late-stage AI-discovered drugs target conditions such as psoriasis, which causes few deaths, rare cancers and idiopathic pulmonary fibrosis, which is deadly but uncommon; few target the leading causes of lost life years. So the ratio is probably below 1, unless a drug for a common cancer or heart disease launches. Read as a 90% range.",
+   "replace_with": "The indications of AI-discovered drugs in Phase III or under review, each matched to its GBD years of life lost."
+  },
+  {
+   "claim": "biomedical-research-010",
+   "description": "Years of life saved worldwide by a new drug, as a multiple of those saved in the 22 countries of Lichtenberg's sample, in its first years on the market.",
+   "rationale": "The 22 countries (claim 003) are mostly high-income and hold a minority of the world's people, but they are where new drugs launch first and are bought most. In its first years a new, patented drug reaches few patients in low- and middle-income countries, so the worldwide benefit is at least the sample's and at most a few times it. Read as a 90% range.",
+   "replace_with": "Uptake of recently launched drugs by country income group (e.g. IQVIA launch-access data), applied to GBD years of life lost."
+  },
+  {
+   "claim": "biomedical-research-011",
+   "description": "Share of AI's contribution to drugs launched in 2027-2031 that is due to AI progress after 2026.",
+   "rationale": "A drug launched by 2031 is in clinical trials by about 2028, and was discovered years before (claims 005, 006). AI progress after 2026 can only speed late trials, regulatory work and manufacturing for these drugs, not discover them. So the share is small. Read as a 90% range.",
+   "replace_with": "Evidence on how much AI shortens clinical trials and regulatory review (e.g. trial recruitment and design studies)."
+  }
+ ],
+ "work": [],
+ "not_captured": [],
+ "flip": null,
+ "neighbour": null,
+ "extras": {},
+ "limitations": [],
+ "index_entries": [],
+ "sources": [
+  "insilico-2026-rentosertib-phase-3",
+  "lichtenberg-2019-new-drugs-life-years"
+ ],
+ "provenance": {
+  "model": "models/biomedical_research.py",
+  "card_source": "cards/biomedical-research.md",
+  "commit": "b3aef7b",
+  "uncommitted_input_changes": false,
+  "seed": 20261125,
+  "draws": 100000
+ },
+ "changelog": [
+  {
+   "commit": "b3aef7b",
+   "date": "2026-12-04",
+   "change": "Faster biomedical research (triage): small, because AI-discovered drugs barely reach patients by 2031",
+   "why": "One benefit component: years of life saved by drugs discovered with AI that launch in 2027-2031. Lichtenberg (NBER 2019) measures how much each new drug launch lowers premature deaths from its disease across 66 diseases; that average effect is applied to the few AI-discovered drugs that could launch by 2031. No AI-discovered drug was approved by late 2026, and the leading one only entered Phase III in July 2026 (Insilico)."
+  }
+ ]
+}

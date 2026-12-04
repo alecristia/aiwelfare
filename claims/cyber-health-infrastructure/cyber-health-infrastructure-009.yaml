@@ -1,0 +1,33 @@
+id: cyber-health-infrastructure-009
+risk: cyber-health-infrastructure
+claim_type: estimate
+source: neprash-2023-stat-ransomware-deaths
+locator:
+  section: Body text, after the in-hospital mortality rates (3 in 100 normally, 4 in 100 during an attack)
+quote: From 2016 to 2021, we estimate that ransomware attacks killed between 42 and 67 Medicare patients.
+quantity: medicare_deaths_from_hospital_ransomware_us_2016_2021
+description: Medicare patients killed by ransomware attacks on US hospitals, 2016-2021, as estimated by the study's
+  authors.
+value:
+  interval:
+    low: 42
+    high: 67
+    kind: model-range
+units: deaths (total over the period)
+geography: United States
+time_window:
+  start: 2016
+  end: 2021
+  per: period
+counterfactual: not-applicable
+conditions: Medicare fee-for-service patients in hospital when the attacks began; these are the 74 hospital attacks of
+  claim 006. The essay does not say how the range was computed; it matches the two control groups of claims 007 and 008.
+evidence_type: measured-data
+evidence_basis: measured
+derived_from: mcglave-2023-ransomware-hospitals (working paper)
+tags:
+- severity
+notes: The published version (AEJ Economic Policy) was not read; its mortality estimates differ slightly from the working
+  paper, so its death count may differ too.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

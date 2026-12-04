@@ -1,0 +1,29 @@
+id: biomedical-research-008
+risk: biomedical-research
+claim_type: assumption
+source: null
+quantity: ai_share_of_drug_benefit
+description: Share of an AI-discovered drug's health benefit in 2027-2031 that is due to AI, i.e. that would be missing in a
+  world without modern AI (where a similar drug might come later, or not at all).
+value:
+  interval:
+    low: 0.1
+    high: 0.6
+    kind: unqualified
+units: share (0-1)
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+counterfactual: no-ai
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- attribution
+rationale: Most AI-discovered drugs so far act on targets that others were also pursuing, so without AI a similar drug would
+  often have come a few years later; within a five-year window that delay is most of the benefit, but not all of it.
+  Drugs with a target found by AI (as the developer says of rentosertib) are the stronger case. Read as a 90% range.
+replace_with: An estimate of how much AI shortened discovery or raised success rates for drugs that reached the market
+  (e.g. time from target to clinic, compared with matched conventional programmes).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

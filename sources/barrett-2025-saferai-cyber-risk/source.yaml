@@ -1,0 +1,26 @@
+id: barrett-2025-saferai-cyber-risk
+title: "Toward Quantitative Modeling of Cybersecurity Risks Due to AI Misuse"
+authors: ["Steve Barrett", "Malcolm Murray", "Otter Quarks", "Matthew Smith", "Jakub Kryś", "Siméon Campos", "Alejandro Tlaie Boria", "Chloé Touzet", "et al."]
+publisher: arXiv (SaferAI technical report)
+type: technical-evaluation
+evidence_date: "2025"
+published: "2025-12-11"
+version: "arXiv:2512.08864v2, 2025-12-11"
+accessed: 2026-12-04
+url: https://arxiv.org/pdf/2512.08864v2
+landing_page: https://arxiv.org/abs/2512.08864v2
+redistribution: url-only
+sha256: 5a2e37a021b17103c68469cc3f5431a27fc2a548da14841135bc6f458639b0a0
+evidence_basis: [modelled, expert-judgement]
+author_interests:
+  - kind: advocacy
+    note: SaferAI is an AI-risk non-profit; most authors work there.
+  - kind: industry-affiliation
+    note: Co-authors from cybersecurity firms (Cisco, Irregular, Flare, 0labs) and from RAND, IAPS, Harvard Kennedy School, CISPA, Edinburgh and the Alan Turing Institute.
+notes: >
+  Nine Monte Carlo risk models of AI-enabled cyber offence (number of actors, attempts per actor,
+  probability of success by MITRE ATT&CK tactic, damage per attack), with a baseline without AI and
+  uplifted estimates for 'SOTA' and benchmark-'saturated' AI, elicited from a human Delphi panel
+  (one model) and LLM-simulated experts mapped from Cybench and BountyBench scores. Harm is
+  economic (USD); health is not modelled. The authors advise against using the exact numbers for
+  decisions.

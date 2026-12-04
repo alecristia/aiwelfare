@@ -1,0 +1,1817 @@
+{
+ "risk": "clinical-ai",
+ "title": "Clinical AI (net)",
+ "kind": "net",
+ "stage": "triage",
+ "triage": {
+  "threshold_dalys": 307502.895,
+  "upper_magnitude": 3525676.1527616275,
+  "verdict": "unknown",
+  "reason": "the net is harmful in 15% of futures, so even its direction is unsettled",
+  "deciding_assumption": {
+   "param": "coverage_2026",
+   "description": "Share of global sepsis deaths under AI early warning, 2026",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-010"
+   ]
+  },
+  "full_card_would_add": [
+   "Diagnostics and screening (AI-supported mammography, computer-aided chest X-ray reading for tuberculosis): the largest benefit not modelled, which needs global screening volumes and a chain from extra detections to deaths averted.",
+   "A randomised estimate of what early warning does to mortality (the CONCERN cluster-randomised trial, Rossetti et al. 2025, supplied but not yet read), and evidence on how well these tools work away from the hospitals that built them (the external validation of the Epic Sepsis Model, Wong et al. 2021; Kaiser's deployment, Escobar et al. 2020).",
+   "A measured uptake figure for early warning, replacing the two coverage assumptions (e.g. Nong et al. 2025 on US hospitals' use of predictive models, supplied but not yet read; no global survey has been found).",
+   "Measured health outcomes after chatbot medical advice, replacing the chain of assumptions from an unsafe answer to DALYs, and the published version of Bean et al. (Nature Medicine 2026, supplied) in place of the preprint.",
+   "Hallucinations entering clinical guidelines and biased clinical algorithms, for which no DALY-convertible evidence was found."
+  ],
+  "rule": {
+   "unknown_span": 1000.0,
+   "large_share_of_smallest_baseline": 0.001,
+   "net_sign_band": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "one_line": "AI that watches hospital patients for early signs of deterioration saves lives, while chatbots that give unsafe medical advice, and errors in AI medical devices, cost some.",
+ "scope_note": "Global. Three components are modelled: hospital early warning (benefit), unsafe chatbot medical advice beyond what people's usual sources would cause (harm), and errors from AI medical devices (harm). AI diagnostics and screening, hallucinations entering clinical guidelines and biased clinical algorithms are not modelled yet.",
+ "geography": "global",
+ "window": [
+  2027,
+  2031
+ ],
+ "counterfactual": "frozen-2026",
+ "counterfactual_label": "AI frozen at 2026 levels",
+ "summary": {
+  "expected_value": -803961.8483462938,
+  "median": -365657.05714212987,
+  "p05": -3525676.1527616275,
+  "p95": 318644.9381386977,
+  "share_zero": 0.0,
+  "share_net_harm": 0.14801,
+  "top5_share_of_ev": 0.6023178676442155,
+  "tail_dominated": true,
+  "tail_dominated_components": [
+   "chatbot-advice"
+  ],
+  "dotplot_quantiles": [
+   -5132470.184838916,
+   -2741222.3042879384,
+   -1920387.633725986,
+   -1451010.374480523,
+   -1143046.7353416053,
+   -913943.7851958339,
+   -741863.024177424,
+   -607986.5932461701,
+   -498033.1295271486,
+   -405946.33807915635,
+   -328475.00826416357,
+   -259118.774259207,
+   -200835.10717073825,
+   -148833.53061211293,
+   -103697.72081038248,
+   -61970.297960984906,
+   -22897.555525691947,
+   18756.842348214184,
+   144104.65139290396,
+   824955.27668071
+  ],
+  "components": {
+   "monitoring": {
+    "role": "benefit",
+    "label": "AI early warning in hospitals",
+    "expected_value": 991796.6438839566,
+    "median": 460342.0762466289,
+    "p05": 27318.310514934965,
+    "p95": 3661302.0420435714,
+    "share_zero": 0.01907,
+    "top5_share_of_ev": 0.3267717484568473,
+    "tail_dominated": false,
+    "dotplot_quantiles": [
+     7304.977521209406,
+     44472.44928948946,
+     77852.78662907353,
+     113544.53623028091,
+     151494.2316475364,
+     193863.5539684253,
+     240976.2791408943,
+     293821.7264684561,
+     354183.90035979386,
+     422460.8209811452,
+     501251.4831303117,
+     594500.6896885303,
+     705214.4080372943,
+     843738.7944840039,
+     1020777.9485630974,
+     1247740.114928426,
+     1562172.7495682472,
+     2035674.9717460072,
+     2860656.6612075297,
+     5276284.229700534
+    ]
+   },
+   "chatbot-advice": {
+    "role": "harm",
+    "label": "unsafe chatbot medical advice, beyond usual sources",
+    "expected_value": 186930.1520873012,
+    "median": 27153.865277641555,
+    "p05": 524.1585160785213,
+    "p95": 732697.8171047457,
+    "share_zero": 0.0,
+    "top5_share_of_ev": 0.6023178676442155,
+    "tail_dominated": true,
+    "dotplot_quantiles": [
+     214.23074824175188,
+     909.9622790085309,
+     1928.165319455884,
+     3274.83471774008,
+     5043.716316401885,
+     7256.133734673029,
+     10111.68036148946,
+     13579.030543800021,
+     17990.21939602425,
+     23681.83575319717,
+     30993.843184098976,
+     40336.60030470173,
+     52734.436799131094,
+     69533.27285650685,
+     93717.33214142382,
+     128928.28158190937,
+     185553.943509168,
+     283987.52551548986,
+     491680.7507733514,
+     1330429.0806655851
+    ]
+   },
+   "device-errors": {
+    "role": "harm",
+    "label": "errors from AI medical devices",
+    "expected_value": 904.6434503615513,
+    "median": 485.1734154089582,
+    "p05": 76.5923380232513,
+    "p95": 2927.7354411150873,
+    "share_zero": 0.0,
+    "top5_share_of_ev": 0.3107631004923528,
+    "tail_dominated": false,
+    "dotplot_quantiles": [
+     53.384220491455814,
+     97.18695936108664,
+     134.46172202311854,
+     170.7288601323132,
+     208.35668890006033,
+     248.60425152683234,
+     292.3664728909591,
+     340.3219283515457,
+     392.7186957720465,
+     452.6453908774422,
+     520.6755942698128,
+     597.0724776327247,
+     688.2753429986172,
+     797.3641276431789,
+     930.4536418938027,
+     1108.5927634217403,
+     1347.350522625832,
+     1702.5219353918674,
+     2325.1441355702095,
+     4168.140601076566
+    ]
+   }
+  },
+  "signed": true
+ },
+ "confidence": {
+  "level": "low",
+  "tail_dominated": true,
+  "top5_share_of_ev": 0.6023178676442155,
+  "swing_share_expert_or_speculation": 0.8293794153780646,
+  "swing_share_measured": 0.15798108468423896,
+  "triage": true
+ },
+ "by_counterfactual": {
+  "no-ai": {
+   "label": "No modern AI",
+   "modelled": true,
+   "expected_value": -1054110.0179664826,
+   "median": -606722.6403690923,
+   "p05": -5008948.173129701,
+   "p95": 1080336.207260278,
+   "share_zero": 0.0,
+   "share_net_harm": 0.17504,
+   "top5_share_of_ev": 0.5630659765175957,
+   "tail_dominated": true,
+   "tail_dominated_components": [
+    "chatbot-advice"
+   ],
+   "dotplot_quantiles": [
+    -7060119.576238177,
+    -3980396.056228499,
+    -2859409.6859619655,
+    -2214966.138418419,
+    -1777880.9581617129,
+    -1448207.1506700946,
+    -1191999.0362901974,
+    -982922.9960875597,
+    -813832.7166205371,
+    -672629.3371014666,
+    -546023.7985517263,
+    -435002.8685864417,
+    -336603.32813251816,
+    -246520.74126700358,
+    -165275.38347213852,
+    -86598.26565765399,
+    81.1140435631175,
+    154468.50644174343,
+    575036.3357982999,
+    2476225.7766526067
+   ],
+   "components": {
+    "monitoring": {
+     "role": "benefit",
+     "label": "AI early warning in hospitals",
+     "expected_value": 1554364.78661386,
+     "median": 842329.1525107473,
+     "p05": 86942.44938826698,
+     "p95": 5299950.239373326,
+     "share_zero": 0.01176,
+     "top5_share_of_ev": 0.286311009289663,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      44044.541924164536,
+      123285.86523593497,
+      189912.2305998716,
+      256807.54257427616,
+      324840.5188616371,
+      397965.1412921912,
+      479621.4457875983,
+      571058.4576428594,
+      669631.7342263882,
+      782751.7251766861,
+      906537.9426116437,
+      1053343.837115061,
+      1231716.4917562788,
+      1440520.7242154123,
+      1699127.3464624214,
+      2034814.2895305988,
+      2469826.441044995,
+      3134521.2675928036,
+      4276385.867289607,
+      7374172.730251032
+     ]
+    },
+    "chatbot-advice": {
+     "role": "harm",
+     "label": "unsafe chatbot medical advice, beyond usual sources",
+     "expected_value": 498680.58269651094,
+     "median": 91298.59537909433,
+     "p05": 2933.072398188661,
+     "p95": 1964228.381391242,
+     "share_zero": 0.0,
+     "top5_share_of_ev": 0.5630659765175957,
+     "tail_dominated": true,
+     "dotplot_quantiles": [
+      1378.6928223916202,
+      4735.044667768481,
+      8905.353976935086,
+      14046.964953749242,
+      20278.49081260032,
+      27963.11584085423,
+      37574.40235905812,
+      49037.76714765533,
+      62945.75700423798,
+      80704.93674496151,
+      103021.12437239189,
+      130824.39187994276,
+      167436.35936077675,
+      217554.93611707483,
+      285835.52391485655,
+      385431.18055940967,
+      539329.5385324835,
+      805214.2177404001,
+      1353770.98926607,
+      3448178.3606650885
+     ]
+    },
+    "device-errors": {
+     "role": "harm",
+     "label": "errors from AI medical devices",
+     "expected_value": 1574.1859508662424,
+     "median": 907.8035833873314,
+     "p05": 179.7052076826887,
+     "p95": 4840.182519613572,
+     "share_zero": 0.0,
+     "top5_share_of_ev": 0.29162805982329787,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      132.19323814111073,
+      220.83200186763682,
+      293.2907293461448,
+      361.5100992881227,
+      429.88763703992123,
+      500.3025998695996,
+      576.2113325016086,
+      660.2456721060427,
+      753.4239936889603,
+      853.5750977892502,
+      968.2504859692388,
+      1097.1263811678798,
+      1242.7342981761628,
+      1422.9971684251511,
+      1652.4529115530013,
+      1937.8219232058746,
+      2318.1250551026296,
+      2888.1698177757357,
+      3894.7651305797744,
+      6856.314109926495
+     ]
+    }
+   },
+   "signed": true
+  },
+  "frozen-2026": {
+   "label": "AI frozen at 2026 levels",
+   "modelled": true,
+   "expected_value": -803961.8483462938,
+   "median": -365657.05714212987,
+   "p05": -3525676.1527616275,
+   "p95": 318644.9381386977,
+   "share_zero": 0.0,
+   "share_net_harm": 0.14801,
+   "top5_share_of_ev": 0.6023178676442155,
+   "tail_dominated": true,
+   "tail_dominated_components": [
+    "chatbot-advice"
+   ],
+   "dotplot_quantiles": [
+    -5132470.184838916,
+    -2741222.3042879384,
+    -1920387.633725986,
+    -1451010.374480523,
+    -1143046.7353416053,
+    -913943.7851958339,
+    -741863.024177424,
+    -607986.5932461701,
+    -498033.1295271486,
+    -405946.33807915635,
+    -328475.00826416357,
+    -259118.774259207,
+    -200835.10717073825,
+    -148833.53061211293,
+    -103697.72081038248,
+    -61970.297960984906,
+    -22897.555525691947,
+    18756.842348214184,
+    144104.65139290396,
+    824955.27668071
+   ],
+   "components": {
+    "monitoring": {
+     "role": "benefit",
+     "label": "AI early warning in hospitals",
+     "expected_value": 991796.6438839566,
+     "median": 460342.0762466289,
+     "p05": 27318.310514934965,
+     "p95": 3661302.0420435714,
+     "share_zero": 0.01907,
+     "top5_share_of_ev": 0.3267717484568473,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      7304.977521209406,
+      44472.44928948946,
+      77852.78662907353,
+      113544.53623028091,
+      151494.2316475364,
+      193863.5539684253,
+      240976.2791408943,
+      293821.7264684561,
+      354183.90035979386,
+      422460.8209811452,
+      501251.4831303117,
+      594500.6896885303,
+      705214.4080372943,
+      843738.7944840039,
+      1020777.9485630974,
+      1247740.114928426,
+      1562172.7495682472,
+      2035674.9717460072,
+      2860656.6612075297,
+      5276284.229700534
+     ]
+    },
+    "chatbot-advice": {
+     "role": "harm",
+     "label": "unsafe chatbot medical advice, beyond usual sources",
+     "expected_value": 186930.1520873012,
+     "median": 27153.865277641555,
+     "p05": 524.1585160785213,
+     "p95": 732697.8171047457,
+     "share_zero": 0.0,
+     "top5_share_of_ev": 0.6023178676442155,
+     "tail_dominated": true,
+     "dotplot_quantiles": [
+      214.23074824175188,
+      909.9622790085309,
+      1928.165319455884,
+      3274.83471774008,
+      5043.716316401885,
+      7256.133734673029,
+      10111.68036148946,
+      13579.030543800021,
+      17990.21939602425,
+      23681.83575319717,
+      30993.843184098976,
+      40336.60030470173,
+      52734.436799131094,
+      69533.27285650685,
+      93717.33214142382,
+      128928.28158190937,
+      185553.943509168,
+      283987.52551548986,
+      491680.7507733514,
+      1330429.0806655851
+     ]
+    },
+    "device-errors": {
+     "role": "harm",
+     "label": "errors from AI medical devices",
+     "expected_value": 904.6434503615513,
+     "median": 485.1734154089582,
+     "p05": 76.5923380232513,
+     "p95": 2927.7354411150873,
+     "share_zero": 0.0,
+     "top5_share_of_ev": 0.3107631004923528,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      53.384220491455814,
+      97.18695936108664,
+      134.46172202311854,
+      170.7288601323132,
+      208.35668890006033,
+      248.60425152683234,
+      292.3664728909591,
+      340.3219283515457,
+      392.7186957720465,
+      452.6453908774422,
+      520.6755942698128,
+      597.0724776327247,
+      688.2753429986172,
+      797.3641276431789,
+      930.4536418938027,
+      1108.5927634217403,
+      1347.350522625832,
+      1702.5219353918674,
+      2325.1441355702095,
+      4168.140601076566
+     ]
+    }
+   },
+   "signed": true
+  },
+  "open-only": {
+   "label": "Only open-weight / older models advance",
+   "modelled": false,
+   "reason": "Needs the share of chatbot health use served by frontier versus open-weight or older models; no source read yet. Hospital early-warning tools mostly do not use frontier models at all."
+  }
+ },
+ "cruxes": [
+  {
+   "param": "coverage_2026",
+   "description": "Share of global sepsis deaths under AI early warning, 2026",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-010"
+   ],
+   "ev_low": -36844.50059047481,
+   "ev_high": -2256686.569607182,
+   "settings": {
+    "low": 0.001999010847152706,
+    "high": 0.020139653802052827
+   },
+   "swing": 2219842.069016707,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "coverage_growth",
+   "description": "AI early-warning coverage in 2031 ÷ 2026",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-042"
+   ],
+   "ev_low": 44547.17040476837,
+   "ev_high": -2165541.1352509176,
+   "settings": {
+    "low": 1.48306571793875,
+    "high": 8.023873902093598
+   },
+   "swing": 2210088.305655686,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "effect_transfer",
+   "description": "Share of the developer-site effect retained in typical deployments",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-012"
+   ],
+   "ev_low": -52623.13629280371,
+   "ev_high": -1507494.5849856378,
+   "settings": {
+    "low": 0.14501124828936907,
+    "high": 0.9552155930958413
+   },
+   "swing": 1454871.448692834,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "dalys_per_monitored_death",
+   "description": "DALYs per death averted by early warning",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-013"
+   ],
+   "ev_low": -267903.0382744967,
+   "ev_high": -1301406.34400751,
+   "settings": {
+    "low": 4.555272255234386,
+    "high": 14.452566046746723
+   },
+   "swing": 1033503.3057330133,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "dalys_per_chatbot_harm",
+   "description": "DALYs per harm from unsafe chatbot advice",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-026"
+   ],
+   "ev_low": -976432.9680348175,
+   "ev_high": -317446.3545327003,
+   "settings": {
+    "low": 0.00197020692712905,
+    "high": 0.10178443806578451
+   },
+   "swing": 658986.6135021171,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "harm_probability",
+   "description": "P(an unsafe answer is acted on and causes a harm)",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-025"
+   ],
+   "ev_low": -968298.892128109,
+   "ev_high": -371282.08137871575,
+   "settings": {
+    "low": 0.0010100989144140344,
+    "high": 0.029534188701775592
+   },
+   "swing": 597016.8107493932,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "study",
+   "description": "Which study's mortality effect of AI early warning this future uses",
+   "basis": "measured",
+   "claims": [
+    "clinical-ai-001",
+    "clinical-ai-003",
+    "clinical-ai-005"
+   ],
+   "ev_low": -1051983.1520899828,
+   "ev_high": -470658.63263613597,
+   "settings": {
+    "low": "Meta-analysis of five early-warning studies (Yuan et al.)",
+    "high": "COMPOSER sepsis alert (Boussina et al.)"
+   },
+   "swing": 581324.5194538468,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "rr_chartwatch",
+   "description": "Relative risk of non-palliative death with CHARTwatch",
+   "basis": "measured",
+   "claims": [
+    "clinical-ai-003"
+   ],
+   "ev_low": -1014865.2286787493,
+   "ev_high": -503043.61539259186,
+   "settings": {
+    "low": 0.576582547410483,
+    "high": 0.9504674184613601
+   },
+   "swing": 511821.61328615743,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "chatbot_growth_2031",
+   "description": "Weekly chatbot health users in 2031 ÷ 2026",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-023"
+   ],
+   "ev_low": -967697.4948288868,
+   "ev_high": -587664.0067000318,
+   "settings": {
+    "low": 1.1026491839781019,
+    "high": 2.8967926254026297
+   },
+   "swing": 380033.488128855,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "excess_share",
+   "description": "Share of that harm beyond what people's usual sources would cause",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-027"
+   ],
+   "ev_low": -968425.014773402,
+   "ev_high": -604452.3536003078,
+   "settings": {
+    "low": 0.025892721573853576,
+    "high": 0.474334827410908
+   },
+   "swing": 363972.6611730942,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "conversations_per_user",
+   "description": "Clinical-advice conversations per weekly health user per year",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-024"
+   ],
+   "ev_low": -921924.6517091024,
+   "ev_high": -582026.7919962809,
+   "settings": {
+    "low": 10.074626900345663,
+    "high": 60.79371859854285
+   },
+   "swing": 339897.85971282155,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "reduction_composer",
+   "description": "Relative fall in in-hospital sepsis mortality with COMPOSER",
+   "basis": "measured",
+   "claims": [
+    "clinical-ai-001",
+    "clinical-ai-002"
+   ],
+   "ev_low": -623040.5141111531,
+   "ev_high": -940450.8902114403,
+   "settings": {
+    "low": 0.048115574656563215,
+    "high": 0.28413692778963834
+   },
+   "swing": 317410.3761002872,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "or_pooled",
+   "description": "Pooled odds ratio of in-hospital death with ML early warning",
+   "basis": "measured",
+   "claims": [
+    "clinical-ai-005"
+   ],
+   "ev_low": -886690.4938714744,
+   "ev_high": -671936.2017284265,
+   "settings": {
+    "low": 0.6129007175216922,
+    "high": 0.7718803752549497
+   },
+   "swing": 214754.2921430479,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "unsafe_rate",
+   "description": "Share of chatbot answers that could harm if acted on",
+   "basis": "measured",
+   "claims": [
+    "clinical-ai-016"
+   ],
+   "ev_low": -866770.2881269497,
+   "ev_high": -703450.0358300437,
+   "settings": {
+    "low": 0.0540002792481283,
+    "high": 0.12589496989452964
+   },
+   "swing": 163320.25229690596,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "sepsis_deaths",
+   "description": "Global sepsis-related deaths per year",
+   "basis": "modelled",
+   "claims": [
+    "clinical-ai-007"
+   ],
+   "ev_low": -713572.7095500263,
+   "ev_high": -856727.1717635174,
+   "settings": {
+    "low": 10241663.645843225,
+    "high": 11832969.167453345
+   },
+   "swing": 143154.4622134911,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "other_providers",
+   "description": "Chatbot health users across all providers ÷ ChatGPT's",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-022"
+   ],
+   "ev_low": -849837.7001147179,
+   "ev_high": -720968.6070981348,
+   "settings": {
+    "low": 1.265727902997126,
+    "high": 2.4341369153719867
+   },
+   "swing": 128869.09301658312,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "underreporting",
+   "description": "Actual AI-device harms per harm reported",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-035"
+   ],
+   "ev_low": -783232.6365452706,
+   "ev_high": -781213.8120074861,
+   "settings": {
+    "low": 10.087607718147648,
+    "high": 100.56709817907867
+   },
+   "swing": 2018.8245377844432,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "dalys_per_device_injury",
+   "description": "DALYs per AI-device injury",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-038"
+   ],
+   "ev_low": -782895.9956920951,
+   "ev_high": -781612.5614416946,
+   "settings": {
+    "low": 0.010012251616247931,
+    "high": 0.9845198923545264
+   },
+   "swing": 1283.434250400518,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "device_growth_2031",
+   "description": "AI-device use in 2031 ÷ the rate behind the reported harms",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-037"
+   ],
+   "ev_low": -783190.4899575096,
+   "ev_high": -781947.5560054737,
+   "settings": {
+    "low": 1.675739897699811,
+    "high": 4.8187674885183664
+   },
+   "swing": 1242.933952035848,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "world_to_us",
+   "description": "Global AI-device harm ÷ US",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-036"
+   ],
+   "ev_low": -782930.1843136179,
+   "ev_high": -782197.811044343,
+   "settings": {
+    "low": 1.6230515973030406,
+    "high": 3.876335614802636
+   },
+   "swing": 732.3732692748308,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "ai_related_share",
+   "description": "Share of AI-device safety reports in which AI plausibly contributed",
+   "basis": "measured",
+   "claims": [
+    "clinical-ai-031",
+    "clinical-ai-032"
+   ],
+   "ev_low": -782889.0069642416,
+   "ev_high": -782232.7206064423,
+   "settings": {
+    "low": 0.26907243514349205,
+    "high": 0.5795799796497892
+   },
+   "swing": 656.2863577993121,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "dalys_per_device_death",
+   "description": "DALYs per AI-device death",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-039"
+   ],
+   "ev_low": -782860.0077092113,
+   "ev_high": -782266.6701128593,
+   "settings": {
+    "low": 5.740007706128065,
+    "high": 19.255589536718908
+   },
+   "swing": 593.3375963519793,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "reporting_window",
+   "description": "Years over which reported AI-device harms accrued",
+   "basis": "speculation",
+   "claims": [
+    "clinical-ai-034"
+   ],
+   "ev_low": -782232.6437122601,
+   "ev_high": -782797.610310605,
+   "settings": {
+    "low": 5.254851945290285,
+    "high": 9.75233485730144
+   },
+   "swing": 564.9665983449668,
+   "swing_kind": "absolute"
+  }
+ ],
+ "variants": [
+  {
+   "param": "study",
+   "variant": "COMPOSER sepsis alert (Boussina et al.)",
+   "expected_value": -493185.92114197934,
+   "median": -231487.29657856794,
+   "p05": -2389847.373010301,
+   "p95": 393742.0082066949,
+   "share_zero": 0.0,
+   "share_net_harm": 0.18096,
+   "top5_share_of_ev": 0.6023178676442155,
+   "tail_dominated": true,
+   "tail_dominated_components": [
+    "chatbot-advice"
+   ],
+   "dotplot_quantiles": [
+    -3472286.7493763436,
+    -1860797.9139029905,
+    -1288086.231932726,
+    -970680.1189898378,
+    -755901.4263788034,
+    -604541.489225576,
+    -487040.6517225316,
+    -394996.2434827428,
+    -320989.3433090692,
+    -258949.30784818993,
+    -206482.15567258015,
+    -159512.60381217918,
+    -120447.31305316708,
+    -86362.0813619472,
+    -54919.914592700974,
+    -26202.85011771695,
+    2688.827789715737,
+    52852.163063779924,
+    205443.81592357496,
+    926709.3736035851
+   ],
+   "signed": true
+  },
+  {
+   "param": "study",
+   "variant": "CHARTwatch early warning (Verma et al.)",
+   "expected_value": -841613.1430354562,
+   "median": -373483.21897334285,
+   "p05": -3686648.6447579414,
+   "p95": 318146.5857875774,
+   "share_zero": 0.0,
+   "share_net_harm": 0.15636,
+   "top5_share_of_ev": 0.6023178676442155,
+   "tail_dominated": true,
+   "tail_dominated_components": [
+    "chatbot-advice"
+   ],
+   "dotplot_quantiles": [
+    -5375305.050698996,
+    -2874798.968158432,
+    -2007876.4049855908,
+    -1513078.080080718,
+    -1183963.8159446032,
+    -949290.9086466773,
+    -769436.1719659278,
+    -628566.2899508857,
+    -511893.01496458,
+    -415892.8928358954,
+    -334660.5137093565,
+    -264678.98628010124,
+    -204323.24473863473,
+    -150615.78073872154,
+    -102950.27133432242,
+    -58567.20387361032,
+    -16566.92755853264,
+    22045.5916847778,
+    144365.11953819098,
+    818536.5016945583
+   ],
+   "signed": true
+  },
+  {
+   "param": "study",
+   "variant": "Meta-analysis of five early-warning studies (Yuan et al.)",
+   "expected_value": -1078825.3788630604,
+   "median": -542647.5383077647,
+   "p05": -4360264.771889702,
+   "p95": 217971.96325649993,
+   "share_zero": 0.0,
+   "share_net_harm": 0.10437,
+   "top5_share_of_ev": 0.6023178676442155,
+   "tail_dominated": true,
+   "tail_dominated_components": [
+    "chatbot-advice"
+   ],
+   "dotplot_quantiles": [
+    -6139013.726016276,
+    -3440050.457608146,
+    -2456399.912124546,
+    -1891424.5549076656,
+    -1517085.22443198,
+    -1234135.723809281,
+    -1024910.0267830988,
+    -853699.469205152,
+    -710711.1989419195,
+    -592952.8426724778,
+    -492950.150049275,
+    -406188.84956162836,
+    -328267.6384890426,
+    -258139.13116271386,
+    -196147.05189040315,
+    -138744.96650957924,
+    -83573.84651863706,
+    -27875.899106915687,
+    67057.8651351253,
+    697782.2093038509
+   ],
+   "signed": true
+  }
+ ],
+ "breakdown": null,
+ "breakdown_not_modelled": "Access-mode breakdowns are not yet supported for net cards (D17), and no source read yet splits chatbot health use by model or deployment.",
+ "baselines": [
+  {
+   "id": "air-pollution",
+   "label": "air pollution",
+   "geography": "global",
+   "dalys_window": 1161541885,
+   "ratio": 0.0006921505446583993,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "child-maternal-malnutrition",
+   "label": "child and maternal malnutrition",
+   "geography": "global",
+   "dalys_window": 1379280170,
+   "ratio": 0.0005828850916824924,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-fasting-plasma-glucose",
+   "label": "high fasting plasma glucose",
+   "geography": "global",
+   "dalys_window": 808901880,
+   "ratio": 0.00099389291609298,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "high-systolic-blood-pressure",
+   "label": "high systolic blood pressure",
+   "geography": "global",
+   "dalys_window": 1167556255,
+   "ratio": 0.0006885851066305099,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "tobacco",
+   "label": "tobacco",
+   "geography": "global",
+   "dalys_window": 1018669645,
+   "ratio": 0.0007892272556588194,
+   "source": "ihme-gbd-2023-risk-factors"
+  },
+  {
+   "id": "unsafe-wash",
+   "label": "unsafe water, sanitation and handwashing",
+   "geography": "global",
+   "dalys_window": 307502895,
+   "ratio": 0.0026144854614988055,
+   "source": "ihme-gbd-2023-risk-factors"
+  }
+ ],
+ "params": [
+  {
+   "param": "study",
+   "description": "Which study's mortality effect of AI early warning this future uses",
+   "value": "COMPOSER sepsis alert (Boussina et al.) · CHARTwatch early warning (Verma et al.) · Meta-analysis of five early-warning studies (Yuan et al.) (equal weight)",
+   "fixed": false,
+   "categorical": true,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "clinical-ai-001",
+    "clinical-ai-003",
+    "clinical-ai-005"
+   ],
+   "fit": "Equal-weight mixture of the three estimates (D14). They overlap: the meta-analysis includes CHARTwatch."
+  },
+  {
+   "param": "reduction_composer",
+   "description": "Relative fall in in-hospital sepsis mortality with COMPOSER",
+   "value": "0.048 – 0.28",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "clinical-ai-001",
+    "clinical-ai-002"
+   ],
+   "fit": "Normal through the 95% CI of the absolute reduction (percentage points), divided by the expected mortality without COMPOSER (11.4%)."
+  },
+  {
+   "param": "rr_chartwatch",
+   "description": "Relative risk of non-palliative death with CHARTwatch",
+   "value": "0.58 – 0.95",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "clinical-ai-003"
+   ],
+   "fit": "Lognormal through the 95% CI of the adjusted relative risk (primary analysis). The difference-in-differences estimate (claim 004) is wider and is not used."
+  },
+  {
+   "param": "or_pooled",
+   "description": "Pooled odds ratio of in-hospital death with ML early warning",
+   "value": "0.61 – 0.77",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "clinical-ai-005"
+   ],
+   "fit": "Lognormal through the 95% CI of the random-effects odds ratio; read as a relative risk, since in-hospital death is uncommon in these cohorts."
+  },
+  {
+   "param": "effect_transfer",
+   "description": "Share of the developer-site effect retained in typical deployments",
+   "value": "0.15 – 0.95",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-012"
+   ],
+   "fit": "Uniform over the assumption's range."
+  },
+  {
+   "param": "sepsis_deaths",
+   "description": "Global sepsis-related deaths per year",
+   "value": "10M – 12M",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "epidemiological-model"
+   ],
+   "claims": [
+    "clinical-ai-007"
+   ],
+   "fit": "Lognormal through the 95% uncertainty interval for 2017, held constant over 2027–2031 (age-standardised sepsis mortality has been falling)."
+  },
+  {
+   "param": "coverage_2026",
+   "description": "Share of global sepsis deaths under AI early warning, 2026",
+   "value": "0.0020 – 0.020",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-010"
+   ],
+   "fit": "Lognormal through the assumption's range, read as a 90% range."
+  },
+  {
+   "param": "coverage_growth",
+   "description": "AI early-warning coverage in 2031 ÷ 2026",
+   "value": "1.5 – 8.0",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-042"
+   ],
+   "fit": "Lognormal through the assumption's range, read as a 90% range; 2031 coverage is 2026 coverage times this, linear in time from 2026. Below 1 in under 1% of draws (coverage falls; no benefit counts against AI frozen at 2026). Replaces claim 011, drawn independently of 2026, which gave zero growth in about 16% of futures."
+  },
+  {
+   "param": "dalys_per_monitored_death",
+   "description": "DALYs per death averted by early warning",
+   "value": "4.6 – 14",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-013"
+   ],
+   "fit": "Uniform over the assumption's range."
+  },
+  {
+   "param": "other_providers",
+   "description": "Chatbot health users across all providers ÷ ChatGPT's",
+   "value": "1.3 – 2.4",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-022"
+   ],
+   "fit": "Uniform over the assumption's range."
+  },
+  {
+   "param": "chatbot_growth_2031",
+   "description": "Weekly chatbot health users in 2031 ÷ 2026",
+   "value": "1.1 – 2.9",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-023"
+   ],
+   "fit": "Uniform over the assumption's range; linear in time from 2026."
+  },
+  {
+   "param": "conversations_per_user",
+   "description": "Clinical-advice conversations per weekly health user per year",
+   "value": "10 – 60",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-024"
+   ],
+   "fit": "Lognormal through the assumption's range, read as a 90% range."
+  },
+  {
+   "param": "unsafe_rate",
+   "description": "Share of chatbot answers that could harm if acted on",
+   "value": "0.054 – 0.13",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "independent-evaluation"
+   ],
+   "claims": [
+    "clinical-ai-016"
+   ],
+   "fit": "Uniform across the range of the four chatbots tested (late-2024 versions); the rate in use depends on the market share of each, which no source gives."
+  },
+  {
+   "param": "harm_probability",
+   "description": "P(an unsafe answer is acted on and causes a harm)",
+   "value": "0.0010 – 0.030",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-025"
+   ],
+   "fit": "Lognormal through the assumption's range, read as a 90% range."
+  },
+  {
+   "param": "excess_share",
+   "description": "Share of that harm beyond what people's usual sources would cause",
+   "value": "0.025 – 0.47",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-027"
+   ],
+   "fit": "Uniform over the assumption's range. Its rationale draws on Bean et al. (claims 018, 019), which compare decisions, not health outcomes."
+  },
+  {
+   "param": "dalys_per_chatbot_harm",
+   "description": "DALYs per harm from unsafe chatbot advice",
+   "value": "0.0020 – 0.10",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-026"
+   ],
+   "fit": "Lognormal through the assumption's range, read as a 90% range."
+  },
+  {
+   "param": "ai_related_share",
+   "description": "Share of AI-device safety reports in which AI plausibly contributed",
+   "value": "0.27 – 0.58",
+   "fixed": false,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "incident-data"
+   ],
+   "claims": [
+    "clinical-ai-031",
+    "clinical-ai-032"
+   ],
+   "fit": "Uniform from the share judged potentially AI-related (25.2%) to that share plus every report that could not be judged (34.5%)."
+  },
+  {
+   "param": "reporting_window",
+   "description": "Years over which reported AI-device harms accrued",
+   "value": "5.3 – 9.8",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-034"
+   ],
+   "fit": "Uniform over the assumption's range."
+  },
+  {
+   "param": "underreporting",
+   "description": "Actual AI-device harms per harm reported",
+   "value": "9.9 – 100",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-035"
+   ],
+   "fit": "Lognormal through the assumption's range, read as a 90% range."
+  },
+  {
+   "param": "world_to_us",
+   "description": "Global AI-device harm ÷ US",
+   "value": "1.6 – 3.9",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-036"
+   ],
+   "fit": "Uniform over the assumption's range."
+  },
+  {
+   "param": "device_growth_2031",
+   "description": "AI-device use in 2031 ÷ the rate behind the reported harms",
+   "value": "1.7 – 4.8",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-037"
+   ],
+   "fit": "Uniform over the assumption's range; the reported rate is treated as the 2026 rate, linear in time to 2031."
+  },
+  {
+   "param": "dalys_per_device_injury",
+   "description": "DALYs per AI-device injury",
+   "value": "0.010 – 1.0",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-038"
+   ],
+   "fit": "Lognormal through the assumption's range, read as a 90% range."
+  },
+  {
+   "param": "dalys_per_device_death",
+   "description": "DALYs per AI-device death",
+   "value": "5.8 – 19",
+   "fixed": false,
+   "categorical": false,
+   "basis": "speculation",
+   "evidence_types": [
+    "assumption"
+   ],
+   "claims": [
+    "clinical-ai-039"
+   ],
+   "fit": "Uniform over the assumption's range."
+  },
+  {
+   "param": "chatgpt_users",
+   "description": "ChatGPT regular (weekly) users",
+   "value": "800M",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "clinical-ai-015"
+   ],
+   "fit": "Taken as stated ('more than 800 million')."
+  },
+  {
+   "param": "chatgpt_health_share",
+   "description": "Share of ChatGPT users prompting about healthcare weekly",
+   "value": "0.25",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "clinical-ai-014"
+   ],
+   "fit": "Taken as stated ('one in four')."
+  },
+  {
+   "param": "reported_injuries",
+   "description": "Injuries reported to the FDA for AI/ML devices (cumulative)",
+   "value": "30",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "incident-data"
+   ],
+   "claims": [
+    "clinical-ai-028"
+   ],
+   "fit": "Taken as stated."
+  },
+  {
+   "param": "reported_deaths",
+   "description": "Deaths reported to the FDA for AI/ML devices (cumulative)",
+   "value": "1.0",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "incident-data"
+   ],
+   "claims": [
+    "clinical-ai-029"
+   ],
+   "fit": "Taken as stated."
+  }
+ ],
+ "evidence": {
+  "assumption": {
+   "claims": [
+    "clinical-ai-010",
+    "clinical-ai-011",
+    "clinical-ai-012",
+    "clinical-ai-013",
+    "clinical-ai-022",
+    "clinical-ai-023",
+    "clinical-ai-024",
+    "clinical-ai-025",
+    "clinical-ai-026",
+    "clinical-ai-027",
+    "clinical-ai-034",
+    "clinical-ai-035",
+    "clinical-ai-036",
+    "clinical-ai-037",
+    "clinical-ai-038",
+    "clinical-ai-039",
+    "clinical-ai-042"
+   ],
+   "sources": [],
+   "basis": [
+    "speculation"
+   ]
+  },
+  "epidemiological-model": {
+   "claims": [
+    "clinical-ai-007"
+   ],
+   "sources": [
+    "rudd-2020-global-sepsis"
+   ],
+   "basis": [
+    "modelled"
+   ]
+  },
+  "incident-data": {
+   "claims": [
+    "clinical-ai-028",
+    "clinical-ai-029",
+    "clinical-ai-031",
+    "clinical-ai-032"
+   ],
+   "sources": [
+    "handley-2024-ai-fda-device-reports",
+    "lin-2025-fda-ai-device-reporting"
+   ],
+   "basis": [
+    "measured"
+   ]
+  },
+  "independent-evaluation": {
+   "claims": [
+    "clinical-ai-016"
+   ],
+   "sources": [
+    "draelos-2025-llm-unsafe-medical-answers"
+   ],
+   "basis": [
+    "measured"
+   ]
+  },
+  "measured-data": {
+   "claims": [
+    "clinical-ai-001",
+    "clinical-ai-002",
+    "clinical-ai-003",
+    "clinical-ai-004",
+    "clinical-ai-005",
+    "clinical-ai-014",
+    "clinical-ai-015",
+    "clinical-ai-019"
+   ],
+   "sources": [
+    "bean-2025-llm-medical-assistants-rct",
+    "boussina-2024-composer-sepsis",
+    "openai-2026-healthcare-ally",
+    "verma-2024-chartwatch",
+    "yuan-2025-ai-early-warning-meta-analysis"
+   ],
+   "basis": [
+    "measured"
+   ]
+  }
+ },
+ "assumptions": [
+  {
+   "claim": "clinical-ai-010",
+   "description": "Share of the world's sepsis-related deaths that occur among patients monitored by an AI early-warning system, 2026.",
+   "rationale": "No source gives global uptake. The deployments read (COMPOSER, CHARTwatch, the Kaiser study) are single academic centres or health systems in high-income countries; Rudd et al. place most sepsis deaths in low-SDI regions and much of it outside hospital. A wide range below a few percent reflects that; treated as a 90% range.",
+   "replace_with": "A survey of hospital use of AI early-warning or sepsis-prediction tools, by country (e.g. the AHA IT supplement for the US), combined with each country's share of global sepsis deaths."
+  },
+  {
+   "claim": "clinical-ai-011",
+   "description": "Share of the world's sepsis-related deaths that occur among patients monitored by an AI early-warning system, 2031.",
+   "rationale": "Assumes continued diffusion of EHR-based early-warning tools, mainly where electronic health records exist, from the 2026 range up to several times that by 2031. Treated as a 90% range; sampled together with the 2026 value so 2031 is never below 2026.",
+   "replace_with": "A forecast or repeated survey of AI early-warning deployment, ideally global."
+  },
+  {
+   "claim": "clinical-ai-012",
+   "description": "Share of the mortality effect measured at developer sites that is retained in a typical deployment elsewhere.",
+   "rationale": "All three effect estimates come from non-randomised evaluations at the sites that built the tools (two with commercial interests); CHARTwatch notes earlier evidence was mixed. Effects measured at developer sites are usually larger than in routine use elsewhere. Uniform from 10% to 100%.",
+   "replace_with": "The CONCERN cluster-randomised trial (Rossetti et al. 2025, Nature Medicine; two health systems) and external evaluations of commercial tools such as the Epic Sepsis Model."
+  },
+  {
+   "claim": "clinical-ai-013",
+   "description": "DALYs lost per in-hospital sepsis or deterioration death that early warning could avert.",
+   "rationale": "Patients in the monitoring studies are older adults with comorbidity (COMPOSER mean age 63; CHARTwatch median about 67), so remaining healthy life expectancy is well below the global average years of life lost per death. Uniform over the range.",
+   "replace_with": "Years of life lost per sepsis death by age from GBD, weighted by the ages of patients covered by AI early warning."
+  },
+  {
+   "claim": "clinical-ai-022",
+   "description": "Weekly users asking any chatbot about health, as a multiple of ChatGPT's weekly health users.",
+   "rationale": "ChatGPT is the largest consumer chatbot, but Gemini, Meta AI, Copilot, Claude, DeepSeek and others also answer health questions; no source gives cross-provider health usage. Uniform over the range.",
+   "replace_with": "Cross-provider usage data (e.g. a representative global survey of chatbot use for health)."
+  },
+  {
+   "claim": "clinical-ai-023",
+   "description": "Weekly chatbot health users in 2031 relative to 2026.",
+   "rationale": "Chatbot use grew fast to 2026; growth may slow as adoption saturates. From no growth to a tripling; uniform, linear in time.",
+   "replace_with": "A usage forecast to 2030 or later, or repeated usage disclosures."
+  },
+  {
+   "claim": "clinical-ai-024",
+   "description": "Clinical-advice conversations per year per weekly chatbot health user (excludes insurance and admin).",
+   "rationale": "OpenAI counts users who prompt about healthcare at least weekly, but 'healthcare' includes insurance and admin, and a weekly prompt is not a weekly advice-seeking conversation. Treated as a 90% range of a lognormal.",
+   "replace_with": "A breakdown of health conversations by type and frequency per user (e.g. from a provider's usage study)."
+  },
+  {
+   "claim": "clinical-ai-025",
+   "description": "Probability that an unsafe chatbot answer is acted on and causes a health harm.",
+   "rationale": "Draelos et al.'s 'unsafe' means harm is possible if acted upon; many answers are not acted on, other safeguards intervene, and many unsafe elements are minor. No study measures realised harm. Treated as a 90% range of a lognormal.",
+   "replace_with": "A study linking chatbot advice to health outcomes (e.g. emergency visits or adverse events after chatbot use)."
+  },
+  {
+   "claim": "clinical-ai-026",
+   "description": "DALYs lost per health harm caused by following unsafe chatbot advice.",
+   "rationale": "Most harms from primary-care advice are likely short illnesses or delayed care (days to weeks of disability); a few are deaths or lasting injuries. Treated as a 90% range of a lognormal.",
+   "replace_with": "Severity distribution of harms in a study of real chatbot-related adverse events."
+  },
+  {
+   "claim": "clinical-ai-027",
+   "description": "Share of the harm from unsafe chatbot advice that would not have happened with people's usual sources (search, own knowledge).",
+   "rationale": "Bean et al. found LLM help no better or worse than usual sources for choosing what to do, but worse for naming relevant conditions; usual sources also give unsafe advice. Agreed with the maintainer (2026-11-27) to count only the excess. Uniform from 0 to 50%.",
+   "replace_with": "A randomised comparison of health outcomes (not just decisions) between chatbot and search users."
+  },
+  {
+   "claim": "clinical-ai-034",
+   "description": "Number of years over which Lin et al.'s cumulative AI-device injury and death reports accrued, in effect.",
+   "rationale": "Clearances date from 1995, but most AI/ML devices were cleared after 2016 (over a third in or after 2021, per Lin et al.), so reports accrued over roughly the last decade. Uniform.",
+   "replace_with": "Adverse-event reports for AI/ML devices by year."
+  },
+  {
+   "claim": "clinical-ai-035",
+   "description": "Actual AI-device harms per harm reported to MAUDE.",
+   "rationale": "MAUDE under-reporting is well documented (Lin et al.), and clinicians often cannot see when AI contributed (Handley et al.). Diagnostic errors from AI rarely enter device reports at all. Treated as a 90% range of a lognormal.",
+   "replace_with": "A study comparing MAUDE reports with harms found by active surveillance or chart review for AI devices."
+  },
+  {
+   "claim": "clinical-ai-036",
+   "description": "Global harm from AI medical devices as a multiple of US harm.",
+   "rationale": "The US is the largest market for cleared AI medical devices; Europe, China, Japan and others add a comparable or smaller amount. Uniform.",
+   "replace_with": "Global counts of deployed AI medical devices or of their use, by country."
+  },
+  {
+   "claim": "clinical-ai-037",
+   "description": "Use of AI medical devices in 2031 relative to the rate behind the reported harms (and to 2026).",
+   "rationale": "The number of cleared AI devices has grown quickly (over a third cleared in or after 2021, Lin et al.). Uniform; harms are assumed to scale with use, linear in time from 2026.",
+   "replace_with": "Counts of AI-device clearances and use by year, with a projection."
+  },
+  {
+   "claim": "clinical-ai-038",
+   "description": "DALYs lost per injury involving an AI medical device.",
+   "rationale": "Reported injuries range from minor (burns, hearing) to serious missed diagnoses. Treated as a 90% range of a lognormal.",
+   "replace_with": "Severity of AI-device injuries from a study of reported events."
+  },
+  {
+   "claim": "clinical-ai-039",
+   "description": "DALYs lost per death involving an AI medical device.",
+   "rationale": "Deaths in hospital care fall mostly on older, sick adults. Uniform.",
+   "replace_with": "Ages of patients in AI-device death reports and GBD years of life lost by age."
+  },
+  {
+   "claim": "clinical-ai-042",
+   "description": "Share of the world's sepsis-related deaths under AI early warning in 2031, divided by the share in 2026.",
+   "rationale": "No source gives how fast AI early warning spreads. Assumes continued diffusion of EHR-based early-warning tools, mainly where electronic health records exist, from modest growth to several-fold. Treated as a 90% range. Replaces claim 011 (2031 coverage drawn on its own), which let 2031 coverage fall below 2026 in some futures, an artefact no source supports; the centre of this range keeps roughly the growth that claims 010 and 011 implied.",
+   "replace_with": "A forecast or repeated survey of AI early-warning deployment, ideally global."
+  }
+ ],
+ "work": [
+  {
+   "slug": "human-user-testing",
+   "name": "Testing medical chatbots with real users before release, not only on benchmarks",
+   "close_to_ml": "yes",
+   "where": "AI labs (evaluation and health teams), academia",
+   "refs": [
+    {
+     "claim": "clinical-ai-020",
+     "source": "bean-2025-llm-medical-assistants-rct",
+     "locator": {
+      "page": 1,
+      "section": "Abstract"
+     },
+     "quote": "we recommend systematic human user testing to evaluate interactive capabilities prior to public deployments in healthcare.",
+     "source_title": "Clinical knowledge in LLMs does not translate to human interactions"
+    }
+   ]
+  },
+  {
+   "slug": "medical-red-teaming",
+   "name": "Physician-led red-teaming of chatbot medical advice",
+   "close_to_ml": "yes",
+   "where": "AI labs, independent evaluators, academic clinicians",
+   "refs": [
+    {
+     "claim": "clinical-ai-021",
+     "source": "draelos-2025-llm-unsafe-medical-answers",
+     "locator": {
+      "page": 1,
+      "section": "Abstract"
+     },
+     "quote": "This physician-led red-teaming study compares the safety of four publicly available chatbots",
+     "source_title": "Large language models provide unsafe answers to patient-posed medical questions"
+    }
+   ]
+  },
+  {
+   "slug": "early-warning-deployment",
+   "name": "Building, deploying and evaluating early-warning models in hospitals",
+   "close_to_ml": "partly",
+   "where": "Academic health systems, clinical-AI start-ups, EHR vendors",
+   "refs": [
+    {
+     "claim": "clinical-ai-001",
+     "source": "boussina-2024-composer-sepsis",
+     "locator": {
+      "page": 1,
+      "section": "Abstract"
+     },
+     "quote": "a 1.9% absolute reduction (17% relative decrease) in in-hospital sepsis mortality (95% CI, 0.3%–3.5%)",
+     "source_title": "Impact of a deep learning sepsis prediction model on quality of care and survival"
+    },
+    {
+     "claim": "clinical-ai-003",
+     "source": "verma-2024-chartwatch",
+     "locator": {
+      "section": "Abstract, Results"
+     },
+     "quote": "Non-palliative deaths were significantly lower in the intervention period than the pre-intervention period among patients in GIM (1.6% v. 2.1%;",
+     "source_title": "Clinical evaluation of a machine learning-based early warning system for patient deterioration"
+    }
+   ]
+  },
+  {
+   "slug": "postmarket-monitoring",
+   "name": "Post-market safety monitoring and incident reporting for AI medical devices",
+   "close_to_ml": "no",
+   "where": "Regulators (e.g. FDA), patient-safety organisations, health systems",
+   "refs": [
+    {
+     "claim": "clinical-ai-030",
+     "source": "lin-2025-fda-ai-device-reporting",
+     "locator": {
+      "section": "Discussion"
+     },
+     "quote": "the well-documented underreporting of safety events in MAUDE necessitates a shift toward more proactive safety monitoring.",
+     "source_title": "Benefit-Risk Reporting for FDA-Cleared Artificial Intelligence-Enabled Medical Devices"
+    },
+    {
+     "claim": "clinical-ai-033",
+     "source": "handley-2024-ai-fda-device-reports",
+     "locator": {
+      "page": 1,
+      "section": "Main text"
+     },
+     "quote": "A more comprehensive patient safety program should include additional mechanisms for capturing AI safety issues",
+     "source_title": "Artificial intelligence related safety issues associated with FDA medical device reports"
+    }
+   ]
+  }
+ ],
+ "not_captured": [
+  {
+   "slug": "navigation-and-access",
+   "text": "Help with navigating care and insurance, and access outside clinic hours, beyond its health effects",
+   "refs": [
+    {
+     "claim": "clinical-ai-041",
+     "source": "openai-2026-healthcare-ally",
+     "locator": {
+      "page": 2,
+      "section": "Introduction"
+     },
+     "quote": "Nearly 2 million messages per week focus on health insurance",
+     "source_title": "AI as a Healthcare Ally: How Americans are navigating the system with ChatGPT"
+    }
+   ]
+  },
+  {
+   "slug": "clinician-burden",
+   "text": "Alarm fatigue and burnout among clinicians from false alerts",
+   "refs": [
+    {
+     "claim": "clinical-ai-040",
+     "source": "boussina-2024-composer-sepsis",
+     "locator": {
+      "page": 1,
+      "section": "Introduction"
+     },
+     "quote": "false positive alerts from such models often lead to alarm fatigue and provider burnout/mistrust.",
+     "source_title": "Impact of a deep learning sepsis prediction model on quality of care and survival"
+    }
+   ]
+  },
+  {
+   "slug": "fairness",
+   "text": "Unequal performance of clinical algorithms across groups (a fairness harm even where it costs few DALYs)",
+   "refs": []
+  },
+  {
+   "slug": "privacy",
+   "text": "Privacy of health conversations with chatbots",
+   "refs": []
+  },
+  {
+   "slug": "after-2031",
+   "text": "Anything after 2031",
+   "refs": []
+  }
+ ],
+ "flip": null,
+ "neighbour": null,
+ "extras": {},
+ "limitations": [
+  "Diagnostics and screening (e.g. AI-supported mammography, computer-aided chest X-ray reading for tuberculosis) are not modelled yet, so the benefit side is incomplete; the evidence is strong on accuracy but no source read yet gives global screening volumes or turns extra detections into deaths averted.",
+  "Hallucinations entering clinical guidelines and biased clinical algorithms are not modelled; no DALY-convertible evidence was found.",
+  "No source gives global uptake of any clinical AI; how much of the world early warning reaches, and how much chatbot health use there is outside ChatGPT, are flagged assumptions, and they dominate the estimate.",
+  "All three mortality effects for early warning are non-randomised and measured at the hospitals that built the tools; the CONCERN cluster-randomised trial (Nature Medicine 2025) has not been read yet.",
+  "Effects measured on general medical wards (CHARTwatch, the meta-analysis) are applied to global sepsis deaths, the only global count of deaths these tools target; global sepsis deaths are from 2017 and held constant.",
+  "No study measures realised harm from chatbot medical advice; the chain from an unsafe answer to DALYs rests on assumptions. Unsafe-answer rates are for late-2024 chatbots.",
+  "Chatbot advice can also help (earlier care, better understanding); that benefit is not modelled, and the harm counts only the excess over people's usual sources.",
+  "AI-device harm starts from US voluntary reports, which miss most diagnostic errors."
+ ],
+ "index_entries": [],
+ "sources": [
+  "bean-2025-llm-medical-assistants-rct",
+  "boussina-2024-composer-sepsis",
+  "draelos-2025-llm-unsafe-medical-answers",
+  "handley-2024-ai-fda-device-reports",
+  "lin-2025-fda-ai-device-reporting",
+  "openai-2026-healthcare-ally",
+  "rudd-2020-global-sepsis",
+  "verma-2024-chartwatch",
+  "yuan-2025-ai-early-warning-meta-analysis"
+ ],
+ "provenance": {
+  "model": "models/clinical_ai.py",
+  "card_source": "cards/clinical-ai.md",
+  "commit": "7221e53",
+  "uncommitted_input_changes": false,
+  "seed": 20261125,
+  "draws": 100000
+ },
+ "changelog": [
+  {
+   "commit": "7221e53",
+   "date": "2026-12-04",
+   "change": "Clinical AI (triage): unknown, because the net is harmful in some futures and early-warning coverage decides it",
+   "why": "Finished as a triage card (maintainer, 2026-12-04). The early-warning benefit usually outweighs unsafe chatbot advice and device errors, but no source gives how much of the world's sepsis deaths these tools reach, and that decides the estimate. Fixes an artefact (agreed with the maintainer): 2031 coverage was drawn independently of 2026 and could fall, giving zero benefit in about 16% of futures; it is now 2026 coverage times a growth assumption (claim 042, replacing 011). Net harm drops from 27% to 15% of futures. The five supplied papers are listed under what a full card would add."
+  },
+  {
+   "commit": "36f101f",
+   "date": "2026-12-04",
+   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
+   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
+  },
+  {
+   "commit": "9ee5360",
+   "date": "2026-12-03",
+   "change": "check-quotes reads PDFs both ways; every quote now confirmed",
+   "why": "With pdftotext installed, the audit covers PDF sources. Two-column pages break either reading order or layout, so both are tried; a looser match (letters and digits only) is reported separately as found-loose. Result: 74 quotes found, 5 found-loose (spacing or punctuation only), 0 missing, 2 unchecked (GBD data files). clinical-ai-032's quote now reads normally instead of copying the PDF's missing spaces. Roadmap: removing the mock data is scheduled after the real bio-misuse card."
+  },
+  {
+   "commit": "4865d98",
+   "date": "2026-11-27",
+   "change": "Clinical AI: claims, model and prose (card not yet generated); pause",
+   "why": "The card is a net estimate (D17) of three components the maintainer agreed: hospital AI early warning (benefit), unsafe chatbot medical advice counted only beyond people's usual sources (harm), and AI medical-device errors (harm). Mortality effects come from COMPOSER, CHARTwatch and a meta-analysis, mixed with equal weight (D14); everything that scales them to the world (coverage, effect transfer outside developer sites, chatbot harm per unsafe answer) has no source and is a flagged assumption, which is why confidence is low. Diagnostics, guideline hallucinations and biased algorithms are listed as not modelled."
+  }
+ ]
+}

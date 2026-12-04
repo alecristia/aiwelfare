@@ -2,6 +2,8 @@
 
 A self-contained brief for a separate session. Written 2026-11-27.
 
+> **Update 2026-12-04: integrated.** The site is merged into the main line (branch `more-triage-cards`). The demo build is gone; `aiwelfare build site` writes `site/` from every global card in `results/`, triage rows tagged (hollow dots, "triage"), benefit cards on the benefit side of the mirrored axis. The chart and card pages open from disk (`site/index.html`); the explorer needs the folder served (`python -m http.server --directory site`). Still open: publishing (needs the maintainer), the D7 visual details below, group summary rows and the access-mode filter.
+>
 > **Update 2026-12-03:** the mock data this brief mentions (`mock/`, mock baselines, `--include-mock`) has been removed (D13, retired). The site was built on branch `website-explorer` before that; when it resumes, switch its fixtures and demo build to the real cards in `results/` (four triage cards, D18, which the overview shows with a distinct triage tag) and drop the mock demo build. Six GBD baselines now exist in `baselines/`.
 
 ## Goal

@@ -1,0 +1,27 @@
+id: conflict-power-002
+risk: conflict-power
+claim_type: estimate
+source: fri-2024-forecasting-nuclear-risk
+locator:
+  page: 2
+  section: Abstract
+quote: superforecasters put the probability at 1%
+quantity: probability_nuclear_catastrophe_by_2045
+description: Median superforecaster probability that nuclear weapons kill at least 10 million people before 2045.
+value:
+  point: 0.01
+units: probability
+geography: global
+time_window:
+  start: 2024
+  end: 2045
+  per: period
+counterfactual: unspecified
+conditions: 41 superforecasters surveyed in 2024; same definition as claim 001.
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- probability
+- pathway/nuclear-escalation
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,27 @@
+id: cyber-health-infrastructure-006
+risk: cyber-health-infrastructure
+claim_type: estimate
+source: mcglave-2023-ransomware-hospitals
+locator:
+  page: 7
+  section: III. Data and Empirical Approach, THREAT Database
+quote: Of these, 74 attacks affected a total of 163 U.S. hospitals.
+quantity: ransomware_attacks_affecting_hospitals_us_2016_2021
+description: Of the 374 ransomware attacks on US health care providers in 2016-2021, 74 affected hospitals (163 hospitals
+  in all).
+value:
+  point: 74
+units: attacks (total over the period)
+geography: United States
+time_window:
+  start: 2016
+  end: 2021
+  per: period
+counterfactual: unspecified
+conditions: The other attacks hit clinics and other providers that are not short-term acute care hospitals.
+evidence_type: incident-data
+evidence_basis: measured
+tags:
+- frequency
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,28 @@
+id: biomedical-research-001
+risk: biomedical-research
+claim_type: estimate
+source: lichtenberg-2019-new-drugs-life-years
+locator:
+  page: 31
+  section: 'Table 2, row 7 (model 4, YLL before age 85)'
+quote: "∆LAUNCHES_0_5 -0.035 0.009 -3.93 <.0001"
+quantity: log_change_yll85_per_drug_launch_0_5_years
+description: Each additional new drug launched for a disease in a country 0-5 years earlier lowers the log of that disease's
+  age-standardised rate of years of life lost before age 85 in that country by 0.035.
+value:
+  point: -0.035
+units: change in log(YLL85 rate) per additional drug launched 0-5 years before
+geography: 27 countries (mostly high- and middle-income)
+time_window:
+  start: 2000
+  end: 2013
+counterfactual: unspecified
+conditions: 'Fixed-effects regression of the 2000-2013 log change in disease- and country-specific YLL85 rates on changes
+  in the number of new chemical entities launched 0-5, 6-11 and 12+ years before; 66 diseases. Standard error in claim
+  002. Observational: an average over all drugs and diseases in the sample.'
+evidence_type: epidemiological-model
+evidence_basis: measured
+tags:
+- severity
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,20 @@
+id: cyber-health-infrastructure-010
+risk: cyber-health-infrastructure
+claim_type: qualitative
+source: neprash-2023-stat-ransomware-deaths
+locator:
+  section: Body text, after the death estimate
+quote: The true number of deaths caused by ransomware attacks is likely even larger, when you include patients with other
+  types of health insurance coverage.
+quantity: medicare_deaths_from_hospital_ransomware_us_2016_2021
+description: The authors say deaths among patients outside Medicare fee-for-service would add to the 42-67 deaths.
+units: qualitative
+geography: United States
+counterfactual: not-applicable
+evidence_type: measured-data
+evidence_basis: expert-judgement
+tags:
+- severity
+- not-captured/non-medicare-patients
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,32 @@
+id: conflict-power-015
+risk: conflict-power
+claim_type: assumption
+source: null
+quantity: deaths_given_nuclear_catastrophe
+description: Deaths in a nuclear catastrophe, given that one happens (at least 10 million deaths by the survey's
+  definition).
+value:
+  interval:
+    low: 12000000
+    high: 500000000
+    kind: unqualified
+units: deaths
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- severity
+- pathway/nuclear-escalation
+rationale: The survey counts only events with at least 10 million deaths (claim 003), so the range starts just above
+  that. A regional exchange (e.g. India-Pakistan) would kill tens of millions; a war between Russia and NATO or the USA
+  and China, which respondents thought as likely as regional wars, hundreds of millions, more with famine after a
+  nuclear winter, which this range does not fully cover. Read as a 90% range.
+replace_with: Published casualty estimates for nuclear-war scenarios by adversarial pair (direct deaths and famine),
+  weighted by the survey's split of risk across pairs.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

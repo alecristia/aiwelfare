@@ -5,6 +5,7 @@ This file records decisions made while designing the repo, so that implementatio
 Each decision has a status:
 - **Decided:** implement as written.
 - **Deferred:** revisit once real estimates exist.
+- **Phase 2:** decided, but applies to full cards, which a later phase builds (`VISION.md`, scope decision 6). Phase 1 keeps the code that implements it, tested, and builds triage estimates (D18).
 
 To change a decision, edit it here in the same pull request as the code change, and say why.
 
@@ -47,7 +48,7 @@ Candidates that fail these tests are components of a broader card, entries in th
 
 ## D4. Risk card structure
 
-**Status:** Decided. Reference implementation: `docs/examples/risk-card-bio-misuse.md`
+**Status:** Phase 2 (amended 2026-12-04). This is the structure of a full card. Phase 1 builds triage estimates only (D18), so no published card uses it yet. The renderer (`src/aiwelfare/card.py`) is kept and tested against a test fixture, so phase 2 starts from working code. Reference implementation: `docs/examples/risk-card-bio-misuse.md`
 
 Cards are organised around the reader's decision, not the model's internals. They are modelled on formats the audience already knows: Hugging Face model cards (summary first, limitations prominent), security advisories (severity, affected versions and change history in the header), and 80,000 Hours problem profiles (what would change my mind; what next).
 
@@ -130,6 +131,11 @@ Cards are organised around the reader's decision, not the model's internals. The
 - The interactive explorer uses an in-browser runtime: **Shinylive** (Python Shiny compiled to run in the browser) or **Observable Framework**. Classic Shiny and Streamlit are rejected because they need a server.
 - If a model is too heavy to run in the browser, its results are **precomputed over a grid of parameter values** and interpolated in the browser.
 
+**Amended 2026-11-27 (runtime chosen):** the explorer runs on **Pyodide directly**, the Python-in-the-browser runtime Shinylive is built on, without the Shiny layer. Observable Framework was rejected because it would need the models reimplemented in JavaScript (two implementations that can drift) or a precomputed grid. Shinylive was rejected because its app runs in an iframe, which makes encoding every setting in the page address (D6) awkward, and it would split the static default chart and the explorer into two views. Pyodide makes them one page (D6): the canonical chart, drawn from the CLI's results, shows at once, and the controls come alive when Python has loaded.
+- The browser runs the **same files** as the CLI: `engine.py`, `explorer.py` and `models/<risk>.py`, copied into the site by `aiwelfare build site`, with the CLI's seed and draw count (100,000). Every number the explorer shows is what `aiwelfare whatif` prints, and the page lists those commands (D10). Tests check this, and the page also checks its own default numbers against the CLI's when it loads.
+- Consequence for models: they may import only NumPy and `aiwelfare.engine`, and read only claim values, evidence basis and evidence type (what `site/data/claims.json` carries).
+- Pyodide is pinned (314.0.8, NumPy 2.4.6) and loaded from the jsDelivr CDN with a subresource-integrity hash, about 10 MB on first visit. NumPy's random streams were checked to match between 2.4.6 and the CLI's version; the page's self-check catches any later drift.
+
 ## D9. No built-in chatbot
 
 **Status:** Decided (see `VISION.md`, layer 4)
@@ -160,7 +166,7 @@ Readers bring their own agents.
 
 ## D12. Confidence rating
 
-**Status:** Decided (first approach; revisit once several cards exist)
+**Status:** Decided (first approach; revisit once several cards exist). Under triage (D18), confidence is always "Low (triage)"; the computed rating applies to full cards (phase 2).
 
 Confidence is computed from the model, never set by hand:
 - **Low** if the result is tail-dominated (D11), **or** if more than 50% of the crux swing comes from parameters whose claims are all expert judgement or speculation.
@@ -227,9 +233,9 @@ D2 puts harms and benefits of one technology on one card, shown as a net effect.
 
 ## D18. Triage estimates
 
-**Status:** Decided 2026-12-03 (agreed with the maintainer)
+**Status:** Decided 2026-12-03 (agreed with the maintainer). Amended 2026-12-04: triage is the end state of phase 1, not a step on the way to full cards in the same phase (`VISION.md`, scope decision 6).
 
-Before building full cards (D4), every card gets a quick order-of-magnitude estimate, so the whole picture exists early and feedback from readers can decide which cards get the full treatment (roadmap, "Now").
+Every card gets a quick order-of-magnitude estimate, so the whole picture exists early. Phase 1 of the project ends with a triage estimate for every card; feedback from readers then decides which cards a later phase builds in full (D4).
 
 - **Same pipeline, less depth.** A triage estimate is a normal model in `models/<risk_id>.py` with claims in `claims/<risk-id>/`, run by the same engine through `datalad run` (D1). Every hard rule still applies: every number traces to a claim, values no source gives are flagged assumptions, quotes stay under 25 words. What is lighter:
   - 3–5 parameters, reusing existing published estimates where they exist;
@@ -246,5 +252,5 @@ Before building full cards (D4), every card gets a quick order-of-magnitude esti
   - what a full card would add.
 - **Labelled everywhere.** Every output that touches a triage estimate carries a banner, as mock outputs did (D13, retired): *"Triage estimate: order of magnitude only. Not a full card."* Confidence is always "Low (triage)". The CLI reports the stage (`aiwelfare show`, and `stage` in `--json`).
 - **On the website:** the overview shows triage estimates, tagged clearly as triage (a distinct marker, e.g. hollow points, and the word "triage" in the row label and legend), so the whole picture is visible without them being mistaken for full cards.
-- **Becoming a full card:** a triage card is promoted by building it out under D4, in the same files. The triage version stays in the git history and the card's changelog.
+- **Becoming a full card (phase 2):** a triage card is promoted by building it out under D4, in the same files. The triage version stays in the git history and the card's changelog.
 - **Not summed** (VISION.md, Modelling decisions 7), like every other estimate.

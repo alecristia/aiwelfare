@@ -155,3 +155,59 @@ Under a literal reading, round 4 would not count as empty, and the search would 
 - Queries: 65 web searches, about 700 results screened, plus about 17 direct API retrievals (two more in round 5).
 - Catalogue: 56 items (A 3, B 23, C 11, D 17, E 2), all opened and read, at least at abstract level.
 - Not accessed: see `docs/related-work.md`, section "Not accessed".
+
+## Card searches
+
+Short entries for the searches each card session ran beyond the catalogue (D18: triage cards get a short entry).
+
+### Cyberattacks on health and critical infrastructure (triage, 2026-12-04)
+
+| Query | What it found |
+|---|---|
+| McGlave Neprash Nikpay ransomware hospitals Medicare deaths | The working paper (already catalogued), its published version in *AEJ: Economic Policy* (paywalled, not read), and the authors' STAT essay with the death count (42–67 Medicare patients, 2016–2021), which the working paper does not state. Registered: working paper and essay |
+| Global number of ransomware attacks on healthcare organisations, 2025 | Comparitech's 2025 healthcare roundup (worldwide tracker: 445 attacks on providers, US 292), Sophos' survey of healthcare IT leaders (a survey, not a count), BlackFog's all-sector count. Registered: Comparitech |
+| SaferAI cyber-risk modelling, ransomware uplift | arXiv v2 of Barrett et al. (catalogued at abstract level); read in full. Uplift values for ransomware sit in figures; the text and Table 15 give LLM-simulated experts' factor estimates. Used for qualitative claims only, as the authors advise. Registered |
+
+Not searched, for a full card: deaths from attacks on power, water and other critical infrastructure (historical blackouts as an analogue); outcome studies of hospital attacks outside the US (e.g. Synnovis, London, 2024); threat-intelligence reports on AI use by ransomware groups; national hospital-incident registers (France, Germany) to check the undercount.
+
+### Conflict and power concentration (triage, 2026-12-04)
+
+Components agreed with the maintainer: all three pathways (nuclear escalation, AI targeting in wars, autocratisation).
+
+| Query or retrieval | What it found |
+|---|---|
+| Saeri et al. Delphi (arXiv 2606.04490), full text | Subdomain probabilities of 'catastrophic' harm 2025-2030, but catastrophic means over 1 million deaths *or* over $100B *or* civilisation-scale intangible harm, and 'weapons & cyberattacks' lumps autonomous weapons with bioweapons and malware. Not usable for deaths; not registered |
+| XPT nuclear forecasts by 2030 | Secondary summaries only (the report PDF link returned 404); led to FRI's 2024 nuclear-risk survey |
+| FRI, *Forecasting Nuclear Risk* (2024) | P(nuclear catastrophe of 10M+ deaths before 2045) by experts and superforecasters, and their relative risk under an AI-in-NC3 policy (Table 7): the AI share. Registered |
+| Wigley et al. 2020, full text (Europe PMC REST) | Life-expectancy shortfall 10 years after autocratisation. Registered |
+| V-Dem Democracy Report 2026 | People living in autocratising countries (2025). Registered |
+| UCDP organised violence 2024 | The *Journal of Peace Research* article returned 403; Uppsala University's release of the data has the totals. Registered |
+
+Not searched, for a full card: casualty estimates for nuclear-war scenarios; studies of deaths from AI targeting (Gaza, Ukraine); AI's role in autocratisation (surveillance exports, disinformation); Bollyky et al. 2019 as a second autocratisation estimate.
+
+### Faster biomedical research (triage, 2026-12-04)
+
+| Search | What it found |
+|---|---|
+| Catalogue entry `fri-leap-wave10-benefits-2026` | Expert forecasts of fewer deaths from disease, dated 2050: outside the window. Not used |
+| Effect of new drugs on premature deaths (Lichtenberg) | NBER working paper 25483: each new drug launch lowers its disease's years of life lost before 85, by country, 66 diseases in 27 countries. Registered; the core of the model |
+| Success rates of AI-discovered drugs in trials (Jayatunga et al. 2024, *Drug Discovery Today*) | Paywalled; BCG's summary page gives no figures. Added to the maintainer fetch list |
+| Status of AI-discovered drugs (zasocitinib, rentosertib) | None approved by late 2026. Takeda's zasocitinib is under FDA review (decision due early 2027), but whether it counts as AI-discovered is disputed and Takeda's release does not say so: not registered. Insilico's rentosertib began Phase III in July 2026: registered for timing |
+
+Not searched, for a full card: AI in clinical-trial design and recruitment; drug repurposing; vaccine design; a pipeline count of AI-discovered drugs across developers.
+
+### Clinical AI (net) (triage, finished 2026-12-04; sources read 2026-11-27)
+
+Components agreed with the maintainer on 2026-11-27: hospital early warning (benefit), unsafe chatbot medical advice beyond usual sources (harm), AI medical-device errors (harm). The model and claims were built as a full card in the 2026-11-27 session and finished as a triage card on 2026-12-04 (`VISION.md`, scope decision 6). The 2026-11-27 searches were not logged at the time; from the card's sources and notes, they covered:
+
+| Search | What it found |
+|---|---|
+| Global DALY estimates for AI in health care | None found; the card is built bottom-up |
+| Randomised and quasi-experimental studies of AI early warning | COMPOSER (Boussina et al.), CHARTwatch (Verma et al.), the Yuan et al. meta-analysis. Registered. The CONCERN cluster-randomised trial was found later and supplied by the maintainer (not yet read) |
+| Global sepsis deaths | Rudd et al. 2020 (GBD). Registered |
+| Hospital adoption of sepsis-prediction models | No global figure; Nong et al. 2025 (US) supplied later, not yet read. Coverage stays an assumption |
+| Chatbot health use and unsafe answers | OpenAI's report on health use of ChatGPT, Draelos et al. (unsafe-answer rates), Bean et al. (user study, arXiv). Registered |
+| Harms from AI medical devices | Lin et al. 2025 and Handley et al. 2024 (FDA adverse-event reports). Registered |
+| TB chest X-ray CAD screening volumes | No global count usable for deaths averted; diagnostics left unmodelled |
+
+Not searched, for a full card: measured outcomes after chatbot advice; global uptake surveys of clinical AI; AI-supported screening volumes outside high-income countries.

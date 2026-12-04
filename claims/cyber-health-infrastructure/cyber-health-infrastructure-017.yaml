@@ -1,0 +1,32 @@
+id: cyber-health-infrastructure-017
+risk: cyber-health-infrastructure
+claim_type: assumption
+source: null
+quantity: ai_share_hospital_ransomware_2026
+description: Share of 2026's successful ransomware attacks on hospitals that would not have happened without modern AI.
+value:
+  interval:
+    low: 0.01
+    high: 0.3
+    kind: unqualified
+units: share of attacks
+geography: global
+time_window:
+  start: 2026
+  end: 2026
+  per: year
+counterfactual: no-ai
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- capability
+- counterfactual
+rationale: SaferAI's models find uplift from 2025 AI in most cyberattack scenarios (claim 011), strongly for ransomware
+  against small targets and only modestly against large ones (claims 012, 013); hospitals are mostly large
+  organisations. Recorded attacks on providers were flat from 2024 to 2025 (claims 001, 004), which does not suggest a
+  large AI effect yet. The authors warn against using their exact numbers (claim 014), so none is used here. Read as a
+  90% range.
+replace_with: Incident-response data on how often ransomware intrusions into hospitals used AI tools (e.g. threat
+  intelligence reports from AI developers or security firms), or an uplift study on hospital-like targets.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

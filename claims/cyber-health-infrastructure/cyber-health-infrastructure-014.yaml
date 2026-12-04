@@ -1,0 +1,20 @@
+id: cyber-health-infrastructure-014
+risk: cyber-health-infrastructure
+claim_type: qualitative
+source: barrett-2025-saferai-cyber-risk
+locator:
+  page: 4
+  section: Executive summary, "Results from the Quantitative Evaluation (Section 4)"
+quote: we do not recommend making use of the exact numbers for decision-making at this time
+quantity: ai_uplift_cyber_risk
+description: The authors advise against using their models' exact numbers for decisions, given how new AI risk modelling
+  is and their method's limits.
+units: qualitative
+geography: unspecified
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- capability
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'
