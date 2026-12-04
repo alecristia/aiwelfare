@@ -80,3 +80,10 @@ uv run aiwelfare check-quotes    # every quote against its source file
 `check-quotes` reads the source files (see "Get the code"; it reports quotes whose file is absent as unchecked) and, for PDFs, needs `pdftotext` from poppler.
 
 Questions that need a person, or a domain expert, to settle are listed in `docs/roadmap.md`, under "Open questions for human or expert review".
+
+## Licence
+
+- **Code** (`src/`, `models/`, `tests/`) is under the [Apache License 2.0](LICENSE).
+- **Research and data** (claims, source records, baselines, card prose, generated cards and site, `VISION.md`, `docs/`, `related_work/`) are under [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0.txt) (CC BY 4.0).
+
+Neither licence covers the works cited. Source documents stay under their publishers' terms; the repository tracks them by URL and does not redistribute them. Each claim quotes fewer than 25 words from its source, as a citation. Figures taken from the Global Burden of Disease remain subject to IHME's terms of use.

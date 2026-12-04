@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Risk-by-risk estimates of AI's health impact (DALYs, 2026–2031), traceable to sources"
 readme = "VISION.md"
 requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 dependencies = [
     "numpy>=1.26",
     "pyyaml>=6.0",
