@@ -72,11 +72,11 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 2. ~~Open the pull request~~ **Done 2026-12-04:** PR #3 (`triage` → `main`), open for review, not merged.
 3. ~~*Lancet* reference page~~ **Done 2026-12-04:** `docs/reference/lancet-commission-ai.md`, 21 claims in `claims/lancet-commission-ai/` (a reference set, not a card). Main finding: the "malicious use of AI" figure is built from forecasts of AI-caused catastrophe in general, including loss of control.
 4. **Remaining triage cards** (Now, 2): cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card must move to another card first.
-5. **Human-check procedure** (Now, 3): write it after the *Lancet* page, so the remaining triage cards are built knowing what will be checked.
+5. **Human-check procedure** (Now, 3): written once all four remaining triage cards are built (maintainer, 2026-12-04), so it covers the whole triage set.
 6. **Maintainer runs the human check** on the finished triage set (Now, 3).
 7. **Then stop for reader feedback** (Now, 4).
 
-**Waiting on the maintainer:** contacts' feedback; later, running the human check.
+**Waiting on the maintainer:** contacts' feedback; later, running the human check. Questions that need a human or an expert are logged under "Open questions for human or expert review" below.
 
 **Used 2026-12-04:** Salomon et al. 2015 (GBD disability weights) and the Therabot full text (`heinz-2025-therabot-rct-fulltext`, supersedes the abstract-only record) replaced the chatbot card's assumptions 015 (disability weight) and 020 (baseline symptom score).
 
@@ -108,6 +108,7 @@ Every number is traced and every quote is checked mechanically, but nothing yet 
 - **Importance-weighted random sample of claims.** Draw about 20 claims across all cards with a fixed seed, each with probability proportional to how much its parameter moves its card's estimate (`aiwelfare cruxes`), so the check falls where an error would change a verdict. For each claim, check it against the source for the usual extraction errors: wrong units or denominator, the wrong scenario or row, a population or region swapped, a rate read as a total, a range read as a CI. A small CLI command (`aiwelfare sample-check --seed N --json`) would make the draw reproducible.
 - **The deciding assumption of every card.** Each triage card turns on one assumption ("Decided by"). The checker reads its rationale and records whether they would sign the range, and if not, what range they would.
 - **A record.** Each run is saved (`docs/checks/<date>.md`: seed, sample, findings, error rate) and errors are fixed through ordinary commits that cite the run. Whether cards show a "human-checked" mark is a D4 change, so it needs a decision.
+- **The open-questions log.** Each run also works through "Open questions for human or expert review" (below) and closes what it can.
 - **Cost:** writing the procedure and the sampling command, about 1.5–2 h of session time; running it, about 3–5 h of maintainer time (full card audit 2–3 h, sample 1–2 h).
 
 ### 4. Feedback from readers
@@ -151,6 +152,16 @@ Data points so far: the clinical-AI card reached about 75% in about 70 minutes; 
 So the whole project, from today, is roughly **six to seven working days of sessions**, or about half that with two sessions in parallel. As before, the limit is likely to be maintainer time (decisions, paywalled papers, the human check, reader feedback), not session time.
 
 ---
+
+## Open questions for human or expert review
+
+Points where an agent's reading of a source or a modelling choice needs a person to confirm it, and sometimes a domain expert. Agents add to this list whenever they flag something on a page or card as their own reading; whoever resolves an item records the answer and the commit, then deletes it. The human check (Now, 3) works through the list.
+
+| Added | Question | Where it shows | Who could settle it |
+|---|---|---|---|
+| 2026-12-04 | *Lancet* appendix, equation 125 (p. 113): after an extinction, the worst scenario's DALYs are zero while the reference scenario's are not, so post-extinction years seem to *reduce* amenable DALYs. Is that the right reading, and does it matter for the 10.4 billion? | `docs/reference/lancet-commission-ai.md`, flagged as our reading | Someone at ease with the IHME forecasting method; or a question to the authors |
+| 2026-12-04 | The *Lancet* main text gives superforecasters' figures as medians, and says AI domain experts "estimated" 12.0% and 3.0%. We read the experts' figures as medians too. Check against the FRI tournament report | claims `lancet-commission-ai-004`, `-005` | Anyone, with the FRI report |
+| 2026-12-04 | Chatbot card: the average disability weight for people with a PHQ-9 of 10 or more is spread from GBD's mild-episode weight to its severe-episode weight (0.145–0.658), because the severity mix is unknown. Is there a better mapping from PHQ-9 bands to GBD severity levels? | `models/chatbots_mental_health.py`, parameter `disability_weight` | A psychiatric epidemiologist |
 
 ## Circle back to
 
