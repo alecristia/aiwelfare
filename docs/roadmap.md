@@ -69,7 +69,7 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 
 **Next, in order:**
 1. ~~Finish removing mock code~~ **Done 2026-12-04** (code paths, schema field, the field in all source, claim and baseline files; cards rebuilt).
-2. **Open the pull request** for `triage` (do not merge): D18 template, `check-quotes`, four triage cards, mock removal.
+2. ~~Open the pull request~~ **Done 2026-12-04:** PR #3 (`triage` → `main`), open for review, not merged.
 3. ***Lancet* reference page** (Now, 1): unblocked, the appendix is readable with `pdftotext`.
 4. **Remaining triage cards** (Now, 2): cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card must move to another card first.
 5. **Then stop for reader feedback** (Now, 3).
