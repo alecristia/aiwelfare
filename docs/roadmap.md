@@ -2,7 +2,7 @@
 
 What we are working on **now**, and what we will **circle back to**. Update this file when a strand starts, finishes or changes status. Decisions themselves stay in `docs/decisions.md`; this file only tracks work.
 
-Last updated: 2026-12-04 (mock code removed; PR #3 open; human-check procedure added; time estimates revised; see "Pick up here").
+Last updated: 2026-12-04 (mock code removed; PR #3 merged; human-check procedure added; time estimates revised; see "Pick up here").
 
 ---
 
@@ -58,7 +58,7 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 
 ## Pick up here (2026-12-04)
 
-**Where things are.** All work is on branch **`triage`**, open for review as PR #3 (not merged). `main` has the plan (D18 and this roadmap) but not the cards. Tests (72), lint, `validate` and `check-quotes` all pass; each built card reproduces under `datalad rerun`.
+**Where things are.** The triage work (four cards, mock removal, the *Lancet* reference page) was merged into `main` on 2026-12-04 (PR #3). The remaining triage cards are built on branch **`more-triage-cards`**. Tests (72), lint, `validate` and `check-quotes` all pass; each built card reproduces under `datalad rerun`.
 
 | Card | Triage verdict (vs AI frozen at 2026) | Decided by |
 |---|---|---|
@@ -69,7 +69,7 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 
 **Next, in order:**
 1. ~~Finish removing mock code~~ **Done 2026-12-04** (code paths, schema field, the field in all source, claim and baseline files; cards rebuilt).
-2. ~~Open the pull request~~ **Done 2026-12-04:** PR #3 (`triage` → `main`), open for review, not merged.
+2. ~~Open the pull request~~ **Done 2026-12-04:** PR #3 (`triage` → `main`), merged the same day.
 3. ~~*Lancet* reference page~~ **Done 2026-12-04:** `docs/reference/lancet-commission-ai.md`, 21 claims in `claims/lancet-commission-ai/` (a reference set, not a card). Main finding: the "malicious use of AI" figure is built from forecasts of AI-caused catastrophe in general, including loss of control.
 4. **Remaining triage cards** (Now, 2): cyberattacks, conflict and power concentration, faster biomedical research, environmental footprint. **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. The tests that use it as the full D4 card must move to another card first.
 5. **Human-check procedure** (Now, 3): written once all four remaining triage cards are built (maintainer, 2026-12-04), so it covers the whole triage set.
@@ -118,7 +118,7 @@ The maintainer shows the triage results, the reference page and the clinical-AI 
 About 75% done (D17 machinery, 9 sources, 41 claims, model, prose); the ungenerated card already gives its order of magnitude (a net of about 10⁵ DALYs averted). Paused until the feedback above. What is left, and one known model problem (2031 coverage drawn independently of 2026, which gives zero benefit in about 16% of futures), are in `docs/tasks/build-a-card.md`, section "In progress: Clinical AI". The maintainer supplied the papers from the fetch list on 2026-12-03; they are annexed but not yet read: Rossetti et al. 2025, the CONCERN randomised trial (`rossetti-2025-concern-trial`: a fourth effect variant, and part of the effect-transfer assumption); Bean et al. 2026, the published version of the arXiv preprint the card cites (`bean-2026-llm-medical-assistants-nature-medicine`); Escobar et al. 2020, Kaiser early warning (`escobar-2020-kaiser-early-warning`); Wong et al. 2021, external validation of the Epic Sepsis Model, with its erratum (`wong-2021-epic-sepsis-model-validation`: effect transfer); and Nong et al. 2025, US hospitals' use of predictive models (`nong-2025-us-hospital-predictive-models`: an uptake anchor for coverage).
 
 ### Parked: Website and explorer (D6, D8): built, not merged
-Built on branch `website-explorer` (worktree `../aiwelfare-website`, commits `60e5033`, `ca2a4d4`), including the mirrored log axis for net cards (D17). No pull request yet. Before merging: merge `main` into the branch and check the overview, card pages, sliders and counterfactual switch against a real net card. Static site generated from `results/` (D8); nothing computed that the CLI cannot reproduce (D10). Brief: `docs/tasks/website-and-explorer.md`.
+Built on branch `website-explorer` (worktree `../aiwelfare-website`, commits `60e5033`, `ca2a4d4`), including the mirrored log axis for net cards (D17). No pull request yet. **Not viewable with real cards yet** (checked 2026-12-04): the branch predates the triage cards, its canonical site has no card pages (the only real card then was US-only, so excluded), its demo build shows the invented bio-misuse card, and the site is not published anywhere (no GitHub Pages, no CI). Before merging: merge `main` into the branch and check the overview, card pages, sliders and counterfactual switch against a real net card. Static site generated from `results/` (D8); nothing computed that the CLI cannot reproduce (D10). Brief: `docs/tasks/website-and-explorer.md`.
 
 ### Questions for after the feedback
 - **Biological misuse and faster biomedical research: one net card or two?** D2 says harms and benefits of the same technology share a card. Against merging: the two are modelled from mostly different evidence (uplift studies and Righetti's model vs drug-pipeline timelines; D2, criterion 2), and they sit in different D7 groups (malicious use vs benefits). Merging is a card change, so it needs the maintainer's decision and an update to the card table above. Either way, building them back to back lets them share the searches on AI biological capability.
