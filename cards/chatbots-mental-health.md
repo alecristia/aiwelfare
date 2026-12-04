@@ -15,7 +15,7 @@ full_card_would_add:
   - "Causal evidence on depression: a randomised or quasi-experimental study of chatbot use with depression measured over months. Today's figure rests on a cross-sectional association."
   - "Baseline prevalence of depression from GBD, by country, instead of a US online sample's (which runs high)."
   - "Suicide, self-harm and psychosis: OpenAI reports how many users show signs of each, but not whether chatbots make them more or less likely."
-  - "GBD disability weights for depression by severity, and the full Therabot trial (both on the maintainer's fetch list)."
+  - "The severity mix of depression among heavy chatbot users, to weight GBD's mild, moderate and severe disability weights instead of spanning them."
   - "Loneliness and dependence, which the one randomised trial measured but which DALYs do not capture."
 ---
 

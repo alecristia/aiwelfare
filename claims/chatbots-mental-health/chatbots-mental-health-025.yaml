@@ -1,0 +1,33 @@
+id: chatbots-mental-health-025
+risk: chatbots-mental-health
+claim_type: estimate
+source: salomon-2015-gbd-disability-weights
+locator:
+  page: e717
+  table: Table 2
+quote: Severe episode
+quantity: disability_weight_mdd_severe_episode
+description: GBD 2013 disability weight for a severe episode of major depressive disorder.
+value:
+  interval:
+    low: 0.477
+    mid: 0.658
+    high: 0.807
+    kind: ci95
+units: disability weight (0 = full health, 1 = death); DALYs per person-year in the health state
+geography: global
+time_window:
+  start: 2013
+  end: 2013
+  per: year
+counterfactual: not-applicable
+conditions: GBD 2013 health state, valued from population surveys (paired comparisons, population health
+  equivalence).
+evidence_type: measured-data
+evidence_basis: modelled
+tags:
+- severity
+notes: Table 2, under "Major depressive disorder", row "Severe episode", 0.658 (0.477-0.807). PDF page 7 (page 1 is the
+  repository cover sheet). The three severity rows are mild 0.145, moderate 0.396 and severe 0.658.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

@@ -1,0 +1,28 @@
+id: heinz-2025-therabot-rct-fulltext
+title: "Randomized Trial of a Generative AI Chatbot for Mental Health Treatment"
+authors: ["Michael V. Heinz", "Daniel M. Mackin", "Brianna M. Trudeau", "Sukanya Bhattacharya", "Yinzhou Wang", "Haley A. Banta", "Abi D. Jewett", "Abigail J. Salzhauer", "Tess Z. Griffin", "Nicholas C. Jacobson"]
+publisher: "NEJM AI 2(4)"
+type: peer-reviewed
+evidence_date: "2024"
+published: "2025-03-27"
+version: "Published version of record, full text (PDF, 14 pages), supplied by the maintainer 2026-12-04. Supplementary appendix not read."
+accessed: 2026-12-04
+url: https://doi.org/10.1056/AIoa2400802
+landing_page: https://doi.org/10.1056/AIoa2400802
+doi: 10.1056/AIoa2400802
+redistribution: url-only
+sha256: 84a24015eb9cb9675e90af5624b5ac8536116b86127aa3d1dac39a4480017ef7
+evidence_basis: [measured]
+author_interests:
+  - kind: industry-affiliation
+    note: >
+      The trial tests Therabot, developed since 2019 by the authors' own group at Dartmouth
+      (p. 2). Funded by Dartmouth College. Author disclosures are online only and were not read.
+notes: >
+  Full text of the trial first registered from its abstract (heinz-2025-therabot-rct). US adults
+  recruited through Meta ads, N=210, March-May 2024; 4 weeks of Therabot (Falcon-7B and
+  LLaMA-2-70B, fine-tuned on expert-written CBT dialogues) vs waitlist control, follow-up at 8
+  weeks; open label. Depression measured with the PHQ-9 (0-27). Every response was supervised
+  by clinicians after it was sent; staff intervened 28 times (p. 9). Exclusions: active
+  suicidality, mania, psychosis. Treatment effects are marginal effects from cumulative-link
+  mixed models, not raw score means (p. 5).

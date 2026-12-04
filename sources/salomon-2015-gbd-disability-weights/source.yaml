@@ -1,0 +1,26 @@
+id: salomon-2015-gbd-disability-weights
+title: "Disability weights for the Global Burden of Disease 2013 study"
+authors: ["Joshua A. Salomon", "Juanita A. Haagsma", "Adrian Davis", "Charline Maertens de Noordhout", "Suzanne Polinder", "Arie H. Havelaar", "Alessandro Cassini", "Brecht Devleesschauwer", "Mirjam Kretzschmar", "Niko Speybroeck", "Christopher J. L. Murray", "Theo Vos"]
+publisher: "The Lancet Global Health 3(11):e712-e723"
+type: peer-reviewed
+evidence_date: "2015"
+published: "2015-11-01"
+version: "Publisher version, from the Utrecht University Repository (https://dspace.library.uu.nl/handle/1874/326972), supplied by the maintainer 2026-12-03; PDF page 1 is the repository's cover sheet"
+accessed: 2026-12-03
+url: https://doi.org/10.1016/S2214-109X(15)00069-8
+landing_page: https://doi.org/10.1016/S2214-109X(15)00069-8
+doi: 10.1016/S2214-109X(15)00069-8
+redistribution: url-only
+sha256: 67cb54555fb649f8ff2a99485663011a7721247a47e7c121db41c3e460892a46
+evidence_basis: [measured, modelled]
+author_interests:
+  - kind: funder
+    note: >
+      The European disability weights study that supplied part of the data was funded by the
+      European Centre for Disease Prevention and Control and the Bill and Melinda Gates
+      Foundation; one author is ECDC staff. All other authors declare no competing interests.
+notes: >
+  Disability weights (0 = full health, 1 = death) for 235 GBD health states, estimated from
+  paired-comparison and population-health-equivalence survey responses (GBD 2010 surveys plus
+  European surveys). Table 2 gives each weight with its 95% uncertainty interval. These are the
+  weights GBD uses to compute years lived with disability.

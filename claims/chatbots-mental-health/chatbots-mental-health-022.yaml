@@ -1,0 +1,31 @@
+id: chatbots-mental-health-022
+risk: chatbots-mental-health
+claim_type: estimate
+source: heinz-2025-therabot-rct-fulltext
+locator:
+  page: 6
+  table: Table 1
+quote: MDD symptoms (as measured by PHQ-9)
+quantity: therabot_mdd_baseline_phq9_intervention
+description: 'Therabot trial, participants with major depressive disorder symptoms: mean PHQ-9 score at baseline
+  in the Therabot group.'
+value:
+  point: 15.63
+units: PHQ-9 points (scale 0-27)
+geography: US (national online trial)
+time_window:
+  start: 2024
+  end: 2024
+  per: period
+counterfactual: not-applicable
+conditions: Baseline, before randomised treatment; N=73; SD 4.33.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- severity
+- pathway/therapy
+notes: Table 1, row "Baseline" under the quoted heading, intervention column M (SD) = 15.63 (4.33), N = 73. The
+  control group's baseline was 15.91 (4.45), N = 69. The paper notes a PHQ-9 of 10 or more is often used as a
+  clinical threshold for MDD screening (p. 4).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

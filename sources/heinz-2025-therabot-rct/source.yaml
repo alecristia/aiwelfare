@@ -12,6 +12,7 @@ landing_page: https://doi.org/10.1056/AIoa2400802
 doi: 10.1056/AIoa2400802
 redistribution: url-only
 sha256: 9b67ff2c6f354361269737c12f96a9086409a28e5d08edf3e32844aa8e8a0b37
+superseded_by: heinz-2025-therabot-rct-fulltext
 evidence_basis: [measured]
 author_interests:
   - kind: industry-affiliation
@@ -20,4 +21,5 @@ notes: >
   Randomised trial, N=210 adults with clinically significant symptoms of major depressive disorder,
   generalised anxiety disorder or clinically high risk for eating disorders; 4 weeks of Therabot
   (N=106) vs waitlist control (N=104), follow-up at 8 weeks. Only the abstract has been read; the
-  symptom scale for depression is not named there. Full text is on the maintainer's fetch list.
+  symptom scale for depression is not named there. The full text is registered as
+  heinz-2025-therabot-rct-fulltext.

@@ -119,10 +119,13 @@ def params(ds):
         ),
         Param(
             "disability_weight",
-            "Disability weight of at least moderate depression (DALYs per person-year)",
-            [C(15)],
-            lognormal_ci(*_iv(v(15)), z=Z90),
-            "Lognormal through the assumption's range (90%).",
+            "Average disability weight with a PHQ-9 of 10 or more (DALYs per person-year)",
+            [C(23), C(24), C(25)],
+            lognormal_ci(v(23)["interval"]["mid"], v(25)["interval"]["mid"], z=Z90),
+            "Lognormal with a 90% range from GBD's mild-episode to its severe-episode weight "
+            "(median about 0.31, near the moderate-episode weight of 0.40). A PHQ-9 of 10 or more "
+            "mixes severities, and the mix among heavy chatbot users is unknown, so the average "
+            "is read as lying between all mild and all severe.",
         ),
         Param(
             "prev_heavy_users",
@@ -164,10 +167,12 @@ def params(ds):
         ),
         Param(
             "baseline_score",
-            "Baseline symptom score of people with at least moderate depression",
-            [C(20)],
-            lognormal_ci(*_iv(v(20)), z=Z90),
-            "Lognormal through the assumption's range (90%).",
+            "Therabot trial: baseline PHQ-9 score, Therabot group",
+            [C(22)],
+            fixed(v(22)["point"]),
+            "Taken as stated: the trial effect is read as a share of the trial participants' "
+            "symptoms, assuming disability falls in proportion to PHQ-9 points.",
+            fixed=True,
         ),
     ]
 
