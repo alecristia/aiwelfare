@@ -490,8 +490,7 @@
    "geography": "global",
    "dalys_window": 1161541885,
    "ratio": 2.8417622108214233e-05,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "child-maternal-malnutrition",
@@ -499,8 +498,7 @@
    "geography": "global",
    "dalys_window": 1379280170,
    "ratio": 2.393151084800475e-05,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "high-fasting-plasma-glucose",
@@ -508,8 +506,7 @@
    "geography": "global",
    "dalys_window": 808901880,
    "ratio": 4.0806257429878685e-05,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "high-systolic-blood-pressure",
@@ -517,8 +514,7 @@
    "geography": "global",
    "dalys_window": 1167556255,
    "ratio": 2.8271235933546375e-05,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "tobacco",
@@ -526,8 +522,7 @@
    "geography": "global",
    "dalys_window": 1018669645,
    "ratio": 3.2403300238511415e-05,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "unsafe-wash",
@@ -535,8 +530,7 @@
    "geography": "global",
    "dalys_window": 307502895,
    "ratio": 0.00010734291900176366,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   }
  ],
  "params": [
@@ -881,8 +875,7 @@
       "section": "5"
      },
      "quote": "actionable strategies for siting, energy procurement, workload scheduling, and backup-generation management",
-     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers",
-     "mock": false
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
     }
    ]
   },
@@ -900,8 +893,7 @@
       "section": "1"
      },
      "quote": "explicitly incorporates public health costs into siting and resource management decisions",
-     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers",
-     "mock": false
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
     },
     {
      "claim": "data-centre-air-pollution-032",
@@ -911,8 +903,7 @@
       "section": "5"
      },
      "quote": "actionable strategies for siting, energy procurement, workload scheduling, and backup-generation management",
-     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers",
-     "mock": false
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
     }
    ]
   },
@@ -930,8 +921,7 @@
       "section": "5"
      },
      "quote": "actionable strategies for siting, energy procurement, workload scheduling, and backup-generation management",
-     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers",
-     "mock": false
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
     }
    ]
   },
@@ -949,8 +939,7 @@
       "section": "2.3.1"
      },
      "quote": "Tier 4 generators use more advanced exhaust aftertreatment and therefore have lower emission rates than Tier 2 units",
-     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers",
-     "mock": false
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
     },
     {
      "claim": "data-centre-air-pollution-032",
@@ -960,8 +949,7 @@
       "section": "5"
      },
      "quote": "actionable strategies for siting, energy procurement, workload scheduling, and backup-generation management",
-     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers",
-     "mock": false
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
     }
    ]
   },
@@ -979,8 +967,7 @@
       "section": "5"
      },
      "quote": "We therefore recommend extending existing energy reporting practices to include criteria air pollutants and associated public health impacts across regions.",
-     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers",
-     "mock": false
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
     }
    ]
   }
@@ -997,8 +984,7 @@
       "section": "Abstract"
      },
      "quote": "focusing on damages from local air pollution and greenhouse gas (GHG) emissions",
-     "source_title": "Measuring the Impact of Data Centers in the United States Economy: Monetary Damage from Air Pollution and Greenhouse Gas Emissions",
-     "mock": false
+     "source_title": "Measuring the Impact of Data Centers in the United States Economy: Monetary Damage from Air Pollution and Greenhouse Gas Emissions"
     }
    ]
   },
@@ -1014,8 +1000,7 @@
       "section": "3.3"
      },
      "quote": "approximately 600,000 asthma symptom cases and 1,300 premature deaths, along with other morbidity outcomes",
-     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers",
-     "mock": false
+     "source_title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers"
     }
    ]
   },
@@ -1031,8 +1016,7 @@
       "section": "4"
      },
      "quote": "Our findings therefore likely underestimate near-facility air quality and health impacts surrounding large data centers",
-     "source_title": "Spatially distributed air quality and health impacts of data center electricity demand in the United States",
-     "mock": false
+     "source_title": "Spatially distributed air quality and health impacts of data center electricity demand in the United States"
     }
    ]
   },
@@ -1074,12 +1058,18 @@
  "provenance": {
   "model": "models/data_centre_air_pollution.py",
   "card_source": "cards/data-centre-air-pollution.md",
-  "commit": "9a6fa5a",
+  "commit": "36f101f",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "36f101f",
+   "date": "2026-12-04",
+   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
+   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
+  },
   {
    "commit": "2baa65b",
    "date": "2026-11-27",
@@ -1098,6 +1088,5 @@
    "change": "Milestone 1 (part 1): schemas, CLI scaffold, data-centre air-pollution sources and claims",
    "why": "Records decisions D11-D15 (approved by the maintainer) and the source-integration procedure. Air pollution is the first card built from real evidence: three independent models of deaths from US data-centre electricity (Han et al. v4, Chen et al. 2026, Muller 2026) plus LBNL's electricity scenarios. 28 claims, each quote checked verbatim against its PDF. Work in progress: model and card are not finished."
   }
- ],
- "mock": false
+ ]
 }
