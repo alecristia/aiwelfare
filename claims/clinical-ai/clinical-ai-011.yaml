@@ -28,3 +28,5 @@ rationale: Assumes continued diffusion of EHR-based early-warning tools, mainly 
 replace_with: A forecast or repeated survey of AI early-warning deployment, ideally global.
 extracted_by: Claude Code (Opus 5.5), for review
 extracted_on: '2026-11-27'
+notes: No longer used by the model (2026-12-04, agreed with the maintainer). Drawn independently of 2026 coverage, it
+  let coverage fall in some futures; claim 042 (growth from 2026 to 2031) replaces it.

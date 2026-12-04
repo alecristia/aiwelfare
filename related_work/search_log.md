@@ -195,3 +195,19 @@ Not searched, for a full card: casualty estimates for nuclear-war scenarios; stu
 | Status of AI-discovered drugs (zasocitinib, rentosertib) | None approved by late 2026. Takeda's zasocitinib is under FDA review (decision due early 2027), but whether it counts as AI-discovered is disputed and Takeda's release does not say so: not registered. Insilico's rentosertib began Phase III in July 2026: registered for timing |
 
 Not searched, for a full card: AI in clinical-trial design and recruitment; drug repurposing; vaccine design; a pipeline count of AI-discovered drugs across developers.
+
+### Clinical AI (net) (triage, finished 2026-12-04; sources read 2026-11-27)
+
+Components agreed with the maintainer on 2026-11-27: hospital early warning (benefit), unsafe chatbot medical advice beyond usual sources (harm), AI medical-device errors (harm). The model and claims were built as a full card in the 2026-11-27 session and finished as a triage card on 2026-12-04 (`VISION.md`, scope decision 6). The 2026-11-27 searches were not logged at the time; from the card's sources and notes, they covered:
+
+| Search | What it found |
+|---|---|
+| Global DALY estimates for AI in health care | None found; the card is built bottom-up |
+| Randomised and quasi-experimental studies of AI early warning | COMPOSER (Boussina et al.), CHARTwatch (Verma et al.), the Yuan et al. meta-analysis. Registered. The CONCERN cluster-randomised trial was found later and supplied by the maintainer (not yet read) |
+| Global sepsis deaths | Rudd et al. 2020 (GBD). Registered |
+| Hospital adoption of sepsis-prediction models | No global figure; Nong et al. 2025 (US) supplied later, not yet read. Coverage stays an assumption |
+| Chatbot health use and unsafe answers | OpenAI's report on health use of ChatGPT, Draelos et al. (unsafe-answer rates), Bean et al. (user study, arXiv). Registered |
+| Harms from AI medical devices | Lin et al. 2025 and Handley et al. 2024 (FDA adverse-event reports). Registered |
+| TB chest X-ray CAD screening volumes | No global count usable for deaths averted; diagnostics left unmodelled |
+
+Not searched, for a full card: measured outcomes after chatbot advice; global uptake surveys of clinical AI; AI-supported screening volumes outside high-income countries.

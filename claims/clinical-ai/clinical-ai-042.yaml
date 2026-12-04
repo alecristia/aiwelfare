@@ -1,0 +1,30 @@
+id: clinical-ai-042
+risk: clinical-ai
+claim_type: assumption
+source: null
+quantity: ai_monitoring_coverage_growth_2026_2031
+description: Share of the world's sepsis-related deaths under AI early warning in 2031, divided by the share in 2026.
+value:
+  interval:
+    low: 1.5
+    high: 8
+    kind: unqualified
+units: ratio (2031 coverage ÷ 2026 coverage)
+geography: global
+time_window:
+  start: 2026
+  end: 2031
+  per: period
+counterfactual: no-ai
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- pathway/monitoring
+- uptake
+rationale: No source gives how fast AI early warning spreads. Assumes continued diffusion of EHR-based early-warning
+  tools, mainly where electronic health records exist, from modest growth to several-fold. Treated as a 90% range.
+  Replaces claim 011 (2031 coverage drawn on its own), which let 2031 coverage fall below 2026 in some futures, an
+  artefact no source supports; the centre of this range keeps roughly the growth that claims 010 and 011 implied.
+replace_with: A forecast or repeated survey of AI early-warning deployment, ideally global.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

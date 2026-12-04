@@ -6,6 +6,7 @@ Model (per simulated future, per year t in WINDOW; every component is a magnitud
     monitoring (benefit)
         deaths averted(t) = global sepsis-related deaths
                             × share of them under AI early warning, counted(t)
+                              (2026 share × growth to 2031, linear in time)
                             × relative mortality reduction (one study variant per future, D14)
                             × share of that effect retained outside developer sites
         DALYs             = Σ_t deaths averted(t) × DALYs per death
@@ -145,12 +146,14 @@ def params(ds):
             "Lognormal through the assumption's range, read as a 90% range.",
         ),
         Param(
-            "coverage_2031",
-            "Share of global sepsis deaths under AI early warning, 2031",
-            [C(11)],
-            lognormal_ci(*_iv(v(11)), z=Z90),
-            "Lognormal through the assumption's range (90%); the model uses the larger of this "
-            "and the 2026 draw, so coverage never falls. Linear in time from 2026.",
+            "coverage_growth",
+            "AI early-warning coverage in 2031 ÷ 2026",
+            [C(42)],
+            lognormal_ci(*_iv(v(42)), z=Z90),
+            "Lognormal through the assumption's range, read as a 90% range; 2031 coverage is "
+            "2026 coverage times this, linear in time from 2026. Below 1 in under 1% of draws "
+            "(coverage falls; no benefit counts against AI frozen at 2026). Replaces claim 011, "
+            "drawn independently of 2026, which gave zero growth in about 16% of futures.",
         ),
         Param(
             "dalys_per_monitored_death",
@@ -330,7 +333,7 @@ def relative_reduction(x):
 def monitoring(x, counterfactual):
     years = _years()
     c26 = x["coverage_2026"]
-    c31 = np.maximum(x["coverage_2031"], c26)
+    c31 = c26 * x["coverage_growth"]
     covered = _counted(_ramp(c26, c31, years), c26, counterfactual)
     deaths = (
         x["sepsis_deaths"][:, None]

@@ -1,10 +1,12 @@
 ---
-# Hand-written prose for the clinical-AI card (D4), a net card (D17). Merged into the
-# generated card by `aiwelfare build card`. No numbers here: every number on the card
-# comes from the model and its claims.
+# Hand-written prose for the clinical-AI card, a net card (D17), built as a triage estimate
+# (D18; maintainer, 2026-12-04). The D4 fields below (cruxes, kinds of work, not captured,
+# limitations) are kept for the full card in phase 2. No numbers here: every number on the
+# card comes from the model and its claims.
 id: clinical-ai
 title: Clinical AI (net)
 kind: net
+stage: triage
 one_line: >-
   AI that watches hospital patients for early signs of deterioration saves lives, while
   chatbots that give unsafe medical advice, and errors in AI medical devices, cost some.
@@ -14,13 +16,19 @@ scope_note: >-
   medical advice beyond what people's usual sources would cause (harm), and errors from AI
   medical devices (harm). AI diagnostics and screening, hallucinations entering clinical
   guidelines and biased clinical algorithms are not modelled yet.
+full_card_would_add:
+  - "Diagnostics and screening (AI-supported mammography, computer-aided chest X-ray reading for tuberculosis): the largest benefit not modelled, which needs global screening volumes and a chain from extra detections to deaths averted."
+  - "A randomised estimate of what early warning does to mortality (the CONCERN cluster-randomised trial, Rossetti et al. 2025, supplied but not yet read), and evidence on how well these tools work away from the hospitals that built them (the external validation of the Epic Sepsis Model, Wong et al. 2021; Kaiser's deployment, Escobar et al. 2020)."
+  - "A measured uptake figure for early warning, replacing the two coverage assumptions (e.g. Nong et al. 2025 on US hospitals' use of predictive models, supplied but not yet read; no global survey has been found)."
+  - "Measured health outcomes after chatbot medical advice, replacing the chain of assumptions from an unsafe answer to DALYs, and the published version of Bean et al. (Nature Medicine 2026, supplied) in place of the preprint."
+  - "Hallucinations entering clinical guidelines and biased clinical algorithms, for which no DALY-convertible evidence was found."
 neighbour_for_flip: null       # no neighbouring card has a real estimate yet
 index_entries: []              # MIT AI Risk Repository mapping not done yet (D3)
 
 cruxes:                        # plain-language reading of each parameter's low and high end
-  coverage_2031:
-    high: AI early warning spreads to a **much larger share** of the world's sepsis deaths by 2031
-    low: AI early warning **barely spreads** beyond today's few hospital systems
+  coverage_growth:
+    high: AI early warning spreads **several-fold** between 2026 and 2031
+    low: AI early warning **barely spreads** beyond today's hospital systems
   coverage_2026:
     high: AI early warning **already covers** a sizeable share of sepsis deaths in 2026
     low: AI early warning covers **almost none** of the world's sepsis deaths in 2026
@@ -104,6 +112,17 @@ limitations:
   - Chatbot advice can also help (earlier care, better understanding); that benefit is not modelled, and the harm counts only the excess over people's usual sources.
   - AI-device harm starts from US voluntary reports, which miss most diagnostic errors.
 ---
+
+## In short
+
+Clinical AI both saves and costs health, and this card weighs the two. The benefit modelled is
+AI early warning in hospitals, which watches patients' records and alerts staff before they
+deteriorate; studies at the hospitals that built these tools found fewer deaths. The harms
+modelled are unsafe medical advice from chatbots, counted only beyond what people's usual
+sources would cause, and errors from AI medical devices. In most futures the benefit is larger,
+but not in all, so the direction is not settled. What decides it is how much of the world's
+sepsis deaths these early-warning tools reach, now and by 2031, for which no source gives a
+global figure. AI diagnostics and screening, probably the larger benefit, are not modelled.
 
 ## Is this big?
 
