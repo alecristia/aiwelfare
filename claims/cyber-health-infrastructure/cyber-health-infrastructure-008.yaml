@@ -1,0 +1,28 @@
+id: cyber-health-infrastructure-008
+risk: cyber-health-infrastructure
+claim_type: estimate
+source: mcglave-2023-ransomware-hospitals
+locator:
+  page: 14
+  section: IV. Results, Effect of Ransomware Attacks on Patient Health Outcomes; Table 2, Panel B
+quote: increases differentially by 1.2 percentage points relative to patients already admitted at control hospitals
+quantity: in_hospital_mortality_increase_ransomware
+description: With hospitals attacked later as controls, in-hospital mortality of patients already admitted when an
+  attack starts rises by 1.2 percentage points (36.0% relative).
+value:
+  point: 1.2
+units: percentage points of in-hospital mortality
+geography: United States
+time_window:
+  start: 2016
+  end: 2021
+  per: period
+counterfactual: not-applicable
+conditions: Medicare fee-for-service patients; controls are contemporaneous admissions at hospitals attacked at least five
+  weeks later. For the 31 most severe attacks the increase is 1.28-1.87 percentage points (Table 3).
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- severity
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

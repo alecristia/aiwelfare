@@ -1,0 +1,27 @@
+id: cyber-health-infrastructure-013
+risk: cyber-health-infrastructure
+claim_type: qualitative
+source: barrett-2025-saferai-cyber-risk
+locator:
+  page: 26
+  section: 4.6.1 OC3 Ransomware; Figure 14b
+quote: actors targeting large enterprises observe only a modest increase according to our models
+quantity: ai_uplift_successful_ransomware_attacks_large_targets
+description: For ransomware groups targeting large enterprises, the models show only a modest rise in successful attacks
+  with AI.
+units: qualitative
+geography: unspecified
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: no-ai
+conditions: OC3 ransomware against large enterprises; baseline, 'SOTA' and 'saturated' AI capability. Values are shown
+  in a figure only. In this scenario the expected loss falls from baseline to SOTA (section 4.1), which the authors put
+  down to AI creating friction and to their LLM-simulated experts' narrow intervals.
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- capability
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

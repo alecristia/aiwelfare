@@ -1,0 +1,27 @@
+id: cyber-health-infrastructure-012
+risk: cyber-health-infrastructure
+claim_type: qualitative
+source: barrett-2025-saferai-cyber-risk
+locator:
+  page: 26
+  section: 4.6.1 OC3 Ransomware; Figure 14b
+quote: large AI capability-driven increases in the annual number of successful attacks for actors targeting small
+  enterprises
+quantity: ai_uplift_successful_ransomware_attacks_small_targets
+description: For ransomware groups targeting small enterprises, the models show the annual number of successful attacks
+  rising steeply with AI capability.
+units: qualitative
+geography: unspecified
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: no-ai
+conditions: OC3 (organised crime syndicate) ransomware; baseline, 'SOTA' and benchmark-'saturated' AI capability. Values
+  are shown in a figure only.
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- capability
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

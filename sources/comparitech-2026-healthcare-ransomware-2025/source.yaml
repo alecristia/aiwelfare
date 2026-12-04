@@ -1,0 +1,21 @@
+id: comparitech-2026-healthcare-ransomware-2025
+title: "Healthcare Ransomware Roundup: 2025 stats on attacks, ransoms, and data breaches"
+authors: ["Rebecca Moody"]
+publisher: Comparitech
+type: dataset
+evidence_date: "2025"
+published: "2026-01-27"
+version: "Web page, 'Updated: January 27, 2026', as accessed 2026-12-04"
+accessed: 2026-12-04
+url: https://www.comparitech.com/news/healthcare-ransomware-roundup-2025-stats-on-attacks-ransoms-and-data-breaches
+redistribution: url-only
+sha256: 5b4b48ca10fdc42fe615611db4fb367ee04d74444bf54591b41af4906b0431ce
+evidence_basis: [measured]
+author_interests:
+  - kind: industry-affiliation
+    note: Comparitech is a consumer cybersecurity and privacy review company; it publishes its ransomware tracker as research content.
+notes: >
+  Counts from Comparitech's worldwide ransomware tracker for 2025: attacks on hospitals, clinics
+  and other direct care providers, and on healthcare businesses, split into confirmed (the target
+  disclosed or acknowledged it) and unconfirmed (claimed by a gang only), with counts by country.
+  Only publicly known attacks are counted; there is no separate count for hospitals.

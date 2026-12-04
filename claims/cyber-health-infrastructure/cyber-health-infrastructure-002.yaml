@@ -1,0 +1,28 @@
+id: cyber-health-infrastructure-002
+risk: cyber-health-infrastructure
+claim_type: estimate
+source: comparitech-2026-healthcare-ransomware-2025
+locator:
+  section: 'Key findings for 2025 ransomware attacks on the healthcare sector: Healthcare providers'
+quote: 155 confirmed attacks
+quantity: confirmed_ransomware_attacks_on_healthcare_providers_per_year
+description: Of the 445 recorded attacks on healthcare providers in 2025, 155 were confirmed by the targeted organisation;
+  the other 290 were claimed by ransomware groups only.
+value:
+  point: 155
+units: attacks per year (confirmed)
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: unspecified
+conditions: Confirmed means the target publicly disclosed a ransomware attack or acknowledged an attack matching a
+  group's claim. The page notes an unconfirmed claim may be false or the target may have chosen not to disclose it.
+evidence_type: incident-data
+evidence_basis: measured
+tags:
+- frequency
+notes: The next bullet on the page reads "290 unconfirmed attacks".
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

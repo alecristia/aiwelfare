@@ -1,0 +1,22 @@
+id: mcglave-2023-ransomware-hospitals
+title: "Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients"
+authors: ["Claire C. McGlave", "Hannah T. Neprash", "Sayeh S. Nikpay"]
+publisher: University of Minnesota (working paper, hosted by DePaul University's Midwest Health Economics Conference)
+type: preprint
+evidence_date: "2021"            # attacks 2016-2021
+published: "2023"
+version: "Working-paper manuscript PDF, undated (year inferred from its latest references and from the SSRN posting, abstract 4579292, 2023); accessed 2026-12-04. A revised version is published in American Economic Journal: Economic Policy (doi:10.1257/pol.20240594), not read (paywalled)."
+accessed: 2026-12-04
+url: https://business.depaul.edu/academics/economics/news-and-events/Documents/Ransomware_Manuscript.pdf
+landing_page: https://papers.ssrn.com/abstract=4579292
+redistribution: url-only
+sha256: 8443d338592767ec2465e128274c099e9a49f419fab0310a03f079f895a6f953
+evidence_basis: [measured]
+author_interests:
+  - kind: funder
+    note: Research supported by the NIHCM Foundation (title page). Academic authors.
+notes: >
+  Builds the THREAT database of ransomware attacks on US health care providers (2016-2021) and
+  links it to Medicare fee-for-service claims. Stacked event study and difference-in-differences:
+  attacked hospitals lose 17-25% of volume in the first week; in-hospital mortality rises for
+  patients already admitted when the attack starts. US only, Medicare fee-for-service only.

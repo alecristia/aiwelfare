@@ -1,0 +1,21 @@
+id: neprash-2023-stat-ransomware-deaths
+title: "We tried to quantify how harmful hospital ransomware attacks are for patients. Here's what we found"
+authors: ["Hannah Neprash", "Claire McGlave", "Sayeh Nikpay"]
+publisher: STAT (First Opinion, in partnership with Tradeoffs)
+type: commentary
+evidence_date: "2021"            # attacks 2016-2021
+published: "2023-11-17"
+version: "Web page as accessed 2026-12-04"
+accessed: 2026-12-04
+url: https://www.statnews.com/2023/11/17/hospital-ransomware-attack-patient-deaths-study/
+redistribution: url-only
+sha256: f0951a63bb11728cfae0339f7f1c689cb053add43f1f2f2bb3ba26a9465f80ff
+evidence_basis: [measured]
+author_interests:
+  - kind: none-identified
+    note: Written by the authors of the working paper (University of Minnesota School of Public Health); its funder is recorded on mcglave-2023-ransomware-hospitals.
+notes: >
+  The study authors' own summary of their working paper (mcglave-2023-ransomware-hospitals),
+  including the count of Medicare patients killed by ransomware attacks on US hospitals,
+  2016-2021, which the working paper itself does not state. Cited as the authors' statement, not
+  as press coverage (D15).

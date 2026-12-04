@@ -1,0 +1,27 @@
+id: cyber-health-infrastructure-005
+risk: cyber-health-infrastructure
+claim_type: estimate
+source: mcglave-2023-ransomware-hospitals
+locator:
+  page: 7
+  section: III. Data and Empirical Approach, THREAT Database
+quote: The THREAT database identifies 374 distinct ransomware attacks on health care providers occurring from 2016 to 2021.
+quantity: ransomware_attacks_on_healthcare_providers_us_2016_2021
+description: Ransomware attacks on US health care providers, 2016 to 2021, in the authors' THREAT database.
+value:
+  point: 374
+units: attacks (total over the period)
+geography: United States
+time_window:
+  start: 2016
+  end: 2021
+  per: period
+counterfactual: unspecified
+conditions: Built from HackNotice threat-intelligence data, the HHS OCR breach portal, news coverage and public
+  disclosures.
+evidence_type: incident-data
+evidence_basis: measured
+tags:
+- frequency
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

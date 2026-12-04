@@ -1,0 +1,27 @@
+id: cyber-health-infrastructure-004
+risk: cyber-health-infrastructure
+claim_type: estimate
+source: comparitech-2026-healthcare-ransomware-2025
+locator:
+  section: Opening paragraphs
+quote: attacks on healthcare providers remained the same (437 in 2024)
+quantity: ransomware_attacks_on_healthcare_providers_per_year
+description: Ransomware attacks on healthcare providers recorded worldwide in 2024, against 445 in 2025.
+value:
+  point: 437
+units: attacks per year (publicly known, confirmed and unconfirmed)
+geography: global
+time_window:
+  start: 2024
+  end: 2024
+  per: year
+counterfactual: unspecified
+conditions: Same counting rules as claim 001. The page adds that attacks on providers fell from Q4 2024 to Q3 2025, then
+  rose by 50 percent in Q4 2025.
+evidence_type: incident-data
+evidence_basis: measured
+tags:
+- frequency
+- trend
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

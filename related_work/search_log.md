@@ -155,3 +155,17 @@ Under a literal reading, round 4 would not count as empty, and the search would 
 - Queries: 65 web searches, about 700 results screened, plus about 17 direct API retrievals (two more in round 5).
 - Catalogue: 56 items (A 3, B 23, C 11, D 17, E 2), all opened and read, at least at abstract level.
 - Not accessed: see `docs/related-work.md`, section "Not accessed".
+
+## Card searches
+
+Short entries for the searches each card session ran beyond the catalogue (D18: triage cards get a short entry).
+
+### Cyberattacks on health and critical infrastructure (triage, 2026-12-04)
+
+| Query | What it found |
+|---|---|
+| McGlave Neprash Nikpay ransomware hospitals Medicare deaths | The working paper (already catalogued), its published version in *AEJ: Economic Policy* (paywalled, not read), and the authors' STAT essay with the death count (42–67 Medicare patients, 2016–2021), which the working paper does not state. Registered: working paper and essay |
+| Global number of ransomware attacks on healthcare organisations, 2025 | Comparitech's 2025 healthcare roundup (worldwide tracker: 445 attacks on providers, US 292), Sophos' survey of healthcare IT leaders (a survey, not a count), BlackFog's all-sector count. Registered: Comparitech |
+| SaferAI cyber-risk modelling, ransomware uplift | arXiv v2 of Barrett et al. (catalogued at abstract level); read in full. Uplift values for ransomware sit in figures; the text and Table 15 give LLM-simulated experts' factor estimates. Used for qualitative claims only, as the authors advise. Registered |
+
+Not searched, for a full card: deaths from attacks on power, water and other critical infrastructure (historical blackouts as an analogue); outcome studies of hospital attacks outside the US (e.g. Synnovis, London, 2024); threat-intelligence reports on AI use by ransomware groups; national hospital-incident registers (France, Germany) to check the undercount.

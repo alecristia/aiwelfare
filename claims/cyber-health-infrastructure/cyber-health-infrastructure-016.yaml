@@ -1,0 +1,31 @@
+id: cyber-health-infrastructure-016
+risk: cyber-health-infrastructure
+claim_type: assumption
+source: null
+quantity: ransomware_reporting_factor_healthcare_providers
+description: All ransomware attacks on healthcare providers worldwide, as a multiple of those publicly known and recorded
+  by Comparitech's tracker.
+value:
+  interval:
+    low: 1.2
+    high: 4
+    kind: unqualified
+units: ratio (all attacks ÷ publicly recorded attacks)
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- frequency
+rationale: The tracker counts only attacks that a victim discloses or a ransomware group claims (claims 001, 002). Attacks
+  that shut down a hospital are hard to hide, so the undercount is smaller for the attacks that matter here than for
+  ransomware in general. But two thirds of recorded attacks are in the US (claim 003), where health data breaches must
+  be reported, which suggests attacks elsewhere are under-recorded. Read as a 90% range.
+replace_with: A national register of cyber incidents in hospitals outside the US (e.g. France's ANSSI or CERT Santé
+  reports, Germany's BSI) compared with the tracker's counts for the same country and year.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

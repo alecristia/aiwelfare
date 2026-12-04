@@ -1,0 +1,26 @@
+id: cyber-health-infrastructure-011
+risk: cyber-health-infrastructure
+claim_type: qualitative
+source: barrett-2025-saferai-cyber-risk
+locator:
+  page: 5
+  section: Executive summary, "Results from the Quantitative Evaluation (Section 4)"
+quote: For seven out of nine scenarios, the models indicate that state of the art (SOTA)
+quantity: ai_uplift_cyber_risk
+description: In seven of the nine modelled cyberattack scenarios, AI systems at the state of the art in 2025 raise risk
+  above the no-AI baseline.
+units: qualitative
+geography: unspecified
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: no-ai
+conditions: Risk is expected annual economic loss; 'uplift relative to the baseline', where the baseline is attackers
+  without AI and AI capability is mapped from Cybench and BountyBench scores.
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- capability
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

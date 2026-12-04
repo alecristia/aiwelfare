@@ -1,0 +1,27 @@
+id: cyber-health-infrastructure-020
+risk: cyber-health-infrastructure
+claim_type: estimate
+source: mcglave-2023-ransomware-hospitals
+locator:
+  page: 21
+  table: "Table 1, Inpatient Case Mix, row 'Average Age', column 'Baseline Mean (Weeks -5 to -1)'"
+quote: Effect of Ransomware Attacks on Hospital Case Mix at Ransomware-Attacked Hospitals
+quantity: mean_age_medicare_inpatients_attacked_hospitals
+description: Average age of Medicare fee-for-service inpatients at attacked hospitals in the five weeks before an attack.
+value:
+  point: 74.21
+units: years
+geography: United States
+time_window:
+  start: 2016
+  end: 2021
+  per: period
+counterfactual: not-applicable
+conditions: Medicare fee-for-service inpatients only (mostly people aged 65 and over).
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- severity
+notes: Quote is the table title; the value is the 'Average Age' row under 'Inpatient Case Mix'.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

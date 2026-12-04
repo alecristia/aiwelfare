@@ -1,0 +1,27 @@
+id: cyber-health-infrastructure-001
+risk: cyber-health-infrastructure
+claim_type: estimate
+source: comparitech-2026-healthcare-ransomware-2025
+locator:
+  section: Opening paragraph; "Key findings for 2025 ransomware attacks on the healthcare sector", Healthcare providers
+quote: Throughout 2025, we recorded 445 ransomware attacks on hospitals, clinics, and other direct care providers.
+quantity: ransomware_attacks_on_healthcare_providers_per_year
+description: Ransomware attacks on hospitals, clinics and other direct care providers recorded worldwide in 2025.
+value:
+  point: 445
+units: attacks per year (publicly known, confirmed and unconfirmed)
+geography: global
+time_window:
+  start: 2025
+  end: 2025
+  per: year
+counterfactual: unspecified
+conditions: Counts attacks known from victims' disclosures or ransomware groups' claims (155 confirmed, 290 unconfirmed);
+  attacks that neither side makes public are not counted. No separate count for hospitals.
+evidence_type: incident-data
+evidence_basis: measured
+tags:
+- probability
+- frequency
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'

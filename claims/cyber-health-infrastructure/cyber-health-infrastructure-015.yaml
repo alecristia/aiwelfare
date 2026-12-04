@@ -1,0 +1,32 @@
+id: cyber-health-infrastructure-015
+risk: cyber-health-infrastructure
+claim_type: assumption
+source: null
+quantity: all_patient_factor_ransomware_deaths
+description: Deaths among all patients, per ransomware attack on a hospital anywhere in the world, as a multiple of the
+  Medicare fee-for-service deaths per attack measured on US hospitals.
+value:
+  interval:
+    low: 1.5
+    high: 5
+    kind: unqualified
+units: ratio (all-patient deaths per attack ÷ US Medicare fee-for-service deaths per attack)
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+  per: year
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- severity
+rationale: The measured deaths (claim 009) count only Medicare fee-for-service patients, a minority of US inpatients but
+  the oldest and most likely to die in hospital; the authors say the true toll is larger (claim 010). So the factor is
+  above 1, plausibly 2-3 for the US. Outside the US, hospitals that rely less on electronic systems may lose less in an
+  attack, while hospitals with thinner staffing and fewer neighbours to divert patients to may lose more. Read as a 90%
+  range.
+replace_with: The published version's estimate for all payers, or a study of patient outcomes after hospital ransomware
+  attacks outside the US (e.g. the 2024 Synnovis attack on London hospitals, or Germany and France).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-04'
