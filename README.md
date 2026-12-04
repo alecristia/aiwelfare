@@ -4,6 +4,36 @@ How much health could AI cost or save over the next five years? This repository 
 
 The question, scope and method are in [`VISION.md`](VISION.md); the binding decisions in [`docs/decisions.md`](docs/decisions.md); where the work stands in [`docs/roadmap.md`](docs/roadmap.md).
 
+## Status: work in progress
+
+Most cards are **triage estimates**: an order of magnitude from a handful of parameters, built to see the whole picture before deciding which cards to build in full. No estimate has yet been checked by a person against its sources (the quotes are checked by machine). Please do not cite the numbers yet. Corrections and comments are welcome as issues.
+
+Estimates are never added up across cards (`VISION.md`, Modelling decisions 7).
+
+## Get the code
+
+```
+git clone https://github.com/alecristia/aiwelfare.git
+cd aiwelfare
+uv sync
+```
+
+The models, claims and generated cards are all in git, so everything below works from a plain clone. The source documents (mostly papers) are not: the repository may not redistribute them, so [DataLad](https://www.datalad.org/) and git-annex track each one by URL and checksum. To fetch one, install DataLad and run `datalad get sources/<id>`; some are paywalled and will not download.
+
+## What is where
+
+| Folder | Contents |
+|---|---|
+| `sources/<id>/` | One record per source (`source.yaml`): citation, URL, checksum, author interests |
+| `claims/<card>/` | Atomic claims, one YAML file each: a value, its units and conditions, and a short quote with its exact location in the source |
+| `models/` | One small Monte Carlo model per card; every parameter names the claims it comes from |
+| `cards/` | The hand-written prose of each card (no numbers: every number is generated) |
+| `results/<card>/` | Generated cards (`card.md`, `card.json`, `dotplot.svg`), built through `datalad run` so each can be rerun |
+| `baselines/` | Global disease burdens (GBD 2023) to compare each card against |
+| `src/aiwelfare/` | The Python package and the `aiwelfare` command-line tool |
+| `docs/` | Decisions, roadmap, procedures and reference pages |
+| `related_work/` | The catalogue of prior estimates and the search log |
+
 ## Look at the website
 
 The site is generated from the repository and is not committed, so build it first. You need [`uv`](https://docs.astral.sh/uv/).
@@ -46,5 +76,7 @@ uv run pytest
 uv run aiwelfare validate        # sources and claims against their schemas
 uv run aiwelfare check-quotes    # every quote against its source file
 ```
+
+`check-quotes` reads the source files (see "Get the code"; it reports quotes whose file is absent as unchecked) and, for PDFs, needs `pdftotext` from poppler.
 
 Questions that need a person, or a domain expert, to settle are listed in `docs/roadmap.md`, under "Open questions for human or expert review".
