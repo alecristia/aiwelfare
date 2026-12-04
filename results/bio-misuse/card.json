@@ -329,8 +329,7 @@
    "geography": "global",
    "dalys_window": 1161541885,
    "ratio": 0.0011054998207689608,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "child-maternal-malnutrition",
@@ -338,8 +337,7 @@
    "geography": "global",
    "dalys_window": 1379280170,
    "ratio": 0.0009309815174701895,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "high-fasting-plasma-glucose",
@@ -347,8 +345,7 @@
    "geography": "global",
    "dalys_window": 808901880,
    "ratio": 0.0015874414158650997,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "high-systolic-blood-pressure",
@@ -356,8 +353,7 @@
    "geography": "global",
    "dalys_window": 1167556255,
    "ratio": 0.0010998051187547627,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "tobacco",
@@ -365,8 +361,7 @@
    "geography": "global",
    "dalys_window": 1018669645,
    "ratio": 0.001260550318727855,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "unsafe-wash",
@@ -374,8 +369,7 @@
    "geography": "global",
    "dalys_window": 307502895,
    "ratio": 0.004175844736951634,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   }
  ],
  "params": [
@@ -605,12 +599,18 @@
  "provenance": {
   "model": "models/bio_misuse.py",
   "card_source": "cards/bio-misuse.md",
-  "commit": "9a6fa5a",
+  "commit": "36f101f",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "36f101f",
+   "date": "2026-12-04",
+   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
+   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
+  },
   {
    "commit": "72c2c1f",
    "date": "2026-12-03",
@@ -623,6 +623,5 @@
    "change": "Bio misuse (real, triage): Righetti's model and a developer's uplift evidence",
    "why": "Righetti (GovAI 2025) estimates that AI uplift for lone actors could raise the annual chance of an epidemic from 0.15% to 1.0%, about 12,000 extra expected deaths a year, conditional on a capability scenario. Anthropic's ASL-3 disclosure (a developer self-report) is recorded as context for how far that scenario is already reached. Claims start at bio-misuse-101 so as not to collide with the mock card's IDs. The report PDF, with the distributions the model needs, is annexed but not yet read."
   }
- ],
- "mock": false
+ ]
 }
