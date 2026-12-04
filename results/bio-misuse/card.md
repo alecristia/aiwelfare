@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | **Verdict** | **Plausibly large**: the upper end of the 90% interval (4.8M DALYs) reaches at least 1/1,000 of the smallest baseline |
-| **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: ~10³ → ~10⁶) |
+| **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: ~10⁴ → ~10⁷) |
 | **Against the baselines** | about 1/1,100 of child and maternal malnutrition · about 1/240 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `progress_2031`: Share of the remaining added risk realised by 2031 (speculation; claims 112) |
 | **Confidence** | 🔺 **Low** (triage). **Tail-dominated** (D11): the top 5% of futures give 62% of the expected value |
@@ -60,6 +60,6 @@ aiwelfare claims risk/bio-misuse                            # every claim, with 
 aiwelfare rerun risk/bio-misuse                             # reproduce every number here
 ```
 
-*Inputs as of commit `36f101f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
