@@ -11,8 +11,8 @@
 | | |
 |---|---|
 | **Verdict** | **Unknown**: the net is harmful in 68% of futures, so even its direction is unsettled |
-| **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: 2.2M averted → 8.9M lost); net harmful in 68% of futures |
-| **Components** | harm, depression linked to heavy personal chatbot use: median ~10⁶ DALYs lost (90% range: ~10⁵ → ~10⁷) · benefit, therapy-like support for people with depression: median ~10⁵ DALYs averted (90% range: ~10⁴ → ~10⁶) |
+| **Order of magnitude, 2027–2031** | median ~10⁶ DALYs lost (90% range: 2.2M averted → 8.9M lost); net harmful in 68% of futures |
+| **Components** | harm, depression linked to heavy personal chatbot use: median ~10⁶ DALYs lost (90% range: ~10⁵ → ~10⁷) · benefit, therapy-like support for people with depression: median ~10⁶ DALYs averted (90% range: ~10⁵ → ~10⁷) |
 | **Against the baselines** | about 1/870 of child and maternal malnutrition · about 1/190 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `causal_share`: Share of the depression association that chatbot use causes (speculation; claims 014) |
 | **Confidence** | 🔺 **Low** (triage) |
@@ -64,6 +64,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `329c3fb` · seed 20261125, 100,000 draws*
+*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
