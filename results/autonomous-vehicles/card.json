@@ -428,8 +428,7 @@
    "geography": "global",
    "dalys_window": 1161541885,
    "ratio": 5.2278164230743925e-06,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "child-maternal-malnutrition",
@@ -437,8 +436,7 @@
    "geography": "global",
    "dalys_window": 1379280170,
    "ratio": 4.402533926440621e-06,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "high-fasting-plasma-glucose",
@@ -446,8 +444,7 @@
    "geography": "global",
    "dalys_window": 808901880,
    "ratio": 7.506878018990124e-06,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "high-systolic-blood-pressure",
@@ -455,8 +452,7 @@
    "geography": "global",
    "dalys_window": 1167556255,
    "ratio": 5.200886652345318e-06,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "tobacco",
@@ -464,8 +460,7 @@
    "geography": "global",
    "dalys_window": 1018669645,
    "ratio": 5.961037292410717e-06,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   },
   {
    "id": "unsafe-wash",
@@ -473,8 +468,7 @@
    "geography": "global",
    "dalys_window": 307502895,
    "ratio": 1.974722137979152e-05,
-   "source": "ihme-gbd-2023-risk-factors",
-   "mock": false
+   "source": "ihme-gbd-2023-risk-factors"
   }
  ],
  "params": [
@@ -736,12 +730,18 @@
  "provenance": {
   "model": "models/autonomous_vehicles.py",
   "card_source": "cards/autonomous-vehicles.md",
-  "commit": "9a6fa5a",
+  "commit": "36f101f",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "36f101f",
+   "date": "2026-12-04",
+   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
+   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
+  },
   {
    "commit": "bf17866",
    "date": "2026-12-03",
@@ -754,6 +754,5 @@
    "change": "check-quotes command; autonomous-vehicles sources and first claims",
    "why": "Quotes must be verbatim, and checking them was a throwaway script on the clinical-AI card. `aiwelfare check-quotes` now searches each claim's quote in its source file (HTML, XML, CSV, text; PDFs once pdftotext is present), ignoring only layout: whitespace, line-break hyphenation, typographic quotes."
   }
- ],
- "mock": false
+ ]
 }
