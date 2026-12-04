@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | **Verdict** | **Small**: even the upper end of the 90% interval (300k DALYs) is below 1/1,000 of the smallest baseline |
-| **Order of magnitude, 2027–2031** | median ~10⁴ DALYs lost (90% range: ~10⁴ → ~10⁵) |
+| **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: ~10⁴ → ~10⁵) |
 | **Against the baselines** | about 1/14,000 of child and maternal malnutrition · about 1/3,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `transfer`: Excess mortality after job loss worldwide ÷ Finland's (speculation; claims 006) |
 | **Confidence** | 🔺 **Low** (triage) |
@@ -58,6 +58,6 @@ aiwelfare claims risk/labour-displacement                       # every claim, w
 aiwelfare rerun risk/labour-displacement                        # reproduce every number here
 ```
 
-*Inputs as of commit `36f101f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
