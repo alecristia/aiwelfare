@@ -5,9 +5,9 @@
  "stage": "triage",
  "triage": {
   "threshold_dalys": 307502.895,
-  "upper_magnitude": 7454021.406007779,
+  "upper_magnitude": 8867796.473019477,
   "verdict": "unknown",
-  "reason": "the net is harmful in 66% of futures, so even its direction is unsettled",
+  "reason": "the net is harmful in 68% of futures, so even its direction is unsettled",
   "deciding_assumption": {
    "param": "causal_share",
    "description": "Share of the depression association that chatbot use causes",
@@ -20,7 +20,7 @@
    "Causal evidence on depression: a randomised or quasi-experimental study of chatbot use with depression measured over months. Today's figure rests on a cross-sectional association.",
    "Baseline prevalence of depression from GBD, by country, instead of a US online sample's (which runs high).",
    "Suicide, self-harm and psychosis: OpenAI reports how many users show signs of each, but not whether chatbots make them more or less likely.",
-   "GBD disability weights for depression by severity, and the full Therabot trial (both on the maintainer's fetch list).",
+   "The severity mix of depression among heavy chatbot users, to weight GBD's mild, moderate and severe disability weights instead of spanning them.",
    "Loneliness and dependence, which the one randomised trial measured but which DALYs do not capture."
   ],
   "rule": {
@@ -42,102 +42,102 @@
  "counterfactual": "frozen-2026",
  "counterfactual_label": "AI frozen at 2026 levels",
  "summary": {
-  "expected_value": 1260186.9800773594,
-  "median": 346000.9057222514,
-  "p05": -2107887.3076537405,
-  "p95": 7454021.406007779,
+  "expected_value": 1579020.919055752,
+  "median": 423484.10392708983,
+  "p05": -2164047.091967508,
+  "p95": 8867796.473019477,
   "share_zero": 0.01076,
-  "share_net_harm": 0.66288,
-  "top5_share_of_ev": 0.332501344545409,
+  "share_net_harm": 0.67998,
+  "top5_share_of_ev": 0.3456080356033369,
   "tail_dominated": false,
   "tail_dominated_components": [],
   "dotplot_quantiles": [
-   -3468711.727000017,
-   -1445891.909653248,
-   -802321.850457491,
-   -457146.81307576754,
-   -243240.8788322189,
-   -100177.97348686492,
-   -1870.0985189034773,
-   61741.60301802242,
-   161371.18143808987,
-   279701.3079040053,
-   419063.43076693226,
-   591732.8059495008,
-   805227.2153290927,
-   1072100.2457843393,
-   1418070.7279508314,
-   1877035.1003098695,
-   2546399.117234678,
-   3595660.1604941236,
-   5575741.466836967,
-   11359003.365393212
+   -3656032.905549878,
+   -1471172.0366190914,
+   -779756.1372594552,
+   -425136.64728465426,
+   -209347.41110364508,
+   -68015.57206675966,
+   8144.1015388192145,
+   100665.19110251454,
+   212768.86569973498,
+   344836.5911134196,
+   507391.34678506316,
+   705999.8822795552,
+   948374.1708945276,
+   1257368.0773187778,
+   1660554.3731221862,
+   2205135.534959443,
+   2975907.17025815,
+   4236053.334908738,
+   6564158.797509694,
+   13663334.54860042
   ],
   "components": {
    "depression": {
     "role": "harm",
     "label": "depression linked to heavy personal chatbot use",
-    "expected_value": 2502127.6228458593,
-    "median": 1164582.0975937285,
-    "p05": 105959.13677742225,
-    "p95": 9199058.233124549,
+    "expected_value": 2938721.0870542787,
+    "median": 1312815.1357055022,
+    "p05": 114135.76640097598,
+    "p95": 10962888.816876307,
     "share_zero": 0.01076,
-    "top5_share_of_ev": 0.332501344545409,
+    "top5_share_of_ev": 0.3456080356033369,
     "tail_dominated": false,
     "dotplot_quantiles": [
-     52521.95998865081,
-     152149.7069162693,
-     240611.69891079984,
-     329644.1821027865,
-     423657.61197555653,
-     527206.4514139147,
-     640576.3422512462,
-     769815.5594058093,
-     912273.9491208675,
-     1076192.9000517707,
-     1263279.3588928895,
-     1488159.7686950914,
-     1747080.3350666692,
-     2082845.855762774,
-     2493526.318617679,
-     3039224.0726371584,
-     3801308.6902575484,
-     4996851.29228203,
-     7177300.462805101,
-     13384190.833315097
+     56202.51574845069,
+     164402.58200116374,
+     261509.5296754961,
+     361092.6772069972,
+     466307.11097573966,
+     584818.94636083,
+     712647.8231754833,
+     856536.8579683129,
+     1020012.3451936368,
+     1207674.6177461438,
+     1425575.3725019228,
+     1684526.5159791715,
+     1993323.3149609154,
+     2376307.2467621253,
+     2866628.5979464916,
+     3506420.405079429,
+     4414338.431763352,
+     5835156.769839728,
+     8462381.264006376,
+     16134701.00067852
     ]
    },
    "therapy": {
     "role": "benefit",
     "label": "therapy-like support for people with depression",
-    "expected_value": 1241940.6427684994,
-    "median": 652967.5927623761,
-    "p05": 71830.97411094577,
-    "p95": 4267918.980432968,
+    "expected_value": 1359700.1679985262,
+    "median": 693831.8978662742,
+    "p05": 73024.85161803449,
+    "p95": 4751015.3866547905,
     "share_zero": 0.01076,
-    "top5_share_of_ev": 0.30180618199874687,
+    "top5_share_of_ev": 0.3118934484720827,
     "tail_dominated": false,
     "dotplot_quantiles": [
-     34900.556637293106,
-     101200.51867213055,
-     153507.3617480514,
-     205301.95023530142,
-     259179.70193673822,
-     316155.24783433916,
-     378506.73547744297,
-     446508.83579536516,
-     521930.48808052705,
-     607415.4329086405,
-     702390.6773809,
-     814526.2458623732,
-     948558.6239268683,
-     1109334.1481485113,
-     1313497.6909258682,
-     1569718.900858133,
-     1924087.3070916722,
-     2457280.1290262807,
-     3400743.2523147585,
-     6093014.338067245
+     35065.78382537392,
+     103003.91745596938,
+     157068.6222906535,
+     212739.3271111814,
+     269065.4473483205,
+     330288.102891595,
+     395988.3851586117,
+     468263.87084325,
+     549486.8742864837,
+     642129.7169241402,
+     745776.6170337859,
+     868644.7361146673,
+     1013216.2035814999,
+     1191645.109772386,
+     1409096.5207241357,
+     1696441.4978301032,
+     2091274.2295925242,
+     2676886.894883822,
+     3753549.176962758,
+     6787946.378971757
     ]
    }
   },
@@ -146,111 +146,111 @@
  "confidence": {
   "level": "low",
   "tail_dominated": false,
-  "top5_share_of_ev": 0.332501344545409,
-  "swing_share_expert_or_speculation": 0.9032008686514637,
-  "swing_share_measured": 0.09679913134853635,
+  "top5_share_of_ev": 0.3456080356033369,
+  "swing_share_expert_or_speculation": 0.8045798531619665,
+  "swing_share_measured": 0.09684550816540922,
   "triage": true
  },
  "by_counterfactual": {
   "no-ai": {
    "label": "No modern AI",
    "modelled": true,
-   "expected_value": 3668984.1599571262,
-   "median": 1317385.229445534,
-   "p05": -6165855.922608027,
-   "p95": 21145882.3002534,
+   "expected_value": 4594433.558402087,
+   "median": 1587196.6964466427,
+   "p05": -6392742.952002509,
+   "p95": 25174516.48280908,
    "share_zero": 0.0,
-   "share_net_harm": 0.67,
-   "top5_share_of_ev": 0.2951823344242188,
+   "share_net_harm": 0.68728,
+   "top5_share_of_ev": 0.3085609193346714,
    "tail_dominated": false,
    "tail_dominated_components": [],
    "dotplot_quantiles": [
-    -9765390.412000883,
-    -4392767.690935237,
-    -2550130.431157495,
-    -1551394.3953091917,
-    -886344.0114915192,
-    -412079.85168854205,
-    -35681.09294261886,
-    314582.2435049252,
-    679559.4260266834,
-    1092332.766679798,
-    1562232.9490169487,
-    2120550.5237751636,
-    2789191.1935332073,
-    3597983.135470065,
-    4628437.380994345,
-    5969067.420054487,
-    7878647.375241263,
-    10842942.61970967,
-    16187884.28843762,
-    30935668.54828405
+    -10370326.1869953,
+    -4503427.991101621,
+    -2526551.100560202,
+    -1463921.2139943335,
+    -787403.3018790127,
+    -302128.1952522499,
+    93421.06914079362,
+    467510.0416116003,
+    873541.7671084156,
+    1333082.7279672325,
+    1859369.0083731331,
+    2497951.2431827565,
+    3272543.033434838,
+    4210728.590270056,
+    5408086.1899933675,
+    6959386.634644947,
+    9250887.853627183,
+    12787983.301123912,
+    19113764.63947974,
+    37373887.20393419
    ],
    "components": {
     "depression": {
      "role": "harm",
      "label": "depression linked to heavy personal chatbot use",
-     "expected_value": 7281111.546793866,
-     "median": 3843832.4347336493,
-     "p05": 571667.959367419,
-     "p95": 25410211.537247837,
+     "expected_value": 8549773.456065651,
+     "median": 4336868.970994797,
+     "p05": 608489.7856758884,
+     "p95": 30399894.632245366,
      "share_zero": 0.0,
-     "top5_share_of_ev": 0.2951823344242188,
+     "top5_share_of_ev": 0.3085609193346714,
      "tail_dominated": false,
      "dotplot_quantiles": [
-      393829.7152375498,
-      729848.1824295548,
-      1020155.7465169204,
-      1312196.9652692461,
-      1609679.6646588864,
-      1933785.0710944145,
-      2279120.907833654,
-      2664874.172632425,
-      3084276.966512416,
-      3568045.3142559724,
-      4140479.347321786,
-      4784034.167099279,
-      5536913.299469814,
-      6461807.869956419,
-      7618421.687862301,
-      9125303.704090703,
-      11220032.974875275,
-      14451660.057189776,
-      20201819.638022073,
-      35784989.3093613
+      415322.31550201046,
+      781824.4158966813,
+      1110221.035536933,
+      1434220.7692067025,
+      1777889.4510404877,
+      2139032.6805318734,
+      2529389.0561018246,
+      2973936.194326578,
+      3451570.6076215706,
+      4013854.6481136777,
+      4684260.040046068,
+      5428351.525055641,
+      6330095.092094173,
+      7394321.852925474,
+      8776666.60514299,
+      10564874.90632634,
+      13046353.743331004,
+      16888081.17980281,
+      23829057.125885937,
+      43226065.5315107
      ]
     },
     "therapy": {
      "role": "benefit",
      "label": "therapy-like support for people with depression",
-     "expected_value": 3612127.386836739,
-     "median": 2139313.4276697156,
-     "p05": 394797.85691782733,
-     "p95": 11470961.685231848,
+     "expected_value": 3955339.897663565,
+     "median": 2268043.2076439923,
+     "p05": 398803.9839913244,
+     "p95": 12857222.292773804,
      "share_zero": 0.0,
-     "top5_share_of_ev": 0.26618912027458075,
+     "top5_share_of_ev": 0.2768048383574662,
      "tail_dominated": false,
      "dotplot_quantiles": [
-      285833.099965727,
-      489364.1659111269,
-      656305.8163881757,
-      820998.0512196308,
-      985239.105409316,
-      1159821.1727423007,
-      1345342.7609119066,
-      1549498.1104961922,
-      1771913.4948582393,
-      2006571.9547620907,
-      2280519.659994973,
-      2596513.7654258944,
-      2962636.0224355897,
-      3416321.386671,
-      3948607.2228384754,
-      4648634.376399307,
-      5573813.313481155,
-      6977504.852734193,
-      9352920.494527606,
-      16062221.92585775
+      284979.30800425616,
+      495148.0187593619,
+      675211.8775401821,
+      846741.489896719,
+      1020989.038791137,
+      1208825.0627101,
+      1403766.6909137755,
+      1627858.0274066762,
+      1868850.3215405275,
+      2126540.1567451824,
+      2429961.199470209,
+      2772404.992668221,
+      3183046.7650811705,
+      3661908.4777245224,
+      4261749.315528026,
+      5052497.274403041,
+      6090626.022714907,
+      7661071.175345602,
+      10360641.336690184,
+      18072632.30020636
      ]
     }
    },
@@ -259,102 +259,102 @@
   "frozen-2026": {
    "label": "AI frozen at 2026 levels",
    "modelled": true,
-   "expected_value": 1260186.9800773594,
-   "median": 346000.9057222514,
-   "p05": -2107887.3076537405,
-   "p95": 7454021.406007779,
+   "expected_value": 1579020.919055752,
+   "median": 423484.10392708983,
+   "p05": -2164047.091967508,
+   "p95": 8867796.473019477,
    "share_zero": 0.01076,
-   "share_net_harm": 0.66288,
-   "top5_share_of_ev": 0.332501344545409,
+   "share_net_harm": 0.67998,
+   "top5_share_of_ev": 0.3456080356033369,
    "tail_dominated": false,
    "tail_dominated_components": [],
    "dotplot_quantiles": [
-    -3468711.727000017,
-    -1445891.909653248,
-    -802321.850457491,
-    -457146.81307576754,
-    -243240.8788322189,
-    -100177.97348686492,
-    -1870.0985189034773,
-    61741.60301802242,
-    161371.18143808987,
-    279701.3079040053,
-    419063.43076693226,
-    591732.8059495008,
-    805227.2153290927,
-    1072100.2457843393,
-    1418070.7279508314,
-    1877035.1003098695,
-    2546399.117234678,
-    3595660.1604941236,
-    5575741.466836967,
-    11359003.365393212
+    -3656032.905549878,
+    -1471172.0366190914,
+    -779756.1372594552,
+    -425136.64728465426,
+    -209347.41110364508,
+    -68015.57206675966,
+    8144.1015388192145,
+    100665.19110251454,
+    212768.86569973498,
+    344836.5911134196,
+    507391.34678506316,
+    705999.8822795552,
+    948374.1708945276,
+    1257368.0773187778,
+    1660554.3731221862,
+    2205135.534959443,
+    2975907.17025815,
+    4236053.334908738,
+    6564158.797509694,
+    13663334.54860042
    ],
    "components": {
     "depression": {
      "role": "harm",
      "label": "depression linked to heavy personal chatbot use",
-     "expected_value": 2502127.6228458593,
-     "median": 1164582.0975937285,
-     "p05": 105959.13677742225,
-     "p95": 9199058.233124549,
+     "expected_value": 2938721.0870542787,
+     "median": 1312815.1357055022,
+     "p05": 114135.76640097598,
+     "p95": 10962888.816876307,
      "share_zero": 0.01076,
-     "top5_share_of_ev": 0.332501344545409,
+     "top5_share_of_ev": 0.3456080356033369,
      "tail_dominated": false,
      "dotplot_quantiles": [
-      52521.95998865081,
-      152149.7069162693,
-      240611.69891079984,
-      329644.1821027865,
-      423657.61197555653,
-      527206.4514139147,
-      640576.3422512462,
-      769815.5594058093,
-      912273.9491208675,
-      1076192.9000517707,
-      1263279.3588928895,
-      1488159.7686950914,
-      1747080.3350666692,
-      2082845.855762774,
-      2493526.318617679,
-      3039224.0726371584,
-      3801308.6902575484,
-      4996851.29228203,
-      7177300.462805101,
-      13384190.833315097
+      56202.51574845069,
+      164402.58200116374,
+      261509.5296754961,
+      361092.6772069972,
+      466307.11097573966,
+      584818.94636083,
+      712647.8231754833,
+      856536.8579683129,
+      1020012.3451936368,
+      1207674.6177461438,
+      1425575.3725019228,
+      1684526.5159791715,
+      1993323.3149609154,
+      2376307.2467621253,
+      2866628.5979464916,
+      3506420.405079429,
+      4414338.431763352,
+      5835156.769839728,
+      8462381.264006376,
+      16134701.00067852
      ]
     },
     "therapy": {
      "role": "benefit",
      "label": "therapy-like support for people with depression",
-     "expected_value": 1241940.6427684994,
-     "median": 652967.5927623761,
-     "p05": 71830.97411094577,
-     "p95": 4267918.980432968,
+     "expected_value": 1359700.1679985262,
+     "median": 693831.8978662742,
+     "p05": 73024.85161803449,
+     "p95": 4751015.3866547905,
      "share_zero": 0.01076,
-     "top5_share_of_ev": 0.30180618199874687,
+     "top5_share_of_ev": 0.3118934484720827,
      "tail_dominated": false,
      "dotplot_quantiles": [
-      34900.556637293106,
-      101200.51867213055,
-      153507.3617480514,
-      205301.95023530142,
-      259179.70193673822,
-      316155.24783433916,
-      378506.73547744297,
-      446508.83579536516,
-      521930.48808052705,
-      607415.4329086405,
-      702390.6773809,
-      814526.2458623732,
-      948558.6239268683,
-      1109334.1481485113,
-      1313497.6909258682,
-      1569718.900858133,
-      1924087.3070916722,
-      2457280.1290262807,
-      3400743.2523147585,
-      6093014.338067245
+      35065.78382537392,
+      103003.91745596938,
+      157068.6222906535,
+      212739.3271111814,
+      269065.4473483205,
+      330288.102891595,
+      395988.3851586117,
+      468263.87084325,
+      549486.8742864837,
+      642129.7169241402,
+      745776.6170337859,
+      868644.7361146673,
+      1013216.2035814999,
+      1191645.109772386,
+      1409096.5207241357,
+      1696441.4978301032,
+      2091274.2295925242,
+      2676886.894883822,
+      3753549.176962758,
+      6787946.378971757
      ]
     }
    },
@@ -374,13 +374,13 @@
    "claims": [
     "chatbots-mental-health-014"
    ],
-   "ev_low": -909201.7383416616,
-   "ev_high": 6603974.238593054,
+   "ev_low": -973668.7173359651,
+   "ev_high": 7839136.238306958,
    "settings": {
     "low": 0.019791132086259683,
     "high": 0.4929870978829368
    },
-   "swing": 7513175.976934716,
+   "swing": 8812804.955642924,
    "swing_kind": "absolute"
   },
   {
@@ -390,13 +390,13 @@
    "claims": [
     "chatbots-mental-health-019"
    ],
-   "ev_low": 2142749.958460967,
-   "ev_high": -634740.9150007868,
+   "ev_low": 2529871.2258390114,
+   "ev_high": -514811.78858358937,
    "settings": {
     "low": 0.04884364195990911,
     "high": 0.49809037414553053
    },
-   "swing": 2777490.873461754,
+   "swing": 3044683.0144226006,
    "swing_kind": "absolute"
   },
   {
@@ -406,13 +406,31 @@
    "claims": [
     "chatbots-mental-health-021"
    ],
-   "ev_low": 271717.6926244715,
-   "ev_high": 2431694.7731697005,
+   "ev_low": 337792.9545828226,
+   "ev_high": 3023024.9423169945,
    "settings": {
     "low": 1.195458851311754,
     "high": 2.993038778029058
    },
-   "swing": 2159977.080545229,
+   "swing": 2685231.987734172,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "disability_weight",
+   "description": "Average disability weight with a PHQ-9 of 10 or more (DALYs per person-year)",
+   "basis": "modelled",
+   "claims": [
+    "chatbots-mental-health-023",
+    "chatbots-mental-health-024",
+    "chatbots-mental-health-025"
+   ],
+   "ev_low": 659677.8799545417,
+   "ev_high": 3022934.537572229,
+   "settings": {
+    "low": 0.14518328919219542,
+    "high": 0.6652937630827754
+   },
+   "swing": 2363256.6576176872,
    "swing_kind": "absolute"
   },
   {
@@ -422,13 +440,13 @@
    "claims": [
     "chatbots-mental-health-006"
    ],
-   "ev_low": 239955.95123512068,
-   "ev_high": 2223240.629351621,
+   "ev_low": 370912.06215411884,
+   "ev_high": 2692714.0490969582,
    "settings": {
     "low": 1.1716969247744022,
     "high": 1.4303268280776809
    },
-   "swing": 1983284.6781165004,
+   "swing": 2321801.9869428393,
    "swing_kind": "absolute"
   },
   {
@@ -438,29 +456,13 @@
    "claims": [
     "chatbots-mental-health-018"
    ],
-   "ev_low": 1963967.6760484627,
-   "ev_high": 17401.417412104118,
+   "ev_low": 2334194.169420294,
+   "ev_high": 201600.53402862587,
    "settings": {
     "low": 0.09879524511489382,
     "high": 0.49881033155624643
    },
-   "swing": 1946566.2586363587,
-   "swing_kind": "absolute"
-  },
-  {
-   "param": "disability_weight",
-   "description": "Disability weight of at least moderate depression (DALYs per person-year)",
-   "basis": "speculation",
-   "claims": [
-    "chatbots-mental-health-015"
-   ],
-   "ev_low": 640666.4505981455,
-   "ev_high": 2152211.9726735796,
-   "settings": {
-    "low": 0.15015091544610587,
-    "high": 0.5044069306724249
-   },
-   "swing": 1511545.5220754342,
+   "swing": 2132593.635391668,
    "swing_kind": "absolute"
   },
   {
@@ -470,13 +472,13 @@
    "claims": [
     "chatbots-mental-health-012"
    ],
-   "ev_low": 674580.7281728582,
-   "ev_high": 2024201.4071841068,
+   "ev_low": 839445.352099923,
+   "ev_high": 2518907.511006463,
    "settings": {
     "low": 0.14988204399244162,
     "high": 0.44974816458644484
    },
-   "swing": 1349620.6790112485,
+   "swing": 1679462.15890654,
    "swing_kind": "absolute"
   },
   {
@@ -486,29 +488,13 @@
    "claims": [
     "chatbots-mental-health-013"
    ],
-   "ev_low": 884252.0778205192,
-   "ev_high": 1636394.8857062797,
+   "ev_low": 1098583.2218479656,
+   "ev_high": 2033035.6137649124,
    "settings": {
     "low": 1.296697509176176,
     "high": 2.3996654636695807
    },
-   "swing": 752142.8078857604,
-   "swing_kind": "absolute"
-  },
-  {
-   "param": "baseline_score",
-   "description": "Baseline symptom score of people with at least moderate depression",
-   "basis": "speculation",
-   "claims": [
-    "chatbots-mental-health-020"
-   ],
-   "ev_low": 959508.3976678223,
-   "ev_high": 1454366.459251659,
-   "settings": {
-    "low": 12.017519225666206,
-    "high": 18.02236129743001
-   },
-   "swing": 494858.0615838367,
+   "swing": 934452.3919169467,
    "swing_kind": "absolute"
   }
  ],
@@ -521,7 +507,7 @@
    "label": "air pollution",
    "geography": "global",
    "dalys_window": 1161541885,
-   "ratio": 0.0010849259904883752,
+   "ratio": 0.0013594179766111077,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -529,7 +515,7 @@
    "label": "child and maternal malnutrition",
    "geography": "global",
    "dalys_window": 1379280170,
-   "ratio": 0.0009136555483701033,
+   "ratio": 0.0011448152111515908,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -537,7 +523,7 @@
    "label": "high fasting plasma glucose",
    "geography": "global",
    "dalys_window": 808901880,
-   "ratio": 0.001557898443847552,
+   "ratio": 0.0019520549501699169,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -545,7 +531,7 @@
    "label": "high systolic blood pressure",
    "geography": "global",
    "dalys_window": 1167556255,
-   "ratio": 0.0010793372693441306,
+   "ratio": 0.0013524152796010262,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -553,7 +539,7 @@
    "label": "tobacco",
    "geography": "global",
    "dalys_window": 1018669645,
-   "ratio": 0.0012370909315525538,
+   "ratio": 0.0015500814486876676,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -561,7 +547,7 @@
    "label": "unsafe water, sanitation and handwashing",
    "geography": "global",
    "dalys_window": 307502895,
-   "ratio": 0.004098130458503031,
+   "ratio": 0.005134979035094131,
    "source": "ihme-gbd-2023-risk-factors"
   }
  ],
@@ -673,18 +659,20 @@
   },
   {
    "param": "disability_weight",
-   "description": "Disability weight of at least moderate depression (DALYs per person-year)",
-   "value": "0.15 – 0.50",
+   "description": "Average disability weight with a PHQ-9 of 10 or more (DALYs per person-year)",
+   "value": "0.15 – 0.66",
    "fixed": false,
    "categorical": false,
-   "basis": "speculation",
+   "basis": "modelled",
    "evidence_types": [
-    "assumption"
+    "measured-data"
    ],
    "claims": [
-    "chatbots-mental-health-015"
+    "chatbots-mental-health-023",
+    "chatbots-mental-health-024",
+    "chatbots-mental-health-025"
    ],
-   "fit": "Lognormal through the assumption's range (90%)."
+   "fit": "Lognormal with a 90% range from GBD's mild-episode to its severe-episode weight (median about 0.31, near the moderate-episode weight of 0.40). A PHQ-9 of 10 or more mixes severities, and the mix among heavy chatbot users is unknown, so the average is read as lying between all mild and all severe."
   },
   {
    "param": "prev_heavy_users",
@@ -763,18 +751,18 @@
   },
   {
    "param": "baseline_score",
-   "description": "Baseline symptom score of people with at least moderate depression",
-   "value": "12 – 18",
-   "fixed": false,
+   "description": "Therabot trial: baseline PHQ-9 score, Therabot group",
+   "value": "16",
+   "fixed": true,
    "categorical": false,
-   "basis": "speculation",
+   "basis": "measured",
    "evidence_types": [
-    "assumption"
+    "measured-data"
    ],
    "claims": [
-    "chatbots-mental-health-020"
+    "chatbots-mental-health-022"
    ],
-   "fit": "Lognormal through the assumption's range (90%)."
+   "fit": "Taken as stated: the trial effect is read as a share of the trial participants' symptoms, assuming disability falls in proportion to PHQ-9 points."
   }
  ],
  "evidence": {
@@ -783,10 +771,8 @@
     "chatbots-mental-health-012",
     "chatbots-mental-health-013",
     "chatbots-mental-health-014",
-    "chatbots-mental-health-015",
     "chatbots-mental-health-018",
     "chatbots-mental-health-019",
-    "chatbots-mental-health-020",
     "chatbots-mental-health-021"
    ],
    "sources": [],
@@ -806,16 +792,22 @@
     "chatbots-mental-health-008",
     "chatbots-mental-health-009",
     "chatbots-mental-health-016",
-    "chatbots-mental-health-017"
+    "chatbots-mental-health-017",
+    "chatbots-mental-health-022",
+    "chatbots-mental-health-023",
+    "chatbots-mental-health-024",
+    "chatbots-mental-health-025"
    ],
    "sources": [
-    "heinz-2025-therabot-rct",
+    "heinz-2025-therabot-rct-fulltext",
     "openai-2025-sensitive-conversations",
     "openai-2026-healthcare-ally",
-    "perlis-2026-genai-depression"
+    "perlis-2026-genai-depression",
+    "salomon-2015-gbd-disability-weights"
    ],
    "basis": [
-    "measured"
+    "measured",
+    "modelled"
    ]
   }
  },
@@ -839,12 +831,6 @@
    "replace_with": "A randomised or quasi-experimental study of chatbot use (e.g. assigned access or time limits) with depression measured as an outcome over months."
   },
   {
-   "claim": "chatbots-mental-health-015",
-   "description": "Average GBD disability weight of a person with at least moderate depressive symptoms (PHQ-9 of 10 or more), i.e. DALYs per person-year.",
-   "rationale": "GBD weights depressive episodes by severity, from mild through moderate to severe; a PHQ-9 of 10 or more mixes moderate and severe episodes with some people who would not meet diagnostic criteria, and symptoms do not last a whole year for everyone. Spanning a mild-to-moderate average. Read as a 90% range.",
-   "replace_with": "GBD disability weights for depressive episodes (Salomon et al. 2015, Lancet Global Health; on the maintainer's fetch list) and the duration of episodes."
-  },
-  {
    "claim": "chatbots-mental-health-018",
    "description": "Share of heavy personal chatbot users with at least moderate depression who use chatbots for mental health support in a way that could act like therapy.",
    "rationale": "Emotional support and advice are common personal uses of chatbots, and people with depression are more likely to seek them out; but much heavy personal use is not about mental health at all. Read as a 90% range.",
@@ -855,12 +841,6 @@
    "description": "Share of the Therabot trial's effect on depressive symptoms retained when people use general-purpose chatbots for support, unsupervised, in everyday life.",
    "rationale": "Therabot was fine-tuned by clinicians, monitored by a study team and compared with a waitlist, which flatters any active treatment; general chatbots are not designed as therapy. Some benefit is plausible, most of the trial effect is unlikely to carry over. Read as a 90% range.",
    "replace_with": "A randomised trial of a general-purpose chatbot (not a purpose-built therapy bot) for people with depression, against usual care."
-  },
-  {
-   "claim": "chatbots-mental-health-020",
-   "description": "Typical baseline symptom score of people with at least moderate depression, on the trial's depression scale, used to turn a point reduction into a proportional reduction in disability.",
-   "rationale": "On the PHQ-9 (0-27), moderate depression starts at 10 and severe at 20; assumes the trial used a scale of that kind and that disability falls in proportion to symptom points. Read as a 90% range.",
-   "replace_with": "The trial's baseline scores and scale (full text), and a mapping from symptom scores to GBD severity levels."
   },
   {
    "claim": "chatbots-mental-health-021",
@@ -878,20 +858,27 @@
  "index_entries": [],
  "sources": [
   "fang-2025-chatbot-psychosocial-rct",
-  "heinz-2025-therabot-rct",
+  "heinz-2025-therabot-rct-fulltext",
   "openai-2025-sensitive-conversations",
   "openai-2026-healthcare-ally",
-  "perlis-2026-genai-depression"
+  "perlis-2026-genai-depression",
+  "salomon-2015-gbd-disability-weights"
  ],
  "provenance": {
   "model": "models/chatbots_mental_health.py",
   "card_source": "cards/chatbots-mental-health.md",
-  "commit": "36f101f",
+  "commit": "329c3fb",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "329c3fb",
+   "date": "2026-12-04",
+   "change": "Chatbots and mental health: GBD disability weights and the Therabot full text replace two assumptions",
+   "why": "The disability weight (assumption 015, 0.15-0.5) and the trial's baseline symptom score (assumption 020, 12-18) were both speculation. Salomon et al. 2015 gives GBD's weights for mild, moderate and severe depressive episodes (0.145, 0.396, 0.658); the model now spans mild to severe as a 90% range, since the severity mix among heavy users is unknown. The Therabot full text (supplied by the maintainer) names the scale (PHQ-9) and gives the baseline score (15.63), so the trial effect is now read against the trial's own baseline. Claims 016-017 now cite Table 1 of the full text; their values are unchanged. The abstract-only source is marked superseded."
+  },
   {
    "commit": "36f101f",
    "date": "2026-12-04",

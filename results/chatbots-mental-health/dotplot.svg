@@ -31,17 +31,17 @@
 <text x="185.0" y="108" text-anchor="middle" fill="#2e7d32">◀ net benefit (DALYs averted)</text>
 <text x="455.0" y="108" text-anchor="middle" fill="#c0504d">net harm (DALYs lost) ▶</text>
 <text x="320.0" y="122" text-anchor="middle">log scale on each side of zero · each dot = 5% of simulated futures</text>
-<circle cx="279.4" cy="66" r="6" fill="#2e7d32"/>
-<circle cx="192.6" cy="66" r="6" fill="#2e7d32"/>
+<circle cx="205.0" cy="66" r="6" fill="#2e7d32"/>
 <circle cx="180.2" cy="66" r="6" fill="#2e7d32"/>
 <circle cx="167.8" cy="66" r="6" fill="#2e7d32"/>
 <circle cx="155.4" cy="66" r="6" fill="#2e7d32"/>
 <circle cx="143.0" cy="66" r="6" fill="#2e7d32"/>
 <circle cx="118.2" cy="66" r="6" fill="#2e7d32"/>
-<circle cx="435.0" cy="66" r="6" fill="#c0504d"/>
+<circle cx="385.4" cy="66" r="6" fill="#c0504d"/>
 <circle cx="447.4" cy="66" r="6" fill="#c0504d"/>
 <circle cx="459.8" cy="66" r="6" fill="#c0504d"/>
 <circle cx="472.2" cy="66" r="6" fill="#c0504d"/>
+<circle cx="472.2" cy="52" r="6" fill="#c0504d"/>
 <circle cx="484.6" cy="66" r="6" fill="#c0504d"/>
 <circle cx="484.6" cy="52" r="6" fill="#c0504d"/>
 <circle cx="497.0" cy="66" r="6" fill="#c0504d"/>
@@ -49,6 +49,6 @@
 <circle cx="509.4" cy="66" r="6" fill="#c0504d"/>
 <circle cx="509.4" cy="52" r="6" fill="#c0504d"/>
 <circle cx="521.8" cy="66" r="6" fill="#c0504d"/>
-<circle cx="521.8" cy="52" r="6" fill="#c0504d"/>
+<circle cx="534.2" cy="66" r="6" fill="#c0504d"/>
 <circle cx="546.6" cy="66" r="6" fill="#c0504d"/>
 </svg>

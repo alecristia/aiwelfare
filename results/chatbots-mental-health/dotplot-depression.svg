@@ -20,10 +20,9 @@
 <circle cx="258.1" cy="65" r="7" fill="#c0504d"/>
 <circle cx="271.9" cy="65" r="7" fill="#c0504d"/>
 <circle cx="285.6" cy="65" r="7" fill="#c0504d"/>
-<circle cx="285.6" cy="49" r="7" fill="#c0504d"/>
 <circle cx="299.4" cy="65" r="7" fill="#c0504d"/>
+<circle cx="299.4" cy="49" r="7" fill="#c0504d"/>
 <circle cx="313.1" cy="65" r="7" fill="#c0504d"/>
-<circle cx="313.1" cy="49" r="7" fill="#c0504d"/>
 <circle cx="326.9" cy="65" r="7" fill="#c0504d"/>
 <circle cx="326.9" cy="49" r="7" fill="#c0504d"/>
 <circle cx="340.6" cy="65" r="7" fill="#c0504d"/>
@@ -34,5 +33,6 @@
 <circle cx="381.9" cy="65" r="7" fill="#c0504d"/>
 <circle cx="395.6" cy="65" r="7" fill="#c0504d"/>
 <circle cx="409.4" cy="65" r="7" fill="#c0504d"/>
+<circle cx="423.1" cy="65" r="7" fill="#c0504d"/>
 <circle cx="450.6" cy="65" r="7" fill="#c0504d"/>
 </svg>

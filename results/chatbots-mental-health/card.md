@@ -10,10 +10,10 @@
 
 | | |
 |---|---|
-| **Verdict** | **Unknown**: the net is harmful in 66% of futures, so even its direction is unsettled |
-| **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: 2.1M averted → 7.5M lost); net harmful in 66% of futures |
-| **Components** | harm, depression linked to heavy personal chatbot use: median ~10⁶ DALYs lost (90% range: ~10⁵ → ~10⁶) · benefit, therapy-like support for people with depression: median ~10⁵ DALYs averted (90% range: ~10⁴ → ~10⁶) |
-| **Against the baselines** | about 1/1,100 of child and maternal malnutrition · about 1/240 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
+| **Verdict** | **Unknown**: the net is harmful in 68% of futures, so even its direction is unsettled |
+| **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: 2.2M averted → 8.9M lost); net harmful in 68% of futures |
+| **Components** | harm, depression linked to heavy personal chatbot use: median ~10⁶ DALYs lost (90% range: ~10⁵ → ~10⁷) · benefit, therapy-like support for people with depression: median ~10⁵ DALYs averted (90% range: ~10⁴ → ~10⁶) |
+| **Against the baselines** | about 1/870 of child and maternal malnutrition · about 1/190 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `causal_share`: Share of the depression association that chatbot use causes (speculation; claims 014) |
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
@@ -36,15 +36,15 @@ users, even small effects either way would be large.
 | `prev_lighter_users` | Prevalence of at least moderate depression among less-than-daily users | 0.26 | measured | 004 |
 | `odds_ratio` | Odds ratio of at least moderate depression with heavier AI use | 1.2 – 1.4 | measured | 006 |
 | `causal_share` | Share of the depression association that chatbot use causes | 0.020 – 0.50 | speculation | 014 |
-| `disability_weight` | Disability weight of at least moderate depression (DALYs per person-year) | 0.15 – 0.50 | speculation | 015 |
+| `disability_weight` | Average disability weight with a PHQ-9 of 10 or more (DALYs per person-year) | 0.15 – 0.66 | modelled | 023, 024, 025 |
 | `prev_heavy_users` | Prevalence of at least moderate depression among daily users | 0.32 | measured | 005 |
 | `seeking_support` | Share of depressed heavy users who use chatbots for support | 0.10 – 0.50 | speculation | 018 |
 | `trial_change_therabot` | Therabot trial: depressive symptom change at 8 weeks, Therabot group | -7.9 | measured | 016 |
 | `trial_change_control` | Therabot trial: depressive symptom change at 8 weeks, waitlist control | -4.2 | measured | 017 |
 | `effect_transfer` | Share of the trial effect retained with general chatbots in everyday use | 0.050 – 0.50 | speculation | 019 |
-| `baseline_score` | Baseline symptom score of people with at least moderate depression | 12 – 18 | speculation | 020 |
+| `baseline_score` | Therabot trial: baseline PHQ-9 score, Therabot group | 16 | measured | 022 |
 
-⚠️ Assumptions (no source gives these values): **chatbots-mental-health-012**, **chatbots-mental-health-013**, **chatbots-mental-health-014**, **chatbots-mental-health-015**, **chatbots-mental-health-018**, **chatbots-mental-health-019**, **chatbots-mental-health-020**, **chatbots-mental-health-021**
+⚠️ Assumptions (no source gives these values): **chatbots-mental-health-012**, **chatbots-mental-health-013**, **chatbots-mental-health-014**, **chatbots-mental-health-018**, **chatbots-mental-health-019**, **chatbots-mental-health-021**
 
 
 ## What a full card would add
@@ -52,7 +52,7 @@ users, even small effects either way would be large.
 - Causal evidence on depression: a randomised or quasi-experimental study of chatbot use with depression measured over months. Today's figure rests on a cross-sectional association.
 - Baseline prevalence of depression from GBD, by country, instead of a US online sample's (which runs high).
 - Suicide, self-harm and psychosis: OpenAI reports how many users show signs of each, but not whether chatbots make them more or less likely.
-- GBD disability weights for depression by severity, and the full Therabot trial (both on the maintainer's fetch list).
+- The severity mix of depression among heavy chatbot users, to weight GBD's mild, moderate and severe disability weights instead of spanning them.
 - Loneliness and dependence, which the one randomised trial measured but which DALYs do not capture.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude, or if the net is harmful in 10%–90% of futures; otherwise **plausibly large**.*
@@ -64,6 +64,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `36f101f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `329c3fb` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
