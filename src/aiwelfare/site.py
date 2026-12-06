@@ -461,14 +461,6 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
         )
     cards_on_site = {c["risk"] for c in spec["cards"]}
     commands = "\n".join(explorer.whatif_commands(default, spec)) or "aiwelfare --help"
-    triage = [c["title"] for c in spec["cards"] if c["stage"] == "triage"]
-    triage_note = (
-        '<p class="triage-note">△ <strong>Triage estimates</strong> (hollow dots): order of '
-        "magnitude only, not full estimates; each card page names the single assumption that "
-        "decides it. Triage cards so far: " + html.escape(", ".join(triage)) + ".</p>"
-        if triage
-        else ""
-    )
     excluded_note = ""
     if excluded:
         excluded_note = (
@@ -480,7 +472,6 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
 <h1>The health impact of AI, 2026–2031, card by card</h1>
 <p class="lede">{html.escape(LEDE)}</p>
 {ABOUT_SECTION}
-{triage_note}
 <section id="explorer">
 <div class="controls">
   <fieldset><legend>Compared with (counterfactual)</legend>{cf_radios}</fieldset>

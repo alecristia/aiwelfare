@@ -91,6 +91,13 @@ def _median_x(svg: str, risk: str) -> float:
     return float(re.search(r'<circle cx="([0-9.]+)"', row).group(1))
 
 
+def test_baselines_are_drawn_on_the_harm_side_only(built):
+    svg = (built / "overview-frozen-2026.svg").read_text()
+    assert "For scale: well-known health risks" in svg
+    for m in re.finditer(r'<line x1="([0-9.]+)"[^>]*stroke="#7a7a7a"', svg):
+        assert float(m.group(1)) > explorer.MID  # burdens: no mirrored copy on the benefit side
+
+
 def test_benefit_card_sits_on_the_benefit_side_of_a_mirrored_axis(built):
     svg = (built / "overview-frozen-2026.svg").read_text()
     assert _median_x(svg, BENEFIT) < explorer.MID  # DALYs averted: left of zero
@@ -107,7 +114,9 @@ def test_triage_rows_are_tagged(built):
         assert ">triage · " in row, c["risk"]
     assert svg.count('fill="#fff" stroke=') >= len(spec["cards"])  # hollow median dots
     assert "a triage estimate, order of magnitude only" in svg  # the legend line
-    assert "Triage estimates" in (built / "index.html").read_text()
+    # Under the title, inside the figure, so every screenshot carries it.
+    head = svg.split('href="cards/', 1)[0]
+    assert "Triage estimates (hollow dots)" in head
 
 
 # ---- URL state (D6) ---------------------------------------------------------------------

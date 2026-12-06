@@ -42,6 +42,8 @@ FILTERS = {
 }
 COLOURS = {"harm": "#c0504d", "benefit": "#2e7d32"}  # as on the cards' dotplots (D5, D17)
 BASELINE_COLOUR = "#7a7a7a"
+BASELINE_BAND = "#dfe7f3"  # the span of the reference burdens, so it reads at a glance
+TRIAGE_COLOUR = "#8a5a00"
 NOT_SUMMED = (
     "Estimates overlap and are not summed: there is no total row."
 )
@@ -377,16 +379,17 @@ def forest_svg(
     if not state.is_canonical:
         banners.append(("#8a5a00", "YOUR SETTINGS, NOT THE CANONICAL CHART: " + describe(state)))
 
-    lines_top = 18 + 18 * len(banners) + 20  # title + banners + subtitle
+    any_triage = any(r["stage"] == "triage" for r in shown)
+    # title + banners + triage line + subtitle
+    lines_top = 18 + 18 * len(banners) + (20 if any_triage else 0) + 20
     bl_sorted = sorted(baselines, key=lambda b: b["dalys_window"])
-    label_h = 14 * len(bl_sorted) + 8
+    label_h = 14 * (len(bl_sorted) + 1) + 8 if bl_sorted else 8  # + the band's heading
     plot_top = lines_top + label_h + 6
     body_h = sum(GROUP_H + ROW_H * max(len(m), 0) for _, m in groups)
     body_h += sum(ROW_H for _, m in groups for r in m if not r["modelled"])  # 2-line reasons
     if not shown:
         body_h = 60
     axis_y = plot_top + body_h + 6
-    any_triage = any(r["stage"] == "triage" for r in shown)
     height = axis_y + 110 + (18 if any_triage else 0)
 
     o: list[str] = [
@@ -405,6 +408,13 @@ def forest_svg(
         o.append(
             f'<text x="12" y="{y}" fill="{colour}" font-weight="700">{_esc(text[:150])}</text>'
         )
+    if any_triage:
+        y += 20
+        o.append(
+            f'<circle cx="18" cy="{y - 4}" r="5" fill="#fff" stroke="{TRIAGE_COLOUR}" '
+            f'stroke-width="2"/><text x="28" y="{y}" fill="{TRIAGE_COLOUR}" font-weight="700">'
+            "Triage estimates (hollow dots): orders of magnitude only, not full estimates</text>"
+        )
     y += 18
     o.append(
         f'<text x="12" y="{y}" fill="#555">Dot: median · bar: 90% of simulated futures · '
@@ -413,25 +423,29 @@ def forest_svg(
         + "</text>"
     )
 
-    # baselines: labelled vertical reference lines (D6, D16), labels stacked so none overlap
-    # On a mirrored axis they are burdens, so they sit on the harm side, mirrored (unlabelled)
-    # on the benefit side so DALYs averted can be read against them too.
+    # baselines: labelled vertical reference lines (D6, D16), labels stacked so none overlap.
+    # A shaded band spans them, under a heading, so the comparison is seen before the details.
+    # They are burdens, so they sit on the harm side only.
+    if bl_sorted:
+        bx0, bx1 = x(bl_sorted[0]["dalys_window"]), x(bl_sorted[-1]["dalys_window"])
+        o.append(
+            f'<rect x="{bx0 - 3:.1f}" y="{plot_top}" width="{bx1 - bx0 + 6:.1f}" '
+            f'height="{axis_y - plot_top}" fill="{BASELINE_BAND}"/>'
+        )
+        o.append(
+            f'<text x="{bx1 + 4:.1f}" y="{lines_top + 12}" text-anchor="end" fill="#333" '
+            f'font-size="11" font-weight="700"{HALO}>For scale: well-known health risks '
+            f"(GBD), same {w1 - w0 + 1} years</text>"
+        )
     for i, b in enumerate(bl_sorted):
         bx = x(b["dalys_window"])
-        ly = lines_top + 12 + 14 * i
+        ly = lines_top + 26 + 14 * i
         anchor = "end" if bx > ((MID + X1) / 2 if signed else (X0 + X1) / 2) else "start"
         dx = -4 if anchor == "end" else 4
         o.append(
             f'<line x1="{bx:.1f}" y1="{ly + 3}" x2="{bx:.1f}" y2="{axis_y}" '
-            f'stroke="{BASELINE_COLOUR}" stroke-width="1" stroke-dasharray="1,2"/>'
+            f'stroke="{BASELINE_COLOUR}" stroke-width="1.2"/>'
         )
-        if signed:
-            mx = x(-b["dalys_window"])
-            o.append(
-                f'<line x1="{mx:.1f}" y1="{plot_top}" x2="{mx:.1f}" y2="{axis_y}" '
-                f'stroke="{BASELINE_COLOUR}" stroke-opacity="0.5" stroke-width="1" '
-                f'stroke-dasharray="1,2"/>'
-            )
         o.append(
             f'<text x="{bx + dx:.1f}" y="{ly}" text-anchor="{anchor}" fill="#444" '
             f'font-size="11"{HALO}>{_esc(b["label"])} · {fmt(b["dalys_window"])}</text>'
@@ -581,10 +595,10 @@ def forest_svg(
     )
     if any_triage:
         o.append(
-            f'<circle cx="18" cy="{legend_y + 50}" r="5" fill="#fff" stroke="#555" '
+            f'<circle cx="18" cy="{legend_y + 50}" r="5" fill="#fff" stroke="{TRIAGE_COLOUR}" '
             f'stroke-width="2"/><text x="28" y="{legend_y + 54}" fill="#555" font-size="11">'
-            f"hollow dot, “triage”: a triage estimate, order of magnitude only, "
-            f"not a full estimate</text>"
+            "Triage: a triage estimate, order of magnitude only, from a handful of parameters; "
+            "each card page names the single assumption that decides it</text>"
         )
     o.append("</svg>")
     return "\n".join(o) + "\n"
