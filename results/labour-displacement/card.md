@@ -41,6 +41,21 @@ effect may be larger where job loss is less cushioned than in Finland.
 ⚠️ Assumptions (no source gives these values): **labour-displacement-004**, **labour-displacement-005**, **labour-displacement-006**, **labour-displacement-007**, **labour-displacement-008**
 
 
+## Why it might be much bigger, or much smaller
+
+The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are.
+
+| If you believe… | …the expected value moves |
+|---|---|
+| Excess mortality after job loss worldwide ÷ Finland's is at the **high** end (3.0) | ⬆ ×2.4 |
+| Excess mortality after job loss worldwide ÷ Finland's is at the **low** end (0.30) | ⬇ ×0.25 |
+| Share of displaced jobs that end in involuntary job loss is at the **high** end (0.70) | ⬆ ×1.7 |
+| Share of displaced jobs that end in involuntary job loss is at the **low** end (0.20) | ⬇ ×0.5 |
+| Share of that displacement from AI capabilities beyond 2026 is at the **high** end (0.87) | ⬆ ×1.4 |
+| Share of that displacement from AI capabilities beyond 2026 is at the **low** end (0.33) | ⬇ ×0.55 |
+
+All inputs, ranked: `aiwelfare cruxes risk/labour-displacement`.
+
 ## How the number is made
 
 Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
@@ -86,6 +101,6 @@ aiwelfare claims risk/labour-displacement                       # every claim, w
 aiwelfare rerun risk/labour-displacement                        # reproduce every number here
 ```
 
-*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
+*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

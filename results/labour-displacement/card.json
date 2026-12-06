@@ -518,7 +518,7 @@
  "provenance": {
   "model": "models/labour_displacement.py",
   "card_source": "cards/labour-displacement.md",
-  "commit": "fed1e75",
+  "commit": "3ce6cd0",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
