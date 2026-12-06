@@ -48,33 +48,72 @@ REPO_URL = "https://github.com/alecristia/aiwelfare"
 ISSUES_URL = f"{REPO_URL}/issues"
 VISION_URL = f"{REPO_URL}/blob/main/VISION.md"
 
+LANCET_URL = "https://doi.org/10.1016/S0140-6736(26)01714-9"
+DALY_URL = "https://ourworldindata.org/burden-of-disease"
+RISK_FACTORS_URL = "https://ourworldindata.org/grapher/disease-burden-by-risk-factor"
+COUNTERFACTUALS_URL = f"{VISION_URL}#1-what-ai-is-compared-against-the-counterfactual"
+
 # For readers who arrive without VISION.md. Plain prose, no numbers (every number is generated).
+LEDE = (
+    "Are you an ML engineer concerned that AI could harm human health worldwide over the next "
+    "few years? This site was built to give you a first overview of the largest categories of "
+    "risk, and of benefit, with every number traced to its sources."
+)
 ABOUT_SECTION = f"""<section id="about" class="about">
 <h2>What this is</h2>
 <ul>
-<li><strong>The question.</strong> Over 2026–2031, how much health could AI cost or save
+<li><strong>The question.</strong> Between 2026 and 2031, how much health could AI cost or save
 worldwide, risk by risk and benefit by benefit, and how confident can we be in each estimate?
-The site is written for ML engineers deciding whether, and where, to work on AI safety.</li>
-<li><strong>The unit.</strong> DALYs (disability-adjusted life-years), the standard unit of global
-health: years of healthy life lost to early death or illness. It lets an AI risk be compared with
-familiar burdens such as air pollution or tobacco. It leaves out much that matters (fairness,
-autonomy, rights, power, wellbeing beyond health, the long-term future), and each card lists
-what its number misses.</li>
-<li><strong>Scale only.</strong> The size of a risk is not a ranking of where to work: a large
-risk may be crowded or hard to change. The site does not rate tractability or neglectedness.</li>
-<li><strong>Never added up.</strong> The cards overlap and use different evidence, so their
-estimates are not summed into one total for AI.</li>
-<li><strong>Compared with what.</strong> Each estimate is the difference from a counterfactual:
-no modern AI, AI frozen at its 2026 level, or only open models advancing. Switch between them
-below.</li>
-<li><strong>How far along.</strong> Every card is a <em>triage estimate</em> for now: an order of
-magnitude from a handful of parameters. Full cards come later, starting with those readers
-need most. The machine checks every quote against its source; no person has yet checked the
-estimates.</li>
-<li><strong>Check it yourself.</strong> Every number traces to claims quoted from sources and
-can be rerun with the <code>aiwelfare</code> command-line tool. Method, sources and the
-limits of each choice: <a href="{VISION_URL}">VISION.md</a>. Code and data:
-<a href="{REPO_URL}">GitHub</a>.</li>
+Each row of the chart below is one category of risk or benefit; click it to open its card, which
+shows the evidence and the assumptions behind the number.</li>
+<li><strong>The next five years, on purpose.</strong> The risks of AI are often discussed over
+the long term: decades away, up to human extinction. For estimates over that horizon, to 2100,
+see the <a href="{LANCET_URL}"><em>Lancet</em> Commission on 21st-century global threats to
+health</a> (2026), which compares AI with sixteen other threats to health, including nuclear war. This site
+looks at the short term instead, where the estimates can rest on systems that already exist and
+on trends that can be measured.</li>
+<li><strong>The unit: DALYs.</strong> A DALY (disability-adjusted life-year) is one year of
+healthy life lost, to early death or to illness and disability. It is the standard unit of global
+health, so a harm from AI can be set beside any disease or risk. A short introduction:
+<a href="{DALY_URL}">Our World in Data, "Burden of disease"</a>.</li>
+<li><strong>The grey reference lines.</strong> Beside the AI estimates, the chart draws the
+burden of six well-known health risks from the Global Burden of Disease study, such as air
+pollution, tobacco and high blood pressure (<a href="{RISK_FACTORS_URL}">what these are</a>).
+They give a sense of scale: they are problems humanity already understands very well, and on
+which there is a great deal of evidence about what works to reduce them. They are risk factors
+rather than diseases because an AI pathway acts like one: an exposure that causes harm through
+many different illnesses. Each line is read on its own; they overlap and do not add up.</li>
+<li><strong>Compared with what.</strong> To say AI causes some harm, the real world has to be
+compared with an imagined one without it. The chart offers three, because each answers a
+different question: <em>no modern AI</em> (the whole effect of AI, including systems already in
+use); <em>AI frozen at its 2026 level</em> (the effect of the next five years of progress, the
+default); and <em>only open-weight or older models advance</em> (the effect of frontier
+development). These three are this project's choice, not taken from another study. None of these
+worlds can be observed, so each estimate rests on stated assumptions.
+<a href="{COUNTERFACTUALS_URL}">Why these three</a>.</li>
+<li><strong>Check it yourself.</strong> Every number traces to short quotes from its sources and
+can be rerun with the project's command-line tool, <code>aiwelfare</code>. The method, the
+sources and the reasoning behind each choice are in <a href="{VISION_URL}">VISION.md</a>; code
+and data are on <a href="{REPO_URL}">GitHub</a>.</li>
+</ul>
+</section>
+<section id="limitations" class="about">
+<h2>Limitations</h2>
+<ul>
+<li><strong>How far along.</strong> Every estimate here is a <em>triage estimate</em>: an order
+of magnitude from a handful of parameters. Fuller estimates come later, starting with the
+categories readers need most. A program checks every quote against its source, but no person has
+yet checked the estimates.</li>
+<li><strong>DALYs leave out much that matters</strong>: fairness, autonomy, rights, concentration
+of power, wellbeing beyond health, and the long-term future. Each card lists what its number
+misses; a summary is further down this page.</li>
+<li><strong>Some risks are not covered at all</strong>, notably loss of control over advanced AI.
+They are listed further down, with the reason.</li>
+<li><strong>Size only.</strong> A large risk is not necessarily the best one to work on: it may
+already be crowded, or hard to change. The site does not rate how tractable or neglected
+the work is.</li>
+<li><strong>Never added up.</strong> The categories overlap and rest on different evidence, so
+their estimates are not summed into one total for AI.</li>
 </ul>
 </section>"""
 
@@ -347,7 +386,8 @@ def _page(title: str, body: str, spec: dict, depth: int, scripts: str = "") -> s
     banners += alerts
     nav = (
         f'<nav><a href="{up}index.html">Overview</a> · '
-        f'<a href="{up}index.html#about">What this is</a> · <a href="{REPO_URL}">GitHub</a></nav>'
+        f'<a href="{up}index.html#about">What this is</a> · '
+        f'<a href="{up}index.html#limitations">Limitations</a> · <a href="{REPO_URL}">GitHub</a></nav>'
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -366,7 +406,7 @@ def _page(title: str, body: str, spec: dict, depth: int, scripts: str = "") -> s
 </main>
 <footer>
 <p>Generated by <code>aiwelfare build site</code> from the repository's claims, models and results.
-Every number here can be reproduced with the <code>aiwelfare</code> CLI (D10).
+Every number here can be reproduced with the <code>aiwelfare</code> command-line tool.
 Baselines: Source: Institute for Health Metrics and Evaluation.</p>
 </footer>
 {f'<div class="banners">{alerts}</div>' if alerts else ""}
@@ -397,36 +437,35 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
         f'<label><input type="checkbox" name="filter" value="{k}" disabled> {html.escape(v)}</label>'
         for k, v in spec["filters"].items()
     )
-    not_captured = (
-        "".join(
-            f"<li><strong>{html.escape(c['title'])}</strong>: "
-            + " · ".join(html.escape(n["text"]) for n in c["not_captured"])
-            + f' (<a href="{c["href"]}#what-this-number-leaves-out">card</a>)</li>'
-            for c in spec["cards"]
-            if c["not_captured"]
-        )
-        or (
-            "<li>The cards so far are triage estimates (D18), which do not list these yet; each "
-            "triage card says instead what a full card would add.</li>"
-            if spec["cards"]
-            else "<li>No card exists yet; each card lists what its number leaves out.</li>"
-        )
+    not_captured = "".join(
+        f"<li><strong>{html.escape(c['title'])}</strong>: "
+        + " · ".join(html.escape(n["text"]) for n in c["not_captured"])
+        + f' (<a href="{c["href"]}#what-this-number-leaves-out">card</a>)</li>'
+        for c in spec["cards"]
+        if c["not_captured"]
+    ) or (
+        "<li>The cards so far are triage estimates, which do not list these yet; each "
+        "triage card says instead what a full card would add.</li>"
+        if spec["cards"]
+        else "<li>No card exists yet; each card lists what its number leaves out.</li>"
     )
     cuts = roadmap_table(root, "Not covered: scope cuts")
     planned = roadmap_table(root, "The cards")
     group = ""
     for r in planned:  # the roadmap leaves the group cell blank under its first row
         group = r["Group (D7)"] or group
-        r["Group (D7)"] = group
+        r["Group"] = group
+        # The roadmap's status column holds working notes; readers get the stage only.
+        r["Status"] = (
+            "On the chart (triage)" if r["Status"].startswith("Triage built") else "Planned"
+        )
     cards_on_site = {c["risk"] for c in spec["cards"]}
     commands = "\n".join(explorer.whatif_commands(default, spec)) or "aiwelfare --help"
     triage = [c["title"] for c in spec["cards"] if c["stage"] == "triage"]
     triage_note = (
         '<p class="triage-note">△ <strong>Triage estimates</strong> (hollow dots): order of '
-        "magnitude only, not full cards (D18); each card page names the single assumption that "
-        "decides it. Triage cards so far: "
-        + html.escape(", ".join(triage))
-        + ".</p>"
+        "magnitude only, not full estimates; each card page names the single assumption that "
+        "decides it. Triage cards so far: " + html.escape(", ".join(triage)) + ".</p>"
         if triage
         else ""
     )
@@ -439,10 +478,7 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
         )
     body = f"""
 <h1>The health impact of AI, 2026–2031, card by card</h1>
-<p class="lede">Global DALYs that each AI pathway may cause or avert over the next five years, with
-uncertainty, against the burden of familiar health risks. Every number traces to its sources;
-each row opens a card that shows what it rests on. This repository rates scale only, not how
-tractable or neglected the work is.</p>
+<p class="lede">{html.escape(LEDE)}</p>
 {ABOUT_SECTION}
 {triage_note}
 <section id="explorer">
@@ -484,8 +520,8 @@ results. Every setting is in the page address.</p>
 
 <section id="planned">
 <h2>The cards</h2>
-<p>Nine cards are planned (docs/roadmap.md). {len(cards_on_site)} {"is" if len(cards_on_site) == 1 else "are"} on this chart.</p>
-{_table(planned, ["Group (D7)", "Card", "Components", "Status"])}
+<p>Nine cards are planned. {len(cards_on_site)} {"is" if len(cards_on_site) == 1 else "are"} on this chart.</p>
+{_table(planned, ["Group", "Card", "Components", "Status"])}
 {excluded_note}
 </section>
 """

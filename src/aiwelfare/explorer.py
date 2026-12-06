@@ -37,14 +37,13 @@ GROUPS = {  # International AI Safety Report categories plus benefits (D7), in d
     "benefits": "Benefits",
 }
 FILTERS = {
-    "tail": "Tail-dominated only (D11)",
+    "tail": "Tail-dominated only",
     "ml": "Has kinds of work close to ML engineering",
 }
 COLOURS = {"harm": "#c0504d", "benefit": "#2e7d32"}  # as on the cards' dotplots (D5, D17)
 BASELINE_COLOUR = "#7a7a7a"
 NOT_SUMMED = (
-    "Estimates overlap and are not summed: there is no total row "
-    "(VISION.md, Modelling decisions 7)."
+    "Estimates overlap and are not summed: there is no total row."
 )
 
 
@@ -409,7 +408,7 @@ def forest_svg(
     y += 18
     o.append(
         f'<text x="12" y="{y}" fill="#555">Dot: median · bar: 90% of simulated futures · '
-        f"◇: expected value · dashed bar: tail-dominated (D11) · "
+        f"◇: expected value · dashed bar: driven by rare outcomes · "
         + ("log scale on each side of zero" if signed else "log scale")
         + "</text>"
     )
@@ -578,14 +577,14 @@ def forest_svg(
     o.append(
         f'<text x="12" y="{legend_y + 36}" fill="#555" font-size="11">Baselines: GBD 2023 '
         f"risk factors, attributable DALYs per year × {w1 - w0 + 1} years; they overlap and are "
-        f"not additive (D16). Source: Institute for Health Metrics and Evaluation.</text>"
+        f"not additive. Source: Institute for Health Metrics and Evaluation.</text>"
     )
     if any_triage:
         o.append(
             f'<circle cx="18" cy="{legend_y + 50}" r="5" fill="#fff" stroke="#555" '
             f'stroke-width="2"/><text x="28" y="{legend_y + 54}" fill="#555" font-size="11">'
             f"hollow dot, “triage”: a triage estimate, order of magnitude only, "
-            f"not a full card (D18)</text>"
+            f"not a full estimate</text>"
         )
     o.append("</svg>")
     return "\n".join(o) + "\n"

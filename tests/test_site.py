@@ -267,9 +267,23 @@ def test_every_page_carries_the_draft_banner(built):
 def test_overview_explains_itself_to_a_cold_reader(built):
     # Readers may arrive without VISION.md: the question, unit, scope and status are on the page.
     index = (built / "index.html").read_text()
-    for phrase in ("id=\"about\"", "DALYs", "Scale only", "Never added up", "counterfactual",
-                   "triage estimate", "VISION.md"):
+    for phrase in (
+        "Are you an ML engineer",
+        'id="about"',
+        'id="limitations"',
+        "Lancet",
+        "ourworldindata.org",
+        "reference lines",
+        "Compared with what",
+        "Size only",
+        "Never added up",
+        "triage estimate",
+        "VISION.md",
+    ):
         assert phrase in index, phrase
+    # No internal shorthand (decision numbers, repo paths) on the overview.
+    text = re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", "", index, flags=re.S))
+    assert not re.search(r"\(D\d+\)|docs/roadmap|Modelling decisions", text)
     card = (built / f"cards/{NET}.html").read_text()
     assert "index.html#about" in card
 
