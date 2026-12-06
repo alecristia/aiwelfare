@@ -727,10 +727,93 @@
   "waymo-2026-ro-miles",
   "waymo-2026-ro-miles-to-march"
  ],
+ "formula": "driverless miles(t) = Waymo's 2026 annual rider-only miles (second quarter × 4)\n                      × all operators' driverless miles / Waymo's\n                      × growth to 2031, interpolated geometrically from 2026, counted(t)\ndeaths averted(t)   = driverless miles(t) × human road-death rate per mile (one variant per\n                      future, D14) × (1 − injury-crash rate ratio, one variant per future)\nDALYs               = Σ_t deaths averted(t) × road-injury DALYs per road death",
+ "citations": [
+  {
+   "id": "waymo-2026-ro-miles",
+   "authors": "Waymo LLC",
+   "year": "2026",
+   "title": "Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to June 2026",
+   "publisher": "Waymo (Safety Impact data hub, https://waymo.com/safety/impact/)",
+   "link": "https://waymo.com/safety/impact/",
+   "claims": [
+    {
+     "claim": "autonomous-vehicles-001",
+     "locator": "table CSV1, row \"All Locations (mileage blended)\"",
+     "quote": "All Locations (mileage blended),271.329"
+    }
+   ]
+  },
+  {
+   "id": "waymo-2026-ro-miles-to-march",
+   "authors": "Waymo LLC",
+   "year": "2026",
+   "title": "Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to March 2026",
+   "publisher": "Waymo (Safety Impact data hub, https://waymo.com/safety/impact/)",
+   "link": "https://waymo.com/safety/impact/",
+   "claims": [
+    {
+     "claim": "autonomous-vehicles-009",
+     "locator": "table CSV1, row \"All Locations (mileage blended)\"",
+     "quote": "All Locations (mileage blended),220.613"
+    }
+   ]
+  },
+  {
+   "id": "nhtsa-2025-traffic-crashes-2024-overview",
+   "authors": "National Highway Traffic Safety Administration, National Center for Statistics and Analysis",
+   "year": "2026",
+   "title": "Overview of Motor Vehicle Traffic Crashes in 2024 (Traffic Safety Facts Research Note, DOT HS 813 791)",
+   "publisher": "US Department of Transportation, NHTSA",
+   "link": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791",
+   "claims": [
+    {
+     "claim": "autonomous-vehicles-010",
+     "locator": "p. 1",
+     "quote": "decreased 5.6 percent from 1.26 in 2023 to 1.19 in 2024"
+    }
+   ]
+  },
+  {
+   "id": "waymo-2026-crash-benchmarks",
+   "authors": "Waymo LLC",
+   "year": "2026",
+   "title": "Waymo Safety Impact data hub, CSV3: collision counts and comparison to human benchmarks, September 2020 to June 2026",
+   "publisher": "Waymo (Safety Impact data hub, https://waymo.com/safety/impact/)",
+   "link": "https://waymo.com/safety/impact/",
+   "claims": [
+    {
+     "claim": "autonomous-vehicles-002",
+     "locator": "table CSV3, row \"Any Injury, Any-injury-reported, All Locations (mileage blended), All Crashes\"",
+     "quote": "Any Injury,Any-injury-reported,All Locations (mileage blended),All Crashes,All Crashes,183"
+    },
+    {
+     "claim": "autonomous-vehicles-004",
+     "locator": "table CSV3, row \"Any Fatal, Any Fatal, All Locations (mileage blended), All Crashes\"",
+     "quote": "Any Fatal,Any Fatal,All Locations (mileage blended),All Crashes,All Crashes,2"
+    }
+   ]
+  },
+  {
+   "id": "teoh-2026-iihs-waymo-crashes",
+   "authors": "Eric R. Teoh, David G. Kidd, Luke E. Riexinger",
+   "year": "2026",
+   "title": "Rise of the machines: crash experiences of highly automated vehicles and human drivers",
+   "publisher": "Insurance Institute for Highway Safety (IIHS)",
+   "link": "https://www.iihs.org/research-areas/bibliography/ref/2374",
+   "claims": [
+    {
+     "claim": "autonomous-vehicles-011",
+     "locator": "p. 18, table Table 5, row \"Nonfatal injury\" (rate ratio and 95% confidence interval)",
+     "quote": "were involved in 81% fewer injury/fatal crashes per VMT"
+    }
+   ]
+  }
+ ],
  "provenance": {
   "model": "models/autonomous_vehicles.py",
   "card_source": "cards/autonomous-vehicles.md",
-  "commit": "100d90f",
+  "commit": "9f3e614",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000

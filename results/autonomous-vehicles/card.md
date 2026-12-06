@@ -42,6 +42,21 @@ personal cars and to the countries where most road deaths happen, which is unlik
 ⚠️ Assumptions (no source gives these values): **autonomous-vehicles-006**, **autonomous-vehicles-007**, **autonomous-vehicles-008**
 
 
+## How the number is made
+
+Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
+
+```
+driverless miles(t) = Waymo's 2026 annual rider-only miles (second quarter × 4)
+                      × all operators' driverless miles / Waymo's
+                      × growth to 2031, interpolated geometrically from 2026, counted(t)
+deaths averted(t)   = driverless miles(t) × human road-death rate per mile (one variant per
+                      future, D14) × (1 − injury-crash rate ratio, one variant per future)
+DALYs               = Σ_t deaths averted(t) × road-injury DALYs per road death
+```
+
+The model, with the reasoning behind each fit: [`models/autonomous_vehicles.py`](https://github.com/alecristia/aiwelfare/blob/main/models/autonomous_vehicles.py).
+
 ## What a full card would add
 
 - Driver-assistance systems with a human driver (e.g. SAE level 2, such as Tesla's FSD): far more miles than robotaxis, but no independent evidence on whether they reduce or add crashes at scale.
@@ -52,6 +67,24 @@ personal cars and to the countries where most road deaths happen, which is unlik
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+
+## Sources
+
+Claim numbers match the table above. Each quote is checked against its source.
+
+- **Waymo LLC (2026).** *Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to June 2026*. Waymo (Safety Impact data hub, https://waymo.com/safety/impact/). <https://waymo.com/safety/impact/>
+  - **001** (table CSV1, row "All Locations (mileage blended)"): “All Locations (mileage blended),271.329”
+- **Waymo LLC (2026).** *Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to March 2026*. Waymo (Safety Impact data hub, https://waymo.com/safety/impact/). <https://waymo.com/safety/impact/>
+  - **009** (table CSV1, row "All Locations (mileage blended)"): “All Locations (mileage blended),220.613”
+- **National Highway Traffic Safety Administration, National Center for Statistics and Analysis (2026).** *Overview of Motor Vehicle Traffic Crashes in 2024 (Traffic Safety Facts Research Note, DOT HS 813 791)*. US Department of Transportation, NHTSA. <https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791>
+  - **010** (p. 1): “decreased 5.6 percent from 1.26 in 2023 to 1.19 in 2024”
+- **Waymo LLC (2026).** *Waymo Safety Impact data hub, CSV3: collision counts and comparison to human benchmarks, September 2020 to June 2026*. Waymo (Safety Impact data hub, https://waymo.com/safety/impact/). <https://waymo.com/safety/impact/>
+  - **002** (table CSV3, row "Any Injury, Any-injury-reported, All Locations (mileage blended), All Crashes"): “Any Injury,Any-injury-reported,All Locations (mileage blended),All Crashes,All Crashes,183”
+  - **004** (table CSV3, row "Any Fatal, Any Fatal, All Locations (mileage blended), All Crashes"): “Any Fatal,Any Fatal,All Locations (mileage blended),All Crashes,All Crashes,2”
+- **Eric R. Teoh, David G. Kidd, Luke E. Riexinger (2026).** *Rise of the machines: crash experiences of highly automated vehicles and human drivers*. Insurance Institute for Highway Safety (IIHS). <https://www.iihs.org/research-areas/bibliography/ref/2374>
+  - **011** (p. 18, table Table 5, row "Nonfatal injury" (rate ratio and 95% confidence interval)): “were involved in 81% fewer injury/fatal crashes per VMT”
+- **Assumptions, with no source:** 006, 007, 008 (flagged above).
+
 ```
 aiwelfare cruxes risk/autonomous-vehicles                          # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/autonomous-vehicles --set growth_2031=VALUE  # rerun with your own assumption
@@ -59,6 +92,6 @@ aiwelfare claims risk/autonomous-vehicles                          # every claim
 aiwelfare rerun risk/autonomous-vehicles                           # reproduce every number here
 ```
 
-*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `9f3e614` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
