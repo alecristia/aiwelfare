@@ -36,7 +36,7 @@ Check that an old DataLad doesn't come first on your `PATH`: `datalad --version`
 git clone https://github.com/alecristia/aiwelfare.git
 cd aiwelfare
 uv sync                  # creates .venv with Python ≥ 3.11, the package and the dev tools (pytest, ruff)
-datalad get sources      # fetches the source documents (slow; paywalled ones fail, which is expected)
+datalad get sources      # fetches the source documents that can be downloaded; see below for the rest
 ```
 
 Then check that everything works (see "Check the work" below):
@@ -49,7 +49,17 @@ Prefix every command with `uv run` (e.g. `uv run aiwelfare --help`), or run `sou
 
 ### What a plain clone has, and what it lacks
 
-The models, claims and generated cards are all in git, so everything below works from a plain clone, even before `datalad get`. The source documents (mostly papers) are not in git: the repository may not redistribute them, so DataLad and git-annex track each one by URL and checksum. `datalad get sources/<id>` downloads one from its recorded URL. Some are paywalled and will not download. `check-quotes` lists their quotes as unchecked. To get those files on a new machine, copy them from a machine that has them, e.g. `datalad get` with that machine added as a git remote (`git remote add laptop <ssh-url-of-its-clone>`).
+The models, claims and generated cards are all in git, so everything else in this README works from a plain clone. The source documents (mostly papers) are not in git. The repository may not redistribute them, so DataLad and git-annex record each one by URL and checksum. Those records live in the `git-annex` branch, which is pushed to GitHub. The files themselves never are: `origin` is set to `annex-ignore`. There are two ways to get a file:
+
+- **From its URL:** `datalad get sources/<id>`. This works for open-access sources whose publisher allows scripted downloads. Paywalled sources, and some publishers that block scripts (e.g. IOP, The Lancet), fail. For those, download the file in a browser, then check it against the recorded checksum and add it: `git annex reinject --known <downloaded-file>`. A file whose checksum doesn't match is refused, so you can't add the wrong version by mistake.
+- **From another of your own clones that has it** (a private copy between your own machines, not redistribution):
+
+  ```
+  git remote add laptop <user>@<host>:<path-to-its-clone>   # needs SSH access to that machine
+  datalad get -s laptop sources
+  ```
+
+`check-quotes` lists the quotes whose file is missing as unchecked, so it still runs on a partial set.
 
 `baselines/gbd` is a placeholder for a GBD subdataset that does not exist yet. It stays empty, and nothing needs it.
 
