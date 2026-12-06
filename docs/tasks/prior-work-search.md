@@ -90,4 +90,4 @@ Stop when **two consecutive rounds of searching and citation-following turn up n
 - All three files exist and are consistent with each other.
 - Every catalogue entry links to a source that was actually opened.
 - The summary states a clear verdict on the gap claim.
-- Changes are committed on the `prior-work-search` branch and opened as a pull request. Do not merge it; the maintainer reviews it.
+- Changes are committed on the `prior-work-search` branch and opened as a pull request. Before opening it, push with `datalad push --to origin`, never with `git push` alone: it sends your branch **and** the `git-annex` branch (source URLs and checksums, never the files). Do not merge it; the maintainer reviews it.
