@@ -524,10 +524,58 @@
   "mcglave-2023-ransomware-hospitals",
   "neprash-2023-stat-ransomware-deaths"
  ],
+ "formula": "deaths per attack on a provider = US Medicare deaths in hospital attacks, 2016-2021\n                                  ÷ US ransomware attacks on providers, 2016-2021\n                                  × all-patient factor (all payers, all countries)\ndeaths/yr at the 2026 level     = attacks on providers recorded worldwide (2025)\n                                  × reporting factor (attacks never made public)\n                                  × deaths per attack on a provider\nAI-added deaths(t)              = deaths/yr at the 2026 level\n                                  × (AI share in 2026 [no-ai only]\n                                     + AI growth by 2031 × (t − 2026) / 5)\nDALYs = Σ_t AI-added deaths(t) × DALYs per in-hospital death",
+ "citations": [
+  {
+   "id": "comparitech-2026-healthcare-ransomware-2025",
+   "authors": "Rebecca Moody",
+   "year": "2026",
+   "title": "Healthcare Ransomware Roundup: 2025 stats on attacks, ransoms, and data breaches",
+   "publisher": "Comparitech",
+   "link": "https://www.comparitech.com/news/healthcare-ransomware-roundup-2025-stats-on-attacks-ransoms-and-data-breaches",
+   "claims": [
+    {
+     "claim": "cyber-health-infrastructure-001",
+     "locator": "Opening paragraph; \"Key findings for 2025 ransomware attacks on the healthcare sector\", Healthcare providers",
+     "quote": "Throughout 2025, we recorded 445 ransomware attacks on hospitals, clinics, and other direct care providers."
+    }
+   ]
+  },
+  {
+   "id": "mcglave-2023-ransomware-hospitals",
+   "authors": "Claire C. McGlave, Hannah T. Neprash, Sayeh S. Nikpay",
+   "year": "2023",
+   "title": "Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients",
+   "publisher": "University of Minnesota (working paper, hosted by DePaul University's Midwest Health Economics Conference)",
+   "link": "https://papers.ssrn.com/abstract=4579292",
+   "claims": [
+    {
+     "claim": "cyber-health-infrastructure-005",
+     "locator": "p. 7, III. Data and Empirical Approach, THREAT Database",
+     "quote": "The THREAT database identifies 374 distinct ransomware attacks on health care providers occurring from 2016 to 2021."
+    }
+   ]
+  },
+  {
+   "id": "neprash-2023-stat-ransomware-deaths",
+   "authors": "Hannah Neprash, Claire McGlave, Sayeh Nikpay",
+   "year": "2023",
+   "title": "We tried to quantify how harmful hospital ransomware attacks are for patients. Here's what we found",
+   "publisher": "STAT (First Opinion, in partnership with Tradeoffs)",
+   "link": "https://www.statnews.com/2023/11/17/hospital-ransomware-attack-patient-deaths-study/",
+   "claims": [
+    {
+     "claim": "cyber-health-infrastructure-009",
+     "locator": "Body text, after the in-hospital mortality rates (3 in 100 normally, 4 in 100 during an attack)",
+     "quote": "From 2016 to 2021, we estimate that ransomware attacks killed between 42 and 67 Medicare patients."
+    }
+   ]
+  }
+ ],
  "provenance": {
   "model": "models/cyber_health_infrastructure.py",
   "card_source": "cards/cyber-health-infrastructure.md",
-  "commit": "100d90f",
+  "commit": "fed1e75",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000

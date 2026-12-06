@@ -1232,10 +1232,233 @@
   "mcduffie-2021-pm25-source-sectors-data",
   "muller-2026-data-center-damages"
  ],
+ "formula": "total(t)  = global data-centre electricity: IEA 2024 estimate, then geometric paths to the\n            IEA's 2030 and 2035 figures for one point in the range of its cases\nnon-AI(t) = 2024 electricity × (1 − AI share in 2024) × (1 + conventional growth)^(t − 2024)\nAI(t)     = max(total(t) − non-AI(t), 0)\ndeaths(t) = AI electricity counted under the counterfactual(t)\n            × deaths per TWh (one variant per future, D14) × grid trend(t)\nDALYs     = Σ_t deaths(t) × DALYs per death (global GBD ratio)",
+ "citations": [
+  {
+   "id": "mcduffie-2021-pm25-source-sectors",
+   "authors": "Erin E. McDuffie et al.",
+   "year": "2021",
+   "title": "Source sector and fuel contributions to ambient PM2.5 and attributable mortality across multiple spatial scales",
+   "publisher": "Nature Communications 12, 3594",
+   "link": "https://www.nature.com/articles/s41467-021-23853-y",
+   "claims": [
+    {
+     "claim": "environmental-footprint-033",
+     "locator": "p. 1, Abstract",
+     "quote": "energy (0.39 [0.28–0.51] million deaths; 10.2%) sectors"
+    },
+    {
+     "claim": "environmental-footprint-034",
+     "locator": "SI p. 22, Supplementary Table 2, footnote J",
+     "quote": "Energy emissions from fuel production and transformation, oil and gas fugitive/flaring, and fossil fuel fire emissions are not assigned to specific fuel types"
+    }
+   ]
+  },
+  {
+   "id": "han-2026-health-informed-computing",
+   "authors": "Yuelin Han et al.",
+   "year": "2026",
+   "title": "Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers",
+   "publisher": "arXiv (cs.CY)",
+   "link": "https://arxiv.org/abs/2412.06288v4",
+   "claims": [
+    {
+     "claim": "environmental-footprint-001",
+     "locator": "p. 7, 3.2, table 1",
+     "quote": "Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028."
+    },
+    {
+     "claim": "environmental-footprint-002",
+     "locator": "p. 7, table 1",
+     "quote": "Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028."
+    },
+    {
+     "claim": "environmental-footprint-003",
+     "locator": "p. 7, table 1",
+     "quote": "Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028."
+    },
+    {
+     "claim": "environmental-footprint-004",
+     "locator": "p. 5, 2.3.2",
+     "quote": "The relationship between the health impact and emission reduction in COBRA is approximately linear."
+    }
+   ]
+  },
+  {
+   "id": "mcduffie-2021-pm25-source-sectors-data",
+   "authors": "Erin E. McDuffie et al.",
+   "year": "2021",
+   "title": "Supplementary Data 1: PM2.5 exposure estimates, sectoral source contributions, total attributable mortality estimates, and fractional disease contributions",
+   "publisher": "Nature Communications 12, 3594 (supplementary data)",
+   "link": "https://www.nature.com/articles/s41467-021-23853-y",
+   "claims": [
+    {
+     "claim": "environmental-footprint-035",
+     "locator": "Data File 1, row 'Global', column 'Energy Coal Contribution (%)'",
+     "quote": "Energy Coal Contribution (%)"
+    },
+    {
+     "claim": "environmental-footprint-036",
+     "locator": "Data File 1, row 'Global', column 'Energy NonCoal Contribution (%)'",
+     "quote": "Energy NonCoal Contribution (%)"
+    },
+    {
+     "claim": "environmental-footprint-037",
+     "locator": "Data File 1, row 'Global', columns 'Total Attributable Mortality (Deaths)', GBD2019 CRF, with 95% CI",
+     "quote": "Total Attributable Mortality (Deaths)"
+    }
+   ]
+  },
+  {
+   "id": "ember-2026-yearly-electricity",
+   "authors": "Ember",
+   "year": "2026",
+   "title": "Yearly electricity data: generation, global release",
+   "publisher": "Ember (Ember Energy Research CIC), London",
+   "link": "https://ember-energy.org/data/yearly-electricity-data/",
+   "claims": [
+    {
+     "claim": "environmental-footprint-038",
+     "locator": "release_generation_yearly_global.csv, Area World, Year 2017, Electricity source 'Total generation'",
+     "quote": "Total generation"
+    }
+   ]
+  },
+  {
+   "id": "chen-2026-data-center-air-quality",
+   "authors": "Yuang Chen et al.",
+   "year": "2026",
+   "title": "Spatially distributed air quality and health impacts of data center electricity demand in the United States",
+   "publisher": "Environmental Research Letters 21, 214046",
+   "link": "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+   "claims": [
+    {
+     "claim": "environmental-footprint-005",
+     "locator": "p. 7, 3.4",
+     "quote": "totaling 650 (95% CI: 559–740) attributable premature deaths per year."
+    },
+    {
+     "claim": "environmental-footprint-006",
+     "locator": "p. 4, 3.2",
+     "quote": "Grid-supplied electricity demand from US data centers in 2023 drives 171.0 TWh of generation"
+    }
+   ]
+  },
+  {
+   "id": "muller-2026-data-center-damages",
+   "authors": "Nicholas Z. Muller",
+   "year": "2026",
+   "title": "Measuring the Impact of Data Centers in the United States Economy: Monetary Damage from Air Pollution and Greenhouse Gas Emissions",
+   "publisher": "NBER Working Paper 35100",
+   "link": "https://www.nber.org/papers/w35100",
+   "claims": [
+    {
+     "claim": "environmental-footprint-007",
+     "locator": "p. 16, table 1",
+     "quote": "Table 1: Power Consumption and Damages from Operational Data Centers in 2025."
+    },
+    {
+     "claim": "environmental-footprint-008",
+     "locator": "p. 16, table 1",
+     "quote": "Table 1: Power Consumption and Damages from Operational Data Centers in 2025."
+    },
+    {
+     "claim": "environmental-footprint-009",
+     "locator": "p. 29, A2",
+     "quote": "Table A2: Sensitivity Analysis."
+    },
+    {
+     "claim": "environmental-footprint-010",
+     "locator": "p. 8, II",
+     "quote": "This analysis uses what had been the USEPA’s preferred VSL of $10 million (USEPA, 2025)"
+    },
+    {
+     "claim": "environmental-footprint-011",
+     "locator": "p. 7, II",
+     "quote": "AP4 focuses on premature mortalities for two reasons."
+    }
+   ]
+  },
+  {
+   "id": "ihme-gbd-2023-ambient-pm",
+   "authors": "Global Burden of Disease Collaborative Network",
+   "year": "2024",
+   "title": "Global Burden of Disease Study 2023 (GBD 2023) Results: deaths and DALYs attributable to ambient particulate matter pollution, global, 2023",
+   "publisher": "Institute for Health Metrics and Evaluation (IHME), Seattle",
+   "link": "https://vizhub.healthdata.org/gbd-results/",
+   "claims": [
+    {
+     "claim": "environmental-footprint-019",
+     "locator": "IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure Deaths",
+     "quote": "Ambient particulate matter pollution"
+    },
+    {
+     "claim": "environmental-footprint-020",
+     "locator": "IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure DALYs",
+     "quote": "Ambient particulate matter pollution"
+    }
+   ]
+  },
+  {
+   "id": "iea-2025-energy-and-ai",
+   "authors": "International Energy Agency",
+   "year": "2025",
+   "title": "Energy and AI",
+   "publisher": "International Energy Agency (IEA), Paris",
+   "link": "https://www.iea.org/reports/energy-and-ai",
+   "claims": [
+    {
+     "claim": "environmental-footprint-021",
+     "locator": "p. 49, Chapter 2, Summary",
+     "quote": "electricity consumption from data centres is estimated to amount to around 415 terawatt hours (TWh)"
+    },
+    {
+     "claim": "environmental-footprint-022",
+     "locator": "p. 49, Chapter 2, Summary",
+     "quote": "In the Base Case, electricity consumption from data centres rises to around 945 TWh"
+    },
+    {
+     "claim": "environmental-footprint-023",
+     "locator": "p. 49, Chapter 2, Summary",
+     "quote": "In this case, consumption reaches over 1 260 TWh by 2030"
+    },
+    {
+     "claim": "environmental-footprint-024",
+     "locator": "p. 49, Chapter 2, Summary",
+     "quote": "In the Headwinds Case, it reaches around 670 TWh"
+    },
+    {
+     "claim": "environmental-footprint-025",
+     "locator": "p. 49, Chapter 2, Summary",
+     "quote": "consumption reaches around 800 TWh by 2030"
+    },
+    {
+     "claim": "environmental-footprint-026",
+     "locator": "p. 49, Chapter 2, Summary",
+     "quote": "By 2035, the spread of uncertainty widens further, spanning 700 TWh to 1 720 TWh across the four cases."
+    },
+    {
+     "claim": "environmental-footprint-027",
+     "locator": "p. 56, 2.2, Box 2.1",
+     "quote": "Accelerated servers accounted for 24% of server electricity demand"
+    },
+    {
+     "claim": "environmental-footprint-028",
+     "locator": "p. 56, 2.2, Box 2.1",
+     "quote": "15% of total data centre demand in 2024"
+    },
+    {
+     "claim": "environmental-footprint-029",
+     "locator": "p. 63, 2.3, Global results",
+     "quote": "server electricity consumption growth is slower at 9% per year"
+    }
+   ]
+  }
+ ],
  "provenance": {
   "model": "models/environmental_footprint.py",
   "card_source": "cards/environmental-footprint.md",
-  "commit": "100d90f",
+  "commit": "fed1e75",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000

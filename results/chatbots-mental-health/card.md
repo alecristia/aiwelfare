@@ -47,6 +47,29 @@ users, even small effects either way would be large.
 ⚠️ Assumptions (no source gives these values): **chatbots-mental-health-012**, **chatbots-mental-health-013**, **chatbots-mental-health-014**, **chatbots-mental-health-018**, **chatbots-mental-health-019**, **chatbots-mental-health-021**
 
 
+## How the number is made
+
+Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
+
+```
+heavy users(t) = ChatGPT weekly users × all chatbots / ChatGPT
+                 × share of weekly users who use chatbots daily for personal purposes
+                 × growth to 2031, geometric from 2026, counted(t)
+
+harm (depression)
+    extra cases(t) = heavy users(t) × (prevalence of at least moderate depression at the
+                     observed odds ratio − prevalence among lighter users)
+                     × share of that association that use causes
+    DALYs          = Σ_t extra cases(t) × disability weight
+
+benefit (therapy-like support)
+    DALYs = Σ_t heavy users(t) × prevalence of at least moderate depression among them
+            × share who use chatbots for support
+            × disability weight × (trial effect in points × share retained ÷ baseline score)
+```
+
+The model, with the reasoning behind each fit: [`models/chatbots_mental_health.py`](https://github.com/alecristia/aiwelfare/blob/main/models/chatbots_mental_health.py).
+
 ## What a full card would add
 
 - Causal evidence on depression: a randomised or quasi-experimental study of chatbot use with depression measured over months. Today's figure rests on a cross-sectional association.
@@ -57,6 +80,27 @@ users, even small effects either way would be large.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude, or if the net is harmful in 10%–90% of futures; otherwise **plausibly large**.*
 
+
+## Sources
+
+Claim numbers match the table above. Each quote is checked against its source.
+
+- **OpenAI (2026).** *AI as a Healthcare Ally: How Americans are navigating the system with ChatGPT*. OpenAI. <https://cdn.openai.com/pdf/2cb29276-68cd-4ec6-a5f4-c01c5e7a36e9/OpenAI-AI-as-a-Healthcare-Ally-Jan-2026.pdf>
+  - **001** (p. 2, Introduction): “Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.”
+- **Roy H. Perlis, et al. (2026).** *Generative AI Use and Depressive Symptoms Among US Adults*. JAMA Network Open 9:e2554820. <https://doi.org/10.1001/jamanetworkopen.2025.54820>
+  - **004** (Table, row "PHQ-9 score ≥10", column for less-than-daily AI use): “4797 (25.9)”
+  - **005** (Table, row "PHQ-9 score ≥10", column for at-least-daily AI use): “688 (32.0)”
+  - **006** (Abstract, Results): “greater likelihood of reporting at least moderate depressive symptoms (odds ratio [OR], 1.29 [95% CI, 1.15-1.46])”
+- **Joshua A. Salomon et al. (2015).** *Disability weights for the Global Burden of Disease 2013 study*. The Lancet Global Health 3(11):e712-e723. <https://doi.org/10.1016/S2214-109X(15)00069-8>
+  - **023** (e717, Table 2): “Mild episode”
+  - **024** (e717, Table 2): “Moderate episode”
+  - **025** (e717, Table 2): “Severe episode”
+- **Michael V. Heinz et al. (2025).** *Randomized Trial of a Generative AI Chatbot for Mental Health Treatment*. NEJM AI 2(4). <https://doi.org/10.1056/AIoa2400802>
+  - **016** (p. 6, Results, Primary outcomes, Major depressive disorder symptoms, Table 1): “from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group”
+  - **017** (p. 6, Results, Primary outcomes, Major depressive disorder symptoms, Table 1): “from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group”
+  - **022** (p. 6, Table 1): “MDD symptoms (as measured by PHQ-9)”
+- **Assumptions, with no source:** 012, 013, 014, 018, 019, 021 (flagged above).
+
 ```
 aiwelfare cruxes risk/chatbots-mental-health                           # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/chatbots-mental-health --set causal_share=VALUE  # rerun with your own assumption
@@ -64,6 +108,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

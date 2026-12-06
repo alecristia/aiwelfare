@@ -46,3 +46,4 @@ blockquote { margin: 12px 0; padding: 8px 12px; border-left: 4px solid var(--war
 .card img { max-width: 100%; }
 .card details { border: 1px solid var(--rule); border-radius: 4px; padding: 8px 12px; margin: 16px 0; }
 .card details > summary { cursor: pointer; }
+.results { margin-top: 32px; padding-top: 12px; border-top: 2px solid #333; }

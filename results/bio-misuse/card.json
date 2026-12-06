@@ -596,10 +596,43 @@
   "righetti-2025-ai-bioterrorism-risk",
   "righetti-2025-ai-bioterrorism-risk-summary"
  ],
+ "formula": "added deaths/yr if the scenario is fully realised\n    = expected deaths/yr with the 'AI Lab & Ops Coach' capabilities (one variant per future:\n      the author's or the reviewers', D14)\n      × (1 − baseline median ÷ scenario median), the share added by AI\nrealised share(t) = share realised in 2026\n                    + (1 − share realised in 2026) × progress by 2031 × (t − 2026) / 5\nDALYs = Σ_t added deaths/yr × realised share counted(t) × DALYs per epidemic death",
+ "citations": [
+  {
+   "id": "righetti-2025-ai-bioterrorism-risk",
+   "authors": "Luca Righetti",
+   "year": "2025",
+   "title": "Dual-Use AI Capabilities and the Risk of Bioterrorism: Converting Capability Evaluations to Risk Assessments",
+   "publisher": "Centre for the Governance of AI (GovAI)",
+   "link": "https://www.governance.ai/research-paper/dual-use-ai-capabilities-and-the-risk-of-bioterrorism-converting-capability-evaluations-to-risk-assessments",
+   "claims": [
+    {
+     "claim": "bio-misuse-106",
+     "locator": "p. 4, Executive summary",
+     "quote": "This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000]."
+    },
+    {
+     "claim": "bio-misuse-107",
+     "locator": "p. 4, Executive summary",
+     "quote": "This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000]."
+    },
+    {
+     "claim": "bio-misuse-108",
+     "locator": "p. 4, Executive summary",
+     "quote": "or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]"
+    },
+    {
+     "claim": "bio-misuse-109",
+     "locator": "p. 4, Executive summary",
+     "quote": "or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]"
+    }
+   ]
+  }
+ ],
  "provenance": {
   "model": "models/bio_misuse.py",
   "card_source": "cards/bio-misuse.md",
-  "commit": "100d90f",
+  "commit": "fed1e75",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000

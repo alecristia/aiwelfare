@@ -253,6 +253,7 @@ Every card gets a quick order-of-magnitude estimate, so the whole picture exists
   - the one assumption that decides it (the top crux);
   - the claims behind it;
   - what a full card would add.
+  - **Amended 2026-12-06 (maintainer):** how the number is made (the simulation in one paragraph, then the model's own formula from its docstring, with a link to the model file) and the sources: every source behind the card's parameters, with author, year, title, publisher and link, and under each one its claims with locator and quote. A reader can now go from the number to the formula to the passage it rests on without the CLI.
 - **Labelled everywhere.** Every output that touches a triage estimate carries a banner, as mock outputs did (D13, retired): *"Triage estimate: order of magnitude only. Not a full card."* Confidence is always "Low (triage)". The CLI reports the stage (`aiwelfare show`, and `stage` in `--json`).
 - **On the website:** the overview shows triage estimates, tagged clearly as triage (a distinct marker, e.g. hollow points, and the word "triage" in the row label and legend), so the whole picture is visible without them being mistaken for full cards.
 - **Becoming a full card (phase 2):** a triage card is promoted by building it out under D4, in the same files. The triage version stays in the git history and the card's changelog.

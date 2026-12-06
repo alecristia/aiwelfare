@@ -49,6 +49,25 @@ AI's share.
 ⚠️ Assumptions (no source gives these values): **conflict-power-013**, **conflict-power-014**, **conflict-power-015**, **conflict-power-016**, **conflict-power-017**, **conflict-power-018**
 
 
+## How the number is made
+
+Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
+
+```
+AI factor(t)       = post-2026 share × (t − 2026) / 5                      [frozen-2026]
+                     (1 − post-2026 share) + post-2026 share × (t − 2026) / 5  [no-ai]
+nuclear(t)         = P(nuclear catastrophe before 2045) ÷ years in the survey horizon
+                     × AI share of that risk (1 − relative risk under the AI policy)
+                     × deaths given a catastrophe × AI factor(t) × DALYs per death
+autocratisation(t) = people in autocratising countries × AI share of autocratisation
+                     × DALYs per person-year × AI factor(t)
+war(t)             = deaths in organised violence/yr × AI share of those deaths
+                     × AI factor(t) × DALYs per death
+DALYs = Σ_t nuclear(t) + autocratisation(t) + war(t)
+```
+
+The model, with the reasoning behind each fit: [`models/conflict_power.py`](https://github.com/alecristia/aiwelfare/blob/main/models/conflict_power.py).
+
 ## What a full card would add
 
 - Casualty estimates for nuclear-war scenarios by adversarial pair, including famine, replacing the deaths-given-catastrophe assumption.
@@ -59,6 +78,22 @@ AI's share.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+
+## Sources
+
+Claim numbers match the table above. Each quote is checked against its source.
+
+- **Bridget Williams et al. (2024).** *Forecasting Nuclear Risk: Expert Forecasts of Nuclear Risk*. Forecasting Research Institute with the European Leadership Network (hosted by the Open Nuclear Network). <https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf>
+  - **001** (p. 2, Abstract): “Experts assigned a median 5% probability of a nuclear catastrophe by 2045”
+  - **002** (p. 2, Abstract): “superforecasters put the probability at 1%”
+  - **004** (p. 49, Table 7, row 'AI risk assessment', Expert columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
+  - **005** (p. 49, Table 7, row 'AI risk assessment', Superforecaster columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
+- **V-Dem Institute (2026).** *Democracy Report 2026: Unraveling the Democratic Era?*. V-Dem Institute, University of Gothenburg. <https://www.v-dem.net/publications/democracy-reports/>
+  - **008** (p. 4, Key findings): “A record of 41% (3.4 billion) of the world population currently reside in autocratizing countries.”
+- **Uppsala Conflict Data Program, Uppsala University (2025).** *UCDP: Sharp increase in conflicts and wars*. Uppsala University. <https://www.uu.se/en/press/press-releases/2025/2025-06-11-ucdp-sharp-increase-in-conflicts-and-wars>
+  - **011** (Press release, third paragraph): “In total, it is estimated that nearly 160,000 people died in organised violence during the year.”
+- **Assumptions, with no source:** 013, 014, 015, 016, 017, 018 (flagged above).
+
 ```
 aiwelfare cruxes risk/conflict-power                             # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/conflict-power --set deaths_nuclear=VALUE  # rerun with your own assumption
@@ -66,6 +101,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

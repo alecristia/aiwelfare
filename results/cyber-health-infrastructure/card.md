@@ -42,6 +42,25 @@ source yet estimates deaths.
 ⚠️ Assumptions (no source gives these values): **cyber-health-infrastructure-015**, **cyber-health-infrastructure-016**, **cyber-health-infrastructure-017**, **cyber-health-infrastructure-018**, **cyber-health-infrastructure-019**
 
 
+## How the number is made
+
+Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
+
+```
+deaths per attack on a provider = US Medicare deaths in hospital attacks, 2016-2021
+                                  ÷ US ransomware attacks on providers, 2016-2021
+                                  × all-patient factor (all payers, all countries)
+deaths/yr at the 2026 level     = attacks on providers recorded worldwide (2025)
+                                  × reporting factor (attacks never made public)
+                                  × deaths per attack on a provider
+AI-added deaths(t)              = deaths/yr at the 2026 level
+                                  × (AI share in 2026 [no-ai only]
+                                     + AI growth by 2031 × (t − 2026) / 5)
+DALYs = Σ_t AI-added deaths(t) × DALYs per in-hospital death
+```
+
+The model, with the reasoning behind each fit: [`models/cyber_health_infrastructure.py`](https://github.com/alecristia/aiwelfare/blob/main/models/cyber_health_infrastructure.py).
+
 ## What a full card would add
 
 - Attacks on power grids, water and other critical infrastructure, and AI malfunctions in them: the tail of this card, for which no source yet gives deaths, only economic losses.
@@ -52,6 +71,19 @@ source yet estimates deaths.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+
+## Sources
+
+Claim numbers match the table above. Each quote is checked against its source.
+
+- **Rebecca Moody (2026).** *Healthcare Ransomware Roundup: 2025 stats on attacks, ransoms, and data breaches*. Comparitech. <https://www.comparitech.com/news/healthcare-ransomware-roundup-2025-stats-on-attacks-ransoms-and-data-breaches>
+  - **001** (Opening paragraph; "Key findings for 2025 ransomware attacks on the healthcare sector", Healthcare providers): “Throughout 2025, we recorded 445 ransomware attacks on hospitals, clinics, and other direct care providers.”
+- **Claire C. McGlave, Hannah T. Neprash, Sayeh S. Nikpay (2023).** *Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients*. University of Minnesota (working paper, hosted by DePaul University's Midwest Health Economics Conference). <https://papers.ssrn.com/abstract=4579292>
+  - **005** (p. 7, III. Data and Empirical Approach, THREAT Database): “The THREAT database identifies 374 distinct ransomware attacks on health care providers occurring from 2016 to 2021.”
+- **Hannah Neprash, Claire McGlave, Sayeh Nikpay (2023).** *We tried to quantify how harmful hospital ransomware attacks are for patients. Here's what we found*. STAT (First Opinion, in partnership with Tradeoffs). <https://www.statnews.com/2023/11/17/hospital-ransomware-attack-patient-deaths-study/>
+  - **009** (Body text, after the in-hospital mortality rates (3 in 100 normally, 4 in 100 during an attack)): “From 2016 to 2021, we estimate that ransomware attacks killed between 42 and 67 Medicare patients.”
+- **Assumptions, with no source:** 015, 016, 017, 018, 019 (flagged above).
+
 ```
 aiwelfare cruxes risk/cyber-health-infrastructure                             # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/cyber-health-infrastructure --set ai_growth_2031=VALUE  # rerun with your own assumption
@@ -59,6 +91,6 @@ aiwelfare claims risk/cyber-health-infrastructure                             # 
 aiwelfare rerun risk/cyber-health-infrastructure                              # reproduce every number here
 ```
 
-*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
