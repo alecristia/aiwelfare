@@ -73,16 +73,16 @@ The model, with the reasoning behind each fit: [`models/autonomous_vehicles.py`]
 Claim numbers match the table above. Each quote is checked against its source.
 
 - **Waymo LLC (2026).** *Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to June 2026*. Waymo (Safety Impact data hub, https://waymo.com/safety/impact/). <https://waymo.com/safety/impact/>
-  - **001** (table CSV1, row "All Locations (mileage blended)"): “All Locations (mileage blended),271.329”
+  - **001** (CSV1, row "All Locations (mileage blended)"): “All Locations (mileage blended),271.329”
 - **Waymo LLC (2026).** *Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to March 2026*. Waymo (Safety Impact data hub, https://waymo.com/safety/impact/). <https://waymo.com/safety/impact/>
-  - **009** (table CSV1, row "All Locations (mileage blended)"): “All Locations (mileage blended),220.613”
+  - **009** (CSV1, row "All Locations (mileage blended)"): “All Locations (mileage blended),220.613”
 - **National Highway Traffic Safety Administration, National Center for Statistics and Analysis (2026).** *Overview of Motor Vehicle Traffic Crashes in 2024 (Traffic Safety Facts Research Note, DOT HS 813 791)*. US Department of Transportation, NHTSA. <https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791>
   - **010** (p. 1): “decreased 5.6 percent from 1.26 in 2023 to 1.19 in 2024”
 - **Waymo LLC (2026).** *Waymo Safety Impact data hub, CSV3: collision counts and comparison to human benchmarks, September 2020 to June 2026*. Waymo (Safety Impact data hub, https://waymo.com/safety/impact/). <https://waymo.com/safety/impact/>
-  - **002** (table CSV3, row "Any Injury, Any-injury-reported, All Locations (mileage blended), All Crashes"): “Any Injury,Any-injury-reported,All Locations (mileage blended),All Crashes,All Crashes,183”
-  - **004** (table CSV3, row "Any Fatal, Any Fatal, All Locations (mileage blended), All Crashes"): “Any Fatal,Any Fatal,All Locations (mileage blended),All Crashes,All Crashes,2”
+  - **002** (CSV3, row "Any Injury, Any-injury-reported, All Locations (mileage blended), All Crashes"): “Any Injury,Any-injury-reported,All Locations (mileage blended),All Crashes,All Crashes,183”
+  - **004** (CSV3, row "Any Fatal, Any Fatal, All Locations (mileage blended), All Crashes"): “Any Fatal,Any Fatal,All Locations (mileage blended),All Crashes,All Crashes,2”
 - **Eric R. Teoh, David G. Kidd, Luke E. Riexinger (2026).** *Rise of the machines: crash experiences of highly automated vehicles and human drivers*. Insurance Institute for Highway Safety (IIHS). <https://www.iihs.org/research-areas/bibliography/ref/2374>
-  - **011** (p. 18, table Table 5, row "Nonfatal injury" (rate ratio and 95% confidence interval)): “were involved in 81% fewer injury/fatal crashes per VMT”
+  - **011** (p. 18, Table 5, row "Nonfatal injury" (rate ratio and 95% confidence interval)): “were involved in 81% fewer injury/fatal crashes per VMT”
 - **Assumptions, with no source:** 006, 007, 008 (flagged above).
 
 ```
@@ -92,6 +92,6 @@ aiwelfare claims risk/autonomous-vehicles                          # every claim
 aiwelfare rerun risk/autonomous-vehicles                           # reproduce every number here
 ```
 
-*Inputs as of commit `9f3e614` · seed 20261125, 100,000 draws*
+*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

@@ -739,7 +739,7 @@
    "claims": [
     {
      "claim": "autonomous-vehicles-001",
-     "locator": "table CSV1, row \"All Locations (mileage blended)\"",
+     "locator": "CSV1, row \"All Locations (mileage blended)\"",
      "quote": "All Locations (mileage blended),271.329"
     }
    ]
@@ -754,7 +754,7 @@
    "claims": [
     {
      "claim": "autonomous-vehicles-009",
-     "locator": "table CSV1, row \"All Locations (mileage blended)\"",
+     "locator": "CSV1, row \"All Locations (mileage blended)\"",
      "quote": "All Locations (mileage blended),220.613"
     }
    ]
@@ -784,12 +784,12 @@
    "claims": [
     {
      "claim": "autonomous-vehicles-002",
-     "locator": "table CSV3, row \"Any Injury, Any-injury-reported, All Locations (mileage blended), All Crashes\"",
+     "locator": "CSV3, row \"Any Injury, Any-injury-reported, All Locations (mileage blended), All Crashes\"",
      "quote": "Any Injury,Any-injury-reported,All Locations (mileage blended),All Crashes,All Crashes,183"
     },
     {
      "claim": "autonomous-vehicles-004",
-     "locator": "table CSV3, row \"Any Fatal, Any Fatal, All Locations (mileage blended), All Crashes\"",
+     "locator": "CSV3, row \"Any Fatal, Any Fatal, All Locations (mileage blended), All Crashes\"",
      "quote": "Any Fatal,Any Fatal,All Locations (mileage blended),All Crashes,All Crashes,2"
     }
    ]
@@ -804,7 +804,7 @@
    "claims": [
     {
      "claim": "autonomous-vehicles-011",
-     "locator": "p. 18, table Table 5, row \"Nonfatal injury\" (rate ratio and 95% confidence interval)",
+     "locator": "p. 18, Table 5, row \"Nonfatal injury\" (rate ratio and 95% confidence interval)",
      "quote": "were involved in 81% fewer injury/fatal crashes per VMT"
     }
    ]
@@ -813,7 +813,7 @@
  "provenance": {
   "model": "models/autonomous_vehicles.py",
   "card_source": "cards/autonomous-vehicles.md",
-  "commit": "9f3e614",
+  "commit": "fed1e75",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
