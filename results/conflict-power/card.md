@@ -86,8 +86,8 @@ Claim numbers match the table above. Each quote is checked against its source.
 - **Bridget Williams et al. (2024).** *Forecasting Nuclear Risk: Expert Forecasts of Nuclear Risk*. Forecasting Research Institute with the European Leadership Network (hosted by the Open Nuclear Network). <https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf>
   - **001** (p. 2, Abstract): “Experts assigned a median 5% probability of a nuclear catastrophe by 2045”
   - **002** (p. 2, Abstract): “superforecasters put the probability at 1%”
-  - **004** (p. 49, table Table 7, row 'AI risk assessment', Expert columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
-  - **005** (p. 49, table Table 7, row 'AI risk assessment', Superforecaster columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
+  - **004** (p. 49, Table 7, row 'AI risk assessment', Expert columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
+  - **005** (p. 49, Table 7, row 'AI risk assessment', Superforecaster columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
 - **V-Dem Institute (2026).** *Democracy Report 2026: Unraveling the Democratic Era?*. V-Dem Institute, University of Gothenburg. <https://www.v-dem.net/publications/democracy-reports/>
   - **008** (p. 4, Key findings): “A record of 41% (3.4 billion) of the world population currently reside in autocratizing countries.”
 - **Uppsala Conflict Data Program, Uppsala University (2025).** *UCDP: Sharp increase in conflicts and wars*. Uppsala University. <https://www.uu.se/en/press/press-releases/2025/2025-06-11-ucdp-sharp-increase-in-conflicts-and-wars>
@@ -101,6 +101,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `9f3e614` · seed 20261125, 100,000 draws*
+*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

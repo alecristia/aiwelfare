@@ -768,12 +768,12 @@
     },
     {
      "claim": "conflict-power-004",
-     "locator": "p. 49, table Table 7, row 'AI risk assessment', Expert columns",
+     "locator": "p. 49, Table 7, row 'AI risk assessment', Expert columns",
      "quote": "Table 7: Views on effects of policies on probability of nuclear catastrophe."
     },
     {
      "claim": "conflict-power-005",
-     "locator": "p. 49, table Table 7, row 'AI risk assessment', Superforecaster columns",
+     "locator": "p. 49, Table 7, row 'AI risk assessment', Superforecaster columns",
      "quote": "Table 7: Views on effects of policies on probability of nuclear catastrophe."
     }
    ]
@@ -812,7 +812,7 @@
  "provenance": {
   "model": "models/conflict_power.py",
   "card_source": "cards/conflict-power.md",
-  "commit": "9f3e614",
+  "commit": "fed1e75",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
