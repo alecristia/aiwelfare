@@ -1780,10 +1780,153 @@
   "verma-2024-chartwatch",
   "yuan-2025-ai-early-warning-meta-analysis"
  ],
+ "formula": "monitoring (benefit)\n    deaths averted(t) = global sepsis-related deaths\n                        × share of them under AI early warning, counted(t)\n                          (2026 share × growth to 2031, linear in time)\n                        × relative mortality reduction (one study variant per future, D14)\n                        × share of that effect retained outside developer sites\n    DALYs             = Σ_t deaths averted(t) × DALYs per death\n\nchatbot advice (harm)\n    harms(t) = weekly chatbot health users, counted(t)\n               × clinical-advice conversations per user per year\n               × unsafe-answer rate × P(an unsafe answer causes a harm)\n               × share of that harm in excess of people's usual sources\n    DALYs    = Σ_t harms(t) × DALYs per harm\n\ndevice errors (harm)\n    events(t) = FDA-reported injuries or deaths per year × AI-related share\n                × under-reporting × world/US ratio × use growth, counted(t)\n    DALYs     = Σ_t injuries(t) × DALYs per injury + deaths(t) × DALYs per death",
+ "citations": [
+  {
+   "id": "boussina-2024-composer-sepsis",
+   "authors": "Aaron Boussina et al.",
+   "year": "2024",
+   "title": "Impact of a deep learning sepsis prediction model on quality of care and survival",
+   "publisher": "npj Digital Medicine 7:14",
+   "link": "https://doi.org/10.1038/s41746-023-00986-6",
+   "claims": [
+    {
+     "claim": "clinical-ai-001",
+     "locator": "p. 1, Abstract",
+     "quote": "a 1.9% absolute reduction (17% relative decrease) in in-hospital sepsis mortality (95% CI, 0.3%–3.5%)"
+    },
+    {
+     "claim": "clinical-ai-002",
+     "locator": "p. 3, table 2",
+     "quote": "Observed outcomes in the pre-intervention period, the expected counterfactual values from causal impact analysis, and the actual post-intervention values."
+    }
+   ]
+  },
+  {
+   "id": "verma-2024-chartwatch",
+   "authors": "Amol A. Verma et al.",
+   "year": "2024",
+   "title": "Clinical evaluation of a machine learning-based early warning system for patient deterioration",
+   "publisher": "CMAJ 196(30):E1027-E1037",
+   "link": "https://doi.org/10.1503/cmaj.240132",
+   "claims": [
+    {
+     "claim": "clinical-ai-003",
+     "locator": "Abstract, Results",
+     "quote": "Non-palliative deaths were significantly lower in the intervention period than the pre-intervention period among patients in GIM (1.6% v. 2.1%;"
+    }
+   ]
+  },
+  {
+   "id": "yuan-2025-ai-early-warning-meta-analysis",
+   "authors": "Shixin Yuan et al.",
+   "year": "2025",
+   "title": "AI-Powered early warning systems for clinical deterioration significantly improve patient outcomes: a meta-analysis",
+   "publisher": "BMC Medical Informatics and Decision Making",
+   "link": "https://doi.org/10.1186/s12911-025-03048-x",
+   "claims": [
+    {
+     "claim": "clinical-ai-005",
+     "locator": "Results, Mortality",
+     "quote": "significantly decrease (Odds Ratio [OR], 0.69; 95% confidence interval [CI], 0.60–0.79)."
+    }
+   ]
+  },
+  {
+   "id": "rudd-2020-global-sepsis",
+   "authors": "Kristina E. Rudd et al.",
+   "year": "2020",
+   "title": "Global, regional, and national sepsis incidence and mortality, 1990-2017: analysis for the Global Burden of Disease Study",
+   "publisher": "The Lancet 395(10219):200-211",
+   "link": "https://doi.org/10.1016/S0140-6736(19)32989-7",
+   "claims": [
+    {
+     "claim": "clinical-ai-007",
+     "locator": "Summary, Findings",
+     "quote": "11·0 million (10·1–12·0) sepsis-related deaths were reported, representing 19·7% (18·2–21·4) of all global deaths."
+    }
+   ]
+  },
+  {
+   "id": "draelos-2025-llm-unsafe-medical-answers",
+   "authors": "Rachel L. Draelos et al.",
+   "year": "2025",
+   "title": "Large language models provide unsafe answers to patient-posed medical questions",
+   "publisher": "arXiv (cs.CL)",
+   "link": "https://arxiv.org/abs/2507.18905v2",
+   "claims": [
+    {
+     "claim": "clinical-ai-016",
+     "locator": "p. 1, Abstract",
+     "quote": "unsafe responses varying from 5% (Claude) to 13% (GPT-4o, Llama)."
+    }
+   ]
+  },
+  {
+   "id": "handley-2024-ai-fda-device-reports",
+   "authors": "Jessica L. Handley et al.",
+   "year": "2024",
+   "title": "Artificial intelligence related safety issues associated with FDA medical device reports",
+   "publisher": "npj Digital Medicine 7:351",
+   "link": "https://doi.org/10.1038/s41746-024-01357-5",
+   "claims": [
+    {
+     "claim": "clinical-ai-031",
+     "locator": "p. 1, Main text",
+     "quote": "Of the 429 reports reviewed, 108 (25.2%) were potentially AI/ML related"
+    },
+    {
+     "claim": "clinical-ai-032",
+     "locator": "p. 1, Main text",
+     "quote": "There was insufficient information to determine if AI/ML contributed to the safety event in 148 reports (34.5%)"
+    }
+   ]
+  },
+  {
+   "id": "openai-2026-healthcare-ally",
+   "authors": "OpenAI",
+   "year": "2026",
+   "title": "AI as a Healthcare Ally: How Americans are navigating the system with ChatGPT",
+   "publisher": "OpenAI",
+   "link": "https://cdn.openai.com/pdf/2cb29276-68cd-4ec6-a5f4-c01c5e7a36e9/OpenAI-AI-as-a-Healthcare-Ally-Jan-2026.pdf",
+   "claims": [
+    {
+     "claim": "clinical-ai-014",
+     "locator": "p. 2, Introduction",
+     "quote": "Of our more than 800 million regular users, one in four submits a prompt about healthcare every week."
+    },
+    {
+     "claim": "clinical-ai-015",
+     "locator": "p. 2, Introduction",
+     "quote": "Of our more than 800 million regular users, one in four submits a prompt about healthcare every week."
+    }
+   ]
+  },
+  {
+   "id": "lin-2025-fda-ai-device-reporting",
+   "authors": "John C. Lin et al.",
+   "year": "2025",
+   "title": "Benefit-Risk Reporting for FDA-Cleared Artificial Intelligence-Enabled Medical Devices",
+   "publisher": "JAMA Health Forum 6(9):e253351",
+   "link": "https://doi.org/10.1001/jamahealthforum.2025.3351",
+   "claims": [
+    {
+     "claim": "clinical-ai-028",
+     "locator": "Results, Reporting of Safety, Risks, and Adverse Events",
+     "quote": "In total, 489 adverse events were reported to the FDA for 36 devices (5.2%) , including 458 malfunctions, 30 injuries, and 1 death."
+    },
+    {
+     "claim": "clinical-ai-029",
+     "locator": "Results, Reporting of Safety, Risks, and Adverse Events",
+     "quote": "In total, 489 adverse events were reported to the FDA for 36 devices (5.2%) , including 458 malfunctions, 30 injuries, and 1 death."
+    }
+   ]
+  }
+ ],
  "provenance": {
   "model": "models/clinical_ai.py",
   "card_source": "cards/clinical-ai.md",
-  "commit": "100d90f",
+  "commit": "9f3e614",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000

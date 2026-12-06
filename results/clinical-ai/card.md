@@ -62,6 +62,34 @@ global figure. AI diagnostics and screening, probably the larger benefit, are no
 ⚠️ Assumptions (no source gives these values): **clinical-ai-010**, **clinical-ai-011**, **clinical-ai-012**, **clinical-ai-013**, **clinical-ai-022**, **clinical-ai-023**, **clinical-ai-024**, **clinical-ai-025**, **clinical-ai-026**, **clinical-ai-027**, **clinical-ai-034**, **clinical-ai-035**, **clinical-ai-036**, **clinical-ai-037**, **clinical-ai-038**, **clinical-ai-039**, **clinical-ai-042**
 
 
+## How the number is made
+
+Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
+
+```
+monitoring (benefit)
+    deaths averted(t) = global sepsis-related deaths
+                        × share of them under AI early warning, counted(t)
+                          (2026 share × growth to 2031, linear in time)
+                        × relative mortality reduction (one study variant per future, D14)
+                        × share of that effect retained outside developer sites
+    DALYs             = Σ_t deaths averted(t) × DALYs per death
+
+chatbot advice (harm)
+    harms(t) = weekly chatbot health users, counted(t)
+               × clinical-advice conversations per user per year
+               × unsafe-answer rate × P(an unsafe answer causes a harm)
+               × share of that harm in excess of people's usual sources
+    DALYs    = Σ_t harms(t) × DALYs per harm
+
+device errors (harm)
+    events(t) = FDA-reported injuries or deaths per year × AI-related share
+                × under-reporting × world/US ratio × use growth, counted(t)
+    DALYs     = Σ_t injuries(t) × DALYs per injury + deaths(t) × DALYs per death
+```
+
+The model, with the reasoning behind each fit: [`models/clinical_ai.py`](https://github.com/alecristia/aiwelfare/blob/main/models/clinical_ai.py).
+
 ## What a full card would add
 
 - Diagnostics and screening (AI-supported mammography, computer-aided chest X-ray reading for tuberculosis): the largest benefit not modelled, which needs global screening volumes and a chain from extra detections to deaths averted.
@@ -72,6 +100,33 @@ global figure. AI diagnostics and screening, probably the larger benefit, are no
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude, or if the net is harmful in 10%–90% of futures; otherwise **plausibly large**.*
 
+
+## Sources
+
+Claim numbers match the table above. Each quote is checked against its source.
+
+- **Aaron Boussina et al. (2024).** *Impact of a deep learning sepsis prediction model on quality of care and survival*. npj Digital Medicine 7:14. <https://doi.org/10.1038/s41746-023-00986-6>
+  - **001** (p. 1, Abstract): “a 1.9% absolute reduction (17% relative decrease) in in-hospital sepsis mortality (95% CI, 0.3%–3.5%)”
+  - **002** (p. 3, table 2): “Observed outcomes in the pre-intervention period, the expected counterfactual values from causal impact analysis, and the actual post-intervention values.”
+- **Amol A. Verma et al. (2024).** *Clinical evaluation of a machine learning-based early warning system for patient deterioration*. CMAJ 196(30):E1027-E1037. <https://doi.org/10.1503/cmaj.240132>
+  - **003** (Abstract, Results): “Non-palliative deaths were significantly lower in the intervention period than the pre-intervention period among patients in GIM (1.6% v. 2.1%;”
+- **Shixin Yuan et al. (2025).** *AI-Powered early warning systems for clinical deterioration significantly improve patient outcomes: a meta-analysis*. BMC Medical Informatics and Decision Making. <https://doi.org/10.1186/s12911-025-03048-x>
+  - **005** (Results, Mortality): “significantly decrease (Odds Ratio [OR], 0.69; 95% confidence interval [CI], 0.60–0.79).”
+- **Kristina E. Rudd et al. (2020).** *Global, regional, and national sepsis incidence and mortality, 1990-2017: analysis for the Global Burden of Disease Study*. The Lancet 395(10219):200-211. <https://doi.org/10.1016/S0140-6736(19)32989-7>
+  - **007** (Summary, Findings): “11·0 million (10·1–12·0) sepsis-related deaths were reported, representing 19·7% (18·2–21·4) of all global deaths.”
+- **Rachel L. Draelos et al. (2025).** *Large language models provide unsafe answers to patient-posed medical questions*. arXiv (cs.CL). <https://arxiv.org/abs/2507.18905v2>
+  - **016** (p. 1, Abstract): “unsafe responses varying from 5% (Claude) to 13% (GPT-4o, Llama).”
+- **Jessica L. Handley et al. (2024).** *Artificial intelligence related safety issues associated with FDA medical device reports*. npj Digital Medicine 7:351. <https://doi.org/10.1038/s41746-024-01357-5>
+  - **031** (p. 1, Main text): “Of the 429 reports reviewed, 108 (25.2%) were potentially AI/ML related”
+  - **032** (p. 1, Main text): “There was insufficient information to determine if AI/ML contributed to the safety event in 148 reports (34.5%)”
+- **OpenAI (2026).** *AI as a Healthcare Ally: How Americans are navigating the system with ChatGPT*. OpenAI. <https://cdn.openai.com/pdf/2cb29276-68cd-4ec6-a5f4-c01c5e7a36e9/OpenAI-AI-as-a-Healthcare-Ally-Jan-2026.pdf>
+  - **014** (p. 2, Introduction): “Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.”
+  - **015** (p. 2, Introduction): “Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.”
+- **John C. Lin et al. (2025).** *Benefit-Risk Reporting for FDA-Cleared Artificial Intelligence-Enabled Medical Devices*. JAMA Health Forum 6(9):e253351. <https://doi.org/10.1001/jamahealthforum.2025.3351>
+  - **028** (Results, Reporting of Safety, Risks, and Adverse Events): “In total, 489 adverse events were reported to the FDA for 36 devices (5.2%) , including 458 malfunctions, 30 injuries, and 1 death.”
+  - **029** (Results, Reporting of Safety, Risks, and Adverse Events): “In total, 489 adverse events were reported to the FDA for 36 devices (5.2%) , including 458 malfunctions, 30 injuries, and 1 death.”
+- **Assumptions, with no source:** 010, 011, 012, 013, 022, 023, 024, 025, 026, 027, 034, 035, 036, 037, 038, 039, 042 (flagged above).
+
 ```
 aiwelfare cruxes risk/clinical-ai                            # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/clinical-ai --set coverage_2026=VALUE  # rerun with your own assumption
@@ -79,6 +134,6 @@ aiwelfare claims risk/clinical-ai                            # every claim, with
 aiwelfare rerun risk/clinical-ai                             # reproduce every number here
 ```
 
-*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `9f3e614` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
