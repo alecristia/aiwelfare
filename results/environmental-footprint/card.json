@@ -1249,7 +1249,7 @@
     },
     {
      "claim": "environmental-footprint-034",
-     "locator": "p. SI p. 22, table Supplementary Table 2, footnote J",
+     "locator": "SI p. 22, Supplementary Table 2, footnote J",
      "quote": "Energy emissions from fuel production and transformation, oil and gas fugitive/flaring, and fossil fuel fire emissions are not assigned to specific fuel types"
     }
    ]
@@ -1294,17 +1294,17 @@
    "claims": [
     {
      "claim": "environmental-footprint-035",
-     "locator": "table Data File 1, row 'Global', column 'Energy Coal Contribution (%)'",
+     "locator": "Data File 1, row 'Global', column 'Energy Coal Contribution (%)'",
      "quote": "Energy Coal Contribution (%)"
     },
     {
      "claim": "environmental-footprint-036",
-     "locator": "table Data File 1, row 'Global', column 'Energy NonCoal Contribution (%)'",
+     "locator": "Data File 1, row 'Global', column 'Energy NonCoal Contribution (%)'",
      "quote": "Energy NonCoal Contribution (%)"
     },
     {
      "claim": "environmental-footprint-037",
-     "locator": "table Data File 1, row 'Global', columns 'Total Attributable Mortality (Deaths)', GBD2019 CRF, with 95% CI",
+     "locator": "Data File 1, row 'Global', columns 'Total Attributable Mortality (Deaths)', GBD2019 CRF, with 95% CI",
      "quote": "Total Attributable Mortality (Deaths)"
     }
    ]
@@ -1319,7 +1319,7 @@
    "claims": [
     {
      "claim": "environmental-footprint-038",
-     "locator": "table release_generation_yearly_global.csv, Area World, Year 2017, Electricity source 'Total generation'",
+     "locator": "release_generation_yearly_global.csv, Area World, Year 2017, Electricity source 'Total generation'",
      "quote": "Total generation"
     }
    ]
@@ -1364,7 +1364,7 @@
     },
     {
      "claim": "environmental-footprint-009",
-     "locator": "p. 29, table A2",
+     "locator": "p. 29, A2",
      "quote": "Table A2: Sensitivity Analysis."
     },
     {
@@ -1389,12 +1389,12 @@
    "claims": [
     {
      "claim": "environmental-footprint-019",
-     "locator": "table IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure Deaths",
+     "locator": "IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure Deaths",
      "quote": "Ambient particulate matter pollution"
     },
     {
      "claim": "environmental-footprint-020",
-     "locator": "table IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure DALYs",
+     "locator": "IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure DALYs",
      "quote": "Ambient particulate matter pollution"
     }
    ]
@@ -1458,7 +1458,7 @@
  "provenance": {
   "model": "models/environmental_footprint.py",
   "card_source": "cards/environmental-footprint.md",
-  "commit": "9f3e614",
+  "commit": "fed1e75",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000

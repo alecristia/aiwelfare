@@ -88,30 +88,30 @@ Claim numbers match the table above. Each quote is checked against its source.
 
 - **Erin E. McDuffie et al. (2021).** *Source sector and fuel contributions to ambient PM2.5 and attributable mortality across multiple spatial scales*. Nature Communications 12, 3594. <https://www.nature.com/articles/s41467-021-23853-y>
   - **033** (p. 1, Abstract): “energy (0.39 [0.28–0.51] million deaths; 10.2%) sectors”
-  - **034** (p. SI p. 22, table Supplementary Table 2, footnote J): “Energy emissions from fuel production and transformation, oil and gas fugitive/flaring, and fossil fuel fire emissions are not assigned to specific fuel types”
+  - **034** (SI p. 22, Supplementary Table 2, footnote J): “Energy emissions from fuel production and transformation, oil and gas fugitive/flaring, and fossil fuel fire emissions are not assigned to specific fuel types”
 - **Yuelin Han et al. (2026).** *Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers*. arXiv (cs.CY). <https://arxiv.org/abs/2412.06288v4>
   - **001** (p. 7, 3.2, table 1): “Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028.”
   - **002** (p. 7, table 1): “Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028.”
   - **003** (p. 7, table 1): “Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028.”
   - **004** (p. 5, 2.3.2): “The relationship between the health impact and emission reduction in COBRA is approximately linear.”
 - **Erin E. McDuffie et al. (2021).** *Supplementary Data 1: PM2.5 exposure estimates, sectoral source contributions, total attributable mortality estimates, and fractional disease contributions*. Nature Communications 12, 3594 (supplementary data). <https://www.nature.com/articles/s41467-021-23853-y>
-  - **035** (table Data File 1, row 'Global', column 'Energy Coal Contribution (%)'): “Energy Coal Contribution (%)”
-  - **036** (table Data File 1, row 'Global', column 'Energy NonCoal Contribution (%)'): “Energy NonCoal Contribution (%)”
-  - **037** (table Data File 1, row 'Global', columns 'Total Attributable Mortality (Deaths)', GBD2019 CRF, with 95% CI): “Total Attributable Mortality (Deaths)”
+  - **035** (Data File 1, row 'Global', column 'Energy Coal Contribution (%)'): “Energy Coal Contribution (%)”
+  - **036** (Data File 1, row 'Global', column 'Energy NonCoal Contribution (%)'): “Energy NonCoal Contribution (%)”
+  - **037** (Data File 1, row 'Global', columns 'Total Attributable Mortality (Deaths)', GBD2019 CRF, with 95% CI): “Total Attributable Mortality (Deaths)”
 - **Ember (2026).** *Yearly electricity data: generation, global release*. Ember (Ember Energy Research CIC), London. <https://ember-energy.org/data/yearly-electricity-data/>
-  - **038** (table release_generation_yearly_global.csv, Area World, Year 2017, Electricity source 'Total generation'): “Total generation”
+  - **038** (release_generation_yearly_global.csv, Area World, Year 2017, Electricity source 'Total generation'): “Total generation”
 - **Yuang Chen et al. (2026).** *Spatially distributed air quality and health impacts of data center electricity demand in the United States*. Environmental Research Letters 21, 214046. <https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4>
   - **005** (p. 7, 3.4): “totaling 650 (95% CI: 559–740) attributable premature deaths per year.”
   - **006** (p. 4, 3.2): “Grid-supplied electricity demand from US data centers in 2023 drives 171.0 TWh of generation”
 - **Nicholas Z. Muller (2026).** *Measuring the Impact of Data Centers in the United States Economy: Monetary Damage from Air Pollution and Greenhouse Gas Emissions*. NBER Working Paper 35100. <https://www.nber.org/papers/w35100>
   - **007** (p. 16, table 1): “Table 1: Power Consumption and Damages from Operational Data Centers in 2025.”
   - **008** (p. 16, table 1): “Table 1: Power Consumption and Damages from Operational Data Centers in 2025.”
-  - **009** (p. 29, table A2): “Table A2: Sensitivity Analysis.”
+  - **009** (p. 29, A2): “Table A2: Sensitivity Analysis.”
   - **010** (p. 8, II): “This analysis uses what had been the USEPA’s preferred VSL of $10 million (USEPA, 2025)”
   - **011** (p. 7, II): “AP4 focuses on premature mortalities for two reasons.”
 - **Global Burden of Disease Collaborative Network (2024).** *Global Burden of Disease Study 2023 (GBD 2023) Results: deaths and DALYs attributable to ambient particulate matter pollution, global, 2023*. Institute for Health Metrics and Evaluation (IHME), Seattle. <https://vizhub.healthdata.org/gbd-results/>
-  - **019** (table IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure Deaths): “Ambient particulate matter pollution”
-  - **020** (table IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure DALYs): “Ambient particulate matter pollution”
+  - **019** (IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure Deaths): “Ambient particulate matter pollution”
+  - **020** (IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure DALYs): “Ambient particulate matter pollution”
 - **International Energy Agency (2025).** *Energy and AI*. International Energy Agency (IEA), Paris. <https://www.iea.org/reports/energy-and-ai>
   - **021** (p. 49, Chapter 2, Summary): “electricity consumption from data centres is estimated to amount to around 415 terawatt hours (TWh)”
   - **022** (p. 49, Chapter 2, Summary): “In the Base Case, electricity consumption from data centres rises to around 945 TWh”
@@ -131,6 +131,6 @@ aiwelfare claims risk/environmental-footprint                      # every claim
 aiwelfare rerun risk/environmental-footprint                       # reproduce every number here
 ```
 
-*Inputs as of commit `9f3e614` · seed 20261125, 100,000 draws*
+*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
