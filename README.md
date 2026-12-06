@@ -12,13 +12,56 @@ Estimates are never added up across cards (`VISION.md`, Modelling decisions 7).
 
 ## Get the code
 
+### What you need
+
+| Tool | Needed for | Install (macOS, [Homebrew](https://brew.sh)) |
+|---|---|---|
+| [`uv`](https://docs.astral.sh/uv/) | Everything: it installs Python ≥ 3.11 and the package's dependencies | `brew install uv` (other systems: `curl -LsSf https://astral.sh/uv/install.sh \| sh`) |
+| [DataLad](https://www.datalad.org/) ≥ 1.0 and git-annex | Fetching source documents; rebuilding cards (`aiwelfare rerun` runs through `datalad run`) | `brew install datalad` (also installs git-annex) |
+| `pdftotext` (poppler) | `aiwelfare check-quotes` on PDF sources | `brew install poppler` |
+
+On Debian or Ubuntu, use `apt install git-annex poppler-utils`, and install DataLad with `uv tool install datalad`.
+
+All in one go on macOS:
+
+```
+brew install uv datalad poppler
+```
+
+Check that an old DataLad doesn't come first on your `PATH`: `datalad --version` should print 1.x or later. If it doesn't, `which -a datalad` lists every copy.
+
+### Clone and install
+
 ```
 git clone https://github.com/alecristia/aiwelfare.git
 cd aiwelfare
-uv sync
+uv sync                  # creates .venv with Python ≥ 3.11, the package and the dev tools (pytest, ruff)
+datalad get sources      # fetches the source documents that can be downloaded; see below for the rest
 ```
 
-The models, claims and generated cards are all in git, so everything below works from a plain clone. The source documents (mostly papers) are not: the repository may not redistribute them, so [DataLad](https://www.datalad.org/) and git-annex track each one by URL and checksum. To fetch one, install DataLad and run `datalad get sources/<id>`; some are paywalled and will not download.
+Then check that everything works (see "Check the work" below):
+
+```
+uv run pytest && uv run aiwelfare validate && uv run aiwelfare check-quotes
+```
+
+Prefix every command with `uv run` (e.g. `uv run aiwelfare --help`), or run `source .venv/bin/activate` once per shell and drop the prefix.
+
+### What a plain clone has, and what it lacks
+
+The models, claims and generated cards are all in git, so everything else in this README works from a plain clone. The source documents (mostly papers) are not in git. The repository may not redistribute them, so DataLad and git-annex record each one by URL and checksum. Those records live in the `git-annex` branch, which is pushed to GitHub. The files themselves never are: `origin` is set to `annex-ignore`. There are two ways to get a file:
+
+- **From its URL:** `datalad get sources/<id>`. This works for open-access sources whose publisher allows scripted downloads. Paywalled sources, and some publishers that block scripts (e.g. IOP, The Lancet), fail. For those, download the file in a browser, then check it against the recorded checksum and add it: `git annex reinject --known <downloaded-file>`. A file whose checksum doesn't match is refused, so you can't add the wrong version by mistake.
+- **From another of your own clones that has it** (a private copy between your own machines, not redistribution):
+
+  ```
+  git remote add laptop <user>@<host>:<path-to-its-clone>   # needs SSH access to that machine
+  datalad get -s laptop sources
+  ```
+
+`check-quotes` lists the quotes whose file is missing as unchecked, so it still runs on a partial set.
+
+`baselines/gbd` is a placeholder for a GBD subdataset that does not exist yet. It stays empty, and nothing needs it.
 
 ## What is where
 
@@ -82,6 +125,16 @@ uv run aiwelfare check-quotes    # every quote against its source file
 A person also checks the work against its sources, following [`docs/human-check.md`](docs/human-check.md): a full audit of one card, a sample of claims weighted by how much they matter (`uv run aiwelfare sample-check --seed N`), and the assumption that decides each card. Records of each run go in `docs/checks/`.
 
 Questions that need a person, or a domain expert, to settle are listed in `docs/roadmap.md`, under "Open questions for human or expert review".
+
+## Contribute
+
+Work on a branch and open a pull request. Push with
+
+```
+datalad push --to origin
+```
+
+and never with `git push` alone. Pushing with DataLad sends your branch **and** the `git-annex` branch, which records every source file's URL and checksum. Plain `git push` leaves that branch behind, and other clones then cannot fetch any source you added. No source file is uploaded either way: `origin` is set to `annex-ignore`. Rules for adding sources and claims are in [`docs/sources.md`](docs/sources.md). Run the three checks above before every commit.
 
 ## Licence
 

@@ -82,7 +82,7 @@ D8 allows Shinylive (Python in the browser) or Observable Framework. Choose with
 - **Shinylive (recommended):** the browser runs the **same** model code and engine (NumPy runs in Pyodide), so every number the explorer shows is reproducible with `aiwelfare whatif`. Check load time and the draw count needed for interactive speed. A lower draw count in the browser is acceptable if the page says so and the canonical chart uses the CLI's results.
 - **Observable Framework:** the models would have to be reimplemented in JavaScript (two implementations that can drift: avoid), or results **precomputed over a grid of parameter values** by the CLI and interpolated (D8). If you take this route, the grid must come from an `aiwelfare` command.
 
-Whichever you choose, state it in `docs/decisions.md` (D8 currently leaves the choice open), in the same pull request.
+Whichever you choose, state it in `docs/decisions.md` (D8 currently leaves the choice open), in the same pull request. Before opening it, push with `datalad push --to origin`, never with `git push` alone: it sends your branch **and** the `git-annex` branch (source URLs and checksums, never the files).
 
 ## Acceptance tests
 

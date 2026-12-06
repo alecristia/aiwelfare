@@ -6,7 +6,7 @@ A self-contained brief for a separate session that builds **one** card end to en
 
 **Phase 1 (decided 2026-12-04; `VISION.md`, scope decision 6): build cards as triage estimates (D18), not full D4 cards.** The steps below describe a full card. For a triage card, follow them at D18's lighter depth, set `stage: triage` in the prose frontmatter, and copy the shape of an existing triage card (e.g. `cards/cyber-health-infrastructure.md`, `models/cyber_health_infrastructure.py`) instead of the US air-pollution card. Full cards are phase 2.
 
-Written 2026-11-27. Work on a branch named after the card (`git switch -c card/<risk-id>`) and open a pull request; do not merge it.
+Written 2026-11-27. Work on a branch named after the card (`git switch -c card/<risk-id>`) then push with `datalad push --to origin`, never with `git push` alone: it sends your branch **and** the `git-annex` branch (source URLs and checksums, never the files), and open a pull request; do not merge it.
 
 ## Read first
 
@@ -174,7 +174,7 @@ Branch `clinical-ai-card`. Decisions agreed with the maintainer:
    - add JSON-contract entries for `dist`, `cruxes`, `whatif` and `compare` with `--component`
 3. Commit the inputs, then `uv run aiwelfare rerun risk/clinical-ai`, and check that `datalad rerun <that commit>` changes nothing.
 4. Add a "Clinical AI" section to `related_work/search_log.md`: the searches run this session (global AI health DALY estimates, TB CXR CAD screening volumes, chatbot health usage, RCTs of AI early warning, hospital adoption of sepsis models) and what each found.
-5. Update `CLAUDE.md` "Current status" and the roadmap row, then open the pull request (do not merge).
+5. Update `CLAUDE.md` "Current status" and the roadmap row, then push with `datalad push --to origin` and open the pull request (do not merge).
 
 **Where the estimate stood when paused** (not a published number; regenerate before quoting):
 - **Direction:** a net benefit, with the net harmful in a minority of futures.

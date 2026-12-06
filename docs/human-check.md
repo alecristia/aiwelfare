@@ -17,7 +17,7 @@ uv run aiwelfare validate
 uv run aiwelfare check-quotes
 ```
 
-All three should pass. You need the source files of the claims you check. Papers that may not be redistributed live only in your local annex (`datalad get sources/<id>` fetches the open ones). Copy `docs/checks/TEMPLATE.md` to `docs/checks/<YYYY-MM-DD>.md` and fill it in as you go.
+On a new machine, install the tools first (README, "Get the code"). All three should pass. You need the source files of the claims you check. Papers that may not be redistributed live only in your local annex (`datalad get sources/<id>` fetches the open ones). Copy `docs/checks/TEMPLATE.md` to `docs/checks/<YYYY-MM-DD>.md` and fill it in as you go.
 
 ## Part 1. Full audit of one card (about 2–3 h)
 
