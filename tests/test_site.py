@@ -256,6 +256,24 @@ def test_static_chart_is_the_explorer_at_default(built):
 # ---- pages and reproducibility ----------------------------------------------------------
 
 
+def test_every_page_carries_the_draft_banner(built):
+    # Until the human check is done (docs/human-check.md), no page may look citable.
+    pages = list(built.glob("*.html")) + list(built.glob("cards/*.html"))
+    assert len(pages) > 1
+    for page in pages:
+        assert "Please do not cite these numbers" in page.read_text(), page.name
+
+
+def test_overview_explains_itself_to_a_cold_reader(built):
+    # Readers may arrive without VISION.md: the question, unit, scope and status are on the page.
+    index = (built / "index.html").read_text()
+    for phrase in ("id=\"about\"", "DALYs", "Scale only", "Never added up", "counterfactual",
+                   "triage estimate", "VISION.md"):
+        assert phrase in index, phrase
+    card = (built / f"cards/{NET}.html").read_text()
+    assert "index.html#about" in card
+
+
 def test_triage_card_page(built):
     page = (built / f"cards/{NET}.html").read_text()
     assert "TRIAGE ESTIMATE" in page

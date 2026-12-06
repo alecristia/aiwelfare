@@ -36,7 +36,9 @@ The models, claims and generated cards are all in git, so everything below works
 
 ## Look at the website
 
-The site is generated from the repository and is not committed, so build it first. You need [`uv`](https://docs.astral.sh/uv/).
+The published draft is at <https://alecristia.github.io/aiwelfare/>. It is rebuilt from `main` on every merge (`.github/workflows/pages.yml`).
+
+To build it locally: the site is generated from the repository and is not committed, so build it first. You need [`uv`](https://docs.astral.sh/uv/).
 
 ```
 uv run aiwelfare build site
