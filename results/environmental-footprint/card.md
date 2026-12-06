@@ -55,6 +55,21 @@ right. Climate damage from the same electricity is not counted.
 ⚠️ Assumptions (no source gives these values): **environmental-footprint-039**, **environmental-footprint-040**, **environmental-footprint-041**
 
 
+## Why it might be much bigger, or much smaller
+
+The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are.
+
+| If you believe… | …the expected value moves |
+|---|---|
+| Data-centre electricity grows as in the IEA's **Lift-Off** case (fast AI uptake) | ⬆ ×1.9 |
+| Data-centre electricity grows as in the IEA's **Headwinds** case (bottlenecks) | ⬇ ×0.13 |
+| The **Global average of the power sector (McDuffie et al., Ember)** estimate is the right one | ⬆ ×1.5 |
+| The **US studies of data centres, transferred (Han, Chen, Muller)** estimate is the right one | ⬇ ×0.46 |
+| Grids get **no cleaner** per TWh by 2031 | ⬆ ×1.3 |
+| Grids get **much cleaner** per TWh by 2031 | ⬇ ×0.68 |
+
+All inputs, ranked: `aiwelfare cruxes risk/environmental-footprint`.
+
 ## How the number is made
 
 Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
@@ -131,6 +146,6 @@ aiwelfare claims risk/environmental-footprint                      # every claim
 aiwelfare rerun risk/environmental-footprint                       # reproduce every number here
 ```
 
-*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
+*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
