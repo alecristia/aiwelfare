@@ -891,12 +891,12 @@
    "claims": [
     {
      "claim": "chatbots-mental-health-004",
-     "locator": "table Table, row \"PHQ-9 score ≥10\", column for less-than-daily AI use",
+     "locator": "Table, row \"PHQ-9 score ≥10\", column for less-than-daily AI use",
      "quote": "4797 (25.9)"
     },
     {
      "claim": "chatbots-mental-health-005",
-     "locator": "table Table, row \"PHQ-9 score ≥10\", column for at-least-daily AI use",
+     "locator": "Table, row \"PHQ-9 score ≥10\", column for at-least-daily AI use",
      "quote": "688 (32.0)"
     },
     {
@@ -916,17 +916,17 @@
    "claims": [
     {
      "claim": "chatbots-mental-health-023",
-     "locator": "p. e717, table Table 2",
+     "locator": "e717, Table 2",
      "quote": "Mild episode"
     },
     {
      "claim": "chatbots-mental-health-024",
-     "locator": "p. e717, table Table 2",
+     "locator": "e717, Table 2",
      "quote": "Moderate episode"
     },
     {
      "claim": "chatbots-mental-health-025",
-     "locator": "p. e717, table Table 2",
+     "locator": "e717, Table 2",
      "quote": "Severe episode"
     }
    ]
@@ -941,17 +941,17 @@
    "claims": [
     {
      "claim": "chatbots-mental-health-016",
-     "locator": "p. 6, Results, Primary outcomes, Major depressive disorder symptoms, table Table 1",
+     "locator": "p. 6, Results, Primary outcomes, Major depressive disorder symptoms, Table 1",
      "quote": "from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group"
     },
     {
      "claim": "chatbots-mental-health-017",
-     "locator": "p. 6, Results, Primary outcomes, Major depressive disorder symptoms, table Table 1",
+     "locator": "p. 6, Results, Primary outcomes, Major depressive disorder symptoms, Table 1",
      "quote": "from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group"
     },
     {
      "claim": "chatbots-mental-health-022",
-     "locator": "p. 6, table Table 1",
+     "locator": "p. 6, Table 1",
      "quote": "MDD symptoms (as measured by PHQ-9)"
     }
    ]
@@ -960,7 +960,7 @@
  "provenance": {
   "model": "models/chatbots_mental_health.py",
   "card_source": "cards/chatbots-mental-health.md",
-  "commit": "9f3e614",
+  "commit": "fed1e75",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000

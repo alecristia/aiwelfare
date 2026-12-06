@@ -88,17 +88,17 @@ Claim numbers match the table above. Each quote is checked against its source.
 - **OpenAI (2026).** *AI as a Healthcare Ally: How Americans are navigating the system with ChatGPT*. OpenAI. <https://cdn.openai.com/pdf/2cb29276-68cd-4ec6-a5f4-c01c5e7a36e9/OpenAI-AI-as-a-Healthcare-Ally-Jan-2026.pdf>
   - **001** (p. 2, Introduction): “Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.”
 - **Roy H. Perlis, et al. (2026).** *Generative AI Use and Depressive Symptoms Among US Adults*. JAMA Network Open 9:e2554820. <https://doi.org/10.1001/jamanetworkopen.2025.54820>
-  - **004** (table Table, row "PHQ-9 score ≥10", column for less-than-daily AI use): “4797 (25.9)”
-  - **005** (table Table, row "PHQ-9 score ≥10", column for at-least-daily AI use): “688 (32.0)”
+  - **004** (Table, row "PHQ-9 score ≥10", column for less-than-daily AI use): “4797 (25.9)”
+  - **005** (Table, row "PHQ-9 score ≥10", column for at-least-daily AI use): “688 (32.0)”
   - **006** (Abstract, Results): “greater likelihood of reporting at least moderate depressive symptoms (odds ratio [OR], 1.29 [95% CI, 1.15-1.46])”
 - **Joshua A. Salomon et al. (2015).** *Disability weights for the Global Burden of Disease 2013 study*. The Lancet Global Health 3(11):e712-e723. <https://doi.org/10.1016/S2214-109X(15)00069-8>
-  - **023** (p. e717, table Table 2): “Mild episode”
-  - **024** (p. e717, table Table 2): “Moderate episode”
-  - **025** (p. e717, table Table 2): “Severe episode”
+  - **023** (e717, Table 2): “Mild episode”
+  - **024** (e717, Table 2): “Moderate episode”
+  - **025** (e717, Table 2): “Severe episode”
 - **Michael V. Heinz et al. (2025).** *Randomized Trial of a Generative AI Chatbot for Mental Health Treatment*. NEJM AI 2(4). <https://doi.org/10.1056/AIoa2400802>
-  - **016** (p. 6, Results, Primary outcomes, Major depressive disorder symptoms, table Table 1): “from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group”
-  - **017** (p. 6, Results, Primary outcomes, Major depressive disorder symptoms, table Table 1): “from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group”
-  - **022** (p. 6, table Table 1): “MDD symptoms (as measured by PHQ-9)”
+  - **016** (p. 6, Results, Primary outcomes, Major depressive disorder symptoms, Table 1): “from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group”
+  - **017** (p. 6, Results, Primary outcomes, Major depressive disorder symptoms, Table 1): “from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group”
+  - **022** (p. 6, Table 1): “MDD symptoms (as measured by PHQ-9)”
 - **Assumptions, with no source:** 012, 013, 014, 018, 019, 021 (flagged above).
 
 ```
@@ -108,6 +108,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `9f3e614` · seed 20261125, 100,000 draws*
+*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
