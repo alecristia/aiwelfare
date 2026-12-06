@@ -12,13 +12,46 @@ Estimates are never added up across cards (`VISION.md`, Modelling decisions 7).
 
 ## Get the code
 
+### What you need
+
+| Tool | Needed for | Install (macOS, [Homebrew](https://brew.sh)) |
+|---|---|---|
+| [`uv`](https://docs.astral.sh/uv/) | Everything: it installs Python ≥ 3.11 and the package's dependencies | `brew install uv` (other systems: `curl -LsSf https://astral.sh/uv/install.sh \| sh`) |
+| [DataLad](https://www.datalad.org/) ≥ 1.0 and git-annex | Fetching source documents; rebuilding cards (`aiwelfare rerun` runs through `datalad run`) | `brew install datalad` (also installs git-annex) |
+| `pdftotext` (poppler) | `aiwelfare check-quotes` on PDF sources | `brew install poppler` |
+
+On Debian or Ubuntu, use `apt install git-annex poppler-utils`, and install DataLad with `uv tool install datalad`.
+
+All in one go on macOS:
+
+```
+brew install uv datalad poppler
+```
+
+Check that an old DataLad doesn't come first on your `PATH`: `datalad --version` should print 1.x or later. If it doesn't, `which -a datalad` lists every copy.
+
+### Clone and install
+
 ```
 git clone https://github.com/alecristia/aiwelfare.git
 cd aiwelfare
-uv sync
+uv sync                  # creates .venv with Python ≥ 3.11, the package and the dev tools (pytest, ruff)
+datalad get sources      # fetches the source documents (slow; paywalled ones fail, which is expected)
 ```
 
-The models, claims and generated cards are all in git, so everything below works from a plain clone. The source documents (mostly papers) are not: the repository may not redistribute them, so [DataLad](https://www.datalad.org/) and git-annex track each one by URL and checksum. To fetch one, install DataLad and run `datalad get sources/<id>`; some are paywalled and will not download.
+Then check that everything works (see "Check the work" below):
+
+```
+uv run pytest && uv run aiwelfare validate && uv run aiwelfare check-quotes
+```
+
+Prefix every command with `uv run` (e.g. `uv run aiwelfare --help`), or run `source .venv/bin/activate` once per shell and drop the prefix.
+
+### What a plain clone has, and what it lacks
+
+The models, claims and generated cards are all in git, so everything below works from a plain clone, even before `datalad get`. The source documents (mostly papers) are not in git: the repository may not redistribute them, so DataLad and git-annex track each one by URL and checksum. `datalad get sources/<id>` downloads one from its recorded URL. Some are paywalled and will not download. `check-quotes` lists their quotes as unchecked. To get those files on a new machine, copy them from a machine that has them, e.g. `datalad get` with that machine added as a git remote (`git remote add laptop <ssh-url-of-its-clone>`).
+
+`baselines/gbd` is a placeholder for a GBD subdataset that does not exist yet. It stays empty, and nothing needs it.
 
 ## What is where
 
