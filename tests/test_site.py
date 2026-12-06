@@ -82,7 +82,15 @@ def test_net_card_gets_a_mirrored_axis(built):
     svg = (built / "overview-frozen-2026.svg").read_text()
     assert "net benefit (DALYs averted)" in svg and "net harm in" in svg
     x = explorer.scale(3, 9, True)
-    assert x(-1e5) < x(0) < x(1e5) and x(1e5) - x(0) == x(0) - x(-1e5)  # mirrored
+    assert x(-1e5) < x(0) < x(1e5) and abs((x(1e5) - x(0)) - (x(0) - x(-1e5))) < 1e-9
+
+
+def _zero_x(svg: str) -> float:
+    """Centre of the signed axis's zero column."""
+    m = re.search(
+        r'<rect x="([0-9.]+)" y="[0-9.]+" width="32" height="[0-9.]+" fill="#f2f2f2"', svg
+    )
+    return float(m.group(1)) + explorer.COL
 
 
 def _median_x(svg: str, risk: str) -> float:
@@ -91,11 +99,36 @@ def _median_x(svg: str, risk: str) -> float:
     return float(re.search(r'<circle cx="([0-9.]+)"', row).group(1))
 
 
+def test_baselines_are_drawn_on_the_harm_side_only(built):
+    svg = (built / "overview-frozen-2026.svg").read_text()
+    assert "For scale: well-known health risks" in svg
+    for m in re.finditer(r'<line x1="([0-9.]+)"[^>]*stroke="#7a7a7a"', svg):
+        assert float(m.group(1)) > _zero_x(svg)  # burdens: no mirrored copy on the benefit side
+
+
 def test_benefit_card_sits_on_the_benefit_side_of_a_mirrored_axis(built):
     svg = (built / "overview-frozen-2026.svg").read_text()
-    assert _median_x(svg, BENEFIT) < explorer.MID  # DALYs averted: left of zero
+    zero = _zero_x(svg)
+    assert _median_x(svg, BENEFIT) < zero  # DALYs averted: left of zero
     for risk in (TAIL, "labour-displacement"):
-        assert _median_x(svg, risk) > explorer.MID  # DALYs lost: right of zero
+        assert _median_x(svg, risk) > zero  # DALYs lost: right of zero
+
+
+def test_benefit_side_runs_only_as_far_as_benefits_reach():
+    # Same width per decade on both sides; the benefit side stops at its own top decade.
+    x = explorer.scale(2, 10, True, hi_neg=7)
+    assert x(-1e3) < x.zero < x(1e3)
+    assert abs((x(1e5) - x(1e4)) - (x(-1e4) - x(-1e5))) < 1e-9
+    assert x(-1e7) == explorer.LABEL_W + 20  # the benefit side's end is the plot's left edge
+    assert x(-1e9) == x(-1e7)  # clamped, never drawn past the axis
+
+
+def test_rows_carry_a_ratio_to_one_familiar_baseline(built):
+    svg = (built / "overview-frozen-2026.svg").read_text()
+    spec = _spec(built)
+    for c in spec["cards"]:
+        row = svg.split(f'href="cards/{c["risk"]}.html"', 1)[1].split("<a href=", 1)[0]
+        assert re.search(r">≈1/[0-9,]+ of tobacco<", row), c["risk"]
 
 
 def test_triage_rows_are_tagged(built):
@@ -107,7 +140,9 @@ def test_triage_rows_are_tagged(built):
         assert ">triage · " in row, c["risk"]
     assert svg.count('fill="#fff" stroke=') >= len(spec["cards"])  # hollow median dots
     assert "a triage estimate, order of magnitude only" in svg  # the legend line
-    assert "Triage estimates" in (built / "index.html").read_text()
+    # Under the title, inside the figure, so every screenshot carries it.
+    head = svg.split('href="cards/', 1)[0]
+    assert "Triage estimates (hollow dots)" in head
 
 
 # ---- URL state (D6) ---------------------------------------------------------------------
@@ -254,6 +289,38 @@ def test_static_chart_is_the_explorer_at_default(built):
 
 
 # ---- pages and reproducibility ----------------------------------------------------------
+
+
+def test_every_page_carries_the_draft_banner(built):
+    # Until the human check is done (docs/human-check.md), no page may look citable.
+    pages = list(built.glob("*.html")) + list(built.glob("cards/*.html"))
+    assert len(pages) > 1
+    for page in pages:
+        assert "Please do not cite these numbers" in page.read_text(), page.name
+
+
+def test_overview_explains_itself_to_a_cold_reader(built):
+    # Readers may arrive without VISION.md: the question, unit, scope and status are on the page.
+    index = (built / "index.html").read_text()
+    for phrase in (
+        "Are you an ML engineer",
+        'id="about"',
+        'id="limitations"',
+        "Lancet",
+        "ourworldindata.org",
+        "reference lines",
+        "Compared with what",
+        "Size only",
+        "Never added up",
+        "triage estimate",
+        "VISION.md",
+    ):
+        assert phrase in index, phrase
+    # No internal shorthand (decision numbers, repo paths) on the overview.
+    text = re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", "", index, flags=re.S))
+    assert not re.search(r"\(D\d+\)|docs/roadmap|Modelling decisions", text)
+    card = (built / f"cards/{NET}.html").read_text()
+    assert "index.html#about" in card
 
 
 def test_triage_card_page(built):

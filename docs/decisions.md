@@ -136,6 +136,8 @@ Cards are organised around the reader's decision, not the model's internals. The
 - Consequence for models: they may import only NumPy and `aiwelfare.engine`, and read only claim values, evidence basis and evidence type (what `site/data/claims.json` carries).
 - Pyodide is pinned (314.0.8, NumPy 2.4.6) and loaded from the jsDelivr CDN with a subresource-integrity hash, about 10 MB on first visit. NumPy's random streams were checked to match between 2.4.6 and the CLI's version; the page's self-check catches any later drift.
 
+**Amended 2026-12-06 (host chosen, maintainer):** GitHub Pages at <https://acristia.org/aiwelfare/>, built and deployed from `main` by `.github/workflows/pages.yml`, which runs the site tests first. The site is still never committed. Every page carries a draft banner (`DRAFT_BANNER` in `src/aiwelfare/site.py`) until the maintainer's human check (`docs/human-check.md`) is done. The overview opens with a "What this is" section for readers who arrive without `VISION.md`.
+
 ## D9. No built-in chatbot
 
 **Status:** Decided (see `VISION.md`, layer 4)
@@ -229,6 +231,7 @@ D2 puts harms and benefits of one technology on one card, shown as a net effect.
 - **Cruxes and confidence (D12):** for the net, a parameter's swing is the absolute change in expected value (DALYs), because a ratio breaks when the net crosses zero. D12 shares use these absolute swings instead of logs. For a single component, swings stay ratios.
 - **CLI:** `show`, `dist`, `whatif`, `cruxes` and `compare` work on the net by default; `--component <name>` gives one component. `--json` includes every component's summary.
 - **Overview chart (D6):** the row is the net, so the forest plot needs a signed axis (symmetric log, as on cards). Left to the website task.
+  - **Amended 2026-12-06 (maintainer):** on the overview chart each side of the signed axis runs only as far as its own values, at the same width per decade, so the benefit side no longer mirrors the harm side out to the baselines' size. The GBD baselines are drawn on the harm side only; mirroring a burden has no meaning. Each row also shows its expected value as a fraction of one familiar baseline (tobacco), next to the baseline band.
 - **Not yet:** access-mode breakdown per component (`breakdown` returns none for net models).
 
 ## D18. Triage estimates
