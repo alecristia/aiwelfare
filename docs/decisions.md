@@ -136,7 +136,7 @@ Cards are organised around the reader's decision, not the model's internals. The
 - Consequence for models: they may import only NumPy and `aiwelfare.engine`, and read only claim values, evidence basis and evidence type (what `site/data/claims.json` carries).
 - Pyodide is pinned (314.0.8, NumPy 2.4.6) and loaded from the jsDelivr CDN with a subresource-integrity hash, about 10 MB on first visit. NumPy's random streams were checked to match between 2.4.6 and the CLI's version; the page's self-check catches any later drift.
 
-**Amended 2026-12-06 (host chosen, maintainer):** GitHub Pages at <https://alecristia.github.io/aiwelfare/>, built and deployed from `main` by `.github/workflows/pages.yml`, which runs the site tests first. The site is still never committed. Every page carries a draft banner (`DRAFT_BANNER` in `src/aiwelfare/site.py`) until the maintainer's human check (`docs/human-check.md`) is done. The overview opens with a "What this is" section for readers who arrive without `VISION.md`.
+**Amended 2026-12-06 (host chosen, maintainer):** GitHub Pages at <https://acristia.org/aiwelfare/>, built and deployed from `main` by `.github/workflows/pages.yml`, which runs the site tests first. The site is still never committed. Every page carries a draft banner (`DRAFT_BANNER` in `src/aiwelfare/site.py`) until the maintainer's human check (`docs/human-check.md`) is done. The overview opens with a "What this is" section for readers who arrive without `VISION.md`.
 
 ## D9. No built-in chatbot
 
