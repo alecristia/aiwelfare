@@ -42,6 +42,22 @@ clinical trials for many drugs at once, which this triage does not model.
 ⚠️ Assumptions (no source gives these values): **biomedical-research-007**, **biomedical-research-008**, **biomedical-research-009**, **biomedical-research-010**, **biomedical-research-011**
 
 
+## How the number is made
+
+Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
+
+```
+life-years per launch per year (22 countries)
+    = (1 − exp(−reduction per launch)) × YLL85 in the 22 countries ÷ number of diseases
+      × target disease's burden relative to the average disease
+DALYs averted
+    = life-years per launch per year × worldwide reach
+      × AI-discovered launches in 2027–2031 × mean years on the market within the window
+      × AI's share of the benefit × counted(counterfactual)
+```
+
+The model, with the reasoning behind each fit: [`models/biomedical_research.py`](https://github.com/alecristia/aiwelfare/blob/main/models/biomedical_research.py).
+
 ## What a full card would add
 
 - A sourced count of AI-discovered drugs likely to launch by 2031, from the late-stage pipeline and AI-discovered drugs' success rates in trials (Jayatunga et al. 2024, paywalled), replacing the launch assumption.
@@ -52,6 +68,18 @@ clinical trials for many drugs at once, which this triage does not model.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+
+## Sources
+
+Claim numbers match the table above. Each quote is checked against its source.
+
+- **Frank R. Lichtenberg (2019).** *How Many Life-Years Have New Drugs Saved? A 3-Way Fixed-Effects Analysis of 66 Diseases in 27 Countries, 2000-2013*. National Bureau of Economic Research (Working Paper 25483). <https://www.nber.org/papers/w25483>
+  - **001** (p. 31, Table 2, row 7 (model 4, YLL before age 85)): “∆LAUNCHES_0_5 -0.035 0.009 -3.93 <.0001”
+  - **002** (p. 31, Table 2, row 7 (model 4, YLL before age 85), column "Std. Error."): “∆LAUNCHES_0_5 -0.035 0.009 -3.93 <.0001”
+  - **003** (p. 16, Section 5 (life-years saved), paragraph on Table 3, rows 1-3): “for which complete 2013 pharmaceutical expenditure data are available was 128.1 million”
+  - **004** (p. 2, Abstract): “due to 66 diseases in 27 countries.”
+- **Assumptions, with no source:** 007, 008, 009, 010, 011 (flagged above).
+
 ```
 aiwelfare cruxes risk/biomedical-research                                  # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/biomedical-research --set target_burden_ratio=VALUE  # rerun with your own assumption
@@ -59,6 +87,6 @@ aiwelfare claims risk/biomedical-research                                  # eve
 aiwelfare rerun risk/biomedical-research                                   # reproduce every number here
 ```
 
-*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `9f3e614` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
