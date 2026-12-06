@@ -41,6 +41,23 @@ effect may be larger where job loss is less cushioned than in Finland.
 ⚠️ Assumptions (no source gives these values): **labour-displacement-004**, **labour-displacement-005**, **labour-displacement-006**, **labour-displacement-007**, **labour-displacement-008**
 
 
+## How the number is made
+
+Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
+
+```
+men losing jobs to AI = jobs displaced by generative and agentic AI, 2027-2032
+                        × share of that displacement counted (counterfactual)
+                        × share that ends in involuntary job loss
+                        × share of those workers who are men
+deaths in window      = men losing jobs × extra deaths per displaced man within 5 years
+                        × transfer of the Finnish estimate to the world
+                        × share of the 5-year excess that falls inside 2027-2031
+DALYs                 = deaths in window × DALYs per death
+```
+
+The model, with the reasoning behind each fit: [`models/labour_displacement.py`](https://github.com/alecristia/aiwelfare/blob/main/models/labour_displacement.py).
+
 ## What a full card would add
 
 - Mortality after job loss outside Finland and outside a recession, especially for the white-collar roles generative AI affects most (e.g. Sullivan and von Wachter's US estimates).
@@ -51,6 +68,17 @@ effect may be larger where job loss is less cushioned than in Finland.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+
+## Sources
+
+Claim numbers match the table above. Each quote is checked against its source.
+
+- **World Economic Forum (2026).** *Future of Jobs Report 2027*. World Economic Forum (Insight Report). <https://www.weforum.org/publications/>
+  - **001** (Chapter 2, "Technological transformation" (with Figure 2.6)): “trend (19 million and 18 million, respectively), with a net effect close to zero”
+- **Christina Gathmann et al. (2020).** *In Sickness and in Health: Job Displacement and Health Spillovers in Couples (IZA Discussion Paper 13329)*. IZA Institute of Labor Economics. <https://www.iza.org/publications/dp/13329>
+  - **002** (p. 2, Introduction): “For every 10,000 displaced men, there are 27 additional deaths in the first five years after job loss.”
+- **Assumptions, with no source:** 004, 005, 006, 007, 008 (flagged above).
+
 ```
 aiwelfare cruxes risk/labour-displacement                       # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/labour-displacement --set transfer=VALUE  # rerun with your own assumption
@@ -58,6 +86,6 @@ aiwelfare claims risk/labour-displacement                       # every claim, w
 aiwelfare rerun risk/labour-displacement                        # reproduce every number here
 ```
 
-*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `9f3e614` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
