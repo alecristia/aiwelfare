@@ -42,6 +42,21 @@ source yet estimates deaths.
 ⚠️ Assumptions (no source gives these values): **cyber-health-infrastructure-015**, **cyber-health-infrastructure-016**, **cyber-health-infrastructure-017**, **cyber-health-infrastructure-018**, **cyber-health-infrastructure-019**
 
 
+## Why it might be much bigger, or much smaller
+
+The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are.
+
+| If you believe… | …the expected value moves |
+|---|---|
+| Extra attacks in 2031 from AI progress after 2026, as a share of 2026's is at the **high** end (2.0) | ⬆ ×3.3 |
+| Extra attacks in 2031 from AI progress after 2026, as a share of 2026's is at the **low** end (0.049) | ⬇ ×0.083 |
+| DALYs per in-hospital death is at the **high** end (12) | ⬆ ×1.9 |
+| DALYs per in-hospital death is at the **low** end (3.0) | ⬇ ×0.46 |
+| All attacks on providers ÷ attacks publicly recorded is at the **high** end (4.0) | ⬆ ×1.7 |
+| All attacks on providers ÷ attacks publicly recorded is at the **low** end (1.2) | ⬇ ×0.51 |
+
+All inputs, ranked: `aiwelfare cruxes risk/cyber-health-infrastructure`.
+
 ## How the number is made
 
 Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
@@ -91,6 +106,6 @@ aiwelfare claims risk/cyber-health-infrastructure                             # 
 aiwelfare rerun risk/cyber-health-infrastructure                              # reproduce every number here
 ```
 
-*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
+*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

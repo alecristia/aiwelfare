@@ -47,6 +47,21 @@ users, even small effects either way would be large.
 ⚠️ Assumptions (no source gives these values): **chatbots-mental-health-012**, **chatbots-mental-health-013**, **chatbots-mental-health-014**, **chatbots-mental-health-018**, **chatbots-mental-health-019**, **chatbots-mental-health-021**
 
 
+## Why it might be much bigger, or much smaller
+
+The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are. For a net estimate the move is in DALYs, since the net can change sign.
+
+| If you believe… | …the expected value moves |
+|---|---|
+| Share of the depression association that chatbot use causes is at the **high** end (0.49) | ⬆ 6.3M DALYs towards harm |
+| Share of the depression association that chatbot use causes is at the **low** end (0.020) | ⬇ 2.6M DALYs towards benefit |
+| Share of the trial effect retained with general chatbots in everyday use is at the **low** end (0.049) | ⬆ 950k DALYs towards harm |
+| Share of the trial effect retained with general chatbots in everyday use is at the **high** end (0.50) | ⬇ 2.1M DALYs towards benefit |
+| Heavy personal users in 2031 ÷ 2026 is at the **high** end (3.0) | ⬆ 1.4M DALYs towards harm |
+| Heavy personal users in 2031 ÷ 2026 is at the **low** end (1.2) | ⬇ 1.2M DALYs towards benefit |
+
+All inputs, ranked: `aiwelfare cruxes risk/chatbots-mental-health`.
+
 ## How the number is made
 
 Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
@@ -108,6 +123,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
+*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

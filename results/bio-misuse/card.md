@@ -43,6 +43,21 @@ expected value sits in the tail.
 ⚠️ Assumptions (no source gives these values): **bio-misuse-111**, **bio-misuse-112**, **bio-misuse-113**
 
 
+## Why it might be much bigger, or much smaller
+
+The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are.
+
+| If you believe… | …the expected value moves |
+|---|---|
+| Share of the remaining added risk realised by 2031 is at the **high** end (0.79) | ⬆ ×3 |
+| Share of the remaining added risk realised by 2031 is at the **low** end (0.049) | ⬇ ×0.19 |
+| Expected deaths/yr with AI Lab & Ops Coach (author) is at the **high** end (300k) | ⬆ ×2.7 |
+| Expected deaths/yr with AI Lab & Ops Coach (author) is at the **low** end (1.2k) | ⬇ ×0.42 |
+| Expected deaths/yr with AI Lab & Ops Coach (reviewers) is at the **high** end (240k) | ⬆ ×2.2 |
+| Expected deaths/yr with AI Lab & Ops Coach (reviewers) is at the **low** end (540) | ⬇ ×0.6 |
+
+All inputs, ranked: `aiwelfare cruxes risk/bio-misuse`.
+
 ## How the number is made
 
 Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
@@ -88,6 +103,6 @@ aiwelfare claims risk/bio-misuse                            # every claim, with 
 aiwelfare rerun risk/bio-misuse                             # reproduce every number here
 ```
 
-*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
+*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

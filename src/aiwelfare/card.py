@@ -731,6 +731,25 @@ def render_triage(a: dict, cs: CardSource) -> str:
             + ", ".join(f"**{x['claim']}**" for x in a["assumptions"]),
             "",
         ]
+    if a["cruxes"]:  # the same section as on a full card (D4), so readers need no CLI
+        L += [
+            "",
+            "## Why it might be much bigger, or much smaller",
+            "",
+            "The inputs that move the estimate most, each moved alone from the low end (5th "
+            "percentile) to the high end (95th) of its range while the others stay as they are."
+            + (
+                " For a net estimate the move is in DALYs, since the net can change sign."
+                if a["kind"] == "net"
+                else ""
+            ),
+            "",
+            "| If you believe… | …the expected value moves |",
+            "|---|---|",
+            *_crux_rows(a, cs),
+            "",
+            f"All inputs, ranked: `aiwelfare cruxes {ref}`.",
+        ]
     L += _how_made(a)
     L += ["", "## What a full card would add", ""]
     L += [f"- {x}" for x in t["full_card_would_add"]] or ["- *not stated yet*"]

@@ -42,6 +42,21 @@ personal cars and to the countries where most road deaths happen, which is unlik
 ⚠️ Assumptions (no source gives these values): **autonomous-vehicles-006**, **autonomous-vehicles-007**, **autonomous-vehicles-008**
 
 
+## Why it might be much bigger, or much smaller
+
+The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are.
+
+| If you believe… | …the expected value moves |
+|---|---|
+| Global driverless miles in 2031 ÷ 2026 is at the **high** end (30) | ⬆ ×2.7 |
+| Global driverless miles in 2031 ÷ 2026 is at the **low** end (2.0) | ⬇ ×0.13 |
+| The **Fatal crashes per mile in Waymo's cities (Waymo benchmark)** estimate is the right one | ⬆ ×1.4 |
+| The **US national road deaths per mile (NHTSA)** estimate is the right one | ⬇ ×0.6 |
+| Road-injury DALYs per road death, non-fatal injuries included is at the **high** end (80) | ⬆ ×1.5 |
+| Road-injury DALYs per road death, non-fatal injuries included is at the **low** end (35) | ⬇ ×0.63 |
+
+All inputs, ranked: `aiwelfare cruxes risk/autonomous-vehicles`.
+
 ## How the number is made
 
 Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
@@ -92,6 +107,6 @@ aiwelfare claims risk/autonomous-vehicles                          # every claim
 aiwelfare rerun risk/autonomous-vehicles                           # reproduce every number here
 ```
 
-*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
+*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
