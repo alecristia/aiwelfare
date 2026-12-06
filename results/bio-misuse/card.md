@@ -43,6 +43,22 @@ expected value sits in the tail.
 ⚠️ Assumptions (no source gives these values): **bio-misuse-111**, **bio-misuse-112**, **bio-misuse-113**
 
 
+## How the number is made
+
+Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
+
+```
+added deaths/yr if the scenario is fully realised
+    = expected deaths/yr with the 'AI Lab & Ops Coach' capabilities (one variant per future:
+      the author's or the reviewers', D14)
+      × (1 − baseline median ÷ scenario median), the share added by AI
+realised share(t) = share realised in 2026
+                    + (1 − share realised in 2026) × progress by 2031 × (t − 2026) / 5
+DALYs = Σ_t added deaths/yr × realised share counted(t) × DALYs per epidemic death
+```
+
+The model, with the reasoning behind each fit: [`models/bio_misuse.py`](https://github.com/alecristia/aiwelfare/blob/main/models/bio_misuse.py).
+
 ## What a full card would add
 
 - AI-assisted virus discovery, which Righetti estimates would raise expected deaths several-fold above the coaching scenario.
@@ -53,6 +69,18 @@ expected value sits in the tail.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+
+## Sources
+
+Claim numbers match the table above. Each quote is checked against its source.
+
+- **Luca Righetti (2025).** *Dual-Use AI Capabilities and the Risk of Bioterrorism: Converting Capability Evaluations to Risk Assessments*. Centre for the Governance of AI (GovAI). <https://www.governance.ai/research-paper/dual-use-ai-capabilities-and-the-risk-of-bioterrorism-converting-capability-evaluations-to-risk-assessments>
+  - **106** (p. 4, Executive summary): “This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].”
+  - **107** (p. 4, Executive summary): “This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].”
+  - **108** (p. 4, Executive summary): “or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]”
+  - **109** (p. 4, Executive summary): “or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]”
+- **Assumptions, with no source:** 111, 112, 113 (flagged above).
+
 ```
 aiwelfare cruxes risk/bio-misuse                            # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/bio-misuse --set progress_2031=VALUE  # rerun with your own assumption
@@ -60,6 +88,6 @@ aiwelfare claims risk/bio-misuse                            # every claim, with 
 aiwelfare rerun risk/bio-misuse                             # reproduce every number here
 ```
 
-*Inputs as of commit `100d90f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `9f3e614` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
