@@ -49,6 +49,21 @@ AI's share.
 ⚠️ Assumptions (no source gives these values): **conflict-power-013**, **conflict-power-014**, **conflict-power-015**, **conflict-power-016**, **conflict-power-017**, **conflict-power-018**
 
 
+## Why it might be much bigger, or much smaller
+
+The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are.
+
+| If you believe… | …the expected value moves |
+|---|---|
+| Deaths given a nuclear catastrophe is at the **high** end (490M) | ⬆ ×2.8 |
+| Deaths given a nuclear catastrophe is at the **low** end (12M) | ⬇ ×0.29 |
+| The **Nuclear-policy experts** estimate is the right one | ⬆ ×1.6 |
+| The **Superforecasters** estimate is the right one | ⬇ ×0.35 |
+| Share of AI's 2031 contribution due to progress after 2026 is at the **high** end (0.80) | ⬆ ×1.8 |
+| Share of AI's 2031 contribution due to progress after 2026 is at the **low** end (0.20) | ⬇ ×0.45 |
+
+All inputs, ranked: `aiwelfare cruxes risk/conflict-power`.
+
 ## How the number is made
 
 Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
@@ -101,6 +116,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
+*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
