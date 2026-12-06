@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import textwrap
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -131,6 +132,67 @@ def _git(ds, *args: str) -> str:
         ).stdout.strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         return ""
+
+
+REPO_BLOB = "https://github.com/alecristia/aiwelfare/blob/main"
+
+
+def model_formula(doc: str) -> str:
+    """The model's formula: the indented block under the docstring's 'Model ...:' line."""
+    lines = doc.splitlines()
+    start = next((i for i, x in enumerate(lines) if x.startswith("Model")), None)
+    if start is None:
+        return ""
+    block = []
+    for x in lines[start + 1 :]:
+        if x.strip() and not x.startswith(" "):
+            break
+        block.append(x)
+    return textwrap.dedent("\n".join(block)).strip("\n")
+
+
+def _locator(loc: dict | None) -> str:
+    loc = loc or {}
+    parts = [f"p. {loc['page']}"] if "page" in loc else []
+    parts += [
+        f"{k} {loc[k]}" if k != "section" else str(loc[k])
+        for k in ("section", "table", "figure")
+        if k in loc
+    ]
+    return ", ".join(parts)
+
+
+def _authors(names: list[str]) -> str:
+    return ", ".join(names) if len(names) <= 3 else f"{names[0]} et al."
+
+
+def citations(ds, claim_ids: list[str]) -> list[dict]:
+    """The sources behind a card's claims, in order of first use, each with its claims."""
+    out: dict[str, dict] = {}
+    for cid in claim_ids:
+        c = ds.claims.get(cid)
+        if not c or not c.get("source"):
+            continue
+        s = ds.sources[c["source"]]
+        e = out.setdefault(
+            s["id"],
+            {
+                "id": s["id"],
+                "authors": _authors(s["authors"]),
+                "year": str(s["published"])[:4],
+                "title": s["title"],
+                "publisher": s.get("publisher", ""),
+                "link": s.get("landing_page") or s.get("url", ""),
+                "claims": [],
+            },
+        )
+        if cid not in [x["claim"] for x in e["claims"]]:
+            e["claims"].append(
+                {"claim": cid, "locator": _locator(c.get("locator")), "quote": c.get("quote", "")}
+            )
+    for e in out.values():
+        e["claims"].sort(key=lambda x: x["claim"])
+    return list(out.values())
 
 
 def risk_claims(ds, risk: str) -> list[dict]:
@@ -380,6 +442,8 @@ def analyse(
         "limitations": cs.meta.get("limitations", []),
         "index_entries": cs.meta.get("index_entries", []),
         "sources": used_sources,
+        "formula": model_formula(mod.__doc__ or ""),
+        "citations": citations(ds, list(dict.fromkeys(c for p in model.params for c in p.claims))),
         "provenance": {
             "model": str(model.path.relative_to(ds.root)),
             "card_source": str(cs.path.relative_to(ds.root)),
@@ -513,6 +577,51 @@ def _oom(v: float) -> str:
     return "0" if v == 0 else "~" + power_of_ten(abs(v))
 
 
+def _how_made(a: dict) -> list[str]:
+    """How the inputs above become the number: the simulation, then the model's own formula."""
+    p = a["provenance"]
+    L = [
+        "",
+        "## How the number is made",
+        "",
+        f"Each input above is a range fitted to the claims it cites, or a flagged assumption. The "
+        f"model simulates {p['draws']:,} possible futures: in each, every input takes one value "
+        "from its range, and the values are combined as below. That gives one number per future; "
+        "the card reports their median and the range that holds the middle 90% of them.",
+    ]
+    if a.get("formula"):
+        L += ["", "```", a["formula"], "```"]
+    L += [
+        "",
+        f"The model, with the reasoning behind each fit: [`{p['model']}`]({REPO_BLOB}/{p['model']}).",
+    ]
+    return L
+
+
+def _sources(a: dict) -> list[str]:
+    """Every source behind the card, with the claims taken from it (numbers as in the table)."""
+    L = ["", "## Sources", ""]
+    if not a.get("citations"):
+        return L + ["*No sourced claims: every input is an assumption.*", ""]
+    L += ["Claim numbers match the table above. Each quote is checked against its source.", ""]
+    for s in a["citations"]:
+        L.append(
+            f"- **{s['authors']} ({s['year']}).** *{s['title']}*."
+            + (f" {s['publisher']}." if s["publisher"] else "")
+            + (f" <{s['link']}>" if s["link"] else "")
+        )
+        for c in s["claims"]:
+            where = f" ({c['locator']})" if c["locator"] else ""
+            L.append(f"  - **{c['claim'].rsplit('-', 1)[1]}**{where}: “{c['quote']}”")
+    if a["assumptions"]:
+        L.append(
+            "- **Assumptions, with no source:** "
+            + ", ".join(x["claim"].rsplit("-", 1)[1] for x in a["assumptions"])
+            + " (flagged above)."
+        )
+    return L + [""]
+
+
 def render_triage(a: dict, cs: CardSource) -> str:
     """A triage estimate (D18): one screen, never mistaken for a full card."""
     s, rid, t = a["summary"], a["risk"], a["triage"]
@@ -620,6 +729,7 @@ def render_triage(a: dict, cs: CardSource) -> str:
             + ", ".join(f"**{x['claim']}**" for x in a["assumptions"]),
             "",
         ]
+    L += _how_made(a)
     L += ["", "## What a full card would add", ""]
     L += [f"- {x}" for x in t["full_card_would_add"]] or ["- *not stated yet*"]
     rule = t["rule"]
@@ -638,6 +748,7 @@ def render_triage(a: dict, cs: CardSource) -> str:
         + "; otherwise **plausibly large**.*",
         "",
     ]
+    L += _sources(a)
     top = d["param"] if d else "PARAM"
     L += [
         _commands(

@@ -62,10 +62,12 @@ LEDE = (
 ABOUT_SECTION = f"""<section id="about" class="about">
 <h2>What this is</h2>
 <ul>
+<li><strong>How to use this page.</strong> Get the overview from the chart under
+<a href="#results">Results</a>: one row per category of risk or benefit. Click a name to open
+its card, which shows the inputs, how they are combined and the sources behind each one. Further
+down this page: what is not covered, what the numbers leave out, and the full list of cards.</li>
 <li><strong>The question.</strong> Between 2026 and 2031, how much health could AI cost or save
-worldwide, risk by risk and benefit by benefit, and how confident can we be in each estimate?
-Each row of the chart below is one category of risk or benefit; click it to open its card, which
-shows the evidence and the assumptions behind the number.</li>
+worldwide, risk by risk and benefit by benefit, and how confident can we be in each estimate?</li>
 <li><strong>The next five years, on purpose.</strong> The risks of AI are often discussed over
 the long term: decades away, up to human extinction. For estimates over that horizon, to 2100,
 see the <a href="{LANCET_URL}"><em>Lancet</em> Commission on 21st-century global threats to
@@ -91,6 +93,12 @@ default); and <em>only open-weight or older models advance</em> (the effect of f
 development). These three are this project's choice, not taken from another study. None of these
 worlds can be observed, so each estimate rests on stated assumptions.
 <a href="{COUNTERFACTUALS_URL}">Why these three</a>.</li>
+<li><strong>How the numbers are made.</strong> Each card has a small model: a few inputs,
+each a range taken from published studies and data (or a flagged assumption where none exists),
+combined by a stated formula, such as people exposed × extra risk × years of healthy life lost
+per case. The model simulates many possible futures, drawing a value for every input in each.
+The dot on the chart is the median future, and the bar covers the middle 90% of futures, so a
+wide bar means the evidence leaves the size open.</li>
 <li><strong>Check it yourself.</strong> Every number traces to short quotes from its sources and
 can be rerun with the project's command-line tool, <code>aiwelfare</code>. The method, the
 sources and the reasoning behind each choice are in <a href="{VISION_URL}">VISION.md</a>; code
@@ -265,6 +273,7 @@ def _inline(s: str) -> str:
     s = html.escape(s, quote=False)
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img alt="\1" src="\2">', s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"&lt;(https?://\S+?)&gt;", r'<a href="\1">\1</a>', s)  # <url> autolinks
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
     return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], s)
@@ -333,11 +342,29 @@ def markdown(text: str) -> str:
                 i += 1
             out.append(f"<blockquote>{_inline(' '.join(buf))}</blockquote>")
         elif s.startswith("- "):
-            items = []
+            # One level of nesting: "  - " items belong to the item above them.
+            items: list[tuple[str, list[str]]] = []
             while i < len(lines) and lines[i].strip().startswith("- "):
-                items.append(lines[i].strip()[2:])
+                text = lines[i].strip()[2:]
+                if lines[i].startswith(" ") and items:
+                    items[-1][1].append(text)
+                else:
+                    items.append((text, []))
                 i += 1
-            out.append("<ul>" + "".join(f"<li>{_inline(x)}</li>" for x in items) + "</ul>")
+            out.append(
+                "<ul>"
+                + "".join(
+                    f"<li>{_inline(x)}"
+                    + (
+                        "<ul>" + "".join(f"<li>{_inline(y)}</li>" for y in sub) + "</ul>"
+                        if sub
+                        else ""
+                    )
+                    + "</li>"
+                    for x, sub in items
+                )
+                + "</ul>"
+            )
         else:
             buf = []
             while (
@@ -387,7 +414,8 @@ def _page(title: str, body: str, spec: dict, depth: int, scripts: str = "") -> s
     nav = (
         f'<nav><a href="{up}index.html">Overview</a> · '
         f'<a href="{up}index.html#about">What this is</a> · '
-        f'<a href="{up}index.html#limitations">Limitations</a> · <a href="{REPO_URL}">GitHub</a></nav>'
+        f'<a href="{up}index.html#limitations">Limitations</a> · '
+        f'<a href="{up}index.html#results">Results</a> · <a href="{REPO_URL}">GitHub</a></nav>'
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -451,6 +479,12 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
     )
     cuts = roadmap_table(root, "Not covered: scope cuts")
     planned = roadmap_table(root, "The cards")
+    titles = {}  # roadmap card names (in bold) → card pages
+    for c in spec["cards"]:
+        for r in planned:
+            name = r["Card"].strip("*")
+            if c["title"].lower().startswith(name.lower().split(" (")[0]):
+                titles[r["Card"]] = c["href"]
     group = ""
     for r in planned:  # the roadmap leaves the group cell blank under its first row
         group = r["Group (D7)"] or group
@@ -459,6 +493,12 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
         r["Status"] = (
             "On the chart (triage)" if r["Status"].startswith("Triage built") else "Planned"
         )
+        if r["Card"] in titles:  # link the cards that have pages
+            r["Card"] = f"[{r['Card']}]({titles[r['Card']]})"
+    # A column whose cells are all the same says nothing.
+    cols = ["Group", "Card", "Components"]
+    if len({r["Status"] for r in planned}) > 1:
+        cols.append("Status")
     cards_on_site = {c["risk"] for c in spec["cards"]}
     commands = "\n".join(explorer.whatif_commands(default, spec)) or "aiwelfare --help"
     excluded_note = ""
@@ -472,6 +512,7 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
 <h1>The health impact of AI, 2026–2031, card by card</h1>
 <p class="lede">{html.escape(LEDE)}</p>
 {ABOUT_SECTION}
+<h2 id="results" class="results">Results</h2>
 <section id="explorer">
 <div class="controls">
   <fieldset><legend>Compared with (counterfactual)</legend>{cf_radios}</fieldset>
@@ -512,7 +553,7 @@ results. Every setting is in the page address.</p>
 <section id="planned">
 <h2>The cards</h2>
 <p>Nine cards are planned. {len(cards_on_site)} {"is" if len(cards_on_site) == 1 else "are"} on this chart.</p>
-{_table(planned, ["Group", "Card", "Components", "Status"])}
+{_table(planned, cols)}
 {excluded_note}
 </section>
 """
