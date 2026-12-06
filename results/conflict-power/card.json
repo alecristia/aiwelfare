@@ -746,10 +746,73 @@
   "vdem-2026-democracy-report",
   "wigley-2020-autocratisation-uhc"
  ],
+ "formula": "AI factor(t)       = post-2026 share × (t − 2026) / 5                      [frozen-2026]\n                     (1 − post-2026 share) + post-2026 share × (t − 2026) / 5  [no-ai]\nnuclear(t)         = P(nuclear catastrophe before 2045) ÷ years in the survey horizon\n                     × AI share of that risk (1 − relative risk under the AI policy)\n                     × deaths given a catastrophe × AI factor(t) × DALYs per death\nautocratisation(t) = people in autocratising countries × AI share of autocratisation\n                     × DALYs per person-year × AI factor(t)\nwar(t)             = deaths in organised violence/yr × AI share of those deaths\n                     × AI factor(t) × DALYs per death\nDALYs = Σ_t nuclear(t) + autocratisation(t) + war(t)",
+ "citations": [
+  {
+   "id": "fri-2024-forecasting-nuclear-risk",
+   "authors": "Bridget Williams et al.",
+   "year": "2024",
+   "title": "Forecasting Nuclear Risk: Expert Forecasts of Nuclear Risk",
+   "publisher": "Forecasting Research Institute with the European Leadership Network (hosted by the Open Nuclear Network)",
+   "link": "https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf",
+   "claims": [
+    {
+     "claim": "conflict-power-001",
+     "locator": "p. 2, Abstract",
+     "quote": "Experts assigned a median 5% probability of a nuclear catastrophe by 2045"
+    },
+    {
+     "claim": "conflict-power-002",
+     "locator": "p. 2, Abstract",
+     "quote": "superforecasters put the probability at 1%"
+    },
+    {
+     "claim": "conflict-power-004",
+     "locator": "p. 49, table Table 7, row 'AI risk assessment', Expert columns",
+     "quote": "Table 7: Views on effects of policies on probability of nuclear catastrophe."
+    },
+    {
+     "claim": "conflict-power-005",
+     "locator": "p. 49, table Table 7, row 'AI risk assessment', Superforecaster columns",
+     "quote": "Table 7: Views on effects of policies on probability of nuclear catastrophe."
+    }
+   ]
+  },
+  {
+   "id": "vdem-2026-democracy-report",
+   "authors": "V-Dem Institute",
+   "year": "2026",
+   "title": "Democracy Report 2026: Unraveling the Democratic Era?",
+   "publisher": "V-Dem Institute, University of Gothenburg",
+   "link": "https://www.v-dem.net/publications/democracy-reports/",
+   "claims": [
+    {
+     "claim": "conflict-power-008",
+     "locator": "p. 4, Key findings",
+     "quote": "A record of 41% (3.4 billion) of the world population currently reside in autocratizing countries."
+    }
+   ]
+  },
+  {
+   "id": "ucdp-2025-organised-violence-2024",
+   "authors": "Uppsala Conflict Data Program, Uppsala University",
+   "year": "2025",
+   "title": "UCDP: Sharp increase in conflicts and wars",
+   "publisher": "Uppsala University",
+   "link": "https://www.uu.se/en/press/press-releases/2025/2025-06-11-ucdp-sharp-increase-in-conflicts-and-wars",
+   "claims": [
+    {
+     "claim": "conflict-power-011",
+     "locator": "Press release, third paragraph",
+     "quote": "In total, it is estimated that nearly 160,000 people died in organised violence during the year."
+    }
+   ]
+  }
+ ],
  "provenance": {
   "model": "models/conflict_power.py",
   "card_source": "cards/conflict-power.md",
-  "commit": "100d90f",
+  "commit": "9f3e614",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
