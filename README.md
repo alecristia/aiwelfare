@@ -126,6 +126,16 @@ A person also checks the work against its sources, following [`docs/human-check.
 
 Questions that need a person, or a domain expert, to settle are listed in `docs/roadmap.md`, under "Open questions for human or expert review".
 
+## Contribute
+
+Work on a branch and open a pull request. Push with
+
+```
+datalad push --to origin
+```
+
+and never with `git push` alone. Pushing with DataLad sends your branch **and** the `git-annex` branch, which records every source file's URL and checksum. Plain `git push` leaves that branch behind, and other clones then cannot fetch any source you added. No source file is uploaded either way: `origin` is set to `annex-ignore`. Rules for adding sources and claims are in [`docs/sources.md`](docs/sources.md). Run the three checks above before every commit.
+
 ## Licence
 
 - **Code** (`src/`, `models/`, `tests/`) is under the [Apache License 2.0](LICENSE).

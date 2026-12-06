@@ -53,6 +53,7 @@ tests/
 
 ### Provenance and reproducibility (D1)
 - **Add sources with `datalad download-url`**, which records the URL and checksum.
+- **Push with `datalad push --to origin`, never `git push` alone** (this includes before `gh pr create`). It sends the branch and the `git-annex` branch, which holds every source's URL and checksum. `origin` is `annex-ignore`, so no file is uploaded. Without it, other clones cannot fetch any source added since the last such push (this happened from 2026-11-27 to 2026-12-06; `docs/sources.md`, section 5).
 - **Do not commit content the repo may not redistribute** (most papers, IHME data). Track it by URL and checksum only.
 - **Anything that produces published numbers runs through `datalad run`.** Use fixed random seeds.
 - **Never hand-edit generated files** (cards, site, results). Change the inputs and regenerate.
