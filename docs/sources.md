@@ -60,6 +60,16 @@ Run `aiwelfare validate` before committing. It checks every file against its sch
 
 The commit message says **why** the evidence changed, e.g. "Add Chen et al. 2026 (GEOS-Chem): third independent estimate; higher than COBRA-based Han et al." The changelog digest is generated from these messages.
 
+Then push both the commit and the `git-annex` branch, which holds the URL and checksum of every source file:
+
+```
+datalad push --to origin
+```
+
+A plain `git push` leaves the `git-annex` branch behind, and other clones then can't tell where any file new since the last such push comes from. `datalad push` sends only the branch, never the files, because `origin` is set to `annex-ignore`.
+
+If another clone has pushed since your last fetch, GitHub rejects the `git-annex` branch. Run `git fetch origin && git annex merge`, which merges the two record sets without conflicts, then push again.
+
 ## Worked example: data-centre air pollution
 
 The US-only card described here was replaced on 2026-12-04 by the global environmental-footprint card, which reuses its sources and copies its claims under new IDs (`claims/environmental-footprint/`, 001–020); the US card stays in git history. The steps below are unchanged as an example of the procedure.
