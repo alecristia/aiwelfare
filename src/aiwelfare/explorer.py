@@ -22,7 +22,7 @@ from urllib.parse import parse_qsl, quote
 import numpy as np
 
 from . import engine
-from .dotplot import fmt, fmt_net
+from .dotplot import fmt, fmt_net, fmt_ratio
 
 DEFAULT_COUNTERFACTUAL = "frozen-2026"  # same as card.DEFAULT_COUNTERFACTUAL (card imports yaml)
 COUNTERFACTUALS = {
@@ -44,9 +44,10 @@ COLOURS = {"harm": "#c0504d", "benefit": "#2e7d32"}  # as on the cards' dotplots
 BASELINE_COLOUR = "#7a7a7a"
 BASELINE_BAND = "#dfe7f3"  # the span of the reference burdens, so it reads at a glance
 TRIAGE_COLOUR = "#8a5a00"
-NOT_SUMMED = (
-    "Estimates overlap and are not summed: there is no total row."
-)
+# Every row is compared with the same, familiar baseline, so rows can be compared with each
+# other; the smallest baseline is used if it is missing.
+RATIO_BASELINE = "tobacco"
+NOT_SUMMED = "Estimates overlap and are not summed: there is no total row."
 
 
 # ---- browser-side dataset ------------------------------------------------------
@@ -268,7 +269,6 @@ W = 940
 LABEL_W = 300
 ZERO_X = LABEL_W + 22  # one-sided axis: the "nothing happens" column, left of the log axis
 X0, X1 = LABEL_W + 56, W - 24
-MID = (LABEL_W + 20 + X1) / 2  # mirrored axis (net cards, D17): the zero column's centre
 COL = 16  # half-width of the mirrored axis's zero column
 ROW_H = 36
 GROUP_H = 26
@@ -320,9 +320,15 @@ def signed_axis(spec: dict) -> bool:
     return any(c["kind"] == "net" for c in spec["cards"])
 
 
-def scale(lo: int, hi: int, signed: bool):
+def scale(lo: int, hi: int, signed: bool, hi_neg: int | None = None):
     """x position of a value. One-sided: 0 in its own column left of the log axis (D5).
-    Mirrored: net benefit (negative) left of a central zero column, net harm right (D17)."""
+    Signed (D17): net benefit (negative) left of a zero column, harm right. Each side runs
+    only as far as its own values (`hi_neg` for the benefit side, default `hi`), at the same
+    width per decade, so both sides read on one scale. `x.zero` is the zero column's centre."""
+    hi_neg = hi if hi_neg is None else hi_neg
+    left = LABEL_W + 20
+    dw = (X1 - left - 2 * COL) / ((hi - lo) + (hi_neg - lo)) if signed else 0.0
+    mid = left + (hi_neg - lo) * dw + COL if signed else ZERO_X
 
     def x(v: float) -> float:
         if not signed:
@@ -330,11 +336,32 @@ def scale(lo: int, hi: int, signed: bool):
                 return ZERO_X
             return X0 + (math.log10(max(v, 10.0**lo)) - lo) / (hi - lo) * (X1 - X0)
         if v == 0:
-            return MID
-        t = (math.log10(max(abs(v), 10.0**lo)) - lo) / (hi - lo)
-        return MID + math.copysign(COL + t * (X1 - MID - COL), v)
+            return mid
+        top = hi if v > 0 else hi_neg
+        d = min(max(math.log10(abs(v)), lo), top) - lo
+        return mid + math.copysign(COL + d * dw, v)
 
+    x.zero = mid
     return x
+
+
+def _neg_top(rows: list[dict], lo: int, signed: bool) -> int | None:
+    """The benefit side's highest decade: only as far as DALYs averted reach (D17, amended)."""
+    if not signed:
+        return None
+    mags = []
+    for r in rows:
+        if not r["modelled"]:
+            continue
+        s = r["summary"]
+        vals = [s[k] for k in ("expected_value", "median", "p05", "p95")]
+        if r["kind"] == "benefit":
+            mags += [v for v in vals if v > 0]
+        elif r["kind"] == "net":
+            mags += [-v for v in vals if v < 0]
+    if not mags:
+        return lo + 1
+    return max(math.ceil(math.log10(max(mags))), lo + 1)
 
 
 def ordered(rows: list[dict]) -> list[tuple[str, list[dict]]]:
@@ -370,8 +397,9 @@ def forest_svg(
     lo, hi = _axis_range([r for r in shown if r["modelled"]], baselines)
     w0, w1 = spec["window"]
     signed = signed_axis(spec)
-    x = scale(lo, hi, signed)
-    zero_x = MID if signed else ZERO_X
+    hi_neg = _neg_top([r for r in shown if r["modelled"]], lo, signed)
+    x = scale(lo, hi, signed, hi_neg)
+    zero_x = x.zero
 
     banners: list[tuple[str, str]] = []
     if spec.get("regional"):
@@ -390,7 +418,7 @@ def forest_svg(
     if not shown:
         body_h = 60
     axis_y = plot_top + body_h + 6
-    height = axis_y + 110 + (18 if any_triage else 0)
+    height = axis_y + 124 + (18 if any_triage else 0)
 
     o: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height:.0f}" '
@@ -426,6 +454,9 @@ def forest_svg(
     # baselines: labelled vertical reference lines (D6, D16), labels stacked so none overlap.
     # A shaded band spans them, under a heading, so the comparison is seen before the details.
     # They are burdens, so they sit on the harm side only.
+    ref = next(
+        (b for b in bl_sorted if b["id"] == RATIO_BASELINE), bl_sorted[0] if bl_sorted else None
+    )
     if bl_sorted:
         bx0, bx1 = x(bl_sorted[0]["dalys_window"]), x(bl_sorted[-1]["dalys_window"])
         o.append(
@@ -440,7 +471,7 @@ def forest_svg(
     for i, b in enumerate(bl_sorted):
         bx = x(b["dalys_window"])
         ly = lines_top + 26 + 14 * i
-        anchor = "end" if bx > ((MID + X1) / 2 if signed else (X0 + X1) / 2) else "start"
+        anchor = "end" if bx > ((zero_x + X1) / 2 if signed else (X0 + X1) / 2) else "start"
         dx = -4 if anchor == "end" else 4
         o.append(
             f'<line x1="{bx:.1f}" y1="{ly + 3}" x2="{bx:.1f}" y2="{axis_y}" '
@@ -454,8 +485,8 @@ def forest_svg(
     # zero column (nothing happens / no net effect), as on the cards' dotplots (D5, D17)
     if signed:
         o.append(
-            f'<rect x="{MID - COL}" y="{plot_top}" width="{2 * COL}" height="{axis_y - plot_top}" '
-            f'fill="#f2f2f2"/>'
+            f'<rect x="{zero_x - COL}" y="{plot_top}" width="{2 * COL}" '
+            f'height="{axis_y - plot_top}" fill="#f2f2f2"/>'
         )
     o.append(
         f'<line x1="{zero_x}" y1="{plot_top}" x2="{zero_x}" y2="{axis_y}" stroke="#ccc" '
@@ -533,6 +564,11 @@ def forest_svg(
                     f'L{ex - 7:.1f} {cy} Z" fill="#fff" fill-opacity="0.6" stroke="{colour}" '
                     f'stroke-width="2"/>'
                 )
+                if ref is not None and s["expected_value"] != 0:  # beside the band it compares with
+                    o.append(
+                        f'<text x="{bx0 - 6:.1f}" y="{cy - 6}" text-anchor="end" fill="#334" '
+                        f'font-size="10"{HALO}>{_esc(ratio_label(s["expected_value"], ref))}</text>'
+                    )
                 if s["share_zero"] >= 0.5:
                     o.append(
                         f'<text x="{zero_x + 8}" y="{cy - 9}" fill="#666" font-size="10">'
@@ -556,9 +592,9 @@ def forest_svg(
     # axis
     sides = (-1, 1) if signed else (1,)
     for sign in sides:
-        a, b = x(sign * 10.0**lo), x(sign * 10.0**hi)
+        a, b = x(sign * 10.0**lo), x(sign * 10.0 ** (hi if sign > 0 else hi_neg))
         o.append(f'<line x1="{a:.1f}" y1="{axis_y}" x2="{b:.1f}" y2="{axis_y}" stroke="#333"/>')
-        for e in range(lo, hi + 1):
+        for e in range(lo, (hi if sign > 0 else hi_neg) + 1):
             ex = x(sign * 10.0**e)
             o.append(
                 f'<line x1="{ex:.1f}" y1="{axis_y}" x2="{ex:.1f}" y2="{axis_y + 5}" '
@@ -568,9 +604,9 @@ def forest_svg(
     o.append(f'<text x="{zero_x}" y="{axis_y + 16}" text-anchor="middle" fill="#333">0</text>')
     if signed:
         o.append(
-            f'<text x="{(LABEL_W + 20 + MID) / 2}" y="{axis_y + 36}" text-anchor="middle" '
+            f'<text x="{(LABEL_W + 20 + zero_x) / 2}" y="{axis_y + 36}" text-anchor="middle" '
             f'fill="{COLOURS["benefit"]}">◀ net benefit (DALYs averted)</text>'
-            f'<text x="{(MID + X1) / 2}" y="{axis_y + 36}" text-anchor="middle" '
+            f'<text x="{(zero_x + X1) / 2}" y="{axis_y + 36}" text-anchor="middle" '
             f'fill="{COLOURS["harm"]}">harm (DALYs lost) ▶</text>'
         )
     else:
@@ -593,6 +629,14 @@ def forest_svg(
         f"risk factors, attributable DALYs per year × {w1 - w0 + 1} years; they overlap and are "
         f"not additive. Source: Institute for Health Metrics and Evaluation.</text>"
     )
+    if ref is not None:
+        legend_y += 14
+        o.append(
+            f'<text x="12" y="{legend_y + 36}" fill="#555" font-size="11">“≈1/N of '
+            f"{_esc(ref['label'])}”: each row's expected value (DALYs lost or averted; the net, "
+            f"for net cards) as a fraction of {_esc(ref['label'])}'s burden over the same years."
+            "</text>"
+        )
     if any_triage:
         o.append(
             f'<circle cx="18" cy="{legend_y + 50}" r="5" fill="#fff" stroke="{TRIAGE_COLOUR}" '
@@ -602,6 +646,12 @@ def forest_svg(
         )
     o.append("</svg>")
     return "\n".join(o) + "\n"
+
+
+def ratio_label(v: float, b: dict) -> str:
+    """'≈1/400 of tobacco': a card's expected value (|net| for net cards) against a baseline."""
+    r = abs(v) / b["dalys_window"]
+    return f"{fmt_ratio(r)} {b['label']}" if r >= 1 else f"≈{fmt_ratio(r)} of {b['label']}"
 
 
 def _short(s: str, n: int) -> str:

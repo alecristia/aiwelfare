@@ -82,7 +82,15 @@ def test_net_card_gets_a_mirrored_axis(built):
     svg = (built / "overview-frozen-2026.svg").read_text()
     assert "net benefit (DALYs averted)" in svg and "net harm in" in svg
     x = explorer.scale(3, 9, True)
-    assert x(-1e5) < x(0) < x(1e5) and x(1e5) - x(0) == x(0) - x(-1e5)  # mirrored
+    assert x(-1e5) < x(0) < x(1e5) and abs((x(1e5) - x(0)) - (x(0) - x(-1e5))) < 1e-9
+
+
+def _zero_x(svg: str) -> float:
+    """Centre of the signed axis's zero column."""
+    m = re.search(
+        r'<rect x="([0-9.]+)" y="[0-9.]+" width="32" height="[0-9.]+" fill="#f2f2f2"', svg
+    )
+    return float(m.group(1)) + explorer.COL
 
 
 def _median_x(svg: str, risk: str) -> float:
@@ -95,14 +103,32 @@ def test_baselines_are_drawn_on_the_harm_side_only(built):
     svg = (built / "overview-frozen-2026.svg").read_text()
     assert "For scale: well-known health risks" in svg
     for m in re.finditer(r'<line x1="([0-9.]+)"[^>]*stroke="#7a7a7a"', svg):
-        assert float(m.group(1)) > explorer.MID  # burdens: no mirrored copy on the benefit side
+        assert float(m.group(1)) > _zero_x(svg)  # burdens: no mirrored copy on the benefit side
 
 
 def test_benefit_card_sits_on_the_benefit_side_of_a_mirrored_axis(built):
     svg = (built / "overview-frozen-2026.svg").read_text()
-    assert _median_x(svg, BENEFIT) < explorer.MID  # DALYs averted: left of zero
+    zero = _zero_x(svg)
+    assert _median_x(svg, BENEFIT) < zero  # DALYs averted: left of zero
     for risk in (TAIL, "labour-displacement"):
-        assert _median_x(svg, risk) > explorer.MID  # DALYs lost: right of zero
+        assert _median_x(svg, risk) > zero  # DALYs lost: right of zero
+
+
+def test_benefit_side_runs_only_as_far_as_benefits_reach():
+    # Same width per decade on both sides; the benefit side stops at its own top decade.
+    x = explorer.scale(2, 10, True, hi_neg=7)
+    assert x(-1e3) < x.zero < x(1e3)
+    assert abs((x(1e5) - x(1e4)) - (x(-1e4) - x(-1e5))) < 1e-9
+    assert x(-1e7) == explorer.LABEL_W + 20  # the benefit side's end is the plot's left edge
+    assert x(-1e9) == x(-1e7)  # clamped, never drawn past the axis
+
+
+def test_rows_carry_a_ratio_to_one_familiar_baseline(built):
+    svg = (built / "overview-frozen-2026.svg").read_text()
+    spec = _spec(built)
+    for c in spec["cards"]:
+        row = svg.split(f'href="cards/{c["risk"]}.html"', 1)[1].split("<a href=", 1)[0]
+        assert re.search(r">≈1/[0-9,]+ of tobacco<", row), c["risk"]
 
 
 def test_triage_rows_are_tagged(built):

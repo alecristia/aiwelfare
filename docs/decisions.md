@@ -231,6 +231,7 @@ D2 puts harms and benefits of one technology on one card, shown as a net effect.
 - **Cruxes and confidence (D12):** for the net, a parameter's swing is the absolute change in expected value (DALYs), because a ratio breaks when the net crosses zero. D12 shares use these absolute swings instead of logs. For a single component, swings stay ratios.
 - **CLI:** `show`, `dist`, `whatif`, `cruxes` and `compare` work on the net by default; `--component <name>` gives one component. `--json` includes every component's summary.
 - **Overview chart (D6):** the row is the net, so the forest plot needs a signed axis (symmetric log, as on cards). Left to the website task.
+  - **Amended 2026-12-06 (maintainer):** on the overview chart each side of the signed axis runs only as far as its own values, at the same width per decade, so the benefit side no longer mirrors the harm side out to the baselines' size. The GBD baselines are drawn on the harm side only; mirroring a burden has no meaning. Each row also shows its expected value as a fraction of one familiar baseline (tobacco), next to the baseline band.
 - **Not yet:** access-mode breakdown per component (`breakdown` returns none for net models).
 
 ## D18. Triage estimates
