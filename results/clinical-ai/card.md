@@ -62,6 +62,21 @@ global figure. AI diagnostics and screening, probably the larger benefit, are no
 ⚠️ Assumptions (no source gives these values): **clinical-ai-010**, **clinical-ai-011**, **clinical-ai-012**, **clinical-ai-013**, **clinical-ai-022**, **clinical-ai-023**, **clinical-ai-024**, **clinical-ai-025**, **clinical-ai-026**, **clinical-ai-027**, **clinical-ai-034**, **clinical-ai-035**, **clinical-ai-036**, **clinical-ai-037**, **clinical-ai-038**, **clinical-ai-039**, **clinical-ai-042**
 
 
+## Why it might be much bigger, or much smaller
+
+The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are. For a net estimate the move is in DALYs, since the net can change sign.
+
+| If you believe… | …the expected value moves |
+|---|---|
+| AI early warning covers **almost none** of the world's sepsis deaths in 2026 | ⬆ 770k DALYs towards harm |
+| AI early warning **already covers** a sizeable share of sepsis deaths in 2026 | ⬇ 1.5M DALYs towards benefit |
+| AI early warning **barely spreads** beyond today's hospital systems | ⬆ 850k DALYs towards harm |
+| AI early warning spreads **several-fold** between 2026 and 2031 | ⬇ 1.4M DALYs towards benefit |
+| Most of the measured effect **disappears** outside the hospitals that built them | ⬆ 750k DALYs towards harm |
+| Early-warning tools work **as well everywhere** as at the hospitals that built them | ⬇ 700k DALYs towards benefit |
+
+All inputs, ranked: `aiwelfare cruxes risk/clinical-ai`.
+
 ## How the number is made
 
 Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
@@ -134,6 +149,6 @@ aiwelfare claims risk/clinical-ai                            # every claim, with
 aiwelfare rerun risk/clinical-ai                             # reproduce every number here
 ```
 
-*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
+*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
