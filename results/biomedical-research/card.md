@@ -42,6 +42,21 @@ clinical trials for many drugs at once, which this triage does not model.
 ⚠️ Assumptions (no source gives these values): **biomedical-research-007**, **biomedical-research-008**, **biomedical-research-009**, **biomedical-research-010**, **biomedical-research-011**
 
 
+## Why it might be much bigger, or much smaller
+
+The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are.
+
+| If you believe… | …the expected value moves |
+|---|---|
+| Burden of the diseases AI drugs treat, relative to the average disease is at the **high** end (1.5) | ⬆ ×3.1 |
+| Burden of the diseases AI drugs treat, relative to the average disease is at the **low** end (0.050) | ⬇ ×0.1 |
+| Share of AI's contribution due to progress after 2026 is at the **high** end (0.31) | ⬆ ×2.7 |
+| Share of AI's contribution due to progress after 2026 is at the **low** end (0.020) | ⬇ ×0.18 |
+| AI-discovered drugs launched in 2027–2031 is at the **high** end (12) | ⬆ ×2.5 |
+| AI-discovered drugs launched in 2027–2031 is at the **low** end (0.99) | ⬇ ×0.21 |
+
+All inputs, ranked: `aiwelfare cruxes risk/biomedical-research`.
+
 ## How the number is made
 
 Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
@@ -87,6 +102,6 @@ aiwelfare claims risk/biomedical-research                                  # eve
 aiwelfare rerun risk/biomedical-research                                   # reproduce every number here
 ```
 
-*Inputs as of commit `fed1e75` · seed 20261125, 100,000 draws*
+*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
