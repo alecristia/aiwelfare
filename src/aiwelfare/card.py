@@ -152,13 +152,15 @@ def model_formula(doc: str) -> str:
 
 
 def _locator(loc: dict | None) -> str:
+    """'p. 4, Executive summary, table 2', without doubling a prefix the value already has."""
     loc = loc or {}
-    parts = [f"p. {loc['page']}"] if "page" in loc else []
-    parts += [
-        f"{k} {loc[k]}" if k != "section" else str(loc[k])
-        for k in ("section", "table", "figure")
-        if k in loc
-    ]
+    parts = []
+    for k, prefix in (("page", "p. "), ("section", ""), ("table", "table "), ("figure", "figure ")):
+        if k not in loc:
+            continue
+        v = str(loc[k])
+        bare = prefix and v[:1].isdigit()  # '4' → 'p. 4'; 'SI p. 22', 'Table 2' stay as they are
+        parts.append(f"{prefix}{v}" if bare else v)
     return ", ".join(parts)
 
 
