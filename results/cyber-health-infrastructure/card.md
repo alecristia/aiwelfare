@@ -10,9 +10,9 @@
 
 | | |
 |---|---|
-| **Verdict** | **Small**: even the upper end of the 90% interval (19k DALYs) is below 1/1,000 of the smallest baseline |
-| **Order of magnitude, 2027–2031** | median ~10³ DALYs lost (90% range: ~10² → ~10⁴) |
-| **Against the baselines** | about 1/270,000 of child and maternal malnutrition · about 1/59,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
+| **Verdict** | **Small**: even the upper end of the 90% interval (25k DALYs) is below 1/1,000 of the smallest baseline |
+| **Order of magnitude, 2027–2031** | median ~10³ DALYs lost (90% range: ~10³ → ~10⁴) |
+| **Against the baselines** | about 1/200,000 of child and maternal malnutrition · about 1/45,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `ai_growth_2031`: Extra attacks in 2031 from AI progress after 2026, as a share of 2026's (speculation; claims [018](#claim-cyber-health-infrastructure-018)) |
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
@@ -52,7 +52,7 @@ The model, with the reasoning behind each fit: [`models/cyber_health_infrastruct
 | `attacks_recorded` | Ransomware attacks on healthcare providers recorded worldwide per year | 440 | measured | [001](#claim-cyber-health-infrastructure-001) |
 | `reporting_factor` | All attacks on providers ÷ attacks publicly recorded | 1.2 – 4.0 | speculation | [016](#claim-cyber-health-infrastructure-016) |
 | `provider_attacks_us` | US ransomware attacks on providers, 2016-2021 | 370 | measured | [005](#claim-cyber-health-infrastructure-005) |
-| `medicare_deaths_us` | US Medicare patients killed in hospital ransomware attacks, 2016-2021 | 43 – 66 | measured | [009](#claim-cyber-health-infrastructure-009) |
+| `medicare_deaths_us` | US Medicare patients killed in hospital ransomware attacks, 2016-2021 | 68 – 75 | measured | [009](#claim-cyber-health-infrastructure-009) |
 | `all_patient_factor` | Deaths among all patients worldwide ÷ US Medicare deaths, per attack | 1.5 – 5.0 | speculation | [015](#claim-cyber-health-infrastructure-015) |
 | `ai_share_2026` | Share of 2026's attacks that would not happen without modern AI | 0.010 – 0.30 | speculation | [017](#claim-cyber-health-infrastructure-017) |
 | `ai_growth_2031` | Extra attacks in 2031 from AI progress after 2026, as a share of 2026's | 0.050 – 2.0 | speculation | [018](#claim-cyber-health-infrastructure-018) |
@@ -95,8 +95,8 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
   - <a id="claim-cyber-health-infrastructure-001"></a>**001** (Opening paragraph; "Key findings for 2025 ransomware attacks on the healthcare sector", Healthcare providers): “Throughout 2025, we recorded 445 ransomware attacks on hospitals, clinics, and other direct care providers.”
 - **Claire C. McGlave, Hannah T. Neprash, Sayeh S. Nikpay (2023).** *Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients*. University of Minnesota (working paper, hosted by DePaul University's Midwest Health Economics Conference). <https://papers.ssrn.com/abstract=4579292>
   - <a id="claim-cyber-health-infrastructure-005"></a>**005** (p. 7, III. Data and Empirical Approach, THREAT Database): “The THREAT database identifies 374 distinct ransomware attacks on health care providers occurring from 2016 to 2021.”
-- **Hannah Neprash, Claire McGlave, Sayeh Nikpay (2023).** *We tried to quantify how harmful hospital ransomware attacks are for patients. Here's what we found*. STAT (First Opinion, in partnership with Tradeoffs). <https://www.statnews.com/2023/11/17/hospital-ransomware-attack-patient-deaths-study/>
-  - <a id="claim-cyber-health-infrastructure-009"></a>**009** (Body text, after the in-hospital mortality rates (3 in 100 normally, 4 in 100 during an attack)): “From 2016 to 2021, we estimate that ransomware attacks killed between 42 and 67 Medicare patients.”
+- **Claire McGlave, Hannah Neprash, Sayeh Nikpay (2024).** *Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients*. University of Minnesota (revised manuscript, distributed through SSRN). <https://papers.ssrn.com/abstract=4579292>
+  - <a id="claim-cyber-health-infrastructure-009"></a>**009** (p. 27, V. Discussion (also stated in the introduction, p. 4)): “our estimates imply that ransomware attacks killed between 68 and 75 Medicare patients during our study period.”
 - **Speculation, with no source** (the value is the project's own judgement):
   - <a id="claim-cyber-health-infrastructure-015"></a>**015**: Deaths among all patients, per ransomware attack on a hospital anywhere in the world, as a multiple of the Medicare fee-for-service deaths per attack measured on US hospitals. The measured deaths (claim 009) count only Medicare fee-for-service patients, a minority of US inpatients but the oldest and most likely to die in hospital; the authors say the true toll is larger (claim 010). So the factor is above 1, plausibly 2-3 for the US. Outside the US, hospitals that rely less on electronic systems may lose less in an attack, while hospitals with thinner staffing and fewer neighbours to divert patients to may lose more. Read as a 90% range.
   - <a id="claim-cyber-health-infrastructure-016"></a>**016**: All ransomware attacks on healthcare providers worldwide, as a multiple of those publicly known and recorded by Comparitech's tracker. The tracker counts only attacks that a victim discloses or a ransomware group claims (claims 001, 002). Attacks that shut down a hospital are hard to hide, so the undercount is smaller for the attacks that matter here than for ransomware in general. But two thirds of recorded attacks are in the US (claim 003), where health data breaches must be reported, which suggests attacks elsewhere are under-recorded. Read as a 90% range.
@@ -111,6 +111,6 @@ aiwelfare claims risk/cyber-health-infrastructure                             # 
 aiwelfare rerun risk/cyber-health-infrastructure                              # reproduce every number here
 ```
 
-*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
+*Inputs as of commit `22205dd` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

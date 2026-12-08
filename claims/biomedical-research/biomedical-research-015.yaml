@@ -1,0 +1,30 @@
+id: biomedical-research-015
+risk: biomedical-research
+claim_type: estimate
+source: jayatunga-2024-ai-drugs-clinical-trials
+locator:
+  page: 5
+  section: Concluding remarks and future outlook
+quote: to 9–18%. This would represent almost a doubling of pharmaceutical R&D productivity overall
+quantity: ai_discovered_end_to_end_clinical_success
+description: If the Phase I and II success rates of AI-discovered molecules hold, combined with historic Phase III rates,
+  9-18% of molecules entering clinical trials would succeed across all phases, against 5-10% historically.
+value:
+  interval:
+    low: 0.09
+    high: 0.18
+    kind: scenario-range
+units: share of molecules entering Phase I that succeed in all clinical phases
+geography: global
+time_window:
+  start: 2023
+  end: 2023
+counterfactual: not-applicable
+conditions: The authors' "thought experiment", taking claims 013 and 014 at face value and assuming they hold; Phase III
+  success is set at historic rates. The authors stress the small samples.
+evidence_type: measured-data
+evidence_basis: modelled
+tags:
+- probability
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-08'

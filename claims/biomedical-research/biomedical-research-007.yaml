@@ -27,5 +27,8 @@ rationale: No drug discovered with AI had been approved by late 2026. The leadin
 replace_with: A count of AI-discovered drugs in late-stage trials and under regulatory review (e.g. the Phase I and II
   success rates of Jayatunga et al. 2024, Drug Discovery Today, applied to a current pipeline count), or a forecast of
   approvals to 2031.
+notes: >-
+  No longer used since 2026-12-08 (maintainer): the model now computes launches from the 2023 clinical pipeline
+  and AI-discovered drugs' success rates in trials (claims 012-015, Jayatunga et al. 2024), times the timing assumption 016.
 extracted_by: Claude Code (Opus 5.5), for review
 extracted_on: '2026-12-04'

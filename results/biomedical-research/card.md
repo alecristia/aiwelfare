@@ -10,11 +10,11 @@
 
 | | |
 |---|---|
-| **Verdict** | **Small**: even the upper end of the 90% interval (94k DALYs) is below 1/1,000 of the smallest baseline |
+| **Verdict** | **Small**: even the upper end of the 90% interval (73k DALYs) is below 1/1,000 of the smallest baseline |
 | **Order of magnitude, 2027–2031** | median ~10⁴ DALYs averted (90% range: ~10³ → ~10⁵) |
-| **Against the baselines** | about 1/57,000 of child and maternal malnutrition · about 1/13,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
+| **Against the baselines** | about 1/74,000 of child and maternal malnutrition · about 1/16,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `target_burden_ratio`: Burden of the diseases AI drugs treat, relative to the average disease (speculation; claims [009](#claim-biomedical-research-009)) |
-| **Confidence** | 🔺 **Low** (triage). **Tail-dominated** (D11): the top 5% of futures give 51% of the expected value |
+| **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
 
 AI-discovered drugs are only now reaching late-stage trials, and the first ones treat
@@ -34,6 +34,9 @@ Each input below is uncertain: studies disagree, measure something close to but 
 life-years per launch per year (22 countries)
     = (1 − exp(−reduction per launch)) × YLL85 in the 22 countries ÷ number of diseases
       × target disease's burden relative to the average disease
+AI-discovered launches in 2027–2031
+    = molecules in clinical trials in 2023 × chance of success across all phases
+      × launches in 2027–2031 per eventual approval
 DALYs averted
     = life-years per launch per year × worldwide reach
       × AI-discovered launches in 2027–2031 × mean years on the market within the window
@@ -51,11 +54,13 @@ The model, with the reasoning behind each fit: [`models/biomedical_research.py`]
 | `n_diseases` | Diseases in Lichtenberg's set | 66 | measured | [004](#claim-biomedical-research-004) |
 | `target_burden_ratio` | Burden of the diseases AI drugs treat, relative to the average disease | 0.049 – 1.5 | speculation | [009](#claim-biomedical-research-009) |
 | `global_reach` | Life-years saved worldwide per life-year saved in the 22 countries | 1.0 – 3.0 | speculation | [010](#claim-biomedical-research-010) |
-| `n_launches` | AI-discovered drugs launched in 2027–2031 | 1.0 – 12 | speculation | [007](#claim-biomedical-research-007) |
+| `molecules_in_trials_2023` | AI-discovered molecules in clinical trials in 2023 | 67 | measured | [012](#claim-biomedical-research-012) |
+| `p_success` | Chance an AI-discovered molecule in trials succeeds in every phase | 0.094 – 0.18 | modelled | [015](#claim-biomedical-research-015) |
+| `launch_share_2031` | Launches in 2027–2031 per eventual approval from the 2023 cohort | 0.15 – 0.80 | speculation | [016](#claim-biomedical-research-016) |
 | `ai_share` | Share of these drugs' benefit due to AI | 0.10 – 0.60 | speculation | [008](#claim-biomedical-research-008) |
 | `post_2026_share` | Share of AI's contribution due to progress after 2026 | 0.020 – 0.30 | speculation | [011](#claim-biomedical-research-011) |
 
-⚠️ Speculation (no source gives these values): claims [007](#claim-biomedical-research-007), [008](#claim-biomedical-research-008), [009](#claim-biomedical-research-009), [010](#claim-biomedical-research-010), [011](#claim-biomedical-research-011)
+⚠️ Speculation (no source gives these values): claims [007](#claim-biomedical-research-007), [008](#claim-biomedical-research-008), [009](#claim-biomedical-research-009), [010](#claim-biomedical-research-010), [011](#claim-biomedical-research-011), [016](#claim-biomedical-research-016)
 
 
 ## Why it might be much bigger, or much smaller
@@ -64,18 +69,18 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 | If you believe… | …the expected value moves |
 |---|---|
-| Burden of the diseases AI drugs treat, relative to the average disease is at the **high** end (1.5) | ⬆ ×3.1 |
-| Burden of the diseases AI drugs treat, relative to the average disease is at the **low** end (0.050) | ⬇ ×0.1 |
-| Share of AI's contribution due to progress after 2026 is at the **high** end (0.31) | ⬆ ×2.7 |
+| Burden of the diseases AI drugs treat, relative to the average disease is at the **high** end (1.5) | ⬆ ×3.2 |
+| Burden of the diseases AI drugs treat, relative to the average disease is at the **low** end (0.050) | ⬇ ×0.11 |
+| Share of AI's contribution due to progress after 2026 is at the **high** end (0.30) | ⬆ ×2.7 |
 | Share of AI's contribution due to progress after 2026 is at the **low** end (0.020) | ⬇ ×0.18 |
-| AI-discovered drugs launched in 2027–2031 is at the **high** end (12) | ⬆ ×2.5 |
-| AI-discovered drugs launched in 2027–2031 is at the **low** end (0.99) | ⬇ ×0.21 |
+| Share of these drugs' benefit due to AI is at the **high** end (0.61) | ⬆ ×2.1 |
+| Share of these drugs' benefit due to AI is at the **low** end (0.10) | ⬇ ×0.35 |
 
 All inputs, ranked: `aiwelfare cruxes risk/biomedical-research`.
 
 ## What a full card would add
 
-- A sourced count of AI-discovered drugs likely to launch by 2031, from the late-stage pipeline and AI-discovered drugs' success rates in trials (Jayatunga et al. 2024, paywalled), replacing the launch assumption.
+- A current (2026) count of AI-discovered drugs in Phase III or under regulatory review, with phase durations, replacing the assumption about how many of the 2023 pipeline's approvals launch by 2031; and AI-discovered molecules from inside large pharma companies, which the 2023 count leaves out.
 - The diseases those drugs treat, each matched to its global burden, replacing the target-burden assumption.
 - Other routes: AI that shortens clinical trials, finds new uses for existing drugs, or speeds vaccine design, which could act within the window for drugs AI did not discover.
 - Years lived with illness or disability that new drugs avert, and deaths after age 85, which the measured effect leaves out.
@@ -93,12 +98,16 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
   - <a id="claim-biomedical-research-002"></a>**002** (p. 31, Table 2, row 7 (model 4, YLL before age 85), column "Std. Error."): “∆LAUNCHES_0_5 -0.035 0.009 -3.93 <.0001”
   - <a id="claim-biomedical-research-003"></a>**003** (p. 16, Section 5 (life-years saved), paragraph on Table 3, rows 1-3): “for which complete 2013 pharmaceutical expenditure data are available was 128.1 million”
   - <a id="claim-biomedical-research-004"></a>**004** (p. 2, Abstract): “due to 66 diseases in 27 countries.”
+- **Madura KP Jayatunga et al. (2024).** *How successful are AI-discovered drugs in clinical trials? A first analysis and emerging lessons*. Drug Discovery Today 29(6), 104009 (Elsevier). <https://doi.org/10.1016/j.drudis.2024.104009>
+  - <a id="claim-biomedical-research-012"></a>**012** (p. 2, Analysis of AI-discovered molecules in clinical trials): “have entered 75 molecules into the clinic, of which 67 were in ongoing trials as of 2023”
+  - <a id="claim-biomedical-research-015"></a>**015** (p. 5, Concluding remarks and future outlook): “to 9–18%. This would represent almost a doubling of pharmaceutical R&D productivity overall”
 - **Speculation, with no source** (the value is the project's own judgement):
   - <a id="claim-biomedical-research-007"></a>**007**: Number of new drugs discovered or designed with AI that are launched (approved and on sale) somewhere in the world during 2027-2031. No drug discovered with AI had been approved by late 2026. The leading generative-AI developer's first drug only entered Phase III in mid-2026, with a year of treatment per patient (claim 005), and its other candidates are in Phase I (claim 006). Counting all AI-native developers and drug companies that used AI in discovery, a few drugs could launch by 2031, plausibly about ten at most. Read as a 90% range. What counts as "discovered with AI" is itself contested.
   - <a id="claim-biomedical-research-008"></a>**008**: Share of an AI-discovered drug's health benefit in 2027-2031 that is due to AI, i.e. that would be missing in a world without modern AI (where a similar drug might come later, or not at all). Most AI-discovered drugs so far act on targets that others were also pursuing, so without AI a similar drug would often have come a few years later; within a five-year window that delay is most of the benefit, but not all of it. Drugs with a target found by AI (as the developer says of rentosertib) are the stronger case. Read as a 90% range.
   - <a id="claim-biomedical-research-009"></a>**009**: Years of life lost from the diseases AI-discovered drugs treat, relative to the average disease in Lichtenberg's set of 66. Late-stage AI-discovered drugs target conditions such as psoriasis, which causes few deaths, rare cancers and idiopathic pulmonary fibrosis, which is deadly but uncommon; few target the leading causes of lost life years. So the ratio is probably below 1, unless a drug for a common cancer or heart disease launches. Read as a 90% range.
   - <a id="claim-biomedical-research-010"></a>**010**: Years of life saved worldwide by a new drug, as a multiple of those saved in the 22 countries of Lichtenberg's sample, in its first years on the market. The 22 countries (claim 003) are mostly high-income and hold a minority of the world's people, but they are where new drugs launch first and are bought most. In its first years a new, patented drug reaches few patients in low- and middle-income countries, so the worldwide benefit is at least the sample's and at most a few times it. Read as a 90% range.
   - <a id="claim-biomedical-research-011"></a>**011**: Share of AI's contribution to drugs launched in 2027-2031 that is due to AI progress after 2026. A drug launched by 2031 is in clinical trials by about 2028, and was discovered years before (claims 005, 006). AI progress after 2026 can only speed late trials, regulatory work and manufacturing for these drugs, not discover them. So the share is small. Read as a 90% range.
+  - <a id="claim-biomedical-research-016"></a>**016**: AI-discovered drugs launched in 2027-2031, as a share of the eventual approvals from the molecules in clinical trials in 2023 (claim 012 × claim 015). Most of the 2023 cohort was in Phase I (claim 012). A drug typically needs several more years of Phase II and III and a year of regulatory review after Phase I, and the leading developer's first drug only entered Phase III in mid-2026 with a year of treatment per patient (claim 005), so many of the cohort's eventual approvals come after 2031. Three things push the other way, which this share also absorbs: molecules discovered with AI inside large pharma companies, which the count leaves out; molecules already past Phase I in 2023, whose chance of approval is higher than the end-to-end rate; and molecules entering trials after 2023, few of which can launch by 2031. Read as a 90% range.
 
 ```
 aiwelfare cruxes risk/biomedical-research                                  # every parameter, by how much it moves the estimate
@@ -107,6 +116,6 @@ aiwelfare claims risk/biomedical-research                                  # eve
 aiwelfare rerun risk/biomedical-research                                   # reproduce every number here
 ```
 
-*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
+*Inputs as of commit `22205dd` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

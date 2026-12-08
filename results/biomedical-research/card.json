@@ -5,9 +5,9 @@
  "stage": "triage",
  "triage": {
   "threshold_dalys": 307502.895,
-  "upper_magnitude": 94065.79026611125,
+  "upper_magnitude": 72800.24065099302,
   "verdict": "small",
-  "reason": "even the upper end of the 90% interval (94k DALYs) is below 1/1,000 of the smallest baseline",
+  "reason": "even the upper end of the 90% interval (73k DALYs) is below 1/1,000 of the smallest baseline",
   "deciding_assumption": {
    "param": "target_burden_ratio",
    "description": "Burden of the diseases AI drugs treat, relative to the average disease",
@@ -17,7 +17,7 @@
    ]
   },
   "full_card_would_add": [
-   "A sourced count of AI-discovered drugs likely to launch by 2031, from the late-stage pipeline and AI-discovered drugs' success rates in trials (Jayatunga et al. 2024, paywalled), replacing the launch assumption.",
+   "A current (2026) count of AI-discovered drugs in Phase III or under regulatory review, with phase durations, replacing the assumption about how many of the 2023 pipeline's approvals launch by 2031; and AI-discovered molecules from inside large pharma companies, which the 2023 count leaves out.",
    "The diseases those drugs treat, each matched to its global burden, replacing the target-burden assumption.",
    "Other routes: AI that shortens clinical trials, finds new uses for existing drugs, or speeds vaccine design, which could act within the window for drugs AI did not discover.",
    "Years lived with illness or disability that new drugs avert, and deaths after age 85, which the measured effect leaves out.",
@@ -42,109 +42,109 @@
  "counterfactual": "frozen-2026",
  "counterfactual_label": "AI frozen at 2026 levels",
  "summary": {
-  "expected_value": 24275.51675918818,
-  "median": 5995.713369578829,
-  "p05": 382.1545951265016,
-  "p95": 94065.79026611125,
+  "expected_value": 18730.297610244546,
+  "median": 5324.502347566446,
+  "p05": 379.52326856562394,
+  "p95": 72800.24065099302,
   "share_zero": 1e-05,
-  "top5_share_of_ev": 0.5122943379356975,
-  "tail_dominated": true,
+  "top5_share_of_ev": 0.473436642109088,
+  "tail_dominated": false,
   "dotplot_quantiles": [
-   221.58544629183962,
-   534.7729501602126,
-   877.3367849098076,
-   1253.7007182583056,
-   1696.7379591996971,
-   2202.1553454737445,
-   2797.0403936406688,
-   3497.536074084015,
-   4345.544936044589,
-   5400.958066649184,
-   6656.012673727256,
-   8193.113857457698,
-   10200.52736647754,
-   12739.757480158823,
-   16238.092083475738,
-   21106.536243977116,
-   28626.334616978507,
-   41008.2822777938,
-   66424.16940049795,
-   159120.48053711967
+   229.11901669081686,
+   531.3258220194265,
+   843.7516526140557,
+   1187.3434483605504,
+   1589.2086348898954,
+   2052.625187268869,
+   2581.839772574239,
+   3216.780364125384,
+   3950.9505606615953,
+   4832.112822728465,
+   5892.460946255977,
+   7240.16898946445,
+   8886.774726462208,
+   11012.126864547552,
+   13842.630865370837,
+   17748.07781786647,
+   23636.9051406453,
+   33237.7317674335,
+   52459.61746011728,
+   118570.55463508712
   ]
  },
  "confidence": {
   "level": "low",
-  "tail_dominated": true,
-  "top5_share_of_ev": 0.5122943379356975,
-  "swing_share_expert_or_speculation": 0.9278375604554875,
-  "swing_share_measured": 0.07216243954451249,
+  "tail_dominated": false,
+  "top5_share_of_ev": 0.473436642109088,
+  "swing_share_expert_or_speculation": 0.8764013315824688,
+  "swing_share_measured": 0.07317073214913447,
   "triage": true
  },
  "by_counterfactual": {
   "no-ai": {
    "label": "No modern AI",
    "modelled": true,
-   "expected_value": 219849.49039793422,
-   "median": 77423.59422162152,
-   "p05": 6919.7419645562195,
-   "p95": 851392.677741009,
+   "expected_value": 172758.3399557911,
+   "median": 68449.5868307666,
+   "p05": 7161.701809298831,
+   "p95": 646307.1318408147,
    "share_zero": 1e-05,
-   "top5_share_of_ev": 0.4186232791950656,
+   "top5_share_of_ev": 0.3853006682711319,
    "tail_dominated": false,
    "dotplot_quantiles": [
-    4378.772409429557,
-    9382.323051819936,
-    14386.349824239605,
-    19715.103782279268,
-    25690.80861754771,
-    32370.503826340024,
-    39854.435463192225,
-    48505.60570272866,
-    58549.71901049592,
-    70434.93490868228,
-    84984.80047889428,
-    101663.18500264123,
-    122555.52624293523,
-    148946.67813636706,
-    183509.18938731297,
-    230396.48700943505,
-    300007.87685087544,
-    409580.981007777,
-    627443.7809390775,
-    1349297.5043182834
+    4663.279427466909,
+    9526.262615349146,
+    14231.769867426308,
+    19161.64019101966,
+    24457.093278114236,
+    30296.808963881882,
+    36754.24394588984,
+    44207.065074194354,
+    52972.74804049417,
+    62830.12095754217,
+    74677.04941614553,
+    88638.49320505268,
+    106220.58047713211,
+    128092.83302736894,
+    156046.72985668087,
+    192909.05903682316,
+    244993.71219764018,
+    328136.9056041055,
+    488096.3050267104,
+    989613.4596571487
    ]
   },
   "frozen-2026": {
    "label": "AI frozen at 2026 levels",
    "modelled": true,
-   "expected_value": 24275.51675918818,
-   "median": 5995.713369578829,
-   "p05": 382.1545951265016,
-   "p95": 94065.79026611125,
+   "expected_value": 18730.297610244546,
+   "median": 5324.502347566446,
+   "p05": 379.52326856562394,
+   "p95": 72800.24065099302,
    "share_zero": 1e-05,
-   "top5_share_of_ev": 0.5122943379356975,
-   "tail_dominated": true,
+   "top5_share_of_ev": 0.473436642109088,
+   "tail_dominated": false,
    "dotplot_quantiles": [
-    221.58544629183962,
-    534.7729501602126,
-    877.3367849098076,
-    1253.7007182583056,
-    1696.7379591996971,
-    2202.1553454737445,
-    2797.0403936406688,
-    3497.536074084015,
-    4345.544936044589,
-    5400.958066649184,
-    6656.012673727256,
-    8193.113857457698,
-    10200.52736647754,
-    12739.757480158823,
-    16238.092083475738,
-    21106.536243977116,
-    28626.334616978507,
-    41008.2822777938,
-    66424.16940049795,
-    159120.48053711967
+    229.11901669081686,
+    531.3258220194265,
+    843.7516526140557,
+    1187.3434483605504,
+    1589.2086348898954,
+    2052.625187268869,
+    2581.839772574239,
+    3216.780364125384,
+    3950.9505606615953,
+    4832.112822728465,
+    5892.460946255977,
+    7240.16898946445,
+    8886.774726462208,
+    11012.126864547552,
+    13842.630865370837,
+    17748.07781786647,
+    23636.9051406453,
+    33237.7317674335,
+    52459.61746011728,
+    118570.55463508712
    ]
   },
   "open-only": {
@@ -161,13 +161,13 @@
    "claims": [
     "biomedical-research-009"
    ],
-   "ev_low": 2529.7989651541675,
-   "ev_high": 75947.3012446291,
+   "ev_low": 1968.805810500522,
+   "ev_high": 59105.67995395915,
    "settings": {
     "low": 0.049878373505691596,
     "high": 1.4974027226697184
    },
-   "swing": 30.021081631678516,
+   "swing": 30.021081631678513,
    "swing_kind": "ratio"
   },
   {
@@ -177,29 +177,13 @@
    "claims": [
     "biomedical-research-011"
    ],
-   "ev_low": 4353.453209030631,
-   "ev_high": 66453.04163990264,
+   "ev_low": 3314.4782977096943,
+   "ev_high": 50633.3812120362,
    "settings": {
-    "low": 0.02004528824140238,
-    "high": 0.3059801748705071
+    "low": 0.01960747192794654,
+    "high": 0.29953208666897463
    },
-   "swing": 15.26444375284776,
-   "swing_kind": "ratio"
-  },
-  {
-   "param": "n_launches",
-   "description": "AI-discovered drugs launched in 2027–2031",
-   "basis": "speculation",
-   "claims": [
-    "biomedical-research-007"
-   ],
-   "ev_low": 5064.11783854849,
-   "ev_high": 60130.41645885393,
-   "settings": {
-    "low": 0.9938763253828663,
-    "high": 11.801107173879783
-   },
-   "swing": 11.873818575297785,
+   "swing": 15.276425628438684,
    "swing_kind": "ratio"
   },
   {
@@ -209,13 +193,29 @@
    "claims": [
     "biomedical-research-008"
    ],
-   "ev_low": 8297.599735343361,
-   "ev_high": 49685.19139719037,
+   "ev_low": 6491.341140405322,
+   "ev_high": 39409.673536089555,
    "settings": {
-    "low": 0.09941732476036691,
-    "high": 0.5953009263480772
+    "low": 0.10008727879181155,
+    "high": 0.6076413020028989
    },
-   "swing": 5.9878992699006535,
+   "swing": 6.0711142248840115,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "launch_share_2031",
+   "description": "Launches in 2027–2031 per eventual approval from the 2023 cohort",
+   "basis": "speculation",
+   "claims": [
+    "biomedical-research-016"
+   ],
+   "ev_low": 6990.560469750941,
+   "ev_high": 37250.29625073955,
+   "settings": {
+    "low": 0.14917350268180407,
+    "high": 0.794894371016816
+   },
+   "swing": 5.3286566094272985,
    "swing_kind": "ratio"
   },
   {
@@ -225,13 +225,13 @@
    "claims": [
     "biomedical-research-010"
    ],
-   "ev_low": 12628.029216150271,
-   "ev_high": 37950.84277758023,
+   "ev_low": 10083.851206196172,
+   "ev_high": 30304.859544467312,
    "settings": {
     "low": 0.9954644294318317,
     "high": 2.9916555786650383
    },
-   "swing": 3.0052862666047715,
+   "swing": 3.005286266604771,
    "swing_kind": "ratio"
   },
   {
@@ -242,13 +242,29 @@
     "biomedical-research-001",
     "biomedical-research-002"
    ],
-   "ev_low": 13318.686516816178,
-   "ev_high": 32555.524826667883,
+   "ev_low": 10674.464640852864,
+   "ev_high": 26092.12238668612,
    "settings": {
     "low": 0.020073480772180297,
     "high": 0.04979695425267344
    },
-   "swing": 2.444349507405499,
+   "swing": 2.4443495074054993,
+   "swing_kind": "ratio"
+  },
+  {
+   "param": "p_success",
+   "description": "Chance an AI-discovered molecule in trials succeeds in every phase",
+   "basis": "modelled",
+   "claims": [
+    "biomedical-research-015"
+   ],
+   "ev_low": 12935.656900674867,
+   "ev_high": 23949.892547005493,
+   "settings": {
+    "low": 0.0947225267027039,
+    "high": 0.17537527113851184
+   },
+   "swing": 1.8514631866709452,
    "swing_kind": "ratio"
   }
  ],
@@ -261,7 +277,7 @@
    "label": "air pollution",
    "geography": "global",
    "dalys_window": 1161541885,
-   "ratio": 2.089938991669524e-05,
+   "ratio": 1.6125374256516412e-05,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -269,7 +285,7 @@
    "label": "child and maternal malnutrition",
    "geography": "global",
    "dalys_window": 1379280170,
-   "ratio": 1.760013468415788e-05,
+   "ratio": 1.3579762848504192e-05,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -277,7 +293,7 @@
    "label": "high fasting plasma glucose",
    "geography": "global",
    "dalys_window": 808901880,
-   "ratio": 3.0010459067282895e-05,
+   "ratio": 2.3155215822028436e-05,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -285,7 +301,7 @@
    "label": "high systolic blood pressure",
    "geography": "global",
    "dalys_window": 1167556255,
-   "ratio": 2.0791732008825714e-05,
+   "ratio": 1.604230847981243e-05,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -293,7 +309,7 @@
    "label": "tobacco",
    "geography": "global",
    "dalys_window": 1018669645,
-   "ratio": 2.3830607771951602e-05,
+   "ratio": 1.838701850220004e-05,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -301,7 +317,7 @@
    "label": "unsafe water, sanitation and handwashing",
    "geography": "global",
    "dalys_window": 307502895,
-   "ratio": 7.894402671944985e-05,
+   "ratio": 6.091096348944795e-05,
    "source": "ihme-gbd-2023-risk-factors"
   }
  ],
@@ -383,9 +399,39 @@
    "fit": "Lognormal through the assumption's range (90%)."
   },
   {
-   "param": "n_launches",
-   "description": "AI-discovered drugs launched in 2027–2031",
-   "value": "1.0 – 12",
+   "param": "molecules_in_trials_2023",
+   "description": "AI-discovered molecules in clinical trials in 2023",
+   "value": "67",
+   "fixed": true,
+   "categorical": false,
+   "basis": "measured",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "biomedical-research-012"
+   ],
+   "fit": "The stated count, taken as stated (AI-native biotechs and their partners only)."
+  },
+  {
+   "param": "p_success",
+   "description": "Chance an AI-discovered molecule in trials succeeds in every phase",
+   "value": "0.094 – 0.18",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "biomedical-research-015"
+   ],
+   "fit": "Uniform across the authors' scenario range (it is not a confidence interval), which combines the observed Phase I and II rates (claims 013, 014) with historic Phase III rates. It is the rate from Phase I; molecules already further on in 2023 have a higher chance, which claim 016 absorbs."
+  },
+  {
+   "param": "launch_share_2031",
+   "description": "Launches in 2027–2031 per eventual approval from the 2023 cohort",
+   "value": "0.15 – 0.80",
    "fixed": false,
    "categorical": false,
    "basis": "speculation",
@@ -393,9 +439,9 @@
     "assumption"
    ],
    "claims": [
-    "biomedical-research-007"
+    "biomedical-research-016"
    ],
-   "fit": "Lognormal through the assumption's range (90%); continuous, read as an expected count."
+   "fit": "Lognormal through the assumption's range (90%)."
   },
   {
    "param": "ai_share",
@@ -435,7 +481,8 @@
     "biomedical-research-008",
     "biomedical-research-009",
     "biomedical-research-010",
-    "biomedical-research-011"
+    "biomedical-research-011",
+    "biomedical-research-016"
    ],
    "sources": [],
    "basis": [
@@ -459,14 +506,20 @@
     "biomedical-research-003",
     "biomedical-research-004",
     "biomedical-research-005",
-    "biomedical-research-006"
+    "biomedical-research-006",
+    "biomedical-research-012",
+    "biomedical-research-013",
+    "biomedical-research-014",
+    "biomedical-research-015"
    ],
    "sources": [
     "insilico-2026-rentosertib-phase-3",
+    "jayatunga-2024-ai-drugs-clinical-trials",
     "lichtenberg-2019-new-drugs-life-years"
    ],
    "basis": [
-    "measured"
+    "measured",
+    "modelled"
    ]
   }
  },
@@ -500,6 +553,12 @@
    "description": "Share of AI's contribution to drugs launched in 2027-2031 that is due to AI progress after 2026.",
    "rationale": "A drug launched by 2031 is in clinical trials by about 2028, and was discovered years before (claims 005, 006). AI progress after 2026 can only speed late trials, regulatory work and manufacturing for these drugs, not discover them. So the share is small. Read as a 90% range.",
    "replace_with": "Evidence on how much AI shortens clinical trials and regulatory review (e.g. trial recruitment and design studies)."
+  },
+  {
+   "claim": "biomedical-research-016",
+   "description": "AI-discovered drugs launched in 2027-2031, as a share of the eventual approvals from the molecules in clinical trials in 2023 (claim 012 × claim 015).",
+   "rationale": "Most of the 2023 cohort was in Phase I (claim 012). A drug typically needs several more years of Phase II and III and a year of regulatory review after Phase I, and the leading developer's first drug only entered Phase III in mid-2026 with a year of treatment per patient (claim 005), so many of the cohort's eventual approvals come after 2031. Three things push the other way, which this share also absorbs: molecules discovered with AI inside large pharma companies, which the count leaves out; molecules already past Phase I in 2023, whose chance of approval is higher than the end-to-end rate; and molecules entering trials after 2023, few of which can launch by 2031. Read as a 90% range.",
+   "replace_with": "A count of AI-discovered drugs in Phase III or under regulatory review in 2026, from a pipeline update of the same kind as Jayatunga et al., with phase durations."
   }
  ],
  "work": [],
@@ -511,9 +570,10 @@
  "index_entries": [],
  "sources": [
   "insilico-2026-rentosertib-phase-3",
+  "jayatunga-2024-ai-drugs-clinical-trials",
   "lichtenberg-2019-new-drugs-life-years"
  ],
- "formula": "life-years per launch per year (22 countries)\n    = (1 − exp(−reduction per launch)) × YLL85 in the 22 countries ÷ number of diseases\n      × target disease's burden relative to the average disease\nDALYs averted\n    = life-years per launch per year × worldwide reach\n      × AI-discovered launches in 2027–2031 × mean years on the market within the window\n      × AI's share of the benefit × counted(counterfactual)",
+ "formula": "life-years per launch per year (22 countries)\n    = (1 − exp(−reduction per launch)) × YLL85 in the 22 countries ÷ number of diseases\n      × target disease's burden relative to the average disease\nAI-discovered launches in 2027–2031\n    = molecules in clinical trials in 2023 × chance of success across all phases\n      × launches in 2027–2031 per eventual approval\nDALYs averted\n    = life-years per launch per year × worldwide reach\n      × AI-discovered launches in 2027–2031 × mean years on the market within the window\n      × AI's share of the benefit × counted(counterfactual)",
  "citations": [
   {
    "id": "lichtenberg-2019-new-drugs-life-years",
@@ -544,17 +604,43 @@
      "quote": "due to 66 diseases in 27 countries."
     }
    ]
+  },
+  {
+   "id": "jayatunga-2024-ai-drugs-clinical-trials",
+   "authors": "Madura KP Jayatunga et al.",
+   "year": "2024",
+   "title": "How successful are AI-discovered drugs in clinical trials? A first analysis and emerging lessons",
+   "publisher": "Drug Discovery Today 29(6), 104009 (Elsevier)",
+   "link": "https://doi.org/10.1016/j.drudis.2024.104009",
+   "claims": [
+    {
+     "claim": "biomedical-research-012",
+     "locator": "p. 2, Analysis of AI-discovered molecules in clinical trials",
+     "quote": "have entered 75 molecules into the clinic, of which 67 were in ongoing trials as of 2023"
+    },
+    {
+     "claim": "biomedical-research-015",
+     "locator": "p. 5, Concluding remarks and future outlook",
+     "quote": "to 9–18%. This would represent almost a doubling of pharmaceutical R&D productivity overall"
+    }
+   ]
   }
  ],
  "provenance": {
   "model": "models/biomedical_research.py",
   "card_source": "cards/biomedical-research.md",
-  "commit": "a8304a9",
+  "commit": "22205dd",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "22205dd",
+   "date": "2026-12-08",
+   "change": "Use the two supplied papers: revised ransomware death count; launches from the AI drug pipeline",
+   "why": "Cyberattacks card: claim cyber-health-infrastructure-009 is updated in place (maintainer's decision for a newer version of the same estimate): Medicare deaths from hospital ransomware attacks, 2016-2021, go from 42-67 (the authors' 2023 STAT essay) to 68-75 (their revised manuscript of 19 August 2024, p. 27), the latest version read. The typeset AEJ: Economic Policy version was not read. This closes the roadmap's open question on the count."
+  },
   {
    "commit": "b3aef7b",
    "date": "2026-12-04",

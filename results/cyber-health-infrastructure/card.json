@@ -5,9 +5,9 @@
  "stage": "triage",
  "triage": {
   "threshold_dalys": 307502.895,
-  "upper_magnitude": 19004.9249725039,
+  "upper_magnitude": 24940.178577143688,
   "verdict": "small",
-  "reason": "even the upper end of the 90% interval (19k DALYs) is below 1/1,000 of the smallest baseline",
+  "reason": "even the upper end of the 90% interval (25k DALYs) is below 1/1,000 of the smallest baseline",
   "deciding_assumption": {
    "param": "ai_growth_2031",
    "description": "Extra attacks in 2031 from AI progress after 2026, as a share of 2026's",
@@ -42,109 +42,109 @@
  "counterfactual": "frozen-2026",
  "counterfactual_label": "AI frozen at 2026 levels",
  "summary": {
-  "expected_value": 5181.165612608386,
-  "median": 2186.3246584597314,
-  "p05": 255.85776550186984,
-  "p95": 19004.9249725039,
+  "expected_value": 6796.053635107575,
+  "median": 2898.549932400258,
+  "p05": 341.2618034507149,
+  "p95": 24940.178577143688,
   "share_zero": 0.0,
-  "top5_share_of_ev": 0.3709987752923199,
+  "top5_share_of_ev": 0.36824844197747375,
   "tail_dominated": false,
   "dotplot_quantiles": [
-   170.71323164787043,
-   334.0356584941399,
-   488.15782084386933,
-   647.645693411441,
-   820.6431947071895,
-   1003.8203160758303,
-   1210.2090492747611,
-   1442.827064529414,
-   1711.7894577820725,
-   2012.8311015593831,
-   2378.2302008952693,
-   2804.909910602199,
-   3325.92923772451,
-   3954.6534390128218,
-   4779.894186293093,
-   5869.060734760737,
-   7416.929801828916,
-   9877.756298034335,
-   14409.092995356363,
-   28860.327284203013
+   227.4864123956786,
+   445.83137124372996,
+   652.1613181162966,
+   863.4897677776138,
+   1091.1806996888156,
+   1334.6693452288293,
+   1605.5844716186725,
+   1911.8313908043556,
+   2259.370766019175,
+   2669.671185641691,
+   3144.913075004881,
+   3704.0336488794665,
+   4395.215312258618,
+   5214.891516986431,
+   6303.532593136125,
+   7701.252503791524,
+   9758.483155618525,
+   12955.155416814516,
+   19020.29099407685,
+   37655.736409956946
   ]
  },
  "confidence": {
   "level": "low",
   "tail_dominated": false,
-  "top5_share_of_ev": 0.3709987752923199,
-  "swing_share_expert_or_speculation": 0.9472776793007593,
-  "swing_share_measured": 0.05272232069924061,
+  "top5_share_of_ev": 0.36824844197747375,
+  "swing_share_expert_or_speculation": 0.9884171027643978,
+  "swing_share_measured": 0.011582897235602223,
   "triage": true
  },
  "by_counterfactual": {
   "no-ai": {
    "label": "No modern AI",
    "modelled": true,
-   "expected_value": 6526.268145571677,
-   "median": 3352.5358471236264,
-   "p05": 566.4583101612708,
-   "p95": 22070.529584637155,
+   "expected_value": 8560.862987456181,
+   "median": 4428.485677610492,
+   "p05": 759.000564574225,
+   "p95": 28850.011768253647,
    "share_zero": 0.0,
-   "top5_share_of_ev": 0.32201689325758115,
+   "top5_share_of_ev": 0.3193005649375743,
    "tail_dominated": false,
    "dotplot_quantiles": [
-    405.9988946357644,
-    703.7473726481579,
-    956.4082953468098,
-    1207.4602823304251,
-    1465.9669670851395,
-    1737.6388223544652,
-    2032.7856617568195,
-    2353.765003189896,
-    2720.0374166367064,
-    3127.36284825064,
-    3593.9249166620216,
-    4119.675667844322,
-    4761.922223915384,
-    5537.007188487643,
-    6508.535025545179,
-    7761.302688505643,
-    9494.61688552662,
-    12265.948325642796,
-    17236.77393999719,
-    32091.806472882785
+    544.2423152206399,
+    940.7719636821082,
+    1282.737960153612,
+    1608.651467929329,
+    1945.2411307405373,
+    2313.587022388968,
+    2700.3118143725283,
+    3126.452242657679,
+    3611.6462299865143,
+    4140.075197705496,
+    4738.8823382962355,
+    5451.08854274268,
+    6286.160757411116,
+    7308.886594101656,
+    8577.313393880271,
+    10202.58813782537,
+    12494.050004319264,
+    16048.582491278961,
+    22628.431709484666,
+    41780.93898226201
    ]
   },
   "frozen-2026": {
    "label": "AI frozen at 2026 levels",
    "modelled": true,
-   "expected_value": 5181.165612608386,
-   "median": 2186.3246584597314,
-   "p05": 255.85776550186984,
-   "p95": 19004.9249725039,
+   "expected_value": 6796.053635107575,
+   "median": 2898.549932400258,
+   "p05": 341.2618034507149,
+   "p95": 24940.178577143688,
    "share_zero": 0.0,
-   "top5_share_of_ev": 0.3709987752923199,
+   "top5_share_of_ev": 0.36824844197747375,
    "tail_dominated": false,
    "dotplot_quantiles": [
-    170.71323164787043,
-    334.0356584941399,
-    488.15782084386933,
-    647.645693411441,
-    820.6431947071895,
-    1003.8203160758303,
-    1210.2090492747611,
-    1442.827064529414,
-    1711.7894577820725,
-    2012.8311015593831,
-    2378.2302008952693,
-    2804.909910602199,
-    3325.92923772451,
-    3954.6534390128218,
-    4779.894186293093,
-    5869.060734760737,
-    7416.929801828916,
-    9877.756298034335,
-    14409.092995356363,
-    28860.327284203013
+    227.4864123956786,
+    445.83137124372996,
+    652.1613181162966,
+    863.4897677776138,
+    1091.1806996888156,
+    1334.6693452288293,
+    1605.5844716186725,
+    1911.8313908043556,
+    2259.370766019175,
+    2669.671185641691,
+    3144.913075004881,
+    3704.0336488794665,
+    4395.215312258618,
+    5214.891516986431,
+    6303.532593136125,
+    7701.252503791524,
+    9758.483155618525,
+    12955.155416814516,
+    19020.29099407685,
+    37655.736409956946
    ]
   },
   "open-only": {
@@ -161,13 +161,13 @@
    "claims": [
     "cyber-health-infrastructure-018"
    ],
-   "ev_low": 432.2213155094286,
-   "ev_high": 17255.045865286003,
+   "ev_low": 567.0756724894813,
+   "ev_high": 22638.672334706862,
    "settings": {
     "low": 0.04939490541580015,
     "high": 1.971932729547446
    },
-   "swing": 39.92178369303398,
+   "swing": 39.921783693033994,
    "swing_kind": "ratio"
   },
   {
@@ -177,8 +177,8 @@
    "claims": [
     "cyber-health-infrastructure-019"
    ],
-   "ev_low": 2374.7280956954583,
-   "ev_high": 9590.683236184354,
+   "ev_low": 3114.5599681654185,
+   "ev_high": 12578.601368687247,
    "settings": {
     "low": 3.0014682171560025,
     "high": 12.121863958403186
@@ -193,8 +193,8 @@
    "claims": [
     "cyber-health-infrastructure-016"
    ],
-   "ev_low": 2625.3938788861296,
-   "ev_high": 8792.727523223964,
+   "ev_low": 3447.2957645474003,
+   "ev_high": 11545.365666232667,
    "settings": {
     "low": 1.1940209837443165,
     "high": 3.998905174384679
@@ -209,13 +209,13 @@
    "claims": [
     "cyber-health-infrastructure-015"
    ],
-   "ev_low": 2631.308379024383,
-   "ev_high": 8788.034908625035,
+   "ev_low": 3449.7248524401916,
+   "ev_high": 11521.379504608354,
    "settings": {
     "low": 1.4934161143601608,
     "high": 4.987706135366141
    },
-   "swing": 3.339796649712109,
+   "swing": 3.3397966497121097,
    "swing_kind": "ratio"
   },
   {
@@ -225,13 +225,13 @@
    "claims": [
     "cyber-health-infrastructure-009"
    ],
-   "ev_low": 4106.103983012378,
-   "ev_high": 6232.37150681389,
+   "ev_low": 6482.88166153504,
+   "ev_high": 7078.236568199464,
    "settings": {
-    "low": 43.30017189584305,
-    "high": 65.72233890818694
+    "low": 68.36404813083604,
+    "high": 74.64225489429235
    },
-   "swing": 1.5178309006781678,
+   "swing": 1.0918349181347626,
    "swing_kind": "ratio"
   },
   {
@@ -241,8 +241,8 @@
    "claims": [
     "cyber-health-infrastructure-017"
    ],
-   "ev_low": 5172.440860055862,
-   "ev_high": 5172.440860055862,
+   "ev_low": 6781.455987107216,
+   "ev_high": 6781.455987107216,
    "settings": {
     "low": 0.00991627742712195,
     "high": 0.2933368919724543
@@ -260,7 +260,7 @@
    "label": "air pollution",
    "geography": "global",
    "dalys_window": 1161541885,
-   "ratio": 4.460593009617028e-06,
+   "ratio": 5.85088985844671e-06,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -268,7 +268,7 @@
    "label": "child and maternal malnutrition",
    "geography": "global",
    "dalys_window": 1379280170,
-   "ratio": 3.756427247560868e-06,
+   "ratio": 4.927246677596746e-06,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -276,7 +276,7 @@
    "label": "high fasting plasma glucose",
    "geography": "global",
    "dalys_window": 808901880,
-   "ratio": 6.405184288369297e-06,
+   "ratio": 8.40157972572344e-06,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -284,7 +284,7 @@
    "label": "high systolic blood pressure",
    "geography": "global",
    "dalys_window": 1167556255,
-   "ratio": 4.437615395763852e-06,
+   "ratio": 5.82075048290292e-06,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -292,7 +292,7 @@
    "label": "tobacco",
    "geography": "global",
    "dalys_window": 1018669645,
-   "ratio": 5.08620791641277e-06,
+   "ratio": 6.671499115012478e-06,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -300,7 +300,7 @@
    "label": "unsafe water, sanitation and handwashing",
    "geography": "global",
    "dalys_window": 307502895,
-   "ratio": 1.684916043671194e-05,
+   "ratio": 2.210077936049212e-05,
    "source": "ihme-gbd-2023-risk-factors"
   }
  ],
@@ -353,7 +353,7 @@
   {
    "param": "medicare_deaths_us",
    "description": "US Medicare patients killed in hospital ransomware attacks, 2016-2021",
-   "value": "43 – 66",
+   "value": "68 – 75",
    "fixed": false,
    "categorical": false,
    "basis": "measured",
@@ -466,7 +466,7 @@
    ],
    "sources": [
     "mcglave-2023-ransomware-hospitals",
-    "neprash-2023-stat-ransomware-deaths"
+    "mcglave-2024-ransomware-hospitals-revised"
    ],
    "basis": [
     "measured"
@@ -511,9 +511,9 @@
  "neighbour": null,
  "extras": {
   "deaths": {
-   "expected_value": 785.9664916505661,
-   "p05": 47.54935463174451,
-   "p95": 2813.2200687158956
+   "expected_value": 1030.6726540490802,
+   "p05": 63.72303002822102,
+   "p95": 3682.416201008338
   }
  },
  "limitations": [],
@@ -522,6 +522,7 @@
   "barrett-2025-saferai-cyber-risk",
   "comparitech-2026-healthcare-ransomware-2025",
   "mcglave-2023-ransomware-hospitals",
+  "mcglave-2024-ransomware-hospitals-revised",
   "neprash-2023-stat-ransomware-deaths"
  ],
  "formula": "deaths per attack on a provider = US Medicare deaths in hospital attacks, 2016-2021\n                                  ÷ US ransomware attacks on providers, 2016-2021\n                                  × all-patient factor (all payers, all countries)\ndeaths/yr at the 2026 level     = attacks on providers recorded worldwide (2025)\n                                  × reporting factor (attacks never made public)\n                                  × deaths per attack on a provider\nAI-added deaths(t)              = deaths/yr at the 2026 level\n                                  × (AI share in 2026 [no-ai only]\n                                     + AI growth by 2031 × (t − 2026) / 5)\nDALYs = Σ_t AI-added deaths(t) × DALYs per in-hospital death",
@@ -557,17 +558,17 @@
    ]
   },
   {
-   "id": "neprash-2023-stat-ransomware-deaths",
-   "authors": "Hannah Neprash, Claire McGlave, Sayeh Nikpay",
-   "year": "2023",
-   "title": "We tried to quantify how harmful hospital ransomware attacks are for patients. Here's what we found",
-   "publisher": "STAT (First Opinion, in partnership with Tradeoffs)",
-   "link": "https://www.statnews.com/2023/11/17/hospital-ransomware-attack-patient-deaths-study/",
+   "id": "mcglave-2024-ransomware-hospitals-revised",
+   "authors": "Claire McGlave, Hannah Neprash, Sayeh Nikpay",
+   "year": "2024",
+   "title": "Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients",
+   "publisher": "University of Minnesota (revised manuscript, distributed through SSRN)",
+   "link": "https://papers.ssrn.com/abstract=4579292",
    "claims": [
     {
      "claim": "cyber-health-infrastructure-009",
-     "locator": "Body text, after the in-hospital mortality rates (3 in 100 normally, 4 in 100 during an attack)",
-     "quote": "From 2016 to 2021, we estimate that ransomware attacks killed between 42 and 67 Medicare patients."
+     "locator": "p. 27, V. Discussion (also stated in the introduction, p. 4)",
+     "quote": "our estimates imply that ransomware attacks killed between 68 and 75 Medicare patients during our study period."
     }
    ]
   }
@@ -575,12 +576,18 @@
  "provenance": {
   "model": "models/cyber_health_infrastructure.py",
   "card_source": "cards/cyber-health-infrastructure.md",
-  "commit": "a8304a9",
+  "commit": "22205dd",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "22205dd",
+   "date": "2026-12-08",
+   "change": "Use the two supplied papers: revised ransomware death count; launches from the AI drug pipeline",
+   "why": "Cyberattacks card: claim cyber-health-infrastructure-009 is updated in place (maintainer's decision for a newer version of the same estimate): Medicare deaths from hospital ransomware attacks, 2016-2021, go from 42-67 (the authors' 2023 STAT essay) to 68-75 (their revised manuscript of 19 August 2024, p. 27), the latest version read. The typeset AEJ: Economic Policy version was not read. This closes the roadmap's open question on the count."
+  },
   {
    "commit": "6a50320",
    "date": "2026-12-04",
