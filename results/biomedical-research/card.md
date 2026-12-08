@@ -13,7 +13,7 @@
 | **Verdict** | **Small**: even the upper end of the 90% interval (94k DALYs) is below 1/1,000 of the smallest baseline |
 | **Order of magnitude, 2027–2031** | median ~10⁴ DALYs averted (90% range: ~10³ → ~10⁵) |
 | **Against the baselines** | about 1/57,000 of child and maternal malnutrition · about 1/13,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
-| **Decided by** | `target_burden_ratio`: Burden of the diseases AI drugs treat, relative to the average disease (speculation; claims 009) |
+| **Decided by** | `target_burden_ratio`: Burden of the diseases AI drugs treat, relative to the average disease (speculation; claims [009](#claim-biomedical-research-009)) |
 | **Confidence** | 🔺 **Low** (triage). **Tail-dominated** (D11): the top 5% of futures give 51% of the expected value |
 | **Compared with** | AI frozen at 2026 levels |
 
@@ -26,20 +26,36 @@ before 2026, so later AI progress can only speed its last steps. What decides th
 which diseases the launched drugs treat; what could change the picture is AI shortening
 clinical trials for many drugs at once, which this triage does not model.
 
+## How the number is made
+
+Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+
+```
+life-years per launch per year (22 countries)
+    = (1 − exp(−reduction per launch)) × YLL85 in the 22 countries ÷ number of diseases
+      × target disease's burden relative to the average disease
+DALYs averted
+    = life-years per launch per year × worldwide reach
+      × AI-discovered launches in 2027–2031 × mean years on the market within the window
+      × AI's share of the benefit × counted(counterfactual)
+```
+
+The model, with the reasoning behind each fit: [`models/biomedical_research.py`](https://github.com/alecristia/aiwelfare/blob/main/models/biomedical_research.py).
+
 ## What it rests on
 
 | Parameter | What it is | Value | Evidence basis | Claims |
 |---|---|---|---|---|
-| `reduction_per_launch` | Fall in log years of life lost per new drug (launched 0–5 years before) | 0.020 – 0.050 | measured | 001, 002 |
-| `yll85_sample` | Years of life lost before 85 in Lichtenberg's 22 countries, per year | 130M | measured | 003 |
-| `n_diseases` | Diseases in Lichtenberg's set | 66 | measured | 004 |
-| `target_burden_ratio` | Burden of the diseases AI drugs treat, relative to the average disease | 0.049 – 1.5 | speculation | 009 |
-| `global_reach` | Life-years saved worldwide per life-year saved in the 22 countries | 1.0 – 3.0 | speculation | 010 |
-| `n_launches` | AI-discovered drugs launched in 2027–2031 | 1.0 – 12 | speculation | 007 |
-| `ai_share` | Share of these drugs' benefit due to AI | 0.10 – 0.60 | speculation | 008 |
-| `post_2026_share` | Share of AI's contribution due to progress after 2026 | 0.020 – 0.30 | speculation | 011 |
+| `reduction_per_launch` | Fall in log years of life lost per new drug (launched 0–5 years before) | 0.020 – 0.050 | measured | [001](#claim-biomedical-research-001), [002](#claim-biomedical-research-002) |
+| `yll85_sample` | Years of life lost before 85 in Lichtenberg's 22 countries, per year | 130M | measured | [003](#claim-biomedical-research-003) |
+| `n_diseases` | Diseases in Lichtenberg's set | 66 | measured | [004](#claim-biomedical-research-004) |
+| `target_burden_ratio` | Burden of the diseases AI drugs treat, relative to the average disease | 0.049 – 1.5 | speculation | [009](#claim-biomedical-research-009) |
+| `global_reach` | Life-years saved worldwide per life-year saved in the 22 countries | 1.0 – 3.0 | speculation | [010](#claim-biomedical-research-010) |
+| `n_launches` | AI-discovered drugs launched in 2027–2031 | 1.0 – 12 | speculation | [007](#claim-biomedical-research-007) |
+| `ai_share` | Share of these drugs' benefit due to AI | 0.10 – 0.60 | speculation | [008](#claim-biomedical-research-008) |
+| `post_2026_share` | Share of AI's contribution due to progress after 2026 | 0.020 – 0.30 | speculation | [011](#claim-biomedical-research-011) |
 
-⚠️ Assumptions (no source gives these values): **biomedical-research-007**, **biomedical-research-008**, **biomedical-research-009**, **biomedical-research-010**, **biomedical-research-011**
+⚠️ Speculation (no source gives these values): claims [007](#claim-biomedical-research-007), [008](#claim-biomedical-research-008), [009](#claim-biomedical-research-009), [010](#claim-biomedical-research-010), [011](#claim-biomedical-research-011)
 
 
 ## Why it might be much bigger, or much smaller
@@ -57,22 +73,6 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/biomedical-research`.
 
-## How the number is made
-
-Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
-
-```
-life-years per launch per year (22 countries)
-    = (1 − exp(−reduction per launch)) × YLL85 in the 22 countries ÷ number of diseases
-      × target disease's burden relative to the average disease
-DALYs averted
-    = life-years per launch per year × worldwide reach
-      × AI-discovered launches in 2027–2031 × mean years on the market within the window
-      × AI's share of the benefit × counted(counterfactual)
-```
-
-The model, with the reasoning behind each fit: [`models/biomedical_research.py`](https://github.com/alecristia/aiwelfare/blob/main/models/biomedical_research.py).
-
 ## What a full card would add
 
 - A sourced count of AI-discovered drugs likely to launch by 2031, from the late-stage pipeline and AI-discovered drugs' success rates in trials (Jayatunga et al. 2024, paywalled), replacing the launch assumption.
@@ -86,14 +86,19 @@ The model, with the reasoning behind each fit: [`models/biomedical_research.py`]
 
 ## Sources
 
-Claim numbers match the table above. Each quote is checked against its source.
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
 
 - **Frank R. Lichtenberg (2019).** *How Many Life-Years Have New Drugs Saved? A 3-Way Fixed-Effects Analysis of 66 Diseases in 27 Countries, 2000-2013*. National Bureau of Economic Research (Working Paper 25483). <https://www.nber.org/papers/w25483>
-  - **001** (p. 31, Table 2, row 7 (model 4, YLL before age 85)): “∆LAUNCHES_0_5 -0.035 0.009 -3.93 <.0001”
-  - **002** (p. 31, Table 2, row 7 (model 4, YLL before age 85), column "Std. Error."): “∆LAUNCHES_0_5 -0.035 0.009 -3.93 <.0001”
-  - **003** (p. 16, Section 5 (life-years saved), paragraph on Table 3, rows 1-3): “for which complete 2013 pharmaceutical expenditure data are available was 128.1 million”
-  - **004** (p. 2, Abstract): “due to 66 diseases in 27 countries.”
-- **Assumptions, with no source:** 007, 008, 009, 010, 011 (flagged above).
+  - <a id="claim-biomedical-research-001"></a>**001** (p. 31, Table 2, row 7 (model 4, YLL before age 85)): “∆LAUNCHES_0_5 -0.035 0.009 -3.93 <.0001”
+  - <a id="claim-biomedical-research-002"></a>**002** (p. 31, Table 2, row 7 (model 4, YLL before age 85), column "Std. Error."): “∆LAUNCHES_0_5 -0.035 0.009 -3.93 <.0001”
+  - <a id="claim-biomedical-research-003"></a>**003** (p. 16, Section 5 (life-years saved), paragraph on Table 3, rows 1-3): “for which complete 2013 pharmaceutical expenditure data are available was 128.1 million”
+  - <a id="claim-biomedical-research-004"></a>**004** (p. 2, Abstract): “due to 66 diseases in 27 countries.”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-biomedical-research-007"></a>**007**: Number of new drugs discovered or designed with AI that are launched (approved and on sale) somewhere in the world during 2027-2031. No drug discovered with AI had been approved by late 2026. The leading generative-AI developer's first drug only entered Phase III in mid-2026, with a year of treatment per patient (claim 005), and its other candidates are in Phase I (claim 006). Counting all AI-native developers and drug companies that used AI in discovery, a few drugs could launch by 2031, plausibly about ten at most. Read as a 90% range. What counts as "discovered with AI" is itself contested.
+  - <a id="claim-biomedical-research-008"></a>**008**: Share of an AI-discovered drug's health benefit in 2027-2031 that is due to AI, i.e. that would be missing in a world without modern AI (where a similar drug might come later, or not at all). Most AI-discovered drugs so far act on targets that others were also pursuing, so without AI a similar drug would often have come a few years later; within a five-year window that delay is most of the benefit, but not all of it. Drugs with a target found by AI (as the developer says of rentosertib) are the stronger case. Read as a 90% range.
+  - <a id="claim-biomedical-research-009"></a>**009**: Years of life lost from the diseases AI-discovered drugs treat, relative to the average disease in Lichtenberg's set of 66. Late-stage AI-discovered drugs target conditions such as psoriasis, which causes few deaths, rare cancers and idiopathic pulmonary fibrosis, which is deadly but uncommon; few target the leading causes of lost life years. So the ratio is probably below 1, unless a drug for a common cancer or heart disease launches. Read as a 90% range.
+  - <a id="claim-biomedical-research-010"></a>**010**: Years of life saved worldwide by a new drug, as a multiple of those saved in the 22 countries of Lichtenberg's sample, in its first years on the market. The 22 countries (claim 003) are mostly high-income and hold a minority of the world's people, but they are where new drugs launch first and are bought most. In its first years a new, patented drug reaches few patients in low- and middle-income countries, so the worldwide benefit is at least the sample's and at most a few times it. Read as a 90% range.
+  - <a id="claim-biomedical-research-011"></a>**011**: Share of AI's contribution to drugs launched in 2027-2031 that is due to AI progress after 2026. A drug launched by 2031 is in clinical trials by about 2028, and was discovered years before (claims 005, 006). AI progress after 2026 can only speed late trials, regulatory work and manufacturing for these drugs, not discover them. So the share is small. Read as a 90% range.
 
 ```
 aiwelfare cruxes risk/biomedical-research                                  # every parameter, by how much it moves the estimate
@@ -102,6 +107,6 @@ aiwelfare claims risk/biomedical-research                                  # eve
 aiwelfare rerun risk/biomedical-research                                   # reproduce every number here
 ```
 
-*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
+*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
