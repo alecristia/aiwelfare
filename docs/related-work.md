@@ -4,6 +4,7 @@ Summary of the prior-work search set out in [`docs/tasks/prior-work-search.md`](
 
 - Every item: [`related_work/catalog.yaml`](../related_work/catalog.yaml)
 - Every query, and how the stopping rule was applied: [`related_work/search_log.md`](../related_work/search_log.md)
+- The searches run later for each card, while building it: the same log, section "Card searches"; the method is step 1 of [`docs/tasks/build-a-card.md`](tasks/build-a-card.md)
 
 ## Verdict: the gap claim holds, with one near-miss that `VISION.md` should name
 
