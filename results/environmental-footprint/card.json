@@ -1458,7 +1458,7 @@
  "provenance": {
   "model": "models/environmental_footprint.py",
   "card_source": "cards/environmental-footprint.md",
-  "commit": "3ce6cd0",
+  "commit": "a8304a9",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
