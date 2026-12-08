@@ -2,6 +2,8 @@
 
 Every number in this repo traces to a claim, and every quote is checked against its source by machine (`aiwelfare check-quotes`). Nothing mechanical checks that a claim says what its source *means*, or that a model does what its card says. This procedure is that check. A person follows it in a few hours, and each run leaves a record.
 
+Why the check looks at what it does, what it misses, and the checks proposed to cover more (the formula, speculative inputs, missing literature): `docs/checking.md`. That page is a proposal (2026-12-08); this procedure changes once the maintainer has decided.
+
 Agreed with the maintainer on 2026-12-04, for phase 1 (triage cards; `VISION.md`, scope decision 6):
 - **Full audit:** the first run audits **conflict and power concentration**.
 - **Claim sample:** **10 claims** per run.
