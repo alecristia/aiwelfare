@@ -36,10 +36,6 @@ GROUPS = {  # International AI Safety Report categories plus benefits (D7), in d
     "systemic-risks": "Systemic risks",
     "benefits": "Benefits",
 }
-FILTERS = {
-    "tail": "Tail-dominated only",
-    "ml": "Has kinds of work close to ML engineering",
-}
 COLOURS = {"harm": "#c0504d", "benefit": "#2e7d32"}  # as on the cards' dotplots (D5, D17)
 BASELINE_COLOUR = "#7a7a7a"
 BASELINE_BAND = "#dfe7f3"  # the span of the reference burdens, so it reads at a glance
@@ -64,20 +60,19 @@ class BrowserDataset:
     claims: dict[str, dict] = field(default_factory=dict)
 
 
-# ---- state: counterfactual, fixed parameters, filters ----------------------------
+# ---- state: counterfactual and fixed parameters ----------------------------------
 
 
 @dataclass
 class State:
     counterfactual: str = DEFAULT_COUNTERFACTUAL
     settings: dict[str, dict[str, str]] = field(default_factory=dict)  # risk -> param -> value
-    filters: list[str] = field(default_factory=list)
 
     @property
     def is_canonical(self) -> bool:
-        """No parameter fixed and no filter: a canonical chart under any of the three
-        comparisons, all of which the cards report. Otherwise the "your settings" banner shows."""
-        return not any(self.settings.values()) and not self.filters
+        """No parameter fixed: a canonical chart under any of the three comparisons, all of
+        which the cards report. Otherwise the "your settings" banner shows."""
+        return not any(self.settings.values())
 
     @property
     def is_default(self) -> bool:
@@ -88,7 +83,6 @@ class State:
         return {
             "counterfactual": self.counterfactual,
             "settings": {r: dict(s) for r, s in sorted(self.settings.items()) if s},
-            "filters": sorted(self.filters),
         }
 
 
@@ -134,9 +128,7 @@ def normalise(state: State, spec: dict) -> tuple[State, list[str]]:
                     problems.append(f"{risk}.{name}={raw!r} is not finite; ignored")
                     continue
             settings.setdefault(risk, {})[name] = value
-    filters = sorted({f for f in state.filters if f in FILTERS})
-    problems += [f"unknown filter {f!r}; ignored" for f in state.filters if f not in FILTERS]
-    return State(cf, settings, filters), problems
+    return State(cf, settings), problems
 
 
 def encode(state: State) -> str:
@@ -147,7 +139,6 @@ def encode(state: State) -> str:
     for risk in sorted(state.settings):
         for name in sorted(state.settings[risk]):
             parts.append((f"{risk}.{name}", state.settings[risk][name]))
-    parts += [("filter", f) for f in sorted(state.filters)]
     return "&".join(f"{quote(k, safe='.-_')}={quote(v, safe='.-_')}" for k, v in parts)
 
 
@@ -158,21 +149,21 @@ def describe(state: State) -> str:
         for r in sorted(state.settings)
         for k, v in sorted(state.settings[r].items())
     ]
-    parts += [f"filter: {f}" for f in sorted(state.filters)]
     return "; ".join(parts)
 
 
 def decode(query: str, spec: dict) -> tuple[State, list[str]]:
-    state = State()
+    state, old = State(), []
     for k, v in parse_qsl(query.lstrip("?"), keep_blank_values=True):
         if k == "cf":
             state.counterfactual = v
-        elif k == "filter":
-            state.filters.append(v)
+        elif k == "filter":  # filters were removed (2026-12-08); old addresses still open
+            old.append(v)
         elif "." in k:
             risk, name = k.split(".", 1)
             state.settings.setdefault(risk, {})[name] = v
-    return normalise(state, spec)
+    state, problems = normalise(state, spec)
+    return state, problems + [f"filters no longer exist; ignored {f!r}" for f in old]
 
 
 def whatif_commands(state: State, spec: dict) -> list[str]:
@@ -249,7 +240,6 @@ def _row(card: dict, summary: dict | None) -> dict:
         "group": card["group"],
         "href": card["href"],
         "stage": card.get("stage", "full"),
-        "close_to_ml": card["close_to_ml"],
         "modelled": summary is not None,
         "summary": {k: summary[k] for k in keep}
         | {"tail_dominated": summary["tail_dominated"]}
@@ -301,17 +291,6 @@ def _axis_range(rows: list[dict], baselines: list[dict]) -> tuple[int, int]:
         return 3, 9
     lo, hi = math.floor(math.log10(min(pos))), math.ceil(math.log10(max(pos)))
     return lo, max(hi, lo + 1)
-
-
-def visible_rows(rows: list[dict], filters: list[str]) -> list[dict]:
-    out = []
-    for r in rows:
-        if "tail" in filters and not (r["modelled"] and r["summary"]["tail_dominated"]):
-            continue
-        if "ml" in filters and not r["close_to_ml"]:
-            continue
-        out.append(r)
-    return out
 
 
 def signed_axis(spec: dict) -> bool:
@@ -392,7 +371,7 @@ def forest_svg(
 ) -> str:
     """The overview chart. Everything needed to read or trace a screenshot is inside it."""
     cards = {c["risk"]: c for c in spec["cards"]}
-    shown = visible_rows(rows, state.filters)
+    shown = rows
     groups = ordered(shown)
     lo, hi = _axis_range([r for r in shown if r["modelled"]], baselines)
     w0, w1 = spec["window"]
@@ -497,11 +476,7 @@ def forest_svg(
     if not shown:
         o.append(
             f'<text x="{X0}" y="{y + 30}" fill="#555" font-style="italic">'
-            + (
-                "No card matches the filters."
-                if rows
-                else "No card has a global estimate yet. The reference lines are the baselines."
-            )
+            + "No card has a global estimate yet. The reference lines are the baselines."
             + "</text>"
         )
     for g, members in groups:

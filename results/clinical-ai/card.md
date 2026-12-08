@@ -14,7 +14,7 @@
 | **Order of magnitude, 2027–2031** | median ~10⁶ DALYs averted (90% range: 3.5M averted → 320k lost); net harmful in 15% of futures |
 | **Components** | benefit, AI early warning in hospitals: median ~10⁶ DALYs averted (90% range: ~10⁴ → ~10⁷) · harm, unsafe chatbot medical advice, beyond usual sources: median ~10⁴ DALYs lost (90% range: ~10³ → ~10⁶) · harm, errors from AI medical devices: median ~10³ DALYs lost (90% range: ~10² → ~10³) |
 | **Against the baselines** | about 1/1,700 of child and maternal malnutrition · about 1/380 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
-| **Decided by** | `coverage_2026`: Share of global sepsis deaths under AI early warning, 2026 (speculation; claims 010) |
+| **Decided by** | `coverage_2026`: Share of global sepsis deaths under AI early warning, 2026 (speculation; claims [010](#claim-clinical-ai-010)) |
 | **Confidence** | 🔺 **Low** (triage). **Tail-dominated** (D11): chatbot-advice (per component) |
 | **Compared with** | AI frozen at 2026 levels |
 
@@ -27,59 +27,9 @@ but not in all, so the direction is not settled. What decides it is how much of 
 sepsis deaths these early-warning tools reach, now and by 2031, for which no source gives a
 global figure. AI diagnostics and screening, probably the larger benefit, are not modelled.
 
-## What it rests on
-
-| Parameter | What it is | Value | Evidence basis | Claims |
-|---|---|---|---|---|
-| `study` | Which study's mortality effect of AI early warning this future uses | COMPOSER sepsis alert (Boussina et al.) · CHARTwatch early warning (Verma et al.) · Meta-analysis of five early-warning studies (Yuan et al.) (equal weight) | measured | 001, 003, 005 |
-| `reduction_composer` | Relative fall in in-hospital sepsis mortality with COMPOSER | 0.048 – 0.28 | measured | 001, 002 |
-| `rr_chartwatch` | Relative risk of non-palliative death with CHARTwatch | 0.58 – 0.95 | measured | 003 |
-| `or_pooled` | Pooled odds ratio of in-hospital death with ML early warning | 0.61 – 0.77 | measured | 005 |
-| `effect_transfer` | Share of the developer-site effect retained in typical deployments | 0.15 – 0.95 | speculation | 012 |
-| `sepsis_deaths` | Global sepsis-related deaths per year | 10M – 12M | modelled | 007 |
-| `coverage_2026` | Share of global sepsis deaths under AI early warning, 2026 | 0.0020 – 0.020 | speculation | 010 |
-| `coverage_growth` | AI early-warning coverage in 2031 ÷ 2026 | 1.5 – 8.0 | speculation | 042 |
-| `dalys_per_monitored_death` | DALYs per death averted by early warning | 4.6 – 14 | speculation | 013 |
-| `other_providers` | Chatbot health users across all providers ÷ ChatGPT's | 1.3 – 2.4 | speculation | 022 |
-| `chatbot_growth_2031` | Weekly chatbot health users in 2031 ÷ 2026 | 1.1 – 2.9 | speculation | 023 |
-| `conversations_per_user` | Clinical-advice conversations per weekly health user per year | 10 – 60 | speculation | 024 |
-| `unsafe_rate` | Share of chatbot answers that could harm if acted on | 0.054 – 0.13 | measured | 016 |
-| `harm_probability` | P(an unsafe answer is acted on and causes a harm) | 0.0010 – 0.030 | speculation | 025 |
-| `excess_share` | Share of that harm beyond what people's usual sources would cause | 0.025 – 0.47 | speculation | 027 |
-| `dalys_per_chatbot_harm` | DALYs per harm from unsafe chatbot advice | 0.0020 – 0.10 | speculation | 026 |
-| `ai_related_share` | Share of AI-device safety reports in which AI plausibly contributed | 0.27 – 0.58 | measured | 031, 032 |
-| `reporting_window` | Years over which reported AI-device harms accrued | 5.3 – 9.8 | speculation | 034 |
-| `underreporting` | Actual AI-device harms per harm reported | 9.9 – 100 | speculation | 035 |
-| `world_to_us` | Global AI-device harm ÷ US | 1.6 – 3.9 | speculation | 036 |
-| `device_growth_2031` | AI-device use in 2031 ÷ the rate behind the reported harms | 1.7 – 4.8 | speculation | 037 |
-| `dalys_per_device_injury` | DALYs per AI-device injury | 0.010 – 1.0 | speculation | 038 |
-| `dalys_per_device_death` | DALYs per AI-device death | 5.8 – 19 | speculation | 039 |
-| `chatgpt_users` | ChatGPT regular (weekly) users | 800M | measured | 015 |
-| `chatgpt_health_share` | Share of ChatGPT users prompting about healthcare weekly | 0.25 | measured | 014 |
-| `reported_injuries` | Injuries reported to the FDA for AI/ML devices (cumulative) | 30 | measured | 028 |
-| `reported_deaths` | Deaths reported to the FDA for AI/ML devices (cumulative) | 1.0 | measured | 029 |
-
-⚠️ Assumptions (no source gives these values): **clinical-ai-010**, **clinical-ai-011**, **clinical-ai-012**, **clinical-ai-013**, **clinical-ai-022**, **clinical-ai-023**, **clinical-ai-024**, **clinical-ai-025**, **clinical-ai-026**, **clinical-ai-027**, **clinical-ai-034**, **clinical-ai-035**, **clinical-ai-036**, **clinical-ai-037**, **clinical-ai-038**, **clinical-ai-039**, **clinical-ai-042**
-
-
-## Why it might be much bigger, or much smaller
-
-The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are. For a net estimate the move is in DALYs, since the net can change sign.
-
-| If you believe… | …the expected value moves |
-|---|---|
-| AI early warning covers **almost none** of the world's sepsis deaths in 2026 | ⬆ 770k DALYs towards harm |
-| AI early warning **already covers** a sizeable share of sepsis deaths in 2026 | ⬇ 1.5M DALYs towards benefit |
-| AI early warning **barely spreads** beyond today's hospital systems | ⬆ 850k DALYs towards harm |
-| AI early warning spreads **several-fold** between 2026 and 2031 | ⬇ 1.4M DALYs towards benefit |
-| Most of the measured effect **disappears** outside the hospitals that built them | ⬆ 750k DALYs towards harm |
-| Early-warning tools work **as well everywhere** as at the hospitals that built them | ⬇ 700k DALYs towards benefit |
-
-All inputs, ranked: `aiwelfare cruxes risk/clinical-ai`.
-
 ## How the number is made
 
-Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
+Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
 
 ```
 monitoring (benefit)
@@ -105,6 +55,56 @@ device errors (harm)
 
 The model, with the reasoning behind each fit: [`models/clinical_ai.py`](https://github.com/alecristia/aiwelfare/blob/main/models/clinical_ai.py).
 
+## What it rests on
+
+| Parameter | What it is | Value | Evidence basis | Claims |
+|---|---|---|---|---|
+| `study` | Which study's mortality effect of AI early warning this future uses | COMPOSER sepsis alert (Boussina et al.) · CHARTwatch early warning (Verma et al.) · Meta-analysis of five early-warning studies (Yuan et al.) (equal weight) | measured | [001](#claim-clinical-ai-001), [003](#claim-clinical-ai-003), [005](#claim-clinical-ai-005) |
+| `reduction_composer` | Relative fall in in-hospital sepsis mortality with COMPOSER | 0.048 – 0.28 | measured | [001](#claim-clinical-ai-001), [002](#claim-clinical-ai-002) |
+| `rr_chartwatch` | Relative risk of non-palliative death with CHARTwatch | 0.58 – 0.95 | measured | [003](#claim-clinical-ai-003) |
+| `or_pooled` | Pooled odds ratio of in-hospital death with ML early warning | 0.61 – 0.77 | measured | [005](#claim-clinical-ai-005) |
+| `effect_transfer` | Share of the developer-site effect retained in typical deployments | 0.15 – 0.95 | speculation | [012](#claim-clinical-ai-012) |
+| `sepsis_deaths` | Global sepsis-related deaths per year | 10M – 12M | modelled | [007](#claim-clinical-ai-007) |
+| `coverage_2026` | Share of global sepsis deaths under AI early warning, 2026 | 0.0020 – 0.020 | speculation | [010](#claim-clinical-ai-010) |
+| `coverage_growth` | AI early-warning coverage in 2031 ÷ 2026 | 1.5 – 8.0 | speculation | [042](#claim-clinical-ai-042) |
+| `dalys_per_monitored_death` | DALYs per death averted by early warning | 4.6 – 14 | speculation | [013](#claim-clinical-ai-013) |
+| `other_providers` | Chatbot health users across all providers ÷ ChatGPT's | 1.3 – 2.4 | speculation | [022](#claim-clinical-ai-022) |
+| `chatbot_growth_2031` | Weekly chatbot health users in 2031 ÷ 2026 | 1.1 – 2.9 | speculation | [023](#claim-clinical-ai-023) |
+| `conversations_per_user` | Clinical-advice conversations per weekly health user per year | 10 – 60 | speculation | [024](#claim-clinical-ai-024) |
+| `unsafe_rate` | Share of chatbot answers that could harm if acted on | 0.054 – 0.13 | measured | [016](#claim-clinical-ai-016) |
+| `harm_probability` | P(an unsafe answer is acted on and causes a harm) | 0.0010 – 0.030 | speculation | [025](#claim-clinical-ai-025) |
+| `excess_share` | Share of that harm beyond what people's usual sources would cause | 0.025 – 0.47 | speculation | [027](#claim-clinical-ai-027) |
+| `dalys_per_chatbot_harm` | DALYs per harm from unsafe chatbot advice | 0.0020 – 0.10 | speculation | [026](#claim-clinical-ai-026) |
+| `ai_related_share` | Share of AI-device safety reports in which AI plausibly contributed | 0.27 – 0.58 | measured | [031](#claim-clinical-ai-031), [032](#claim-clinical-ai-032) |
+| `reporting_window` | Years over which reported AI-device harms accrued | 5.3 – 9.8 | speculation | [034](#claim-clinical-ai-034) |
+| `underreporting` | Actual AI-device harms per harm reported | 9.9 – 100 | speculation | [035](#claim-clinical-ai-035) |
+| `world_to_us` | Global AI-device harm ÷ US | 1.6 – 3.9 | speculation | [036](#claim-clinical-ai-036) |
+| `device_growth_2031` | AI-device use in 2031 ÷ the rate behind the reported harms | 1.7 – 4.8 | speculation | [037](#claim-clinical-ai-037) |
+| `dalys_per_device_injury` | DALYs per AI-device injury | 0.010 – 1.0 | speculation | [038](#claim-clinical-ai-038) |
+| `dalys_per_device_death` | DALYs per AI-device death | 5.8 – 19 | speculation | [039](#claim-clinical-ai-039) |
+| `chatgpt_users` | ChatGPT regular (weekly) users | 800M | measured | [015](#claim-clinical-ai-015) |
+| `chatgpt_health_share` | Share of ChatGPT users prompting about healthcare weekly | 0.25 | measured | [014](#claim-clinical-ai-014) |
+| `reported_injuries` | Injuries reported to the FDA for AI/ML devices (cumulative) | 30 | measured | [028](#claim-clinical-ai-028) |
+| `reported_deaths` | Deaths reported to the FDA for AI/ML devices (cumulative) | 1.0 | measured | [029](#claim-clinical-ai-029) |
+
+⚠️ Speculation (no source gives these values): claims [010](#claim-clinical-ai-010), [011](#claim-clinical-ai-011), [012](#claim-clinical-ai-012), [013](#claim-clinical-ai-013), [022](#claim-clinical-ai-022), [023](#claim-clinical-ai-023), [024](#claim-clinical-ai-024), [025](#claim-clinical-ai-025), [026](#claim-clinical-ai-026), [027](#claim-clinical-ai-027), [034](#claim-clinical-ai-034), [035](#claim-clinical-ai-035), [036](#claim-clinical-ai-036), [037](#claim-clinical-ai-037), [038](#claim-clinical-ai-038), [039](#claim-clinical-ai-039), [042](#claim-clinical-ai-042)
+
+
+## Why it might be much bigger, or much smaller
+
+The inputs that move the estimate most, each moved alone from the low end (5th percentile) to the high end (95th) of its range while the others stay as they are. For a net estimate the move is in DALYs, since the net can change sign.
+
+| If you believe… | …the expected value moves |
+|---|---|
+| AI early warning covers **almost none** of the world's sepsis deaths in 2026 | ⬆ 770k DALYs towards harm |
+| AI early warning **already covers** a sizeable share of sepsis deaths in 2026 | ⬇ 1.5M DALYs towards benefit |
+| AI early warning **barely spreads** beyond today's hospital systems | ⬆ 850k DALYs towards harm |
+| AI early warning spreads **several-fold** between 2026 and 2031 | ⬇ 1.4M DALYs towards benefit |
+| Most of the measured effect **disappears** outside the hospitals that built them | ⬆ 750k DALYs towards harm |
+| Early-warning tools work **as well everywhere** as at the hospitals that built them | ⬇ 700k DALYs towards benefit |
+
+All inputs, ranked: `aiwelfare cruxes risk/clinical-ai`.
+
 ## What a full card would add
 
 - Diagnostics and screening (AI-supported mammography, computer-aided chest X-ray reading for tuberculosis): the largest benefit not modelled, which needs global screening volumes and a chain from extra detections to deaths averted.
@@ -118,29 +118,46 @@ The model, with the reasoning behind each fit: [`models/clinical_ai.py`](https:/
 
 ## Sources
 
-Claim numbers match the table above. Each quote is checked against its source.
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
 
 - **Aaron Boussina et al. (2024).** *Impact of a deep learning sepsis prediction model on quality of care and survival*. npj Digital Medicine 7:14. <https://doi.org/10.1038/s41746-023-00986-6>
-  - **001** (p. 1, Abstract): “a 1.9% absolute reduction (17% relative decrease) in in-hospital sepsis mortality (95% CI, 0.3%–3.5%)”
-  - **002** (p. 3, table 2): “Observed outcomes in the pre-intervention period, the expected counterfactual values from causal impact analysis, and the actual post-intervention values.”
+  - <a id="claim-clinical-ai-001"></a>**001** (p. 1, Abstract): “a 1.9% absolute reduction (17% relative decrease) in in-hospital sepsis mortality (95% CI, 0.3%–3.5%)”
+  - <a id="claim-clinical-ai-002"></a>**002** (p. 3, table 2): “Observed outcomes in the pre-intervention period, the expected counterfactual values from causal impact analysis, and the actual post-intervention values.”
 - **Amol A. Verma et al. (2024).** *Clinical evaluation of a machine learning-based early warning system for patient deterioration*. CMAJ 196(30):E1027-E1037. <https://doi.org/10.1503/cmaj.240132>
-  - **003** (Abstract, Results): “Non-palliative deaths were significantly lower in the intervention period than the pre-intervention period among patients in GIM (1.6% v. 2.1%;”
+  - <a id="claim-clinical-ai-003"></a>**003** (Abstract, Results): “Non-palliative deaths were significantly lower in the intervention period than the pre-intervention period among patients in GIM (1.6% v. 2.1%;”
 - **Shixin Yuan et al. (2025).** *AI-Powered early warning systems for clinical deterioration significantly improve patient outcomes: a meta-analysis*. BMC Medical Informatics and Decision Making. <https://doi.org/10.1186/s12911-025-03048-x>
-  - **005** (Results, Mortality): “significantly decrease (Odds Ratio [OR], 0.69; 95% confidence interval [CI], 0.60–0.79).”
+  - <a id="claim-clinical-ai-005"></a>**005** (Results, Mortality): “significantly decrease (Odds Ratio [OR], 0.69; 95% confidence interval [CI], 0.60–0.79).”
 - **Kristina E. Rudd et al. (2020).** *Global, regional, and national sepsis incidence and mortality, 1990-2017: analysis for the Global Burden of Disease Study*. The Lancet 395(10219):200-211. <https://doi.org/10.1016/S0140-6736(19)32989-7>
-  - **007** (Summary, Findings): “11·0 million (10·1–12·0) sepsis-related deaths were reported, representing 19·7% (18·2–21·4) of all global deaths.”
+  - <a id="claim-clinical-ai-007"></a>**007** (Summary, Findings): “11·0 million (10·1–12·0) sepsis-related deaths were reported, representing 19·7% (18·2–21·4) of all global deaths.”
 - **Rachel L. Draelos et al. (2025).** *Large language models provide unsafe answers to patient-posed medical questions*. arXiv (cs.CL). <https://arxiv.org/abs/2507.18905v2>
-  - **016** (p. 1, Abstract): “unsafe responses varying from 5% (Claude) to 13% (GPT-4o, Llama).”
+  - <a id="claim-clinical-ai-016"></a>**016** (p. 1, Abstract): “unsafe responses varying from 5% (Claude) to 13% (GPT-4o, Llama).”
 - **Jessica L. Handley et al. (2024).** *Artificial intelligence related safety issues associated with FDA medical device reports*. npj Digital Medicine 7:351. <https://doi.org/10.1038/s41746-024-01357-5>
-  - **031** (p. 1, Main text): “Of the 429 reports reviewed, 108 (25.2%) were potentially AI/ML related”
-  - **032** (p. 1, Main text): “There was insufficient information to determine if AI/ML contributed to the safety event in 148 reports (34.5%)”
+  - <a id="claim-clinical-ai-031"></a>**031** (p. 1, Main text): “Of the 429 reports reviewed, 108 (25.2%) were potentially AI/ML related”
+  - <a id="claim-clinical-ai-032"></a>**032** (p. 1, Main text): “There was insufficient information to determine if AI/ML contributed to the safety event in 148 reports (34.5%)”
 - **OpenAI (2026).** *AI as a Healthcare Ally: How Americans are navigating the system with ChatGPT*. OpenAI. <https://cdn.openai.com/pdf/2cb29276-68cd-4ec6-a5f4-c01c5e7a36e9/OpenAI-AI-as-a-Healthcare-Ally-Jan-2026.pdf>
-  - **014** (p. 2, Introduction): “Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.”
-  - **015** (p. 2, Introduction): “Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.”
+  - <a id="claim-clinical-ai-014"></a>**014** (p. 2, Introduction): “Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.”
+  - <a id="claim-clinical-ai-015"></a>**015** (p. 2, Introduction): “Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.”
 - **John C. Lin et al. (2025).** *Benefit-Risk Reporting for FDA-Cleared Artificial Intelligence-Enabled Medical Devices*. JAMA Health Forum 6(9):e253351. <https://doi.org/10.1001/jamahealthforum.2025.3351>
-  - **028** (Results, Reporting of Safety, Risks, and Adverse Events): “In total, 489 adverse events were reported to the FDA for 36 devices (5.2%) , including 458 malfunctions, 30 injuries, and 1 death.”
-  - **029** (Results, Reporting of Safety, Risks, and Adverse Events): “In total, 489 adverse events were reported to the FDA for 36 devices (5.2%) , including 458 malfunctions, 30 injuries, and 1 death.”
-- **Assumptions, with no source:** 010, 011, 012, 013, 022, 023, 024, 025, 026, 027, 034, 035, 036, 037, 038, 039, 042 (flagged above).
+  - <a id="claim-clinical-ai-028"></a>**028** (Results, Reporting of Safety, Risks, and Adverse Events): “In total, 489 adverse events were reported to the FDA for 36 devices (5.2%) , including 458 malfunctions, 30 injuries, and 1 death.”
+  - <a id="claim-clinical-ai-029"></a>**029** (Results, Reporting of Safety, Risks, and Adverse Events): “In total, 489 adverse events were reported to the FDA for 36 devices (5.2%) , including 458 malfunctions, 30 injuries, and 1 death.”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-clinical-ai-010"></a>**010**: Share of the world's sepsis-related deaths that occur among patients monitored by an AI early-warning system, 2026. No source gives global uptake. The deployments read (COMPOSER, CHARTwatch, the Kaiser study) are single academic centres or health systems in high-income countries; Rudd et al. place most sepsis deaths in low-SDI regions and much of it outside hospital. A wide range below a few percent reflects that; treated as a 90% range.
+  - <a id="claim-clinical-ai-011"></a>**011**: Share of the world's sepsis-related deaths that occur among patients monitored by an AI early-warning system, 2031. Assumes continued diffusion of EHR-based early-warning tools, mainly where electronic health records exist, from the 2026 range up to several times that by 2031. Treated as a 90% range; sampled together with the 2026 value so 2031 is never below 2026.
+  - <a id="claim-clinical-ai-012"></a>**012**: Share of the mortality effect measured at developer sites that is retained in a typical deployment elsewhere. All three effect estimates come from non-randomised evaluations at the sites that built the tools (two with commercial interests); CHARTwatch notes earlier evidence was mixed. Effects measured at developer sites are usually larger than in routine use elsewhere. Uniform from 10% to 100%.
+  - <a id="claim-clinical-ai-013"></a>**013**: DALYs lost per in-hospital sepsis or deterioration death that early warning could avert. Patients in the monitoring studies are older adults with comorbidity (COMPOSER mean age 63; CHARTwatch median about 67), so remaining healthy life expectancy is well below the global average years of life lost per death. Uniform over the range.
+  - <a id="claim-clinical-ai-022"></a>**022**: Weekly users asking any chatbot about health, as a multiple of ChatGPT's weekly health users. ChatGPT is the largest consumer chatbot, but Gemini, Meta AI, Copilot, Claude, DeepSeek and others also answer health questions; no source gives cross-provider health usage. Uniform over the range.
+  - <a id="claim-clinical-ai-023"></a>**023**: Weekly chatbot health users in 2031 relative to 2026. Chatbot use grew fast to 2026; growth may slow as adoption saturates. From no growth to a tripling; uniform, linear in time.
+  - <a id="claim-clinical-ai-024"></a>**024**: Clinical-advice conversations per year per weekly chatbot health user (excludes insurance and admin). OpenAI counts users who prompt about healthcare at least weekly, but 'healthcare' includes insurance and admin, and a weekly prompt is not a weekly advice-seeking conversation. Treated as a 90% range of a lognormal.
+  - <a id="claim-clinical-ai-025"></a>**025**: Probability that an unsafe chatbot answer is acted on and causes a health harm. Draelos et al.'s 'unsafe' means harm is possible if acted upon; many answers are not acted on, other safeguards intervene, and many unsafe elements are minor. No study measures realised harm. Treated as a 90% range of a lognormal.
+  - <a id="claim-clinical-ai-026"></a>**026**: DALYs lost per health harm caused by following unsafe chatbot advice. Most harms from primary-care advice are likely short illnesses or delayed care (days to weeks of disability); a few are deaths or lasting injuries. Treated as a 90% range of a lognormal.
+  - <a id="claim-clinical-ai-027"></a>**027**: Share of the harm from unsafe chatbot advice that would not have happened with people's usual sources (search, own knowledge). Bean et al. found LLM help no better or worse than usual sources for choosing what to do, but worse for naming relevant conditions; usual sources also give unsafe advice. Agreed with the maintainer (2026-11-27) to count only the excess. Uniform from 0 to 50%.
+  - <a id="claim-clinical-ai-034"></a>**034**: Number of years over which Lin et al.'s cumulative AI-device injury and death reports accrued, in effect. Clearances date from 1995, but most AI/ML devices were cleared after 2016 (over a third in or after 2021, per Lin et al.), so reports accrued over roughly the last decade. Uniform.
+  - <a id="claim-clinical-ai-035"></a>**035**: Actual AI-device harms per harm reported to MAUDE. MAUDE under-reporting is well documented (Lin et al.), and clinicians often cannot see when AI contributed (Handley et al.). Diagnostic errors from AI rarely enter device reports at all. Treated as a 90% range of a lognormal.
+  - <a id="claim-clinical-ai-036"></a>**036**: Global harm from AI medical devices as a multiple of US harm. The US is the largest market for cleared AI medical devices; Europe, China, Japan and others add a comparable or smaller amount. Uniform.
+  - <a id="claim-clinical-ai-037"></a>**037**: Use of AI medical devices in 2031 relative to the rate behind the reported harms (and to 2026). The number of cleared AI devices has grown quickly (over a third cleared in or after 2021, Lin et al.). Uniform; harms are assumed to scale with use, linear in time from 2026.
+  - <a id="claim-clinical-ai-038"></a>**038**: DALYs lost per injury involving an AI medical device. Reported injuries range from minor (burns, hearing) to serious missed diagnoses. Treated as a 90% range of a lognormal.
+  - <a id="claim-clinical-ai-039"></a>**039**: DALYs lost per death involving an AI medical device. Deaths in hospital care fall mostly on older, sick adults. Uniform.
+  - <a id="claim-clinical-ai-042"></a>**042**: Share of the world's sepsis-related deaths under AI early warning in 2031, divided by the share in 2026. No source gives how fast AI early warning spreads. Assumes continued diffusion of EHR-based early-warning tools, mainly where electronic health records exist, from modest growth to several-fold. Treated as a 90% range. Replaces claim 011 (2031 coverage drawn on its own), which let 2031 coverage fall below 2026 in some futures, an artefact no source supports; the centre of this range keeps roughly the growth that claims 010 and 011 implied.
 
 ```
 aiwelfare cruxes risk/clinical-ai                            # every parameter, by how much it moves the estimate
@@ -149,6 +166,6 @@ aiwelfare claims risk/clinical-ai                            # every claim, with
 aiwelfare rerun risk/clinical-ai                             # reproduce every number here
 ```
 
-*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
+*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

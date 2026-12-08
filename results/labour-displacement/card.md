@@ -13,7 +13,7 @@
 | **Verdict** | **Small**: even the upper end of the 90% interval (300k DALYs) is below 1/1,000 of the smallest baseline |
 | **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: ~10⁴ → ~10⁵) |
 | **Against the baselines** | about 1/14,000 of child and maternal malnutrition · about 1/3,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
-| **Decided by** | `transfer`: Excess mortality after job loss worldwide ÷ Finland's (speculation; claims 006) |
+| **Decided by** | `transfer`: Excess mortality after job loss worldwide ÷ Finland's (speculation; claims [006](#claim-labour-displacement-006)) |
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
 
@@ -26,19 +26,36 @@ against AI frozen at 2026, plausibly large against no modern AI. Two things it l
 push it up: most of the excess deaths from job losses inside the window fall after 2031, and the
 effect may be larger where job loss is less cushioned than in Finland.
 
+## How the number is made
+
+Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+
+```
+men losing jobs to AI = jobs displaced by generative and agentic AI, 2027-2032
+                        × share of that displacement counted (counterfactual)
+                        × share that ends in involuntary job loss
+                        × share of those workers who are men
+deaths in window      = men losing jobs × extra deaths per displaced man within 5 years
+                        × transfer of the Finnish estimate to the world
+                        × share of the 5-year excess that falls inside 2027-2031
+DALYs                 = deaths in window × DALYs per death
+```
+
+The model, with the reasoning behind each fit: [`models/labour_displacement.py`](https://github.com/alecristia/aiwelfare/blob/main/models/labour_displacement.py).
+
 ## What it rests on
 
 | Parameter | What it is | Value | Evidence basis | Claims |
 |---|---|---|---|---|
-| `jobs_displaced` | Jobs displaced worldwide by generative and agentic AI, 2027-2032 (millions) | 18 | expert-judgement | 001 |
-| `post_2026_share` | Share of that displacement from AI capabilities beyond 2026 | 0.33 – 0.87 | speculation | 008 |
-| `involuntary_share` | Share of displaced jobs that end in involuntary job loss | 0.20 – 0.70 | speculation | 004 |
-| `men_share` | Share of workers losing jobs to AI who are men | 0.37 – 0.63 | speculation | 005 |
-| `excess_deaths_per_10k_men` | Extra deaths per 10,000 displaced men within five years (Finland) | 27 | measured | 002 |
-| `transfer` | Excess mortality after job loss worldwide ÷ Finland's | 0.30 – 3.0 | speculation | 006 |
-| `dalys_per_death` | DALYs per excess death after job loss | 20 – 40 | speculation | 007 |
+| `jobs_displaced` | Jobs displaced worldwide by generative and agentic AI, 2027-2032 (millions) | 18 | expert-judgement | [001](#claim-labour-displacement-001) |
+| `post_2026_share` | Share of that displacement from AI capabilities beyond 2026 | 0.33 – 0.87 | speculation | [008](#claim-labour-displacement-008) |
+| `involuntary_share` | Share of displaced jobs that end in involuntary job loss | 0.20 – 0.70 | speculation | [004](#claim-labour-displacement-004) |
+| `men_share` | Share of workers losing jobs to AI who are men | 0.37 – 0.63 | speculation | [005](#claim-labour-displacement-005) |
+| `excess_deaths_per_10k_men` | Extra deaths per 10,000 displaced men within five years (Finland) | 27 | measured | [002](#claim-labour-displacement-002) |
+| `transfer` | Excess mortality after job loss worldwide ÷ Finland's | 0.30 – 3.0 | speculation | [006](#claim-labour-displacement-006) |
+| `dalys_per_death` | DALYs per excess death after job loss | 20 – 40 | speculation | [007](#claim-labour-displacement-007) |
 
-⚠️ Assumptions (no source gives these values): **labour-displacement-004**, **labour-displacement-005**, **labour-displacement-006**, **labour-displacement-007**, **labour-displacement-008**
+⚠️ Speculation (no source gives these values): claims [004](#claim-labour-displacement-004), [005](#claim-labour-displacement-005), [006](#claim-labour-displacement-006), [007](#claim-labour-displacement-007), [008](#claim-labour-displacement-008)
 
 
 ## Why it might be much bigger, or much smaller
@@ -56,23 +73,6 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/labour-displacement`.
 
-## How the number is made
-
-Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
-
-```
-men losing jobs to AI = jobs displaced by generative and agentic AI, 2027-2032
-                        × share of that displacement counted (counterfactual)
-                        × share that ends in involuntary job loss
-                        × share of those workers who are men
-deaths in window      = men losing jobs × extra deaths per displaced man within 5 years
-                        × transfer of the Finnish estimate to the world
-                        × share of the 5-year excess that falls inside 2027-2031
-DALYs                 = deaths in window × DALYs per death
-```
-
-The model, with the reasoning behind each fit: [`models/labour_displacement.py`](https://github.com/alecristia/aiwelfare/blob/main/models/labour_displacement.py).
-
 ## What a full card would add
 
 - Mortality after job loss outside Finland and outside a recession, especially for the white-collar roles generative AI affects most (e.g. Sullivan and von Wachter's US estimates).
@@ -86,13 +86,18 @@ The model, with the reasoning behind each fit: [`models/labour_displacement.py`]
 
 ## Sources
 
-Claim numbers match the table above. Each quote is checked against its source.
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
 
 - **World Economic Forum (2026).** *Future of Jobs Report 2027*. World Economic Forum (Insight Report). <https://www.weforum.org/publications/>
-  - **001** (Chapter 2, "Technological transformation" (with Figure 2.6)): “trend (19 million and 18 million, respectively), with a net effect close to zero”
+  - <a id="claim-labour-displacement-001"></a>**001** (Chapter 2, "Technological transformation" (with Figure 2.6)): “trend (19 million and 18 million, respectively), with a net effect close to zero”
 - **Christina Gathmann et al. (2020).** *In Sickness and in Health: Job Displacement and Health Spillovers in Couples (IZA Discussion Paper 13329)*. IZA Institute of Labor Economics. <https://www.iza.org/publications/dp/13329>
-  - **002** (p. 2, Introduction): “For every 10,000 displaced men, there are 27 additional deaths in the first five years after job loss.”
-- **Assumptions, with no source:** 004, 005, 006, 007, 008 (flagged above).
+  - <a id="claim-labour-displacement-002"></a>**002** (p. 2, Introduction): “For every 10,000 displaced men, there are 27 additional deaths in the first five years after job loss.”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-labour-displacement-004"></a>**004**: Share of jobs displaced by AI that end in a worker's involuntary job loss (rather than attrition, retirement, internal redeployment or roles not refilled). Employers' "displaced" jobs (claim 001) include roles that shrink through attrition or are not refilled; only some become layoffs like the plant closures behind the mortality estimate. Read as a 90% range.
+  - <a id="claim-labour-displacement-005"></a>**005**: Share of workers who lose their job to AI who are men. Men's job loss raised household mortality and women's did not (claim 003), so only men's displacement is counted. Roles most exposed to generative AI (clerical, administrative, customer service) employ many women, while others employ more men; no gender split of AI displacement was found. Read as a 90% range.
+  - <a id="claim-labour-displacement-006"></a>**006**: Excess mortality after job loss worldwide, as a multiple of the Finnish estimate (claim 002). Finland's welfare state cushions job loss, which argues for larger effects elsewhere (US estimates of the mortality effect of job loss are larger); but AI-displaced workers may be younger, better educated and re-employed faster than 1990s plant-closure workers, and the Finnish displacement happened in a deep recession. Read as a 90% range.
+  - <a id="claim-labour-displacement-007"></a>**007**: DALYs lost per excess death after job loss (displaced men and their partners). The deaths fall on working-age adults and their partners, mostly in middle age, so each costs a few decades of life expectancy; morbidity before death is not counted. Read as a 90% range.
+  - <a id="claim-labour-displacement-008"></a>**008**: Share of the AI-attributed job displacement in 2027-2032 that comes from AI capabilities beyond 2026 levels (rather than wider adoption of what already exists). Employers' expectations mix adopting today's tools with the agentic capabilities they expect next; agentic AI is named alongside generative AI in the trend (claim 001), which points to a large share from further progress. Read as a 90% range.
 
 ```
 aiwelfare cruxes risk/labour-displacement                       # every parameter, by how much it moves the estimate
@@ -101,6 +106,6 @@ aiwelfare claims risk/labour-displacement                       # every claim, w
 aiwelfare rerun risk/labour-displacement                        # reproduce every number here
 ```
 
-*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
+*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

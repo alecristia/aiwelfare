@@ -13,7 +13,7 @@
 | **Verdict** | **Plausibly large**: the upper end of the 90% interval (4.8M DALYs) reaches at least 1/1,000 of the smallest baseline |
 | **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: ~10⁴ → ~10⁷) |
 | **Against the baselines** | about 1/1,100 of child and maternal malnutrition · about 1/240 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
-| **Decided by** | `progress_2031`: Share of the remaining added risk realised by 2031 (speculation; claims 112) |
+| **Decided by** | `progress_2031`: Share of the remaining added risk realised by 2031 (speculation; claims [112](#claim-bio-misuse-112)) |
 | **Confidence** | 🔺 **Low** (triage). **Tail-dominated** (D11): the top 5% of futures give 62% of the expected value |
 | **Compared with** | AI frozen at 2026 levels |
 
@@ -25,22 +25,38 @@ the number here is how much of that coaching is actually available to attackers 
 safeguards; what decides it in reality is a handful of rare, catastrophic outbreaks, so most of the
 expected value sits in the tail.
 
+## How the number is made
+
+Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+
+```
+added deaths/yr if the scenario is fully realised
+    = expected deaths/yr with the 'AI Lab & Ops Coach' capabilities (one variant per future:
+      the author's or the reviewers', D14)
+      × (1 − baseline median ÷ scenario median), the share added by AI
+realised share(t) = share realised in 2026
+                    + (1 − share realised in 2026) × progress by 2031 × (t − 2026) / 5
+DALYs = Σ_t added deaths/yr × realised share counted(t) × DALYs per epidemic death
+```
+
+The model, with the reasoning behind each fit: [`models/bio_misuse.py`](https://github.com/alecristia/aiwelfare/blob/main/models/bio_misuse.py).
+
 ## What it rests on
 
 | Parameter | What it is | Value | Evidence basis | Claims |
 |---|---|---|---|---|
-| `estimate_source` | Whose estimate of expected deaths this future uses | Righetti's own estimate · Reviewers' estimate (six experts, five superforecasters) (equal weight) | modelled | 106, 108 |
-| `deaths_scenario_author` | Expected deaths/yr with AI Lab & Ops Coach (author) | 1.2k – 300k | modelled | 106 |
-| `deaths_scenario_reviewers` | Expected deaths/yr with AI Lab & Ops Coach (reviewers) | 550 – 250k | expert-judgement | 108 |
-| `median_scenario_author` | Median expected deaths/yr with the scenario (author) | 14k | modelled | 106 |
-| `median_baseline_author` | Median expected deaths/yr without the scenario (author) | 2.0k | modelled | 107 |
-| `median_scenario_reviewers` | Median expected deaths/yr with the scenario (reviewers) | 8.0k | expert-judgement | 108 |
-| `median_baseline_reviewers` | Median expected deaths/yr without the scenario (reviewers) | 2.0k | expert-judgement | 109 |
-| `realised_2026` | Share of the scenario's added risk realised in 2026 | 0.020 – 0.30 | speculation | 111 |
-| `progress_2031` | Share of the remaining added risk realised by 2031 | 0.051 – 0.80 | speculation | 112 |
-| `dalys_per_death` | DALYs per epidemic death | 20 – 45 | speculation | 113 |
+| `estimate_source` | Whose estimate of expected deaths this future uses | Righetti's own estimate · Reviewers' estimate (six experts, five superforecasters) (equal weight) | modelled | [106](#claim-bio-misuse-106), [108](#claim-bio-misuse-108) |
+| `deaths_scenario_author` | Expected deaths/yr with AI Lab & Ops Coach (author) | 1.2k – 300k | modelled | [106](#claim-bio-misuse-106) |
+| `deaths_scenario_reviewers` | Expected deaths/yr with AI Lab & Ops Coach (reviewers) | 550 – 250k | expert-judgement | [108](#claim-bio-misuse-108) |
+| `median_scenario_author` | Median expected deaths/yr with the scenario (author) | 14k | modelled | [106](#claim-bio-misuse-106) |
+| `median_baseline_author` | Median expected deaths/yr without the scenario (author) | 2.0k | modelled | [107](#claim-bio-misuse-107) |
+| `median_scenario_reviewers` | Median expected deaths/yr with the scenario (reviewers) | 8.0k | expert-judgement | [108](#claim-bio-misuse-108) |
+| `median_baseline_reviewers` | Median expected deaths/yr without the scenario (reviewers) | 2.0k | expert-judgement | [109](#claim-bio-misuse-109) |
+| `realised_2026` | Share of the scenario's added risk realised in 2026 | 0.020 – 0.30 | speculation | [111](#claim-bio-misuse-111) |
+| `progress_2031` | Share of the remaining added risk realised by 2031 | 0.051 – 0.80 | speculation | [112](#claim-bio-misuse-112) |
+| `dalys_per_death` | DALYs per epidemic death | 20 – 45 | speculation | [113](#claim-bio-misuse-113) |
 
-⚠️ Assumptions (no source gives these values): **bio-misuse-111**, **bio-misuse-112**, **bio-misuse-113**
+⚠️ Speculation (no source gives these values): claims [111](#claim-bio-misuse-111), [112](#claim-bio-misuse-112), [113](#claim-bio-misuse-113)
 
 
 ## Why it might be much bigger, or much smaller
@@ -58,22 +74,6 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/bio-misuse`.
 
-## How the number is made
-
-Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
-
-```
-added deaths/yr if the scenario is fully realised
-    = expected deaths/yr with the 'AI Lab & Ops Coach' capabilities (one variant per future:
-      the author's or the reviewers', D14)
-      × (1 − baseline median ÷ scenario median), the share added by AI
-realised share(t) = share realised in 2026
-                    + (1 − share realised in 2026) × progress by 2031 × (t − 2026) / 5
-DALYs = Σ_t added deaths/yr × realised share counted(t) × DALYs per epidemic death
-```
-
-The model, with the reasoning behind each fit: [`models/bio_misuse.py`](https://github.com/alecristia/aiwelfare/blob/main/models/bio_misuse.py).
-
 ## What a full card would add
 
 - AI-assisted virus discovery, which Righetti estimates would raise expected deaths several-fold above the coaching scenario.
@@ -87,14 +87,17 @@ The model, with the reasoning behind each fit: [`models/bio_misuse.py`](https://
 
 ## Sources
 
-Claim numbers match the table above. Each quote is checked against its source.
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
 
 - **Luca Righetti (2025).** *Dual-Use AI Capabilities and the Risk of Bioterrorism: Converting Capability Evaluations to Risk Assessments*. Centre for the Governance of AI (GovAI). <https://www.governance.ai/research-paper/dual-use-ai-capabilities-and-the-risk-of-bioterrorism-converting-capability-evaluations-to-risk-assessments>
-  - **106** (p. 4, Executive summary): “This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].”
-  - **107** (p. 4, Executive summary): “This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].”
-  - **108** (p. 4, Executive summary): “or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]”
-  - **109** (p. 4, Executive summary): “or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]”
-- **Assumptions, with no source:** 111, 112, 113 (flagged above).
+  - <a id="claim-bio-misuse-106"></a>**106** (p. 4, Executive summary): “This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].”
+  - <a id="claim-bio-misuse-107"></a>**107** (p. 4, Executive summary): “This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].”
+  - <a id="claim-bio-misuse-108"></a>**108** (p. 4, Executive summary): “or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]”
+  - <a id="claim-bio-misuse-109"></a>**109** (p. 4, Executive summary): “or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-bio-misuse-111"></a>**111**: Share of the 'AI Lab & Ops Coach' scenario's added risk that is realised in 2026, given the capabilities available to would-be attackers and the safeguards in place. In 2025 a developer could no longer rule out meaningful uplift and its trials found some uplift on acquisition tasks, with critical failures remaining (claims 104, 105); safeguards such as classifiers target exactly this misuse, and Righetti's scenario is 'absent further mitigations'. So part of the scenario may already be realised, most likely a small part. Read as a 90% range.
+  - <a id="claim-bio-misuse-112"></a>**112**: Share of the remaining (not yet realised) 'AI Lab & Ops Coach' added risk that becomes realised by 2031. Biological capabilities of frontier models have been rising fast, and open-weight models trail closed ones by about a year, which limits what safeguards can hold back; but wet-lab skills are hard to teach remotely and synthesis screening and law enforcement remain barriers. Wide range, read as a 90% range; linear between 2026 and 2031.
+  - <a id="claim-bio-misuse-113"></a>**113**: DALYs lost per death in an engineered epidemic, with illness among survivors. Epidemic deaths span all ages; influenza-like pathogens kill mostly older people (fewer years lost per death), while some past pandemics killed young adults; survivors' illness adds a little. Read as a 90% range.
 
 ```
 aiwelfare cruxes risk/bio-misuse                            # every parameter, by how much it moves the estimate
@@ -103,6 +106,6 @@ aiwelfare claims risk/bio-misuse                            # every claim, with 
 aiwelfare rerun risk/bio-misuse                             # reproduce every number here
 ```
 
-*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
+*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

@@ -70,6 +70,44 @@ A plain `git push` leaves the `git-annex` branch behind, and other clones then c
 
 If another clone has pushed since your last fetch, GitHub rejects the `git-annex` branch. Run `git fetch origin && git annex merge`, which merges the two record sets without conflicts, then push again.
 
+## 6. The maintainer's private copies (Dropbox)
+
+Some annexed files can't be fetched from any URL: the PDFs the maintainer downloaded by hand (paywalled, or behind bot checks), and every file of the GBD subdataset (`baselines/gbd`, IHME terms). Their only copies were on one computer. Since 2026-12-08 they are also in the maintainer's own Dropbox, **encrypted** with the maintainer's GPG key (D1, amended). Without that key, the Dropbox copies can't be read.
+
+| What | Where in `~/Library/CloudStorage/Dropbox/aiwelfare/` | git-annex remote |
+|---|---|---|
+| Annexed files of the main dataset | `annex/` (encrypted) | `dropbox` |
+| Annexed files of `baselines/gbd` | `annex-gbd/` (encrypted) | `dropbox` in the subdataset |
+| Git history of `baselines/gbd`, which has no other remote | `gbd.git` (bare repository; holds no file content) | `dropbox-git` in the subdataset |
+
+The GPG key (ID `857BF805A74A96E0`) and its passphrase are in the maintainer's password manager. Copying files to Dropbox and getting them back both need the passphrase.
+
+**After adding a file no URL can provide** (on the computer that has it):
+
+```
+git annex copy --to dropbox sources/<id>
+git -C baselines/gbd annex copy --to dropbox .     # after changing the GBD subdataset
+git -C baselines/gbd push dropbox-git --all
+datalad push --to origin                           # the git-annex branch records where the copy is
+```
+
+**Setting up another computer** (once). Dropbox must have finished syncing the `aiwelfare` folder, with the folder set to "available offline":
+
+```
+gpg --import aiwelfare-annex-key.asc               # the exported key, from the password manager
+git fetch origin && git annex merge
+git annex enableremote dropbox directory=<Dropbox>/aiwelfare/annex
+datalad get sources                                # from URLs where possible, the rest from Dropbox
+
+rmdir baselines/gbd                                # the empty placeholder
+git clone <Dropbox>/aiwelfare/gbd.git baselines/gbd
+git -C baselines/gbd annex init
+git -C baselines/gbd annex enableremote dropbox directory=<Dropbox>/aiwelfare/annex-gbd
+git -C baselines/gbd annex get .
+```
+
+`<Dropbox>` is that computer's Dropbox folder, for example `~/Library/CloudStorage/Dropbox`.
+
 ## Worked example: data-centre air pollution
 
 The US-only card described here was replaced on 2026-12-04 by the global environmental-footprint card, which reuses its sources and copies its claims under new IDs (`claims/environmental-footprint/`, 001–020); the US card stays in git history. The steps below are unchanged as an example of the procedure.

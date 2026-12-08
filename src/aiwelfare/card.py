@@ -579,23 +579,35 @@ def _oom(v: float) -> str:
     return "0" if v == 0 else "~" + power_of_ten(abs(v))
 
 
+def _claim_link(cid: str) -> str:
+    """A claim's number, linked to its entry under Sources."""
+    return f"[{cid.rsplit('-', 1)[1]}](#claim-{cid})"
+
+
+def _claim_links(ids: list[str]) -> str:
+    return ", ".join(_claim_link(c) for c in ids)
+
+
 def _how_made(a: dict) -> list[str]:
-    """How the inputs above become the number: the simulation, then the model's own formula."""
+    """How the inputs below become the number: the simulation, then the model's own formula."""
     p = a["provenance"]
     L = [
-        "",
         "## How the number is made",
         "",
-        f"Each input above is a range fitted to the claims it cites, or a flagged assumption. The "
+        "Each input below is uncertain: studies disagree, measure something close to but not "
+        "exactly what the model needs, or do not exist (the input is then flagged as "
+        "speculation). So each input is a range fitted to the claims it cites, not one value. The "
         f"model simulates {p['draws']:,} possible futures: in each, every input takes one value "
         "from its range, and the values are combined as below. That gives one number per future; "
-        "the card reports their median and the range that holds the middle 90% of them.",
+        "the card reports their median and the range that holds the middle 90% of them, which is "
+        "the uncertainty of all the inputs together.",
     ]
     if a.get("formula"):
         L += ["", "```", a["formula"], "```"]
     L += [
         "",
         f"The model, with the reasoning behind each fit: [`{p['model']}`]({REPO_BLOB}/{p['model']}).",
+        "",
     ]
     return L
 
@@ -605,7 +617,11 @@ def _sources(a: dict) -> list[str]:
     L = ["", "## Sources", ""]
     if not a.get("citations"):
         return L + ["*No sourced claims: every input is an assumption.*", ""]
-    L += ["Claim numbers match the table above. Each quote is checked against its source.", ""]
+    L += [
+        "Claim numbers match the table under “What it rests on”. Each quote is checked against "
+        "its source.",
+        "",
+    ]
     for s in a["citations"]:
         L.append(
             f"- **{s['authors']} ({s['year']}).** *{s['title']}*."
@@ -614,13 +630,18 @@ def _sources(a: dict) -> list[str]:
         )
         for c in s["claims"]:
             where = f" ({c['locator']})" if c["locator"] else ""
-            L.append(f"  - **{c['claim'].rsplit('-', 1)[1]}**{where}: “{c['quote']}”")
+            L.append(
+                f'  - <a id="claim-{c["claim"]}"></a>**{c["claim"].rsplit("-", 1)[1]}**{where}: '
+                f"“{c['quote']}”"
+            )
     if a["assumptions"]:
-        L.append(
-            "- **Assumptions, with no source:** "
-            + ", ".join(x["claim"].rsplit("-", 1)[1] for x in a["assumptions"])
-            + " (flagged above)."
-        )
+        L.append("- **Speculation, with no source** (the value is the project's own judgement):")
+        for x in a["assumptions"]:
+            why = " ".join(t.strip() for t in (x["description"], x["rationale"]) if t.strip())
+            L.append(
+                f'  - <a id="claim-{x["claim"]}"></a>**{x["claim"].rsplit("-", 1)[1]}**'
+                + (f": {' '.join(why.split())}" if why else "")
+            )
     return L + [""]
 
 
@@ -667,8 +688,7 @@ def render_triage(a: dict, cs: CardSource) -> str:
         scale = "no sourced baselines yet"
     d = t["deciding_assumption"]
     decided = (
-        f"`{d['param']}`: {d['description']} ({d['basis']}; claims "
-        f"{', '.join(c.rsplit('-', 1)[1] for c in d['claims'])})"
+        f"`{d['param']}`: {d['description']} ({d['basis']}; claims {_claim_links(d['claims'])})"
         if d
         else "no parameter varies"
     )
@@ -713,6 +733,7 @@ def render_triage(a: dict, cs: CardSource) -> str:
     ]
     if cs.sections.get("In short"):
         L += [cs.sections["In short"], ""]
+    L += _how_made(a)
     L += [
         "## What it rests on",
         "",
@@ -721,14 +742,14 @@ def render_triage(a: dict, cs: CardSource) -> str:
     ]
     L += [
         f"| `{p['param']}` | {p['description']} | {p['value']} | {p['basis']} | "
-        f"{', '.join(c.rsplit('-', 1)[1] for c in p['claims'])} |"
+        f"{_claim_links(p['claims'])} |"
         for p in a["params"]
     ]
     if a["assumptions"]:
         L += [
             "",
-            "⚠️ Assumptions (no source gives these values): "
-            + ", ".join(f"**{x['claim']}**" for x in a["assumptions"]),
+            "⚠️ Speculation (no source gives these values): claims "
+            + _claim_links([x["claim"] for x in a["assumptions"]]),
             "",
         ]
     if a["cruxes"]:  # the same section as on a full card (D4), so readers need no CLI
@@ -750,7 +771,6 @@ def render_triage(a: dict, cs: CardSource) -> str:
             "",
             f"All inputs, ranked: `aiwelfare cruxes {ref}`.",
         ]
-    L += _how_made(a)
     L += ["", "## What a full card would add", ""]
     L += [f"- {x}" for x in t["full_card_would_add"]] or ["- *not stated yet*"]
     rule = t["rule"]

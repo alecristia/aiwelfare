@@ -13,7 +13,7 @@
 | **Verdict** | **Plausibly large**: the upper end of the 90% interval (9.4M DALYs) reaches at least 1/1,000 of the smallest baseline |
 | **Order of magnitude, 2027–2031** | median ~10⁶ DALYs lost (90% range: ~10⁵ → ~10⁷) |
 | **Against the baselines** | about 1/530 of child and maternal malnutrition · about 1/120 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
-| **Decided by** | `deaths_nuclear`: Deaths given a nuclear catastrophe (speculation; claims 015) |
+| **Decided by** | `deaths_nuclear`: Deaths given a nuclear catastrophe (speculation; claims [015](#claim-conflict-power-015)) |
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
 
@@ -27,26 +27,45 @@ decides the number is how many people a nuclear catastrophe would kill, and how 
 risk AI adds; the experts and the superforecasters disagree several-fold on both the risk and
 AI's share.
 
+## How the number is made
+
+Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+
+```
+AI factor(t)       = post-2026 share × (t − 2026) / 5                      [frozen-2026]
+                     (1 − post-2026 share) + post-2026 share × (t − 2026) / 5  [no-ai]
+nuclear(t)         = P(nuclear catastrophe before 2045) ÷ years in the survey horizon
+                     × AI share of that risk (1 − relative risk under the AI policy)
+                     × deaths given a catastrophe × AI factor(t) × DALYs per death
+autocratisation(t) = people in autocratising countries × AI share of autocratisation
+                     × DALYs per person-year × AI factor(t)
+war(t)             = deaths in organised violence/yr × AI share of those deaths
+                     × AI factor(t) × DALYs per death
+DALYs = Σ_t nuclear(t) + autocratisation(t) + war(t)
+```
+
+The model, with the reasoning behind each fit: [`models/conflict_power.py`](https://github.com/alecristia/aiwelfare/blob/main/models/conflict_power.py).
+
 ## What it rests on
 
 | Parameter | What it is | Value | Evidence basis | Claims |
 |---|---|---|---|---|
-| `survey_group` | Whose nuclear forecasts this future uses | Nuclear-policy experts · Superforecasters (equal weight) | expert-judgement | 001, 002, 004, 005 |
-| `p_nuclear_experts` | P(nuclear catastrophe before 2045), experts | 0.050 | expert-judgement | 001 |
-| `p_nuclear_superforecasters` | P(nuclear catastrophe before 2045), superforecasters | 0.010 | expert-judgement | 002 |
-| `survey_years` | Years in the survey's horizon | 21 | expert-judgement | 001 |
-| `ai_share_nuclear_experts` | AI's share of nuclear risk, experts | 0.058 – 0.38 | expert-judgement | 004 |
-| `ai_share_nuclear_superforecasters` | AI's share of nuclear risk, superforecasters | 0.028 – 0.16 | expert-judgement | 005 |
-| `deaths_nuclear` | Deaths given a nuclear catastrophe | 12M – 500M | speculation | 015 |
-| `people_autocratising` | People living in autocratising countries | 3.4B | expert-judgement | 008 |
-| `ai_share_autocratisation` | Share of that autocratisation caused by AI | 0.010 – 0.15 | speculation | 013 |
-| `dalys_per_person_year` | DALYs per person-year in early autocratisation | 0.00050 – 0.0050 | speculation | 014 |
-| `deaths_violence` | Deaths in organised violence per year | 160k | measured | 011 |
-| `ai_share_violence` | Share of those deaths caused by AI | 0.0020 – 0.050 | speculation | 017 |
-| `post_2026_share` | Share of AI's 2031 contribution due to progress after 2026 | 0.20 – 0.80 | speculation | 016 |
-| `dalys_per_death` | DALYs per death in war or nuclear catastrophe | 25 – 50 | speculation | 018 |
+| `survey_group` | Whose nuclear forecasts this future uses | Nuclear-policy experts · Superforecasters (equal weight) | expert-judgement | [001](#claim-conflict-power-001), [002](#claim-conflict-power-002), [004](#claim-conflict-power-004), [005](#claim-conflict-power-005) |
+| `p_nuclear_experts` | P(nuclear catastrophe before 2045), experts | 0.050 | expert-judgement | [001](#claim-conflict-power-001) |
+| `p_nuclear_superforecasters` | P(nuclear catastrophe before 2045), superforecasters | 0.010 | expert-judgement | [002](#claim-conflict-power-002) |
+| `survey_years` | Years in the survey's horizon | 21 | expert-judgement | [001](#claim-conflict-power-001) |
+| `ai_share_nuclear_experts` | AI's share of nuclear risk, experts | 0.058 – 0.38 | expert-judgement | [004](#claim-conflict-power-004) |
+| `ai_share_nuclear_superforecasters` | AI's share of nuclear risk, superforecasters | 0.028 – 0.16 | expert-judgement | [005](#claim-conflict-power-005) |
+| `deaths_nuclear` | Deaths given a nuclear catastrophe | 12M – 500M | speculation | [015](#claim-conflict-power-015) |
+| `people_autocratising` | People living in autocratising countries | 3.4B | expert-judgement | [008](#claim-conflict-power-008) |
+| `ai_share_autocratisation` | Share of that autocratisation caused by AI | 0.010 – 0.15 | speculation | [013](#claim-conflict-power-013) |
+| `dalys_per_person_year` | DALYs per person-year in early autocratisation | 0.00050 – 0.0050 | speculation | [014](#claim-conflict-power-014) |
+| `deaths_violence` | Deaths in organised violence per year | 160k | measured | [011](#claim-conflict-power-011) |
+| `ai_share_violence` | Share of those deaths caused by AI | 0.0020 – 0.050 | speculation | [017](#claim-conflict-power-017) |
+| `post_2026_share` | Share of AI's 2031 contribution due to progress after 2026 | 0.20 – 0.80 | speculation | [016](#claim-conflict-power-016) |
+| `dalys_per_death` | DALYs per death in war or nuclear catastrophe | 25 – 50 | speculation | [018](#claim-conflict-power-018) |
 
-⚠️ Assumptions (no source gives these values): **conflict-power-013**, **conflict-power-014**, **conflict-power-015**, **conflict-power-016**, **conflict-power-017**, **conflict-power-018**
+⚠️ Speculation (no source gives these values): claims [013](#claim-conflict-power-013), [014](#claim-conflict-power-014), [015](#claim-conflict-power-015), [016](#claim-conflict-power-016), [017](#claim-conflict-power-017), [018](#claim-conflict-power-018)
 
 
 ## Why it might be much bigger, or much smaller
@@ -64,25 +83,6 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/conflict-power`.
 
-## How the number is made
-
-Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
-
-```
-AI factor(t)       = post-2026 share × (t − 2026) / 5                      [frozen-2026]
-                     (1 − post-2026 share) + post-2026 share × (t − 2026) / 5  [no-ai]
-nuclear(t)         = P(nuclear catastrophe before 2045) ÷ years in the survey horizon
-                     × AI share of that risk (1 − relative risk under the AI policy)
-                     × deaths given a catastrophe × AI factor(t) × DALYs per death
-autocratisation(t) = people in autocratising countries × AI share of autocratisation
-                     × DALYs per person-year × AI factor(t)
-war(t)             = deaths in organised violence/yr × AI share of those deaths
-                     × AI factor(t) × DALYs per death
-DALYs = Σ_t nuclear(t) + autocratisation(t) + war(t)
-```
-
-The model, with the reasoning behind each fit: [`models/conflict_power.py`](https://github.com/alecristia/aiwelfare/blob/main/models/conflict_power.py).
-
 ## What a full card would add
 
 - Casualty estimates for nuclear-war scenarios by adversarial pair, including famine, replacing the deaths-given-catastrophe assumption.
@@ -96,18 +96,24 @@ The model, with the reasoning behind each fit: [`models/conflict_power.py`](http
 
 ## Sources
 
-Claim numbers match the table above. Each quote is checked against its source.
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
 
 - **Bridget Williams et al. (2024).** *Forecasting Nuclear Risk: Expert Forecasts of Nuclear Risk*. Forecasting Research Institute with the European Leadership Network (hosted by the Open Nuclear Network). <https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf>
-  - **001** (p. 2, Abstract): “Experts assigned a median 5% probability of a nuclear catastrophe by 2045”
-  - **002** (p. 2, Abstract): “superforecasters put the probability at 1%”
-  - **004** (p. 49, Table 7, row 'AI risk assessment', Expert columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
-  - **005** (p. 49, Table 7, row 'AI risk assessment', Superforecaster columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
+  - <a id="claim-conflict-power-001"></a>**001** (p. 2, Abstract): “Experts assigned a median 5% probability of a nuclear catastrophe by 2045”
+  - <a id="claim-conflict-power-002"></a>**002** (p. 2, Abstract): “superforecasters put the probability at 1%”
+  - <a id="claim-conflict-power-004"></a>**004** (p. 49, Table 7, row 'AI risk assessment', Expert columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
+  - <a id="claim-conflict-power-005"></a>**005** (p. 49, Table 7, row 'AI risk assessment', Superforecaster columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
 - **V-Dem Institute (2026).** *Democracy Report 2026: Unraveling the Democratic Era?*. V-Dem Institute, University of Gothenburg. <https://www.v-dem.net/publications/democracy-reports/>
-  - **008** (p. 4, Key findings): “A record of 41% (3.4 billion) of the world population currently reside in autocratizing countries.”
+  - <a id="claim-conflict-power-008"></a>**008** (p. 4, Key findings): “A record of 41% (3.4 billion) of the world population currently reside in autocratizing countries.”
 - **Uppsala Conflict Data Program, Uppsala University (2025).** *UCDP: Sharp increase in conflicts and wars*. Uppsala University. <https://www.uu.se/en/press/press-releases/2025/2025-06-11-ucdp-sharp-increase-in-conflicts-and-wars>
-  - **011** (Press release, third paragraph): “In total, it is estimated that nearly 160,000 people died in organised violence during the year.”
-- **Assumptions, with no source:** 013, 014, 015, 016, 017, 018 (flagged above).
+  - <a id="claim-conflict-power-011"></a>**011** (Press release, third paragraph): “In total, it is estimated that nearly 160,000 people died in organised violence during the year.”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-conflict-power-013"></a>**013**: Share of the people living in autocratising countries whose country's autocratisation is caused by AI (it would not be autocratising without modern AI) by 2031. The current wave of autocratisation began long before modern AI (the V-Dem report behind claim 008 traces it over decades), so most of it is not caused by AI. AI can speed it up through surveillance, censorship and disinformation, and freedom of expression is the attribute declining most widely; but no study attributes any country's autocratisation to AI. Read as a 90% range.
+  - <a id="claim-conflict-power-014"></a>**014**: DALYs lost per person per year in a country whose autocratisation began in the last few years, averaged over 2027-2031. Wigley et al. measure a shortfall in life expectancy at age 5 that grows to 1.3%, about 10 months, ten years after onset (claims 009, 010); AI-driven autocratisation would be in its first years within the window, when the shortfall is smaller. Turning a life-expectancy gap into DALYs per person-year depends on the age pattern of the extra deaths; a gap of a few months implies mortality a few percent higher, which in low- and middle-income countries is of the order of a thousandth to a hundredth of a DALY per person per year. Illness and the effect of lost health coverage are included only through mortality. The measured countries are low- and middle-income; today's autocratisers include the USA and India. Read as a 90% range.
+  - <a id="claim-conflict-power-015"></a>**015**: Deaths in a nuclear catastrophe, given that one happens (at least 10 million deaths by the survey's definition). The survey counts only events with at least 10 million deaths (claim 003), so the range starts just above that. A regional exchange (e.g. India-Pakistan) would kill tens of millions; a war between Russia and NATO or the USA and China, which respondents thought as likely as regional wars, hundreds of millions, more with famine after a nuclear winter, which this range does not fully cover. Read as a 90% range.
+  - <a id="claim-conflict-power-016"></a>**016**: Share of AI's contribution to conflict and autocratisation in 2031 that comes from AI progress after 2026 (the rest is already possible with 2026 AI). AI-enabled surveillance, disinformation and drone targeting are already in use with 2026 systems, so part of AI's contribution exists without further progress; more capable models and wider military adoption raise it over the window. Used for all three pathways and taken to rise linearly from 2026. Read as a 90% range.
+  - <a id="claim-conflict-power-017"></a>**017**: Share of deaths in organised violence in 2031 that would not happen without modern AI (AI targeting, autonomous and AI-guided weapons). AI-assisted targeting and drones with autonomous functions are in use in the two deadliest recent wars (Ukraine, and Gaza and Lebanon; claims 011, 012), but no source estimates how many deaths they add. Faster targeting can raise the death toll; more precise targeting could lower civilian deaths, which this harm-only range does not allow. Most deaths in organised violence come from weapons and decisions that do not depend on AI. Read as a 90% range.
+  - <a id="claim-conflict-power-018"></a>**018**: DALYs lost per death in war or in a nuclear catastrophe, including illness among survivors. Combatants are mostly young men and civilian deaths span all ages, so years lost per death are high; nuclear deaths span the whole population, and survivors' injuries, radiation illness and mental illness add disability. Read as a 90% range.
 
 ```
 aiwelfare cruxes risk/conflict-power                             # every parameter, by how much it moves the estimate
@@ -116,6 +122,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
+*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

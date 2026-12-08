@@ -159,7 +159,6 @@ _CATEGORY = "Fatal crashes per mile in Waymo's cities (Waymo benchmark)"
         explorer.State(
             "frozen-2026",
             {BENEFIT: {"death_rate_source": _CATEGORY}, NET: {"causal_share": "0.25"}},
-            ["ml", "tail"],
         ),
     ],
 )
@@ -186,6 +185,12 @@ def test_url_rejects_unknown_settings(built):
         f"cf=nope&{TAIL}.nope=1&{BENEFIT}.death_rate_source=x", _spec(built)
     )
     assert s.is_default and len(problems) == 3
+
+
+def test_old_filter_addresses_still_open(built):
+    """The filters were removed (2026-12-08); an address that has one shows the canonical chart."""
+    s, problems = explorer.decode("filter=tail&filter=ml", _spec(built))
+    assert s.is_default and len(problems) == 2
 
 
 # ---- the explorer computes what the CLI computes (D10) ----------------------------------
@@ -380,3 +385,26 @@ def test_refuses_to_clear_a_folder_it_did_not_write(tmp_path):
     with pytest.raises(FileExistsError):
         site.build(ROOT, tmp_path)
     assert (tmp_path / "mine.txt").exists()
+
+
+def test_overview_has_tabs_cards_above_results_and_no_filters(built):
+    index = (built / "index.html").read_text()
+    for tab in ("overview", "results", "left-out", "assumptions"):
+        assert f'<a href="#{tab}">' in index and f'class="tab-panel" id="{tab}"' in index
+    assert index.index('id="about"') < index.index('id="results"') < index.index('id="planned"')
+    assert index.index('id="planned"') < index.index('id="chart"') < index.index('id="left-out"')
+    assert index.index('id="left-out"') < index.index('id="sliders"')
+    assert 'name="filter"' not in index and "Nine cards are planned" not in index
+    assert "Why each estimate is a range" in index  # the variability is explained by the sliders
+    assert (built / "assets/tabs.js").exists()
+
+
+def test_card_pages_explain_the_number_first_and_link_claims_to_sources(built):
+    for page in sorted(built.glob("cards/*.html")):
+        text = page.read_text()
+        made, rests = text.index('id="how-the-number-is-made"'), text.index('id="what-it-rests-on"')
+        assert made < rests, page.name
+        targets = set(re.findall(r'href="#(claim-[\w-]+)"', text))
+        anchors = set(re.findall(r'<a id="(claim-[\w-]+)"></a>', text))
+        assert targets and targets <= anchors, (page.name, targets - anchors)
+        assert "Assumptions (no source" not in text  # the reader-facing label is "speculation"

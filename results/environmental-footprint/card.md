@@ -13,7 +13,7 @@
 | **Verdict** | **Plausibly large**: the upper end of the 90% interval (330k DALYs) reaches at least 1/1,000 of the smallest baseline |
 | **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: ~10⁴ → ~10⁶) |
 | **Against the baselines** | about 1/13,000 of child and maternal malnutrition · about 1/2,800 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
-| **Decided by** | `dc_case`: Where global data-centre electricity falls in the range of the IEA's cases (modelled; claims 022, 023, 024, 025, 026, 041) |
+| **Decided by** | `dc_case`: Where global data-centre electricity falls in the range of the IEA's cases (modelled; claims [022](#claim-environmental-footprint-022), [023](#claim-environmental-footprint-023), [024](#claim-environmental-footprint-024), [025](#claim-environmental-footprint-025), [026](#claim-environmental-footprint-026), [041](#claim-environmental-footprint-041)) |
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
 
@@ -27,32 +27,48 @@ and is not a rare event, so the range is narrow by the standards of this project
 the number is how fast AI's electricity use grows; next, which view of deaths per unit is
 right. Climate damage from the same electricity is not counted.
 
+## How the number is made
+
+Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+
+```
+total(t)  = global data-centre electricity: IEA 2024 estimate, then geometric paths to the
+            IEA's 2030 and 2035 figures for one point in the range of its cases
+non-AI(t) = 2024 electricity × (1 − AI share in 2024) × (1 + conventional growth)^(t − 2024)
+AI(t)     = max(total(t) − non-AI(t), 0)
+deaths(t) = AI electricity counted under the counterfactual(t)
+            × deaths per TWh (one variant per future, D14) × grid trend(t)
+DALYs     = Σ_t deaths(t) × DALYs per death (global GBD ratio)
+```
+
+The model, with the reasoning behind each fit: [`models/environmental_footprint.py`](https://github.com/alecristia/aiwelfare/blob/main/models/environmental_footprint.py).
+
 ## What it rests on
 
 | Parameter | What it is | Value | Evidence basis | Claims |
 |---|---|---|---|---|
-| `rate_source` | Which deaths-per-TWh variant this future uses | Global average of the power sector (McDuffie et al., Ember) · US studies of data centres, transferred (Han, Chen, Muller) (equal weight) | modelled | 033, 001, 039 |
-| `energy_share` | Share of global PM2.5 deaths from power generation, global variant | 0.054 – 0.099 | modelled | 035, 036, 034 |
-| `pm_deaths_2017` | Global deaths from ambient PM2.5, 2017 (McDuffie et al.) | 2.8M – 4.7M | modelled | 037 |
-| `generation_2017` | World electricity generation, 2017 (TWh) | 25k | measured | 038 |
-| `us_study` | Which US study's rate the US-transfer variant uses | COBRA (Han et al.) · GEOS-Chem (Chen et al.) · AP4 (Muller) (equal weight) | modelled | 001, 005, 008 |
-| `rate_cobra` | Deaths per TWh, COBRA (Han et al.), incl. backup generators | 1.9 – 3.0 | modelled | 001, 002, 004 |
-| `rate_geoschem` | Deaths per TWh, GEOS-Chem (Chen et al.), grid only | 3.3 – 4.2 | modelled | 005, 006 |
-| `rate_ap4` | Deaths per TWh, AP4 (Muller), grid only | 1.9 – 4.1 | modelled | 007, 008, 009, 010, 011 |
-| `rate_backup` | Deaths per TWh from backup generators (added to the grid-only US studies) | 0.15 – 0.21 | modelled | 003 |
-| `us_transfer` | Deaths per TWh worldwide ÷ the US studies' rate (US-transfer variant) | 1.0 | speculation | 039 |
-| `grid_trend_2031` | Deaths per TWh in 2031 relative to the study year | 0.43 – 0.97 | speculation | 040 |
-| `dalys_per_death` | DALYs per death from ambient PM2.5, global | 24 – 26 | modelled | 019, 020 |
-| `dc_case` | Where global data-centre electricity falls in the range of the IEA's cases | 0.050 – 0.95 | modelled | 022, 023, 024, 025, 026, 041 |
-| `ai_share_2024` | AI's share of global data-centre electricity, 2024 | 0.15 – 0.24 | modelled | 027, 028 |
-| `conventional_growth` | Annual growth of non-AI data-centre electricity | 0.090 | modelled | 029 |
-| `e2024` | Global data-centre electricity, 2024 (TWh) | 420 | measured | 021 |
-| `e2030_low` | Global data-centre electricity, 2030, Headwinds Case (TWh) | 670 | modelled | 024 |
-| `e2030_high` | Global data-centre electricity, 2030, Lift-Off Case (TWh) | 1.3k | modelled | 023 |
-| `e2035_low` | Global data-centre electricity, 2035, lowest case (TWh) | 700 | modelled | 026 |
-| `e2035_high` | Global data-centre electricity, 2035, highest case (TWh) | 1.7k | modelled | 026 |
+| `rate_source` | Which deaths-per-TWh variant this future uses | Global average of the power sector (McDuffie et al., Ember) · US studies of data centres, transferred (Han, Chen, Muller) (equal weight) | modelled | [033](#claim-environmental-footprint-033), [001](#claim-environmental-footprint-001), [039](#claim-environmental-footprint-039) |
+| `energy_share` | Share of global PM2.5 deaths from power generation, global variant | 0.054 – 0.099 | modelled | [035](#claim-environmental-footprint-035), [036](#claim-environmental-footprint-036), [034](#claim-environmental-footprint-034) |
+| `pm_deaths_2017` | Global deaths from ambient PM2.5, 2017 (McDuffie et al.) | 2.8M – 4.7M | modelled | [037](#claim-environmental-footprint-037) |
+| `generation_2017` | World electricity generation, 2017 (TWh) | 25k | measured | [038](#claim-environmental-footprint-038) |
+| `us_study` | Which US study's rate the US-transfer variant uses | COBRA (Han et al.) · GEOS-Chem (Chen et al.) · AP4 (Muller) (equal weight) | modelled | [001](#claim-environmental-footprint-001), [005](#claim-environmental-footprint-005), [008](#claim-environmental-footprint-008) |
+| `rate_cobra` | Deaths per TWh, COBRA (Han et al.), incl. backup generators | 1.9 – 3.0 | modelled | [001](#claim-environmental-footprint-001), [002](#claim-environmental-footprint-002), [004](#claim-environmental-footprint-004) |
+| `rate_geoschem` | Deaths per TWh, GEOS-Chem (Chen et al.), grid only | 3.3 – 4.2 | modelled | [005](#claim-environmental-footprint-005), [006](#claim-environmental-footprint-006) |
+| `rate_ap4` | Deaths per TWh, AP4 (Muller), grid only | 1.9 – 4.1 | modelled | [007](#claim-environmental-footprint-007), [008](#claim-environmental-footprint-008), [009](#claim-environmental-footprint-009), [010](#claim-environmental-footprint-010), [011](#claim-environmental-footprint-011) |
+| `rate_backup` | Deaths per TWh from backup generators (added to the grid-only US studies) | 0.15 – 0.21 | modelled | [003](#claim-environmental-footprint-003) |
+| `us_transfer` | Deaths per TWh worldwide ÷ the US studies' rate (US-transfer variant) | 1.0 | speculation | [039](#claim-environmental-footprint-039) |
+| `grid_trend_2031` | Deaths per TWh in 2031 relative to the study year | 0.43 – 0.97 | speculation | [040](#claim-environmental-footprint-040) |
+| `dalys_per_death` | DALYs per death from ambient PM2.5, global | 24 – 26 | modelled | [019](#claim-environmental-footprint-019), [020](#claim-environmental-footprint-020) |
+| `dc_case` | Where global data-centre electricity falls in the range of the IEA's cases | 0.050 – 0.95 | modelled | [022](#claim-environmental-footprint-022), [023](#claim-environmental-footprint-023), [024](#claim-environmental-footprint-024), [025](#claim-environmental-footprint-025), [026](#claim-environmental-footprint-026), [041](#claim-environmental-footprint-041) |
+| `ai_share_2024` | AI's share of global data-centre electricity, 2024 | 0.15 – 0.24 | modelled | [027](#claim-environmental-footprint-027), [028](#claim-environmental-footprint-028) |
+| `conventional_growth` | Annual growth of non-AI data-centre electricity | 0.090 | modelled | [029](#claim-environmental-footprint-029) |
+| `e2024` | Global data-centre electricity, 2024 (TWh) | 420 | measured | [021](#claim-environmental-footprint-021) |
+| `e2030_low` | Global data-centre electricity, 2030, Headwinds Case (TWh) | 670 | modelled | [024](#claim-environmental-footprint-024) |
+| `e2030_high` | Global data-centre electricity, 2030, Lift-Off Case (TWh) | 1.3k | modelled | [023](#claim-environmental-footprint-023) |
+| `e2035_low` | Global data-centre electricity, 2035, lowest case (TWh) | 700 | modelled | [026](#claim-environmental-footprint-026) |
+| `e2035_high` | Global data-centre electricity, 2035, highest case (TWh) | 1.7k | modelled | [026](#claim-environmental-footprint-026) |
 
-⚠️ Assumptions (no source gives these values): **environmental-footprint-039**, **environmental-footprint-040**, **environmental-footprint-041**
+⚠️ Speculation (no source gives these values): claims [039](#claim-environmental-footprint-039), [040](#claim-environmental-footprint-040), [041](#claim-environmental-footprint-041)
 
 
 ## Why it might be much bigger, or much smaller
@@ -70,22 +86,6 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/environmental-footprint`.
 
-## How the number is made
-
-Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
-
-```
-total(t)  = global data-centre electricity: IEA 2024 estimate, then geometric paths to the
-            IEA's 2030 and 2035 figures for one point in the range of its cases
-non-AI(t) = 2024 electricity × (1 − AI share in 2024) × (1 + conventional growth)^(t − 2024)
-AI(t)     = max(total(t) − non-AI(t), 0)
-deaths(t) = AI electricity counted under the counterfactual(t)
-            × deaths per TWh (one variant per future, D14) × grid trend(t)
-DALYs     = Σ_t deaths(t) × DALYs per death (global GBD ratio)
-```
-
-The model, with the reasoning behind each fit: [`models/environmental_footprint.py`](https://github.com/alecristia/aiwelfare/blob/main/models/environmental_footprint.py).
-
 ## What a full card would add
 
 - Deaths per TWh of data-centre electricity by region (China, Europe and the rest of Asia, not only the US and a world average), weighted by where data centres are: the two variants used here probably understate the coal-heavy grids where much of the growth happens.
@@ -99,45 +99,48 @@ The model, with the reasoning behind each fit: [`models/environmental_footprint.
 
 ## Sources
 
-Claim numbers match the table above. Each quote is checked against its source.
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
 
 - **Erin E. McDuffie et al. (2021).** *Source sector and fuel contributions to ambient PM2.5 and attributable mortality across multiple spatial scales*. Nature Communications 12, 3594. <https://www.nature.com/articles/s41467-021-23853-y>
-  - **033** (p. 1, Abstract): “energy (0.39 [0.28–0.51] million deaths; 10.2%) sectors”
-  - **034** (SI p. 22, Supplementary Table 2, footnote J): “Energy emissions from fuel production and transformation, oil and gas fugitive/flaring, and fossil fuel fire emissions are not assigned to specific fuel types”
+  - <a id="claim-environmental-footprint-033"></a>**033** (p. 1, Abstract): “energy (0.39 [0.28–0.51] million deaths; 10.2%) sectors”
+  - <a id="claim-environmental-footprint-034"></a>**034** (SI p. 22, Supplementary Table 2, footnote J): “Energy emissions from fuel production and transformation, oil and gas fugitive/flaring, and fossil fuel fire emissions are not assigned to specific fuel types”
 - **Yuelin Han et al. (2026).** *Health-Informed Computing: Estimating and Addressing the Public Health Impact of Data Centers*. arXiv (cs.CY). <https://arxiv.org/abs/2412.06288v4>
-  - **001** (p. 7, 3.2, table 1): “Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028.”
-  - **002** (p. 7, table 1): “Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028.”
-  - **003** (p. 7, table 1): “Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028.”
-  - **004** (p. 5, 2.3.2): “The relationship between the health impact and emission reduction in COBRA is approximately linear.”
+  - <a id="claim-environmental-footprint-001"></a>**001** (p. 7, 3.2, table 1): “Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028.”
+  - <a id="claim-environmental-footprint-002"></a>**002** (p. 7, table 1): “Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028.”
+  - <a id="claim-environmental-footprint-003"></a>**003** (p. 7, table 1): “Table 1: The public health cost of U.S. data centers in 2023 and projection for 2028.”
+  - <a id="claim-environmental-footprint-004"></a>**004** (p. 5, 2.3.2): “The relationship between the health impact and emission reduction in COBRA is approximately linear.”
 - **Erin E. McDuffie et al. (2021).** *Supplementary Data 1: PM2.5 exposure estimates, sectoral source contributions, total attributable mortality estimates, and fractional disease contributions*. Nature Communications 12, 3594 (supplementary data). <https://www.nature.com/articles/s41467-021-23853-y>
-  - **035** (Data File 1, row 'Global', column 'Energy Coal Contribution (%)'): “Energy Coal Contribution (%)”
-  - **036** (Data File 1, row 'Global', column 'Energy NonCoal Contribution (%)'): “Energy NonCoal Contribution (%)”
-  - **037** (Data File 1, row 'Global', columns 'Total Attributable Mortality (Deaths)', GBD2019 CRF, with 95% CI): “Total Attributable Mortality (Deaths)”
+  - <a id="claim-environmental-footprint-035"></a>**035** (Data File 1, row 'Global', column 'Energy Coal Contribution (%)'): “Energy Coal Contribution (%)”
+  - <a id="claim-environmental-footprint-036"></a>**036** (Data File 1, row 'Global', column 'Energy NonCoal Contribution (%)'): “Energy NonCoal Contribution (%)”
+  - <a id="claim-environmental-footprint-037"></a>**037** (Data File 1, row 'Global', columns 'Total Attributable Mortality (Deaths)', GBD2019 CRF, with 95% CI): “Total Attributable Mortality (Deaths)”
 - **Ember (2026).** *Yearly electricity data: generation, global release*. Ember (Ember Energy Research CIC), London. <https://ember-energy.org/data/yearly-electricity-data/>
-  - **038** (release_generation_yearly_global.csv, Area World, Year 2017, Electricity source 'Total generation'): “Total generation”
+  - <a id="claim-environmental-footprint-038"></a>**038** (release_generation_yearly_global.csv, Area World, Year 2017, Electricity source 'Total generation'): “Total generation”
 - **Yuang Chen et al. (2026).** *Spatially distributed air quality and health impacts of data center electricity demand in the United States*. Environmental Research Letters 21, 214046. <https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4>
-  - **005** (p. 7, 3.4): “totaling 650 (95% CI: 559–740) attributable premature deaths per year.”
-  - **006** (p. 4, 3.2): “Grid-supplied electricity demand from US data centers in 2023 drives 171.0 TWh of generation”
+  - <a id="claim-environmental-footprint-005"></a>**005** (p. 7, 3.4): “totaling 650 (95% CI: 559–740) attributable premature deaths per year.”
+  - <a id="claim-environmental-footprint-006"></a>**006** (p. 4, 3.2): “Grid-supplied electricity demand from US data centers in 2023 drives 171.0 TWh of generation”
 - **Nicholas Z. Muller (2026).** *Measuring the Impact of Data Centers in the United States Economy: Monetary Damage from Air Pollution and Greenhouse Gas Emissions*. NBER Working Paper 35100. <https://www.nber.org/papers/w35100>
-  - **007** (p. 16, table 1): “Table 1: Power Consumption and Damages from Operational Data Centers in 2025.”
-  - **008** (p. 16, table 1): “Table 1: Power Consumption and Damages from Operational Data Centers in 2025.”
-  - **009** (p. 29, A2): “Table A2: Sensitivity Analysis.”
-  - **010** (p. 8, II): “This analysis uses what had been the USEPA’s preferred VSL of $10 million (USEPA, 2025)”
-  - **011** (p. 7, II): “AP4 focuses on premature mortalities for two reasons.”
+  - <a id="claim-environmental-footprint-007"></a>**007** (p. 16, table 1): “Table 1: Power Consumption and Damages from Operational Data Centers in 2025.”
+  - <a id="claim-environmental-footprint-008"></a>**008** (p. 16, table 1): “Table 1: Power Consumption and Damages from Operational Data Centers in 2025.”
+  - <a id="claim-environmental-footprint-009"></a>**009** (p. 29, A2): “Table A2: Sensitivity Analysis.”
+  - <a id="claim-environmental-footprint-010"></a>**010** (p. 8, II): “This analysis uses what had been the USEPA’s preferred VSL of $10 million (USEPA, 2025)”
+  - <a id="claim-environmental-footprint-011"></a>**011** (p. 7, II): “AP4 focuses on premature mortalities for two reasons.”
 - **Global Burden of Disease Collaborative Network (2024).** *Global Burden of Disease Study 2023 (GBD 2023) Results: deaths and DALYs attributable to ambient particulate matter pollution, global, 2023*. Institute for Health Metrics and Evaluation (IHME), Seattle. <https://vizhub.healthdata.org/gbd-results/>
-  - **019** (IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure Deaths): “Ambient particulate matter pollution”
-  - **020** (IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure DALYs): “Ambient particulate matter pollution”
+  - <a id="claim-environmental-footprint-019"></a>**019** (IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure Deaths): “Ambient particulate matter pollution”
+  - <a id="claim-environmental-footprint-020"></a>**020** (IHME-GBD_2023_DATA-bb2acef0-1.csv, rei_id 86, measure DALYs): “Ambient particulate matter pollution”
 - **International Energy Agency (2025).** *Energy and AI*. International Energy Agency (IEA), Paris. <https://www.iea.org/reports/energy-and-ai>
-  - **021** (p. 49, Chapter 2, Summary): “electricity consumption from data centres is estimated to amount to around 415 terawatt hours (TWh)”
-  - **022** (p. 49, Chapter 2, Summary): “In the Base Case, electricity consumption from data centres rises to around 945 TWh”
-  - **023** (p. 49, Chapter 2, Summary): “In this case, consumption reaches over 1 260 TWh by 2030”
-  - **024** (p. 49, Chapter 2, Summary): “In the Headwinds Case, it reaches around 670 TWh”
-  - **025** (p. 49, Chapter 2, Summary): “consumption reaches around 800 TWh by 2030”
-  - **026** (p. 49, Chapter 2, Summary): “By 2035, the spread of uncertainty widens further, spanning 700 TWh to 1 720 TWh across the four cases.”
-  - **027** (p. 56, 2.2, Box 2.1): “Accelerated servers accounted for 24% of server electricity demand”
-  - **028** (p. 56, 2.2, Box 2.1): “15% of total data centre demand in 2024”
-  - **029** (p. 63, 2.3, Global results): “server electricity consumption growth is slower at 9% per year”
-- **Assumptions, with no source:** 039, 040, 041 (flagged above).
+  - <a id="claim-environmental-footprint-021"></a>**021** (p. 49, Chapter 2, Summary): “electricity consumption from data centres is estimated to amount to around 415 terawatt hours (TWh)”
+  - <a id="claim-environmental-footprint-022"></a>**022** (p. 49, Chapter 2, Summary): “In the Base Case, electricity consumption from data centres rises to around 945 TWh”
+  - <a id="claim-environmental-footprint-023"></a>**023** (p. 49, Chapter 2, Summary): “In this case, consumption reaches over 1 260 TWh by 2030”
+  - <a id="claim-environmental-footprint-024"></a>**024** (p. 49, Chapter 2, Summary): “In the Headwinds Case, it reaches around 670 TWh”
+  - <a id="claim-environmental-footprint-025"></a>**025** (p. 49, Chapter 2, Summary): “consumption reaches around 800 TWh by 2030”
+  - <a id="claim-environmental-footprint-026"></a>**026** (p. 49, Chapter 2, Summary): “By 2035, the spread of uncertainty widens further, spanning 700 TWh to 1 720 TWh across the four cases.”
+  - <a id="claim-environmental-footprint-027"></a>**027** (p. 56, 2.2, Box 2.1): “Accelerated servers accounted for 24% of server electricity demand”
+  - <a id="claim-environmental-footprint-028"></a>**028** (p. 56, 2.2, Box 2.1): “15% of total data centre demand in 2024”
+  - <a id="claim-environmental-footprint-029"></a>**029** (p. 63, 2.3, Global results): “server electricity consumption growth is slower at 9% per year”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-environmental-footprint-039"></a>**039**: Deaths per TWh of electricity worldwide, relative to the US studies' rates, in the US-transfer variant. The US studies (claims 001-011) are the only ones that model data-centre electricity specifically. The US-transfer variant applies their deaths per TWh to the world unchanged (agreed with the maintainer, 2026-12-04). It probably understates: coal supplies about 30% of data-centre electricity worldwide (claim 031), against about 15% in the US (IEA, p. 87) and about 70% in China, the second-largest market (IEA, p. 88). The global-average variant (claims 033-038) is the other view.
+  - <a id="claim-environmental-footprint-040"></a>**040**: Deaths per TWh in 2031 relative to the study year (2017 for the global variant, 2023 for the US studies). Grids get cleaner per TWh as coal's share falls and emission controls spread, so deaths per TWh fall; the low end allows for a large fall over the 14 years from 2017 for the global variant. The high end keeps today's rate, since gas and coal meet over 40% of the growth in data-centre electricity to 2030 (claim 030). Linear in time from the study year.
+  - <a id="claim-environmental-footprint-041"></a>**041**: Electricity growth from 2030 to 2031 follows the IEA's 2030-2035 path in the same case. The IEA gives 2030 and 2035 but not 2031. The model takes the 2030-2035 average annual growth of the same case (claims 022-026) for the step from 2030 to 2031.
 
 ```
 aiwelfare cruxes risk/environmental-footprint                      # every parameter, by how much it moves the estimate
@@ -146,6 +149,6 @@ aiwelfare claims risk/environmental-footprint                      # every claim
 aiwelfare rerun risk/environmental-footprint                       # reproduce every number here
 ```
 
-*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
+*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
