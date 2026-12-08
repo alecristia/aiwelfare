@@ -308,7 +308,8 @@ def test_overview_explains_itself_to_a_cold_reader(built):
     # Readers may arrive without VISION.md: the question, unit, scope and status are on the page.
     index = (built / "index.html").read_text()
     for phrase in (
-        "Are you an ML engineer",
+        "Are you an ML/AI engineer/scientist",
+        "prompted by Alex Cristia",
         'id="about"',
         'id="limitations"',
         "Lancet",

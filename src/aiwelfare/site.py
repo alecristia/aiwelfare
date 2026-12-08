@@ -53,10 +53,14 @@ RISK_FACTORS_URL = "https://ourworldindata.org/grapher/disease-burden-by-risk-fa
 COUNTERFACTUALS_URL = f"{VISION_URL}#1-what-ai-is-compared-against-the-counterfactual"
 
 # For readers who arrive without VISION.md. Plain prose, no numbers (every number is generated).
+# HTML (it carries links), written here, not escaped.
 LEDE = (
-    "Are you an ML engineer concerned that AI could harm human health worldwide over the next "
-    "few years? This site was built to give you a first overview of the largest categories of "
-    "risk, and of benefit, with every number traced to its sources."
+    "Are you an ML/AI engineer/scientist concerned that AI could harm human health worldwide "
+    "over the next few years? This site was built to give you a first overview of the largest "
+    "categories of risk, and of benefit, with every number traced to its sources. Both code and "
+    "research were done by Claude (Opus 5.5) in early December 2026, prompted by Alex Cristia "
+    '(<a href="mailto:alecristia@gmail.com">alecristia@gmail.com</a>, '
+    '<a href="https://acristia.org">acristia.org</a>).'
 )
 ABOUT_SECTION = f"""<section id="about" class="about">
 <h2>What this is</h2>
@@ -526,7 +530,7 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
     )
     body = f"""
 <h1>The health impact of AI, 2026–2031, card by card</h1>
-<p class="lede">{html.escape(LEDE)}</p>
+<p class="lede">{LEDE}</p>
 <nav class="tabs" aria-label="Sections of this page">{tabs}</nav>
 
 <div class="tab-panel" id="overview">
