@@ -389,10 +389,11 @@ def test_refuses_to_clear_a_folder_it_did_not_write(tmp_path):
 
 def test_overview_has_tabs_cards_above_results_and_no_filters(built):
     index = (built / "index.html").read_text()
-    for tab in ("overview", "left-out", "assumptions"):
+    for tab in ("overview", "results", "left-out", "assumptions"):
         assert f'<a href="#{tab}">' in index and f'class="tab-panel" id="{tab}"' in index
-    assert index.index('id="planned"') < index.index('id="results"')
-    assert index.index('id="results"') < index.index('id="left-out"') < index.index('id="sliders"')
+    assert index.index('id="about"') < index.index('id="results"') < index.index('id="planned"')
+    assert index.index('id="planned"') < index.index('id="chart"') < index.index('id="left-out"')
+    assert index.index('id="left-out"') < index.index('id="sliders"')
     assert 'name="filter"' not in index and "Nine cards are planned" not in index
     assert "Why each estimate is a range" in index  # the variability is explained by the sliders
     assert (built / "assets/tabs.js").exists()

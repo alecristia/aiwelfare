@@ -519,6 +519,7 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
         f'<a href="#{k}">{v}</a>'
         for k, v in (
             ("overview", "Overview"),
+            ("results", "Results"),
             ("left-out", "What is left out"),
             ("assumptions", "Change the assumptions"),
         )
@@ -530,14 +531,16 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
 
 <div class="tab-panel" id="overview">
 {ABOUT_SECTION}
+</div>
 
+<div class="tab-panel" id="results">
 <section id="planned">
 <h2>The cards</h2>
 {_table(planned, cols)}
 {excluded_note}
 </section>
 
-<h2 id="results" class="results">Results</h2>
+<h2 id="chart-heading">Results</h2>
 <section id="explorer">
 <div class="controls">
   <fieldset><legend>Compared with (counterfactual)</legend>{cf_radios}</fieldset>
