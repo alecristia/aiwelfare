@@ -13,24 +13,24 @@
 <line x1="540.0" y1="74" x2="540.0" y2="79" stroke="#333"/>
 <text x="540.0" y="92" text-anchor="middle">100k</text>
 <text x="320.0" y="108" text-anchor="middle">DALYs (log scale) · each dot = 5% of simulated futures</text>
-<circle cx="127.5" cy="65" r="7" fill="#c0504d"/>
-<circle cx="182.5" cy="65" r="7" fill="#c0504d"/>
+<circle cx="145.8" cy="65" r="7" fill="#c0504d"/>
 <circle cx="200.8" cy="65" r="7" fill="#c0504d"/>
 <circle cx="219.2" cy="65" r="7" fill="#c0504d"/>
 <circle cx="237.5" cy="65" r="7" fill="#c0504d"/>
 <circle cx="255.8" cy="65" r="7" fill="#c0504d"/>
-<circle cx="255.8" cy="49" r="7" fill="#c0504d"/>
 <circle cx="274.2" cy="65" r="7" fill="#c0504d"/>
 <circle cx="274.2" cy="49" r="7" fill="#c0504d"/>
 <circle cx="292.5" cy="65" r="7" fill="#c0504d"/>
+<circle cx="292.5" cy="49" r="7" fill="#c0504d"/>
 <circle cx="310.8" cy="65" r="7" fill="#c0504d"/>
 <circle cx="310.8" cy="49" r="7" fill="#c0504d"/>
 <circle cx="329.2" cy="65" r="7" fill="#c0504d"/>
-<circle cx="329.2" cy="49" r="7" fill="#c0504d"/>
 <circle cx="347.5" cy="65" r="7" fill="#c0504d"/>
+<circle cx="347.5" cy="49" r="7" fill="#c0504d"/>
 <circle cx="365.8" cy="65" r="7" fill="#c0504d"/>
-<circle cx="365.8" cy="49" r="7" fill="#c0504d"/>
 <circle cx="384.2" cy="65" r="7" fill="#c0504d"/>
-<circle cx="420.8" cy="65" r="7" fill="#c0504d"/>
-<circle cx="457.5" cy="65" r="7" fill="#c0504d"/>
+<circle cx="384.2" cy="49" r="7" fill="#c0504d"/>
+<circle cx="402.5" cy="65" r="7" fill="#c0504d"/>
+<circle cx="439.2" cy="65" r="7" fill="#c0504d"/>
+<circle cx="475.8" cy="65" r="7" fill="#c0504d"/>
 </svg>

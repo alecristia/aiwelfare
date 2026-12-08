@@ -1,0 +1,27 @@
+id: biomedical-research-012
+risk: biomedical-research
+claim_type: estimate
+source: jayatunga-2024-ai-drugs-clinical-trials
+locator:
+  page: 2
+  section: Analysis of AI-discovered molecules in clinical trials
+quote: have entered 75 molecules into the clinic, of which 67 were in ongoing trials as of 2023
+quantity: ai_discovered_molecules_in_clinical_trials_2023
+description: AI-discovered molecules in ongoing clinical trials in 2023 (of 75 that had entered trials since 2015), from
+  AI-native biotech companies and their pharma partners.
+value:
+  point: 67
+units: molecules in ongoing clinical trials
+geography: global
+time_window:
+  start: 2023
+  end: 2023
+counterfactual: not-applicable
+conditions: AI-native biotech companies (more than 100) and their pharma partners, from public pipeline databases;
+  excludes molecules discovered with AI inside large pharma companies, and COVID-19 molecules. Most were in Phase I.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- frequency
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-08'

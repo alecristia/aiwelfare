@@ -14,7 +14,7 @@ scope_note: >-
   repurposed drugs, vaccines, diagnostics and basic research tools (such as protein-structure
   prediction) are not modelled separately; disability averted is not counted.
 full_card_would_add:
-  - "A sourced count of AI-discovered drugs likely to launch by 2031, from the late-stage pipeline and AI-discovered drugs' success rates in trials (Jayatunga et al. 2024, paywalled), replacing the launch assumption."
+  - "A current (2026) count of AI-discovered drugs in Phase III or under regulatory review, with phase durations, replacing the assumption about how many of the 2023 pipeline's approvals launch by 2031; and AI-discovered molecules from inside large pharma companies, which the 2023 count leaves out."
   - "The diseases those drugs treat, each matched to its global burden, replacing the target-burden assumption."
   - "Other routes: AI that shortens clinical trials, finds new uses for existing drugs, or speeds vaccine design, which could act within the window for drugs AI did not discover."
   - "Years lived with illness or disability that new drugs avert, and deaths after age 85, which the measured effect leaves out."

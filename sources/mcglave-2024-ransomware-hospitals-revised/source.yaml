@@ -1,0 +1,22 @@
+id: mcglave-2024-ransomware-hospitals-revised
+title: "Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients"
+authors: ["Claire McGlave", "Hannah Neprash", "Sayeh Nikpay"]
+publisher: University of Minnesota (revised manuscript, distributed through SSRN)
+type: preprint
+evidence_date: "2021"            # attacks 2016-2021
+published: "2024-08-19"
+version: "Revised manuscript dated 19 August 2024 (49 pages), as served by SSRN for abstract 4579292; supplied by the maintainer 2026-12-08. It revises the working paper (mcglave-2023-ransomware-hospitals). The typeset version in American Economic Journal: Economic Policy (doi:10.1257/pol.20240594) is later still and was not read; its numbers may differ."
+accessed: 2026-12-08
+url: https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=4579292
+landing_page: https://papers.ssrn.com/abstract=4579292
+redistribution: url-only
+sha256: 4eacde09e05636ddeceb1d10d3f5459b28358872044e4f2f68901b07c7a2efea
+evidence_basis: [measured]
+author_interests:
+  - kind: funder
+    note: Research supported by the NIHCM Foundation; the authors report no conflicts of interest (title page). Academic authors (University of Minnesota).
+notes: >
+  Same design as the working paper: the THREAT database of ransomware attacks on US health care
+  providers (2016-2021), linked to Medicare fee-for-service claims. This version states the death
+  count in the paper itself (68-75 Medicare patients), where the working paper did not; the
+  authors' 2023 essay (neprash-2023-stat-ransomware-deaths) gave 42-67 from the earlier analysis.

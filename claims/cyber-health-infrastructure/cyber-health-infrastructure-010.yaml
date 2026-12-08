@@ -7,7 +7,7 @@ locator:
 quote: The true number of deaths caused by ransomware attacks is likely even larger, when you include patients with other
   types of health insurance coverage.
 quantity: medicare_deaths_from_hospital_ransomware_us_2016_2021
-description: The authors say deaths among patients outside Medicare fee-for-service would add to the 42-67 deaths.
+description: The authors say deaths among patients outside Medicare fee-for-service would add to the Medicare deaths of claim 009.
 units: qualitative
 geography: United States
 counterfactual: not-applicable
