@@ -1,0 +1,27 @@
+id: biomedical-research-014
+risk: biomedical-research
+claim_type: estimate
+source: jayatunga-2024-ai-drugs-clinical-trials
+locator:
+  page: 2
+  section: Analysis of AI-discovered molecules in clinical trials
+quote: In Phase II, ten AI-discovered molecules have completed trials of which four were successful.
+quantity: ai_discovered_phase_2_success
+description: Of 10 AI-discovered molecules that had completed Phase II by December 2023, 4 succeeded (40%, in line with
+  historic industry averages of 30-40%).
+value:
+  point: 0.4
+units: share of molecules completing Phase II that succeeded (4 of 10)
+geography: global
+time_window:
+  start: 2015
+  end: 2023
+counterfactual: not-applicable
+conditions: Same pipeline set as claim 012. Very small sample; of the six stopped after Phase II, the authors say four
+  were stopped for business, operational or other reasons, not negative results.
+evidence_type: measured-data
+evidence_basis: measured
+tags:
+- probability
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-08'

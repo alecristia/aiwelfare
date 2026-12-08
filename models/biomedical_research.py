@@ -6,6 +6,9 @@ Model (per simulated future):
     life-years per launch per year (22 countries)
         = (1 − exp(−reduction per launch)) × YLL85 in the 22 countries ÷ number of diseases
           × target disease's burden relative to the average disease
+    AI-discovered launches in 2027–2031
+        = molecules in clinical trials in 2023 × chance of success across all phases
+          × launches in 2027–2031 per eventual approval
     DALYs averted
         = life-years per launch per year × worldwide reach
           × AI-discovered launches in 2027–2031 × mean years on the market within the window
@@ -28,7 +31,7 @@ each Param.fit.
 
 import numpy as np
 
-from aiwelfare.engine import Z90, Param, claim_value, fixed, lognormal_ci
+from aiwelfare.engine import Z90, Param, claim_value, fixed, lognormal_ci, uniform
 
 RISK = "biomedical-research"
 TITLE = "Faster biomedical research"
@@ -99,12 +102,29 @@ def params(ds):
             "Lognormal through the assumption's range (90%).",
         ),
         Param(
-            "n_launches",
-            "AI-discovered drugs launched in 2027–2031",
-            [C(7)],
-            lognormal_ci(*_iv(v(7)), z=Z90),
-            "Lognormal through the assumption's range (90%); continuous, read as an expected "
-            "count.",
+            "molecules_in_trials_2023",
+            "AI-discovered molecules in clinical trials in 2023",
+            [C(12)],
+            fixed(v(12)["point"]),
+            "The stated count, taken as stated (AI-native biotechs and their partners only).",
+            fixed=True,
+        ),
+        Param(
+            "p_success",
+            "Chance an AI-discovered molecule in trials succeeds in every phase",
+            [C(15)],
+            uniform(*_iv(v(15))),
+            "Uniform across the authors' scenario range (it is not a confidence interval), which "
+            "combines the observed Phase I and II rates (claims 013, 014) with historic Phase III "
+            "rates. It is the rate from Phase I; molecules already further on in 2023 have a "
+            "higher chance, which claim 016 absorbs.",
+        ),
+        Param(
+            "launch_share_2031",
+            "Launches in 2027–2031 per eventual approval from the 2023 cohort",
+            [C(16)],
+            lognormal_ci(*_iv(v(16)), z=Z90),
+            "Lognormal through the assumption's range (90%).",
         ),
         Param(
             "ai_share",
@@ -145,6 +165,11 @@ def counted(x, counterfactual):
     raise ValueError(counterfactual)
 
 
+def n_launches(x):
+    """AI-discovered drugs launched in 2027–2031 (continuous: an expected count)."""
+    return x["molecules_in_trials_2023"] * x["p_success"] * x["launch_share_2031"]
+
+
 def simulate(x, counterfactual):
-    launch_years = x["n_launches"] * mean_years_on_market()
+    launch_years = n_launches(x) * mean_years_on_market()
     return life_years_per_launch_year(x) * launch_years * counted(x, counterfactual)

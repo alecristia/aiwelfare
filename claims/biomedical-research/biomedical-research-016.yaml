@@ -1,0 +1,33 @@
+id: biomedical-research-016
+risk: biomedical-research
+claim_type: assumption
+source: null
+quantity: ai_discovered_launches_2027_2031_per_eventual_approval_2023_cohort
+description: AI-discovered drugs launched in 2027-2031, as a share of the eventual approvals from the molecules in
+  clinical trials in 2023 (claim 012 × claim 015).
+value:
+  interval:
+    low: 0.15
+    high: 0.8
+    kind: unqualified
+units: launches in 2027-2031 per eventual approval from the 2023 clinical cohort
+geography: global
+time_window:
+  start: 2027
+  end: 2031
+counterfactual: not-applicable
+evidence_type: assumption
+evidence_basis: speculation
+tags:
+- timing
+rationale: >-
+  Most of the 2023 cohort was in Phase I (claim 012). A drug typically needs several more years of Phase II and
+  III and a year of regulatory review after Phase I, and the leading developer's first drug only entered Phase III in mid-2026
+  with a year of treatment per patient (claim 005), so many of the cohort's eventual approvals come after 2031. Three
+  things push the other way, which this share also absorbs: molecules discovered with AI inside large pharma companies,
+  which the count leaves out; molecules already past Phase I in 2023, whose chance of approval is higher than the
+  end-to-end rate; and molecules entering trials after 2023, few of which can launch by 2031. Read as a 90% range.
+replace_with: A count of AI-discovered drugs in Phase III or under regulatory review in 2026, from a pipeline update of the
+  same kind as Jayatunga et al., with phase durations.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-08'

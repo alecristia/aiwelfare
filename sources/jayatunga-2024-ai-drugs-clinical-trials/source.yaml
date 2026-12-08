@@ -1,0 +1,25 @@
+id: jayatunga-2024-ai-drugs-clinical-trials
+title: "How successful are AI-discovered drugs in clinical trials? A first analysis and emerging lessons"
+authors: ["Madura KP Jayatunga", "Margaret Ayers", "Lotte Bruens", "Dhruv Jayanth", "Christoph Meier"]
+publisher: Drug Discovery Today 29(6), 104009 (Elsevier)
+type: peer-reviewed
+evidence_date: "2023"            # pipelines and trial results to December 2023
+published: "2024-06"
+version: "Published article (6 pages), open access under CC BY-NC-ND; supplied by the maintainer 2026-12-08. Supplementary tables S1-S3 not read."
+accessed: 2026-12-08
+url: https://www.sciencedirect.com/science/article/pii/S135964462400134X
+landing_page: https://doi.org/10.1016/j.drudis.2024.104009
+redistribution: url-only
+sha256: 11b67135e092ac8dca964cdf9bd641240c2baf7732a0d7bc2473def37aa361db
+evidence_basis: [measured, modelled]
+author_interests:
+  - kind: industry-affiliation
+    note: All authors are employees of Boston Consulting Group (BCG), a consultancy that works with biopharmaceutical companies; the research was funded by BCG's Health Care practice (Competing interests).
+peer_review: "Published as a Feature (Perspective) in Drug Discovery Today."
+notes: >
+  Pipelines of more than 100 AI-native biotech companies (and their pharma partners), from public
+  databases: molecules entering clinical trials since 2015, and Phase I and II outcomes to
+  December 2023. Excludes molecules discovered with AI inside large pharma companies, and
+  COVID-19 molecules. The authors call it a preliminary analysis on a small sample. The
+  end-to-end success rate (9-18%) is their thought experiment, combining the observed Phase I and
+  II rates with historic Phase III rates.
