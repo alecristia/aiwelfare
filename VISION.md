@@ -24,7 +24,8 @@ This page explains the project's choices in plain language. The details are in t
 | How a source enters the repo, and how claims are extracted from it | [`docs/sources.md`](docs/sources.md) |
 | The binding implementation decisions behind everything below (D1, D2, …) | [`docs/decisions.md`](docs/decisions.md) |
 | How each card's number is computed | each card's model, `models/<card>.py`, whose docstring states the formula; each card page shows it under "How the number is made" |
-| How a person checks the estimates against their sources | [`docs/human-check.md`](docs/human-check.md) |
+| What could make the estimates wrong, and how they are checked (the reasoning; a proposal under discussion) | [`docs/checking.md`](docs/checking.md) |
+| The step-by-step procedure a person follows to check the estimates against their sources | [`docs/human-check.md`](docs/human-check.md) |
 | What is being worked on, what is parked, and open questions | [`docs/roadmap.md`](docs/roadmap.md) |
 
 ## Scope decisions (and what they cost)
