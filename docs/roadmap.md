@@ -2,7 +2,7 @@
 
 What we are working on **now**, and what we will **circle back to**. Update this file when a strand starts, finishes or changes status. Decisions themselves stay in `docs/decisions.md`; this file only tracks work.
 
-Last updated: 2026-12-04 (mock code removed; PR #3 merged; human-check procedure added; cyberattacks, conflict and biomedical research triage cards built; time estimates revised; **project split into two phases**; see "Pick up here").
+Last updated: 2026-12-08 (site published and reworked after feedback; private encrypted copies of non-downloadable files; two supplied papers used; checking rationale written; **coverage work added before the human check: the MIT AI Risk Repository mapping and Saeri et al.**; time spent and time left; see "Pick up here").
 
 **Two phases (decided 2026-12-04; `VISION.md`, scope decision 6).** **Phase 1, now,** is a minimum viable product at triage depth: a triage estimate (D18) for every card, a human check, then reader feedback. **Phase 2, later and in this repo,** builds full cards (D4), in the order the feedback suggests. Everything below about full cards belongs to phase 2.
 
@@ -55,12 +55,19 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 - **Card list:** nine cards defined top-down, and three scope cuts (D2, amended 2026-11-27).
 - **Baselines (D16):** six global GBD 2023 risk factors in `baselines/`, all at level 2 of the GBD risk hierarchy (checked against GBD's published naming: their level-3 children, e.g. particulate matter pollution and smoking, carry different names; the two metabolic risks are the same at levels 2 and 3), from the GBD subdataset `baselines/gbd/` (every file annexed, never pushed). Cards show their size against each one ("about 1/35,000 of air pollution"). Global deaths and DALYs from ambient particulate matter are recorded as claims for the environmental-footprint card.
 - **VISION.md:** global scope (scope decision 5) and "estimates do not add up" (modelling decision 7).
+- **2026-12-03 to 12-04:** all nine triage cards (D18), the mock data removed, the *Lancet* reference page, the human-check procedure (PRs #3–#6).
+- **2026-12-06 (second computer):** the site published on GitHub Pages as a marked draft, at <https://acristia.org/aiwelfare/> (D8, PR #10). The overview rewritten for newcomers. Cards cite their sources and show how the number is made (D18, amended). Install instructions in the README. `datalad push --to origin` made the push rule (the `git-annex` branch had not been pushed since 2026-11-27, so clones could not fetch sources). A draft EA Forum post (`docs/outreach/`, not posted).
+- **2026-12-08:**
+  - The `git-annex` branch pushed. Files that no URL provides (supplied PDFs, the GBD subdataset) are also kept in the maintainer's Dropbox, encrypted with the maintainer's GPG key (D1, amended; `docs/sources.md`, section 6).
+  - Site, after the maintainer's feedback (PRs #11–#13): tabs (Overview, Results, What is left out, References, Change the assumptions), filters removed (D7, amended), the card table in the chart's order, a References tab, a new opening text with credits. Cards: "How the number is made" first, with why inputs are ranges; claim numbers linked to sources; "speculation" as the reader-facing label (D6, D18, amended). README: how outside contributors fork and push with DataLad.
+  - Two supplied papers used (PR #13): McGlave et al.'s revised manuscript updates the cyberattacks death count (claim 009 updated in place; new rule in `docs/human-check.md`); Jayatunga et al. 2024 turns the biomedical launch count from pure speculation into pipeline × success rate × a narrower speculation. Both cards stay small.
+  - `docs/checking.md` (proposal): what could make the estimates wrong, layer by layer, and checks for each. Speculation decides 8 of the 9 verdicts. `VISION.md` gets a reading guide and a summary (PR #14).
 
 ---
 
-## Pick up here (2026-12-04)
+## Pick up here (2026-12-08)
 
-**Where things are.** The triage work (four cards, mock removal, the *Lancet* reference page) was merged into `main` on 2026-12-04 (PR #3). The remaining triage cards are built on branch **`more-triage-cards`**. Tests (72), lint, `validate` and `check-quotes` all pass; each built card reproduces under `datalad rerun`.
+**Where things are.** Everything is merged into `main` (PR #14). Tests (122), lint, `validate` and `check-quotes` pass; each card reproduces under `datalad rerun`. The site is live as a draft at <https://acristia.org/aiwelfare/>, rebuilt from `main` on every merge. The human-check record `docs/checks/2026-12-08.md` was started (commit, seed, sample) but the check itself was paused, so that its method could be thought through first (`docs/checking.md`) and the coverage work below done before it.
 
 | Card | Triage verdict (vs AI frozen at 2026) | Decided by |
 |---|---|---|
@@ -80,8 +87,10 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 3. ~~*Lancet* reference page~~ **Done 2026-12-04:** `docs/reference/lancet-commission-ai.md`, 21 claims in `claims/lancet-commission-ai/` (a reference set, not a card). Main finding: the "malicious use of AI" figure is built from forecasts of AI-caused catastrophe in general, including loss of control.
 4. **Remaining triage cards** (Now, 2): ~~cyberattacks~~, ~~conflict and power concentration~~ ~~faster biomedical research~~ (all done 2026-12-04), ~~clinical AI~~ (finished as triage 2026-12-04), ~~environmental footprint~~ (global, built 2026-12-04). **All nine triage cards are built.** **Environmental footprint, decided 2026-12-04:** redo it at the global level; the repo keeps nothing US-specific. The US card (`data-centre-air-pollution`) is replaced, not kept beside the global one; it stays in git history. **Done 2026-12-04:** the US card is removed (it stays in git history); the tests that used it as the full D4 card now render the environmental-footprint card's own prose with its stage set to full in the test only (fixture `as_full_card` in `tests/test_aiwelfare.py`), so the D4 renderer stays tested for phase 2.
 5. ~~**Human-check procedure**~~ **Done 2026-12-04:** `docs/human-check.md`, the record template `docs/checks/TEMPLATE.md`, and `aiwelfare sample-check --seed N`. Agreed with the maintainer: the first full audit is **conflict and power concentration**; **10 claims** per sample; **no mark** on the cards (records only).
-6. **Maintainer runs the human check** on the finished triage set (Now, 3), following `docs/human-check.md`: about 3.5–5 h. Then remove the draft banner from the public site (`DRAFT_BANNER` in `src/aiwelfare/site.py` and its test). The site has been on GitHub Pages since 2026-12-06 (D8).
-7. **Then stop for reader feedback** (Now, 4).
+6. **Coverage, before the check (added 2026-12-08; Now, 5):** map the MIT AI Risk Repository to the cards (D3, never done), and extract Saeri et al.'s expert severity estimates and compare them with the cards. Either may reveal a missing pathway or a card far from expert judgement, which the check should see. On a fresh branch; a different method from the card work, so it gets its own PR.
+7. **Settle how the check is done** (Now, 3): the maintainer answers the six questions at the end of `docs/checking.md` (formula checks, independent literature searches, a `flip-point` command, the size of the claim sample, expert review); then the procedure is revised to match.
+8. **Maintainer runs the human check** on the triage set, following the revised `docs/human-check.md`. Then remove the draft banner from the public site (`DRAFT_BANNER` in `src/aiwelfare/site.py` and its test).
+9. **Then stop for reader feedback** (Now, 4). In parallel (maintainer, 2026-12-08): a write-up for people the maintainer will share it with, explaining the method, where the project stands and the path forward, drafted with another Claude session.
 
 **Waiting on the maintainer:** contacts' feedback; later, running the human check. Questions that need a human or an expert are logged under "Open questions for human or expert review" below.
 
@@ -125,10 +134,22 @@ Every number is traced and every quote is checked mechanically, but nothing yet 
 ### 4. Feedback from readers
 The maintainer shows the triage results, the reference page and the clinical-AI card to contacts in the target audience. What they find useful decides which cards get the full treatment, and in what order.
 
+### 5. Coverage: the MIT AI Risk Repository and Saeri et al. (added 2026-12-08)
+The search that found the cards' sources started from a list of pathways named in its brief, and the search log says so: other pathways may be missing, and the D3 mapping is the systematic check for them (`docs/related-work.md`, "Limitations of this search"). It was never done: every card has `index_entries: []`. The maintainer decided on 2026-12-08 to do it now, before the human check, with Saeri et al.'s study, which uses the same taxonomy.
+- **The MIT AI Risk Repository** (v4, December 2025: 1,600+ risks from 65 frameworks, in 7 domains and 24 subdomains, plus a causal taxonomy). Register the repository's database as a source (pinned version, D1). Then map:
+  - **each of the 24 subdomains** to one or more cards, to a card's "leaves out" list, to a scope cut, or to "not a health pathway in 2026–2031", with a one-line reason. This is the quick, readable layer;
+  - **every entry** (D3), in batches, the same way. Entries that map nowhere are coverage gaps, logged as issues (D3). The maintainer spot-checks a sample.
+  - Outputs: a mapping file (proposed: `related_work/mit-ai-risk-repository-mapping.yaml`, one row per entry), each card's `index_entries`, a summary page, and the gaps. A gap may lead to a new card or scope cut, which is the maintainer's decision (D2).
+  - The repository's 65 source frameworks are also a seed list for the literature: check which of them our search found.
+- **Saeri et al. 2026** (already in the prior-work catalogue, never extracted): a Delphi study of experts giving, for each of the 24 subdomains, probability distributions over five severity levels in 2025–2030 (catastrophic = more than a million deaths). Register it as a source, extract the distributions as claims (expert judgement), and set each card against its subdomains. Two uses: an independent check of each card's order of magnitude (`docs/checking.md`, check 5: triangulation), and a list of subdomains experts rate as severe that have no card.
+- **Estimate:** see "Time estimates" below.
+
 ### Clinical AI (net): finished as a triage card (2026-12-04)
 About 75% of a full card was done (D17 machinery, 9 sources, 41 claims, model, prose); the ungenerated card already gives its order of magnitude (a net of about 10⁵ DALYs averted). It is now finished as a triage card (phase 1); the full card waits for phase 2. What was left for the full card, and one known model problem (2031 coverage drawn independently of 2026, which gives zero benefit in about 16% of futures), are in `docs/tasks/build-a-card.md`, section "In progress: Clinical AI". The maintainer supplied the papers from the fetch list on 2026-12-03; they are annexed but not yet read: Rossetti et al. 2025, the CONCERN randomised trial (`rossetti-2025-concern-trial`: a fourth effect variant, and part of the effect-transfer assumption); Bean et al. 2026, the published version of the arXiv preprint the card cites (`bean-2026-llm-medical-assistants-nature-medicine`); Escobar et al. 2020, Kaiser early warning (`escobar-2020-kaiser-early-warning`); Wong et al. 2021, external validation of the Epic Sepsis Model, with its erratum (`wong-2021-epic-sepsis-model-validation`: effect transfer); and Nong et al. 2025, US hospitals' use of predictive models (`nong-2025-us-hospital-predictive-models`: an uptake anchor for coverage).
 
-### Website and explorer (D6, D8): integrated 2026-12-04, not published
+### Website and explorer (D6, D8): published as a draft 2026-12-06; reworked 2026-12-08
+**Published** on GitHub Pages at <https://acristia.org/aiwelfare/>, built from `main` by `.github/workflows/pages.yml`, with a draft banner until the human check. **Reworked 2026-12-08** after the maintainer's feedback: tabs, no filters, a References tab, the card table in chart order (see "Done"). The history below is kept for reference.
+
 Merged from branch `website-explorer` into `more-triage-cards` (the old worktree `../aiwelfare-website` was removed on 2026-12-04; the branch stays). `uv run aiwelfare build site` writes `site/` (not committed) from every global card in `results/`, so the site gains each card as it is built: the overview chart, one page per card, the scope cuts. The four triage cards show, tagged (hollow dots, "triage", D18); benefit cards sit on the benefit side of the mirrored axis. **To look at it:** see `README.md`, "Look at the website"; in short, open `site/index.html`. The sliders and counterfactual switch need the folder served: `python -m http.server --directory site`, then `http://localhost:8000` (the explorer loads Python in the browser, D8 as amended). The demo build with invented data is gone. **Still open:** publishing (GitHub Pages and a CI build are new external services: the maintainer decides); D7's visual details (colours, layout) for the maintainer to settle; D7 group summary rows and the access-mode filter, not built. Brief: `docs/tasks/website-and-explorer.md`.
 
 ### Questions for after the feedback (phase 2)
@@ -136,33 +157,47 @@ Merged from branch `website-explorer` into `more-triage-cards` (the old worktree
 - Which full cards to build, and in what order. The order before 2026-12-03, for reference: bio misuse (replacing the mock card, starting from Righetti's model, GovAI 2025), then chatbots and mental health, cyberattacks, autonomous vehicles, labour displacement, conflict and power concentration, environmental footprint (global), faster biomedical research. That order mixed how much evidence was ready with having harms and benefits early; it was not a judgement of importance.
 - Whether to read the clinical-AI papers the maintainer supplied on 2026-12-03 (all annexed), which may justify a clinical-AI update.
 
-### Time estimates (revised 2026-12-04, afternoon)
-Data points so far: the clinical-AI card reached about 75% in about 70 minutes; the website was built in a parallel session in about 85 minutes; four triage cards, the D18 template and `check-quotes` took one working day (2026-12-03); removing the mock code and replacing two chatbot assumptions with sources took about an hour (2026-12-04). On 2026-12-04 the *Lancet* reference page took about 15 minutes, and the cyberattacks, conflict and biomedical research triage cards about 15–20 minutes each by commit times (estimate was about 1 h each), with the template and pipeline in place. The project has had four working days, about 5 hours each.
+### Time spent so far (updated 2026-12-08)
+Session time, estimated from the first and last commit of each day (all branches), plus some reading and planning before the first commit. Parallel sessions on the same day are counted once. The maintainer's own time (reviews, decisions, downloads) is not tracked separately. **Each session adds its own row at the end.**
 
-**To the feedback point** (the agreed next milestone):
+| Day | Commits (first → last) | Main work | Session time (est.) |
+|---|---|---|---|
+| 2026-11-25 | 12:26 → 15:44 | Prior-work search, rounds 1–4 | ~3.5 h |
+| 2026-11-27 | 11:44 → 16:04 | Milestone 1 (package, CLI, engine, cards, tests); search round 5; the nine-card list; clinical AI to ~75% | ~5 h |
+| 2026-12-03 | 16:57 → 18:59 | Four triage cards, the D18 format, `check-quotes`; change of plan to triage first (commits cover only the end of a full day) | ~5 h |
+| 2026-12-04 | 10:54 → 18:01 | Five more triage cards; mock data removed; *Lancet* page; two phases; human-check procedure | ~6–7 h |
+| 2026-12-06 | 01:48 → 03:59 | Site published; overview for newcomers; cards cite sources; push rule | ~2.5 h |
+| 2026-12-08 | 12:12 → (ongoing) | Annex fix and encrypted private copies; site feedback; two papers used; checking rationale; this update | ~3.5 h so far |
+| **Total** | | | **~25–27 h over six days** |
+
+Speed for planning: with the pipeline in place, a triage card takes about 15–60 minutes; a round of site changes about 30–60 minutes; filing and using a supplied paper about 30–45 minutes.
+
+### Time left (revised 2026-12-08)
+**To the feedback point** (the next milestone; the coverage work comes first, by the maintainer's decision of 2026-12-08):
 
 | Work | Session time | Maintainer time |
 |---|---|---|
-| ~~*Lancet* reference page~~ | done (~15 min) | read it: ~20 min |
-| ~~Cyberattacks, conflict, biomedical research triage cards~~ | done (~15–20 min each) | review the verdicts: ~20 min |
-| ~~Two-phase scope (VISION.md, decisions, docs)~~ | done (~30 min) | review: ~15 min |
-| ~~Clinical AI, finished as a triage card~~ | done (~30 min) | two decisions taken |
-| ~~Environmental footprint triage card (global)~~ | done (~1 h) | four decisions taken |
-| ~~Human-check procedure and sampling command~~ | done (~45 min) | three decisions taken |
-| Running the human check | n/a | 3–5 h |
+| MIT AI Risk Repository: register it, map its 24 subdomains | ~1 h | review: ~20 min |
+| MIT AI Risk Repository: map every entry (1,600+, in batches; D3) | ~3–5 h (uncertain: depends on how many entries need reading rather than sorting by subdomain) | spot-check a sample: ~1 h; decide on gaps |
+| Saeri et al.: register, extract the 24 subdomain distributions, compare with the cards | ~1.5–2 h | review: ~30 min |
+| Follow-up on gaps found (new triage cards or scope cuts, if any) | ~30–60 min per triage card | one decision per gap (D2) |
+| Settle the check (`docs/checking.md`, six questions), revise the procedure; optional `flip-point` command | ~1 h, +1 h for `flip-point` | ~30 min |
+| Running the human check | ~0–3 h, if fresh-agent literature searches are chosen | 3.5–5 h as written; up to ~10 h with every proposed addition |
+| Write-up for people (a separate session) | ~1–2 h | review: ~1 h |
 | Reader feedback | n/a | elapsed time, depends on contacts |
-| **Total left** | **none for sessions** (fixes from the human check as they come) | **~4.5–6.5 h, plus waiting for feedback** |
+| **Total left** | **~8–14 h** | **~7–14 h, plus waiting for feedback** |
+
+The estimates for the entry-level mapping and for gap follow-up are the least certain: they depend on what the mapping finds.
 
 **Phase 2: if every card were built in full** (the upper bound; the feedback may cut it). Not part of phase 1:
 
 | Work | Session time |
 |---|---|
-| Nine full cards from their triage versions | ~16–21 h (a little below the earlier 17–22 h, since triage already gathered sources and claims) |
-| Merge the website and check it against real cards | 1–2 h |
+| Nine full cards from their triage versions | ~16–21 h (triage already gathered sources and claims) |
 | A second human check on the full cards | 1 h session, 3–5 h maintainer |
-| **Total** | **~18–24 h, about four to five working days** |
+| **Total** | **~17–22 h, about four working days** |
 
-So phase 1, from today, is under a working day of sessions; phase 2 would add roughly **four to five working days**, or about half that with two sessions in parallel (the full-card estimate above has not been revised: full cards need new searches and reading, which the triage speed-up does not show). As before, the limit is likely to be maintainer time (decisions, paywalled papers, the human check, reader feedback), not session time.
+As before, the limit is likely to be maintainer time (decisions, paywalled papers, the human check, reader feedback), not session time.
 
 ---
 
@@ -191,13 +226,13 @@ Agreed with the maintainer on 2026-11-27: diagnostics and screening (AI mammogra
 ### Literature review (prior-work search)
 Rounds 1–5 are done and merged (PRs #1, #2). Open items:
 - ~~Read the *Lancet* Commission appendix, section 3.11~~ Done 2026-12-04 (reference page).
-- Extract Saeri et al.'s subdomain figures (power centralisation, weapons).
+- ~~Extract Saeri et al.'s subdomain figures~~ Moved to Now, 5 (2026-12-08), for all 24 subdomains.
 - Retry the items under "Not accessed" in `docs/related-work.md`.
 - Targeted searches each card will need: therapy chatbots, global data-centre electricity and health.
 - Known blind spots: non-English literature.
 
 ### D3: map the MIT AI Risk Repository to the cards
-Every entry goes to a card, a card's "leaves out" list, or the scope cuts above. Unmapped entries are coverage gaps.
+Moved to Now, 5 (2026-12-08).
 
 ### Environmental footprint: from US to global
 **Done 2026-12-04.** The global triage card replaced the US-only card (maintainer's decision; the US card stays in git history). For a full card: regional deaths per TWh (China, Europe), ozone and illness in the global variant, a grid-emissions projection to 2031, and climate and water (listed on the card).
