@@ -111,6 +111,8 @@ Cards are organised around the reader's decision, not the model's internals. The
   - A visible banner appears whenever settings differ from the defaults (e.g. "Your assumptions: bio uplift 3×").
   - All parameters are encoded in the URL, so any screenshot can be traced to its settings.
 
+**Amended 2026-12-08 (maintainer, after reader feedback):** the overview page has three tabs. **Overview:** what this is, the limitations, the list of cards, then the results chart with the counterfactual switch. **What is left out:** the scope cuts and the "not captured in DALYs" list, which no longer sits directly below the chart. **Change the assumptions** (last): why each input is a range, then the chart again and the sliders, one block per card. The chart and the explorer are still one interface, since a slider moves the chart drawn above it. The page address's `#fragment` picks the tab; each card page links to its own sliders (`index.html#assume-<risk>`). Without JavaScript all three tabs show, one after the other.
+
 ## D7. Handling many rows
 
 **Status:** Decided (principles); deferred (visual details)
@@ -122,6 +124,8 @@ Cards are organised around the reader's decision, not the model's internals. The
   - tail-dominated only
   - by access mode
 - **Deferred until real estimates exist:** exact row counts, whether a compact dotplot fits in the overview, colours, and layout details.
+
+**Amended 2026-12-08 (maintainer):** the filters are removed. With nine rows they hid little and added controls to read. The "tail-dominated" and "close to ML engineering" filters were the only ones built. Tail-dominated rows still carry dashed bars (D6, D11). Addresses that still carry a `filter=` setting open the canonical chart and say the filter was ignored. Revisit if the number of rows grows.
 
 ## D8. Hosting: static, no server
 
@@ -255,6 +259,10 @@ Every card gets a quick order-of-magnitude estimate, so the whole picture exists
   - what a full card would add.
   - **Amended 2026-12-06 (maintainer):** how the number is made (the simulation in one paragraph, then the model's own formula from its docstring, with a link to the model file) and the sources: every source behind the card's parameters, with author, year, title, publisher and link, and under each one its claims with locator and quote. A reader can now go from the number to the formula to the passage it rests on without the CLI.
   - **Amended 2026-12-06 (maintainer), later the same day:** the D4 section "Why it might be much bigger, or much smaller" (the top three cruxes, each with its high and low end) is also on triage cards, after "What it rests on". The single top crux stays in "Decided by".
+  - **Amended 2026-12-08 (maintainer, after reader feedback):**
+    - "How the number is made" comes right after the summary, before "What it rests on". It now says why each input is a range rather than one value.
+    - Every claim number on the card links to that claim's entry under "Sources". Speculative inputs (claim type `assumption`) are listed there too, each with its rationale.
+    - Reader-facing text calls these inputs **speculation**, the evidence basis every one of them has (the four bases in `VISION.md`), and no longer "assumption". The claim type in the schema is unchanged.
 - **Labelled everywhere.** Every output that touches a triage estimate carries a banner, as mock outputs did (D13, retired): *"Triage estimate: order of magnitude only. Not a full card."* Confidence is always "Low (triage)". The CLI reports the stage (`aiwelfare show`, and `stage` in `--json`).
 - **On the website:** the overview shows triage estimates, tagged clearly as triage (a distinct marker, e.g. hollow points, and the word "triage" in the row label and legend), so the whole picture is visible without them being mistaken for full cards.
 - **Becoming a full card (phase 2):** a triage card is promoted by building it out under D4, in the same files. The triage version stays in the git history and the card's changelog.

@@ -2,7 +2,7 @@
 
 `aiwelfare build site` is the only way the site is produced. It reads:
 - the CLI's results: results/<risk>/card.json;
-- the hand-written card sources and the models, for groups, filters and sliders;
+- the hand-written card sources and the models, for groups and sliders;
 - baselines/;
 - docs/roadmap.md, for the scope cuts and the list of planned cards.
 
@@ -34,7 +34,6 @@ PYODIDE_URL = f"https://cdn.jsdelivr.net/pyodide/v{PYODIDE_VERSION}/full/"
 PYODIDE_SRI = "sha384-0Tw0jFeRF+UzB1HbzjzDi5ZNMyMclQPHmYkEquv9V+lAj/rZBHxu1c35Uq28kDPo"
 MARKER = ".generated-by-aiwelfare"
 PY_PACKAGE_FILES = ("__init__.py", "engine.py", "dotplot.py", "explorer.py")  # numpy-only
-CLOSE_TO_ML = {"very", "yes", True}
 DEFAULT_WINDOW = (2027, 2031)  # used only when no card exists yet; models sum late 2026–2031
 REGIONAL_BANNER = (
     "⚠️ DEVELOPMENT BUILD: includes cards that are not global. Not for citing or sharing."
@@ -64,8 +63,10 @@ ABOUT_SECTION = f"""<section id="about" class="about">
 <ul>
 <li><strong>How to use this page.</strong> Get the overview from the chart under
 <a href="#results">Results</a>: one row per category of risk or benefit. Click a name to open
-its card, which shows the inputs, how they are combined and the sources behind each one. Further
-down this page: what is not covered, what the numbers leave out, and the full list of cards.</li>
+its card, which shows how the number is made, the inputs and the sources behind each one. The tab
+<a href="#left-out">What is left out</a> lists what is not covered and what the numbers miss;
+<a href="#assumptions">Change the assumptions</a> lets you rerun every estimate with your own
+values.</li>
 <li><strong>The question.</strong> Between 2026 and 2031, how much health could AI cost or save
 worldwide, risk by risk and benefit by benefit, and how confident can we be in each estimate?</li>
 <li><strong>The next five years, on purpose.</strong> The risks of AI are often discussed over
@@ -94,11 +95,13 @@ development). These three are this project's choice, not taken from another stud
 worlds can be observed, so each estimate rests on stated assumptions.
 <a href="{COUNTERFACTUALS_URL}">Why these three</a>.</li>
 <li><strong>How the numbers are made.</strong> Each card has a small model: a few inputs,
-each a range taken from published studies and data (or a flagged assumption where none exists),
+each a range taken from published studies and data (or, where none exists, a value flagged as speculation),
 combined by a stated formula, such as people exposed × extra risk × years of healthy life lost
 per case. The model simulates many possible futures, drawing a value for every input in each.
-The dot on the chart is the median future, and the bar covers the middle 90% of futures, so a
-wide bar means the evidence leaves the size open.</li>
+Each input is a range rather than one value because the evidence does not pin it down: studies
+disagree, measure something close to but not exactly what the model needs, or do not exist. The
+dot on the chart is the median future, and the bar covers the middle 90% of futures, so a wide bar
+means the evidence leaves the size open.</li>
 <li><strong>Check it yourself.</strong> Every number traces to short quotes from its sources and
 can be rerun with the project's command-line tool, <code>aiwelfare</code>. The method, the
 sources and the reasoning behind each choice are in <a href="{VISION_URL}">VISION.md</a>; code
@@ -114,9 +117,9 @@ categories readers need most. A program checks every quote against its source, b
 yet checked the estimates.</li>
 <li><strong>DALYs leave out much that matters</strong>: fairness, autonomy, rights, concentration
 of power, wellbeing beyond health, and the long-term future. Each card lists what its number
-misses; a summary is further down this page.</li>
+misses; a summary is under <a href="#left-out">What is left out</a>.</li>
 <li><strong>Some risks are not covered at all</strong>, notably loss of control over advanced AI.
-They are listed further down, with the reason.</li>
+They are listed under <a href="#left-out">What is left out</a>, with the reason.</li>
 <li><strong>Size only.</strong> A large risk is not necessarily the best one to work on: it may
 already be crowded, or hard to change. The site does not rate how tractable or neglected
 the work is.</li>
@@ -197,7 +200,6 @@ def build_spec(ds, cards: list[dict], allow_regional: bool) -> dict:
                 "geography": c["geography"],
                 "href": f"cards/{c['risk']}.html",
                 "stage": c.get("stage", "full"),  # D18: triage estimates are tagged
-                "close_to_ml": any(w["close_to_ml"] in CLOSE_TO_ML for w in c["work"]),
                 "counterfactuals": [k for k, v in c["by_counterfactual"].items() if v["modelled"]],
                 "not_modelled": {
                     k: v["reason"] for k, v in c["by_counterfactual"].items() if not v["modelled"]
@@ -228,7 +230,6 @@ def build_spec(ds, cards: list[dict], allow_regional: bool) -> dict:
         "window": list(window),
         "default_counterfactual": explorer.DEFAULT_COUNTERFACTUAL,
         "counterfactuals": explorer.COUNTERFACTUALS,
-        "filters": explorer.FILTERS,
         "baselines": baselines,
         "cards": out_cards,
         "pyodide": {"url": PYODIDE_URL, "version": PYODIDE_VERSION},
@@ -266,10 +267,15 @@ def _inline(s: str) -> str:
     codes: list[str] = []
 
     def keep(m):
-        codes.append(f"<code>{html.escape(m.group(1))}</code>")
+        return keep_raw(f"<code>{html.escape(m.group(1))}</code>")
+
+    def keep_raw(h: str) -> str:
+        codes.append(h)
         return f"\x00{len(codes) - 1}\x00"
 
     s = re.sub(r"`([^`]+)`", keep, s)
+    # Anchors the cards set on claims, so links from the tables land on them (card.py)
+    s = re.sub(r'<a id="([\w-]+)"></a>', lambda m: keep_raw(f'<a id="{m.group(1)}"></a>'), s)
     s = html.escape(s, quote=False)
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img alt="\1" src="\2">', s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
@@ -456,14 +462,16 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
     cf = spec["default_counterfactual"]
     default = explorer.State()
     svg = explorer.forest_svg(explorer.canonical_rows(spec, cf), spec["baselines"], spec, default)
+
+    def cf_label(k: str, v: str) -> str:
+        if any(k in c["counterfactuals"] for c in spec["cards"]) or not spec["cards"]:
+            return html.escape(v)
+        return f'{html.escape(v)} <span class="small">(no card models this yet)</span>'
+
     cf_radios = "".join(
         f'<label><input type="radio" name="cf" value="{k}"{" checked" if k == cf else ""} disabled> '
-        f"{html.escape(v)}</label>"
+        f"{cf_label(k, v)}</label>"
         for k, v in spec["counterfactuals"].items()
-    )
-    filters = "".join(
-        f'<label><input type="checkbox" name="filter" value="{k}" disabled> {html.escape(v)}</label>'
-        for k, v in spec["filters"].items()
     )
     not_captured = "".join(
         f"<li><strong>{html.escape(c['title'])}</strong>: "
@@ -499,7 +507,6 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
     cols = ["Group", "Card", "Components"]
     if len({r["Status"] for r in planned}) > 1:
         cols.append("Status")
-    cards_on_site = {c["risk"] for c in spec["cards"]}
     commands = "\n".join(explorer.whatif_commands(default, spec)) or "aiwelfare --help"
     excluded_note = ""
     if excluded:
@@ -508,23 +515,40 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
             + "; ".join(f"{html.escape(e['risk'])} ({html.escape(e['reason'])})" for e in excluded)
             + ".</p>"
         )
+    tabs = "".join(
+        f'<a href="#{k}">{v}</a>'
+        for k, v in (
+            ("overview", "Overview"),
+            ("left-out", "What is left out"),
+            ("assumptions", "Change the assumptions"),
+        )
+    )
     body = f"""
 <h1>The health impact of AI, 2026–2031, card by card</h1>
 <p class="lede">{html.escape(LEDE)}</p>
+<nav class="tabs" aria-label="Sections of this page">{tabs}</nav>
+
+<div class="tab-panel" id="overview">
 {ABOUT_SECTION}
+
+<section id="planned">
+<h2>The cards</h2>
+{_table(planned, cols)}
+{excluded_note}
+</section>
+
 <h2 id="results" class="results">Results</h2>
 <section id="explorer">
 <div class="controls">
   <fieldset><legend>Compared with (counterfactual)</legend>{cf_radios}</fieldset>
-  <fieldset><legend>Filters</legend>{filters}</fieldset>
   <p><a class="reset" href="index.html">Canonical default chart</a></p>
 </div>
-<div id="settings-banner" class="banner settings" hidden></div>
+<div class="banner settings settings-banner" hidden></div>
 <div id="status" class="status">Showing the canonical default chart. The explorer is loading
 Python in your browser (about 10&nbsp;MB, once). If this page was opened as a file, the chart and
 cards work but the sliders need the folder served: <code>python -m http.server --directory site</code>,
 then open <code>http://localhost:8000</code>.</div>
-<figure id="chart">{svg}</figure>
+<figure id="chart" class="chart">{svg}</figure>
 <p class="not-summed">{html.escape(explorer.NOT_SUMMED)}</p>
 <div id="not-modelled"></div>
 <details class="reproduce" open>
@@ -535,9 +559,10 @@ then open <code>http://localhost:8000</code>.</div>
 so it shows the same numbers as these commands. The default chart above is drawn from the CLI's
 results. Every setting is in the page address.</p>
 </details>
-<div id="sliders" class="sliders"></div>
 </section>
+</div>
 
+<div class="tab-panel" id="left-out">
 <section id="not-covered">
 <h2>Not covered: scope cuts</h2>
 <p>These pathways have no card. They are not estimated here, so they are not on the chart.</p>
@@ -549,18 +574,34 @@ results. Every setting is in the page address.</p>
 <p>Harms that fall inside a card but that its DALY number leaves out.</p>
 <ul>{not_captured}</ul>
 </section>
+</div>
 
-<section id="planned">
-<h2>The cards</h2>
-<p>Nine cards are planned. {len(cards_on_site)} {"is" if len(cards_on_site) == 1 else "are"} on this chart.</p>
-{_table(planned, cols)}
-{excluded_note}
-</section>
+<div class="tab-panel" id="assumptions">
+<h2>Change the assumptions</h2>
+<p><strong>Why each estimate is a range.</strong> Every input to a card's model is uncertain:
+studies disagree, measure something close to but not exactly what the model needs, or do not
+exist (the input is then speculation, flagged on the card). So each input is a range fitted to
+the claims it cites, not one value. The model simulates {spec["draws"]:,} possible futures; in each,
+every input takes one value from its range. The bar on the chart covers the middle 90% of those
+futures: it is the uncertainty of all the inputs together.</p>
+<p><strong>What a slider does.</strong> Fixing an input means every simulated future uses your
+value, as <code>aiwelfare whatif --set</code> does. Its uncertainty is gone, so the bar usually
+narrows; what remains comes from the other inputs. Inputs are listed by how much they move the
+estimate, largest first (★ = top three, from <code>aiwelfare cruxes</code>). The chart below
+updates as you change them, under the comparison chosen on the <a href="#results">Overview</a>.</p>
+<div class="banner settings settings-banner" hidden></div>
+<figure id="chart-assumptions" class="chart">{svg}</figure>
+<div id="sliders" class="sliders"><p class="status" id="sliders-note">The sliders appear once
+Python has loaded in your browser. If this page was opened as a file, they need the folder served:
+<code>python -m http.server --directory site</code>, then open
+<code>http://localhost:8000</code>.</p></div>
+</div>
 """
     scripts = (
         f'<script src="{PYODIDE_URL}pyodide.js" integrity="{PYODIDE_SRI}" '
         'crossorigin="anonymous" defer></script>\n'
-        '<script src="assets/explorer.js" defer></script>'
+        '<script src="assets/explorer.js" defer></script>\n'
+        '<script src="assets/tabs.js"></script>'
     )
     return _page("AI and health: overview", body, spec, 0, scripts)
 
@@ -575,7 +616,8 @@ def card_page(root: Path, c: dict, spec: dict, src_dir: Path) -> str:
     body = (
         f'<p class="small">Card built by <code>aiwelfare build card risk/{c["risk"]}</code>; '
         f"DALYs {w0}–{w1}, compared with {html.escape(c['counterfactual_label'])}. "
-        f'Switch the comparison or change assumptions on the <a href="../index.html">overview</a>.</p>\n'
+        f'Switch the comparison on the <a href="../index.html#results">overview</a>, or '
+        f'<a href="../index.html#assume-{c["risk"]}">change this card\'s assumptions</a>.</p>\n'
         + body
     )
     return _page(c["title"], f'<article class="card">{body}</article>', spec, 1)
@@ -597,7 +639,7 @@ def _clean(out: Path) -> None:
 
 def _write_assets(out: Path) -> None:
     (out / "assets").mkdir()
-    for name in ("style.css", "explorer.js"):
+    for name in ("style.css", "explorer.js", "tabs.js"):
         text = resources.files("aiwelfare.site_assets").joinpath(name).read_text()
         (out / "assets" / name).write_text(text)
 

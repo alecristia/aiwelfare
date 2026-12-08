@@ -17,10 +17,16 @@
       "<code>python -m http.server --directory site</code> and open " +
       "<code>http://localhost:8000</code>.";
     status.classList.add("warn");
+    const note = $("sliders-note");
+    if (note) {
+      note.innerHTML = "Opened as a file: the sliders need the folder served. In the repository, run " +
+        "<code>python -m http.server --directory site</code> and open <code>http://localhost:8000</code>.";
+      note.classList.add("warn");
+    }
     return;
   }
   const spec = await (await fetch("data/spec.json")).json();
-  let state = { counterfactual: spec.default_counterfactual, settings: {}, filters: [] };
+  let state = { counterfactual: spec.default_counterfactual, settings: {} };
   let py = null;
 
   if (location.search.length > 1) {
@@ -72,29 +78,24 @@
   }
 
   const sliders = $("sliders");
-  if (spec.cards.length) {
-    sliders.innerHTML = "<h2>Change the assumptions</h2><p class='small'>Parameters come from each " +
-      "model's declarations, the largest cruxes first (★ = top three, from <code>aiwelfare cruxes</code>). " +
-      "Fixing a parameter is what <code>aiwelfare whatif --set</code> does: every simulated future uses that value.</p>";
-  }
+  const note = $("sliders-note");
   spec.cards.forEach((card, k) => {
     const d = document.createElement("details");
+    d.id = "assume-" + card.risk;
     d.open = k === 0;
-    d.innerHTML = `<summary>${card.title}</summary>`;
+    d.innerHTML = `<summary>${card.title}</summary><p class="small"><a href="${card.href}">Open the card</a>: ` +
+      "how the number is made, and the sources behind each input.</p>";
     const more = document.createElement("details");
     more.innerHTML = "<summary>More parameters</summary>";
     card.params.forEach((p, i) => (i < 3 ? d : more).appendChild(paramControl(card, p, i)));
     if (card.params.length > 3) d.appendChild(more);
     sliders.appendChild(d);
   });
+  if (note && spec.cards.length) note.textContent = "Loading Python in your browser (about 10 MB, once); the sliders work once it has loaded.";
+  if (window.aiwelfareShowTab && location.hash.startsWith("#assume-")) window.aiwelfareShowTab(location.hash);
 
   document.querySelectorAll("input[name=cf]").forEach((el) =>
     el.addEventListener("change", () => { state.counterfactual = el.value; render(); }));
-  document.querySelectorAll("input[name=filter]").forEach((el) =>
-    el.addEventListener("change", () => {
-      state.filters = [...document.querySelectorAll("input[name=filter]:checked")].map((x) => x.value);
-      render();
-    }));
 
   function setParam(risk, name, value) {
     const s = (state.settings[risk] = state.settings[risk] || {});
@@ -104,7 +105,6 @@
 
   function syncControls() {
     document.querySelectorAll("input[name=cf]").forEach((el) => (el.checked = el.value === state.counterfactual));
-    document.querySelectorAll("input[name=filter]").forEach((el) => (el.checked = state.filters.includes(el.value)));
     document.querySelectorAll(".param").forEach((div) => {
       const card = spec.cards.find((c) => c.risk === div.dataset.risk);
       const p = card.params.find((x) => x.name === div.dataset.param);
@@ -125,19 +125,19 @@
     if (state.counterfactual !== spec.default_counterfactual) parts.push(["cf", state.counterfactual]);
     for (const [r, ps] of Object.entries(state.settings))
       for (const [k, v] of Object.entries(ps)) parts.push([`${r}.${k}`, v]);
-    for (const f of state.filters) parts.push(["filter", f]);
     return parts.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
   }
 
   function apply(view) {
     state = view.state;
-    $("chart").innerHTML = view.svg;
+    document.querySelectorAll(".chart").forEach((f) => (f.innerHTML = view.svg));
     $("commands").textContent = view.commands.join("\n") || "aiwelfare --help";
-    const banner = $("settings-banner");
-    banner.hidden = view.is_canonical;
-    banner.innerHTML = view.is_canonical ? "" :
-      "These are <strong>your settings, not the canonical chart</strong>. Do not cite them as " +
-      'the repository\'s estimates. <a href="index.html">Back to the canonical default chart</a>.';
+    document.querySelectorAll(".settings-banner").forEach((banner) => {
+      banner.hidden = view.is_canonical;
+      banner.innerHTML = view.is_canonical ? "" :
+        "These are <strong>your settings, not the canonical chart</strong>. Do not cite them as " +
+        'the repository\'s estimates. <a href="index.html">Back to the canonical default chart</a>.';
+    });
     const nm = $("not-modelled");
     nm.innerHTML = view.not_modelled.length
       ? "<h3>Not modelled under this comparison</h3><ul>" + view.not_modelled
@@ -147,8 +147,8 @@
       status.textContent = "Some settings in the address were ignored: " + view.problems.join("; ");
       status.classList.add("warn");
     }
-    const url = location.pathname + (view.query ? "?" + view.query : "");
-    if (url !== location.pathname + location.search) history.replaceState(null, "", url);
+    const url = location.pathname + (view.query ? "?" + view.query : "") + location.hash;
+    if (url !== location.pathname + location.search + location.hash) history.replaceState(null, "", url);
     syncControls();
   }
 
@@ -193,6 +193,7 @@ def _update(q):
     const startQuery = location.search.replace(/^\?/, "");
     status.textContent = "Computing…";
     apply(JSON.parse(py.runPython(`_update(${JSON.stringify(startQuery)})`)));
+    if (note) note.textContent = "Ready: fix any input below; the chart above updates.";
     status.textContent = `Ready. Computed in your browser: ${spec.draws.toLocaleString()} draws, seed ${spec.seed}, same code as the CLI.`;
     status.classList.remove("warn");
     if (JSON.parse(diffs).length) {
@@ -201,6 +202,7 @@ def _update(q):
     }
   } catch (e) {
     status.textContent = "The explorer could not start (" + e + "). The chart above is the canonical default.";
+    if (note) note.textContent = "The sliders could not start (" + e + ").";
     status.classList.add("warn");
   }
 })();

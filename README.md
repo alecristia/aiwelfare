@@ -130,13 +130,28 @@ Questions that need a person, or a domain expert, to settle are listed in `docs/
 
 ## Contribute
 
-Work on a branch and open a pull request. Push with
+Corrections and comments are welcome as [issues](https://github.com/alecristia/aiwelfare/issues). To propose a change yourself (a new source, a corrected claim, a different assumption), use a fork and a pull request:
 
-```
-datalad push --to origin
-```
+1. Fork the repository on GitHub, then clone **your fork** instead of the URL in "Get the code":
 
-and never with `git push` alone. Pushing with DataLad sends your branch **and** the `git-annex` branch, which records every source file's URL and checksum. Plain `git push` leaves that branch behind, and other clones then cannot fetch any source you added. No source file is uploaded either way: `origin` is set to `annex-ignore`. Rules for adding sources and claims are in [`docs/sources.md`](docs/sources.md). Run the three checks above before every commit.
+   ```
+   git clone https://github.com/<your-username>/aiwelfare.git
+   cd aiwelfare
+   git config remote.origin.annex-ignore true   # GitHub stores git only, never annexed files
+   uv sync
+   ```
+
+2. Work on a branch: `git switch -c <short-topic>`.
+3. The repository uses [DataLad](https://www.datalad.org/) (see "Get the code"). Add sources with `datalad download-url`, following [`docs/sources.md`](docs/sources.md), which also gives the rules for claims. Save your work with `datalad save -m "<why the estimate changed>"`, so files that go to the annex are handled correctly.
+4. Run the three checks under "Check the work" before every commit.
+5. Push to your fork with
+
+   ```
+   datalad push --to origin
+   ```
+
+   and never with `git push` alone. DataLad sends your branch **and** the `git-annex` branch, which records the URL and checksum of every source you added. Plain `git push` leaves that branch behind, and the maintainer then cannot fetch your sources. No source file is uploaded either way.
+6. Open a pull request from your branch to `alecristia/aiwelfare`, `main`. Say why the estimate should change.
 
 ## Licence
 
