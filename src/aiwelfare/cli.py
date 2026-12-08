@@ -19,6 +19,7 @@ import typer
 from . import card as cardmod
 from . import check as checkmod
 from . import data, dotplot, engine, mit_index, quotes
+from . import stress as stressmod
 from .dotplot import fmt, fmt_ratio
 
 app = typer.Typer(
@@ -640,6 +641,58 @@ def flip(
     stages = {_risk_stage(ds, _risk_id(r)) for r in (a, b)}
     _emit(
         {**f, "settings": st, "stage": "triage" if "triage" in stages else "full"},
+        as_json,
+        "\n".join(lines),
+    )
+
+
+@app.command()
+def stress(
+    risk: Annotated[str, typer.Argument(help="risk/<id>, or 'all' for every card")],
+    counterfactual: CfOpt = DEFAULT_CF,
+    seed: SeedOpt = engine.DEFAULT_SEED,
+    as_json: JsonOpt = False,
+) -> None:
+    """Does the verdict survive the card's own speculation? Pins speculative inputs at the
+    ends of their ranges and reapplies the D18 verdict rule (docs/checking.md, section 3)."""
+    ds = data.load()
+    risks = checkmod.risks(ds) if risk == "all" else [_risk_id(risk)]
+    for r in risks:
+        _check_cf(_load_model(ds, r, as_json), counterfactual, as_json)
+    results = [stressmod.stress_test(ds, r, counterfactual, seed=seed) for r in risks]
+    for res in results:
+        res["changed"] = stressmod.changed(res)
+    st = _settings(counterfactual, seed, engine.DEFAULT_DRAWS)
+
+    def v(run):
+        return run["verdict"] if run else "—"
+
+    lines = [
+        _settings_line(st),
+        "",
+        f"{'card':30s} {'published':16s} {'decider low':16s} {'decider high':16s} "
+        f"{'all spec. down':16s} {'all spec. up':16s}",
+    ]
+    for res in results:
+        d, s = res["deciding"] or {}, res["speculation"]
+        lines.append(
+            f"{res['risk']:30s} {v(res['published']):16s} {v(d.get('low')):16s} "
+            f"{v(d.get('high')):16s} {v(s['down']):16s} {v(s['up']):16s}"
+        )
+    n_changed = sum(any(r["changed"].values()) for r in results)
+    lines += [
+        "",
+        f"Verdict changes in at least one pinned run: {n_changed} of {len(results)} card(s).",
+        "Decider = the top crux (`cruxes`). 'All spec.' fixes every speculative input at the "
+        "end of its range that lowers (down) or raises (up) the expected value.",
+    ]
+    stages = {r["stage"] for r in results}
+    _emit(
+        {
+            "settings": st,
+            "results": results,
+            "stage": "triage" if "triage" in stages else "full",
+        },
         as_json,
         "\n".join(lines),
     )

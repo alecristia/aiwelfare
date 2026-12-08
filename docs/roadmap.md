@@ -62,6 +62,7 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
   - Site, after the maintainer's feedback (PRs #11–#13): tabs (Overview, Results, What is left out, References, Change the assumptions), filters removed (D7, amended), the card table in the chart's order, a References tab, a new opening text with credits. Cards: "How the number is made" first, with why inputs are ranges; claim numbers linked to sources; "speculation" as the reader-facing label (D6, D18, amended). README: how outside contributors fork and push with DataLad.
   - Two supplied papers used (PR #13): McGlave et al.'s revised manuscript updates the cyberattacks death count (claim 009 updated in place; new rule in `docs/human-check.md`); Jayatunga et al. 2024 turns the biomedical launch count from pure speculation into pipeline × success rate × a narrower speculation. Both cards stay small.
   - `docs/checking.md` (proposal): what could make the estimates wrong, layer by layer, and checks for each. Speculation decides 8 of the 9 verdicts. `VISION.md` gets a reading guide and a summary (PR #14).
+  - `aiwelfare stress` (for the write-up): pins each card's deciding input, then all its speculative inputs, at the ends of their own ranges and reapplies the D18 verdict rule. 6 of 9 verdicts change when all speculation moves together (`docs/checking.md`, section 3). Added as a command rather than a script, so the write-up's numbers can be reproduced without the maintainer.
 
 ---
 

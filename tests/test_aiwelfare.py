@@ -159,6 +159,7 @@ JSON_COMMANDS = [
     ["compare", TAIL, "baseline/air-pollution"],
     ["compare", TAIL, REAL],
     ["flip", TAIL, REAL],
+    ["stress", REAL],
     ["show", "risk/chatbots-mental-health"],
     ["dist", "risk/chatbots-mental-health", "--component", "therapy"],
 ]
@@ -500,3 +501,44 @@ def test_check_quotes_finds_missing_and_unchecked(scratch):
     assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "missing"
     page.unlink()
     assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "unchecked"
+
+
+def test_stress_test_pins_the_cards_own_ranges():
+    """`stress` (docs/checking.md, section 3): its unpinned run is the published verdict, the
+    decider is pinned at the values `cruxes` uses, and only speculative inputs are pinned."""
+    from aiwelfare import stress
+
+    ds = data.load(ROOT)
+    risk = "labour-displacement"
+    res = stress.stress_test(ds, risk, n=20_000)
+    model = engine.Model.load(ds, risk)
+    rows = engine.cruxes(model, "frozen-2026")
+    top = rows[0]
+    assert res["deciding"]["param"] == top["param"]
+    assert res["deciding"]["low"]["fixed"] == {top["param"]: top["settings"]["low"]}
+    assert res["deciding"]["high"]["fixed"] == {top["param"]: top["settings"]["high"]}
+    spec = {r["param"] for r in rows if r["basis"] == "speculation"}
+    assert set(res["speculation"]["params"]) == spec
+    assert set(res["speculation"]["down"]["fixed"]) == spec
+    assert res["speculation"]["down"]["expected_value"] <= res["published"]["expected_value"]
+    assert res["speculation"]["up"]["expected_value"] >= res["published"]["expected_value"]
+    published = json.loads((ROOT / "results" / risk / "card.json").read_text())["triage"]
+    full = stress.stress_test(ds, risk)
+    assert full["published"]["verdict"] == published["verdict"]
+
+
+def test_stress_changed_flags_only_differing_verdicts():
+    from aiwelfare import stress
+
+    run = {"verdict": "small"}
+    res = {
+        "published": run,
+        "deciding": {"low": run, "high": {"verdict": "plausibly large"}},
+        "speculation": {"down": run, "up": None},
+    }
+    assert stress.changed(res) == {
+        "deciding_low": False,
+        "deciding_high": True,
+        "speculation_down": False,
+        "speculation_up": False,
+    }
