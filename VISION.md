@@ -14,6 +14,20 @@ This open-source repo tries to close that gap.
 
 The repo should let a reader **interrogate** the literature instead of reading all of it. That means asking a question (in code, through a chart, or in plain language through their own AI agent) and getting back an answer that is quantified, sourced at every step and honest about uncertainty and disagreement.
 
+## Where to read more
+
+This page explains the project's choices in plain language. The details are in these documents:
+
+| For | Read |
+|---|---|
+| How sources were found: the literature search, its method, every query run, and its known gaps | [`docs/related-work.md`](docs/related-work.md), which links the search brief, the search log and the catalogue of prior work |
+| How a source enters the repo, and how claims are extracted from it | [`docs/sources.md`](docs/sources.md) |
+| The binding implementation decisions behind everything below (D1, D2, …) | [`docs/decisions.md`](docs/decisions.md) |
+| How each card's number is computed | each card's model, `models/<card>.py`, whose docstring states the formula; each card page shows it under "How the number is made" |
+| What could make the estimates wrong, and how they are checked (the reasoning; a proposal under discussion) | [`docs/checking.md`](docs/checking.md) |
+| The step-by-step procedure a person follows to check the estimates against their sources | [`docs/human-check.md`](docs/human-check.md) |
+| What is being worked on, what is parked, and open questions | [`docs/roadmap.md`](docs/roadmap.md) |
+
 ## Scope decisions (and what they cost)
 
 These choices are deliberate. Each one makes the question answerable, and each one leaves something important out. They are stated up front so that no reader mistakes the output for more than it is.
@@ -70,6 +84,8 @@ Every estimate in this repo rests on four bodies of evidence. They differ a lot 
 | **World health** | B. The current burden of disease | D. How world health is likely to evolve |
 
 World health (B, D) is measured with decades of standardised data and published uncertainty intervals. AI (A, C) is young, fast-moving and mostly unmeasured. That asymmetry is itself a finding, and the repo should make it visible rather than hide it.
+
+How the sources were found, and what the searches may have missed: [`docs/related-work.md`](docs/related-work.md). How each one enters the repo: [`docs/sources.md`](docs/sources.md).
 
 ### General rules for all sources
 
@@ -195,7 +211,7 @@ The detailed decisions for these layers (risk card structure, the merged chart a
 
 ## Modelling decisions
 
-Each methodological question has a decision and a stated limitation. Where the right answer depends on the reader's values or on the question they are asking, the decision is to **model each option separately and let the reader choose**, rather than for the repo to choose for them.
+Each methodological question has a decision and a stated limitation. Where the right answer depends on the reader's values or on the question they are asking, the decision is to **model each option separately and let the reader choose**, rather than for the repo to choose for them. How these decisions are implemented: [`docs/decisions.md`](docs/decisions.md).
 
 ### 1. What AI is compared against (the counterfactual)
 
@@ -251,3 +267,9 @@ This is the simplest approach that still represents uncertainty honestly. It als
 **Decision:** neither the baselines nor the cards are summed. GBD attributes the same death to several risk factors at once (e.g. high blood pressure and air pollution), so its risk-factor burdens overlap. The cards overlap in the same way: a cyberattack on a hospital during a conflict could count under both cyberattacks and conflict, and AI pathways interact (AI that speeds up biomedical research may also speed up pathogen design). Each estimate is read on its own, against the baselines, as a sense of scale. Any total AI figure must model these overlaps and interactions explicitly, and say how.
 
 **Limitation:** the headline question asks for the expected impact of AI as a whole. Until a joint model exists, the repo answers it risk by risk and benefit by benefit, not with one number.
+
+### 8. Checking the estimates
+
+**Decision:** machines check what they can: every quote is found in its source, every number traces to a claim, and every card rebuilds identically. A person checks the rest, following a written procedure, and each run leaves a record. A card's number can go wrong at several layers: the question it answers, its formula, its inputs (sourced or speculative), and the evidence it found. Checks are aimed at the layers that can move a verdict most. In most cards that means the speculative inputs and the formula, more than the extraction of sourced numbers. Because one AI agent built every card, the checks rely on independence: a person, or a fresh agent session that has not seen the card's reasoning. The reasoning, and the checks proposed for each layer, are in `docs/checking.md`; the procedure is in `docs/human-check.md`.
+
+**Limitation:** a checker who would make the same mistake as the agent won't catch it, and no check can find a pathway nobody has written about. Expert review of the deciding inputs is the only partial remedy, and it is not yet part of the routine check.
