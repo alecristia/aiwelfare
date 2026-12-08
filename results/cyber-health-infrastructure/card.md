@@ -13,7 +13,7 @@
 | **Verdict** | **Small**: even the upper end of the 90% interval (19k DALYs) is below 1/1,000 of the smallest baseline |
 | **Order of magnitude, 2027–2031** | median ~10³ DALYs lost (90% range: ~10² → ~10⁴) |
 | **Against the baselines** | about 1/270,000 of child and maternal malnutrition · about 1/59,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
-| **Decided by** | `ai_growth_2031`: Extra attacks in 2031 from AI progress after 2026, as a share of 2026's (speculation; claims 018) |
+| **Decided by** | `ai_growth_2031`: Extra attacks in 2031 from AI progress after 2026, as a share of 2026's (speculation; claims [018](#claim-cyber-health-infrastructure-018)) |
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
 
@@ -26,20 +26,39 @@ hospitals; what could make the card large is something this triage does not mode
 attack on a power grid or other infrastructure that people's lives depend on, for which no
 source yet estimates deaths.
 
+## How the number is made
+
+Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+
+```
+deaths per attack on a provider = US Medicare deaths in hospital attacks, 2016-2021
+                                  ÷ US ransomware attacks on providers, 2016-2021
+                                  × all-patient factor (all payers, all countries)
+deaths/yr at the 2026 level     = attacks on providers recorded worldwide (2025)
+                                  × reporting factor (attacks never made public)
+                                  × deaths per attack on a provider
+AI-added deaths(t)              = deaths/yr at the 2026 level
+                                  × (AI share in 2026 [no-ai only]
+                                     + AI growth by 2031 × (t − 2026) / 5)
+DALYs = Σ_t AI-added deaths(t) × DALYs per in-hospital death
+```
+
+The model, with the reasoning behind each fit: [`models/cyber_health_infrastructure.py`](https://github.com/alecristia/aiwelfare/blob/main/models/cyber_health_infrastructure.py).
+
 ## What it rests on
 
 | Parameter | What it is | Value | Evidence basis | Claims |
 |---|---|---|---|---|
-| `attacks_recorded` | Ransomware attacks on healthcare providers recorded worldwide per year | 440 | measured | 001 |
-| `reporting_factor` | All attacks on providers ÷ attacks publicly recorded | 1.2 – 4.0 | speculation | 016 |
-| `provider_attacks_us` | US ransomware attacks on providers, 2016-2021 | 370 | measured | 005 |
-| `medicare_deaths_us` | US Medicare patients killed in hospital ransomware attacks, 2016-2021 | 43 – 66 | measured | 009 |
-| `all_patient_factor` | Deaths among all patients worldwide ÷ US Medicare deaths, per attack | 1.5 – 5.0 | speculation | 015 |
-| `ai_share_2026` | Share of 2026's attacks that would not happen without modern AI | 0.010 – 0.30 | speculation | 017 |
-| `ai_growth_2031` | Extra attacks in 2031 from AI progress after 2026, as a share of 2026's | 0.050 – 2.0 | speculation | 018 |
-| `dalys_per_death` | DALYs per in-hospital death | 3.0 – 12 | speculation | 019 |
+| `attacks_recorded` | Ransomware attacks on healthcare providers recorded worldwide per year | 440 | measured | [001](#claim-cyber-health-infrastructure-001) |
+| `reporting_factor` | All attacks on providers ÷ attacks publicly recorded | 1.2 – 4.0 | speculation | [016](#claim-cyber-health-infrastructure-016) |
+| `provider_attacks_us` | US ransomware attacks on providers, 2016-2021 | 370 | measured | [005](#claim-cyber-health-infrastructure-005) |
+| `medicare_deaths_us` | US Medicare patients killed in hospital ransomware attacks, 2016-2021 | 43 – 66 | measured | [009](#claim-cyber-health-infrastructure-009) |
+| `all_patient_factor` | Deaths among all patients worldwide ÷ US Medicare deaths, per attack | 1.5 – 5.0 | speculation | [015](#claim-cyber-health-infrastructure-015) |
+| `ai_share_2026` | Share of 2026's attacks that would not happen without modern AI | 0.010 – 0.30 | speculation | [017](#claim-cyber-health-infrastructure-017) |
+| `ai_growth_2031` | Extra attacks in 2031 from AI progress after 2026, as a share of 2026's | 0.050 – 2.0 | speculation | [018](#claim-cyber-health-infrastructure-018) |
+| `dalys_per_death` | DALYs per in-hospital death | 3.0 – 12 | speculation | [019](#claim-cyber-health-infrastructure-019) |
 
-⚠️ Assumptions (no source gives these values): **cyber-health-infrastructure-015**, **cyber-health-infrastructure-016**, **cyber-health-infrastructure-017**, **cyber-health-infrastructure-018**, **cyber-health-infrastructure-019**
+⚠️ Speculation (no source gives these values): claims [015](#claim-cyber-health-infrastructure-015), [016](#claim-cyber-health-infrastructure-016), [017](#claim-cyber-health-infrastructure-017), [018](#claim-cyber-health-infrastructure-018), [019](#claim-cyber-health-infrastructure-019)
 
 
 ## Why it might be much bigger, or much smaller
@@ -57,25 +76,6 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/cyber-health-infrastructure`.
 
-## How the number is made
-
-Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
-
-```
-deaths per attack on a provider = US Medicare deaths in hospital attacks, 2016-2021
-                                  ÷ US ransomware attacks on providers, 2016-2021
-                                  × all-patient factor (all payers, all countries)
-deaths/yr at the 2026 level     = attacks on providers recorded worldwide (2025)
-                                  × reporting factor (attacks never made public)
-                                  × deaths per attack on a provider
-AI-added deaths(t)              = deaths/yr at the 2026 level
-                                  × (AI share in 2026 [no-ai only]
-                                     + AI growth by 2031 × (t − 2026) / 5)
-DALYs = Σ_t AI-added deaths(t) × DALYs per in-hospital death
-```
-
-The model, with the reasoning behind each fit: [`models/cyber_health_infrastructure.py`](https://github.com/alecristia/aiwelfare/blob/main/models/cyber_health_infrastructure.py).
-
 ## What a full card would add
 
 - Attacks on power grids, water and other critical infrastructure, and AI malfunctions in them: the tail of this card, for which no source yet gives deaths, only economic losses.
@@ -89,15 +89,20 @@ The model, with the reasoning behind each fit: [`models/cyber_health_infrastruct
 
 ## Sources
 
-Claim numbers match the table above. Each quote is checked against its source.
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
 
 - **Rebecca Moody (2026).** *Healthcare Ransomware Roundup: 2025 stats on attacks, ransoms, and data breaches*. Comparitech. <https://www.comparitech.com/news/healthcare-ransomware-roundup-2025-stats-on-attacks-ransoms-and-data-breaches>
-  - **001** (Opening paragraph; "Key findings for 2025 ransomware attacks on the healthcare sector", Healthcare providers): “Throughout 2025, we recorded 445 ransomware attacks on hospitals, clinics, and other direct care providers.”
+  - <a id="claim-cyber-health-infrastructure-001"></a>**001** (Opening paragraph; "Key findings for 2025 ransomware attacks on the healthcare sector", Healthcare providers): “Throughout 2025, we recorded 445 ransomware attacks on hospitals, clinics, and other direct care providers.”
 - **Claire C. McGlave, Hannah T. Neprash, Sayeh S. Nikpay (2023).** *Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients*. University of Minnesota (working paper, hosted by DePaul University's Midwest Health Economics Conference). <https://papers.ssrn.com/abstract=4579292>
-  - **005** (p. 7, III. Data and Empirical Approach, THREAT Database): “The THREAT database identifies 374 distinct ransomware attacks on health care providers occurring from 2016 to 2021.”
+  - <a id="claim-cyber-health-infrastructure-005"></a>**005** (p. 7, III. Data and Empirical Approach, THREAT Database): “The THREAT database identifies 374 distinct ransomware attacks on health care providers occurring from 2016 to 2021.”
 - **Hannah Neprash, Claire McGlave, Sayeh Nikpay (2023).** *We tried to quantify how harmful hospital ransomware attacks are for patients. Here's what we found*. STAT (First Opinion, in partnership with Tradeoffs). <https://www.statnews.com/2023/11/17/hospital-ransomware-attack-patient-deaths-study/>
-  - **009** (Body text, after the in-hospital mortality rates (3 in 100 normally, 4 in 100 during an attack)): “From 2016 to 2021, we estimate that ransomware attacks killed between 42 and 67 Medicare patients.”
-- **Assumptions, with no source:** 015, 016, 017, 018, 019 (flagged above).
+  - <a id="claim-cyber-health-infrastructure-009"></a>**009** (Body text, after the in-hospital mortality rates (3 in 100 normally, 4 in 100 during an attack)): “From 2016 to 2021, we estimate that ransomware attacks killed between 42 and 67 Medicare patients.”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-cyber-health-infrastructure-015"></a>**015**: Deaths among all patients, per ransomware attack on a hospital anywhere in the world, as a multiple of the Medicare fee-for-service deaths per attack measured on US hospitals. The measured deaths (claim 009) count only Medicare fee-for-service patients, a minority of US inpatients but the oldest and most likely to die in hospital; the authors say the true toll is larger (claim 010). So the factor is above 1, plausibly 2-3 for the US. Outside the US, hospitals that rely less on electronic systems may lose less in an attack, while hospitals with thinner staffing and fewer neighbours to divert patients to may lose more. Read as a 90% range.
+  - <a id="claim-cyber-health-infrastructure-016"></a>**016**: All ransomware attacks on healthcare providers worldwide, as a multiple of those publicly known and recorded by Comparitech's tracker. The tracker counts only attacks that a victim discloses or a ransomware group claims (claims 001, 002). Attacks that shut down a hospital are hard to hide, so the undercount is smaller for the attacks that matter here than for ransomware in general. But two thirds of recorded attacks are in the US (claim 003), where health data breaches must be reported, which suggests attacks elsewhere are under-recorded. Read as a 90% range.
+  - <a id="claim-cyber-health-infrastructure-017"></a>**017**: Share of 2026's successful ransomware attacks on hospitals that would not have happened without modern AI. SaferAI's models find uplift from 2025 AI in most cyberattack scenarios (claim 011), strongly for ransomware against small targets and only modestly against large ones (claims 012, 013); hospitals are mostly large organisations. Recorded attacks on providers were flat from 2024 to 2025 (claims 001, 004), which does not suggest a large AI effect yet. The authors warn against using their exact numbers (claim 014), so none is used here. Read as a 90% range.
+  - <a id="claim-cyber-health-infrastructure-018"></a>**018**: Extra successful ransomware attacks on hospitals in 2031 caused by AI progress after 2026, as a share of 2026's attacks (rising linearly from 2026). SaferAI's models give more risk at benchmark-'saturated' capability than at 2025's state of the art in most scenarios, with large rises in successful attacks on small targets and modest ones on large targets (claims 011-013), and frontier models are expected to saturate those benchmarks within the window. Defenders also use AI, which this range treats as offsetting part of the rise; it does not allow a net fall. Read as a 90% range, from a 5% rise to a tripling of attacks.
+  - <a id="claim-cyber-health-infrastructure-019"></a>**019**: DALYs lost per in-hospital death caused by a ransomware attack. The measured deaths are of inpatients who are old (Medicare inpatients at attacked hospitals average about 74, claim 020) and already ill enough to be admitted, so each death loses fewer years of life than an average death at that age; younger patients outside Medicare lose more. Illness among survivors is not counted. Read as a 90% range.
 
 ```
 aiwelfare cruxes risk/cyber-health-infrastructure                             # every parameter, by how much it moves the estimate
@@ -106,6 +111,6 @@ aiwelfare claims risk/cyber-health-infrastructure                             # 
 aiwelfare rerun risk/cyber-health-infrastructure                              # reproduce every number here
 ```
 
-*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
+*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

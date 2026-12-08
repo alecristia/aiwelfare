@@ -575,7 +575,7 @@
  "provenance": {
   "model": "models/cyber_health_infrastructure.py",
   "card_source": "cards/cyber-health-infrastructure.md",
-  "commit": "3ce6cd0",
+  "commit": "a8304a9",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
