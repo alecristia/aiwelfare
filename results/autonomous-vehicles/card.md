@@ -13,7 +13,7 @@
 | **Verdict** | **Small**: even the upper end of the 90% interval (19k DALYs) is below 1/1,000 of the smallest baseline |
 | **Order of magnitude, 2027–2031** | median ~10⁴ DALYs averted (90% range: ~10³ → ~10⁴) |
 | **Against the baselines** | about 1/230,000 of child and maternal malnutrition · about 1/51,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
-| **Decided by** | `growth_2031`: Global driverless miles in 2031 ÷ 2026 (speculation; claims 007) |
+| **Decided by** | `growth_2031`: Global driverless miles in 2031 ÷ 2026 (speculation; claims [007](#claim-autonomous-vehicles-007)) |
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
 
@@ -23,23 +23,38 @@ number stays small because so few miles are driverless, against the world's road
 would change that is not the safety record but scale: whether driverless driving spreads to
 personal cars and to the countries where most road deaths happen, which is unlikely before 2031.
 
+## How the number is made
+
+Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+
+```
+driverless miles(t) = Waymo's 2026 annual rider-only miles (second quarter × 4)
+                      × all operators' driverless miles / Waymo's
+                      × growth to 2031, interpolated geometrically from 2026, counted(t)
+deaths averted(t)   = driverless miles(t) × human road-death rate per mile (one variant per
+                      future, D14) × (1 − injury-crash rate ratio, one variant per future)
+DALYs               = Σ_t deaths averted(t) × road-injury DALYs per road death
+```
+
+The model, with the reasoning behind each fit: [`models/autonomous_vehicles.py`](https://github.com/alecristia/aiwelfare/blob/main/models/autonomous_vehicles.py).
+
 ## What it rests on
 
 | Parameter | What it is | Value | Evidence basis | Claims |
 |---|---|---|---|---|
-| `waymo_cumulative_miles_june_2026` | Waymo cumulative rider-only miles through June 2026 (millions) | 270 | measured | 001 |
-| `waymo_cumulative_miles_march_2026` | Waymo cumulative rider-only miles through March 2026 (millions) | 220 | measured | 009 |
-| `global_to_waymo` | All operators' driverless miles ÷ Waymo's | 1.3 – 2.2 | speculation | 006 |
-| `growth_2031` | Global driverless miles in 2031 ÷ 2026 | 2.0 – 30 | speculation | 007 |
-| `death_rate_source` | Which human road-death rate per mile this future uses | US national road deaths per mile (NHTSA) · Fatal crashes per mile in Waymo's cities (Waymo benchmark) (equal weight) | measured | 010, 004 |
-| `deaths_per_100m_miles_us` | US road deaths per 100 million vehicle miles (2024) | 1.2 | measured | 010 |
-| `fatal_crashes_per_m_miles_waymo_areas` | Human fatal crashes per million miles in Waymo's operating areas | 0.025 – 0.030 | measured | 004 |
-| `effect_source` | Which measured injury-crash rate ratio this future uses | Injury crashes, independent study (IIHS) · Injury crashes, Waymo's own comparison (equal weight) | measured | 011, 002 |
-| `rr_iihs` | Injury-crash rate ratio, driverless vs human (IIHS) | 0.12 – 0.29 | measured | 011 |
-| `rr_waymo` | Injury-crash rate ratio, driverless vs human (Waymo) | 0.15 – 0.21 | measured | 002 |
-| `dalys_per_road_death` | Road-injury DALYs per road death, non-fatal injuries included | 35 – 80 | speculation | 008 |
+| `waymo_cumulative_miles_june_2026` | Waymo cumulative rider-only miles through June 2026 (millions) | 270 | measured | [001](#claim-autonomous-vehicles-001) |
+| `waymo_cumulative_miles_march_2026` | Waymo cumulative rider-only miles through March 2026 (millions) | 220 | measured | [009](#claim-autonomous-vehicles-009) |
+| `global_to_waymo` | All operators' driverless miles ÷ Waymo's | 1.3 – 2.2 | speculation | [006](#claim-autonomous-vehicles-006) |
+| `growth_2031` | Global driverless miles in 2031 ÷ 2026 | 2.0 – 30 | speculation | [007](#claim-autonomous-vehicles-007) |
+| `death_rate_source` | Which human road-death rate per mile this future uses | US national road deaths per mile (NHTSA) · Fatal crashes per mile in Waymo's cities (Waymo benchmark) (equal weight) | measured | [010](#claim-autonomous-vehicles-010), [004](#claim-autonomous-vehicles-004) |
+| `deaths_per_100m_miles_us` | US road deaths per 100 million vehicle miles (2024) | 1.2 | measured | [010](#claim-autonomous-vehicles-010) |
+| `fatal_crashes_per_m_miles_waymo_areas` | Human fatal crashes per million miles in Waymo's operating areas | 0.025 – 0.030 | measured | [004](#claim-autonomous-vehicles-004) |
+| `effect_source` | Which measured injury-crash rate ratio this future uses | Injury crashes, independent study (IIHS) · Injury crashes, Waymo's own comparison (equal weight) | measured | [011](#claim-autonomous-vehicles-011), [002](#claim-autonomous-vehicles-002) |
+| `rr_iihs` | Injury-crash rate ratio, driverless vs human (IIHS) | 0.12 – 0.29 | measured | [011](#claim-autonomous-vehicles-011) |
+| `rr_waymo` | Injury-crash rate ratio, driverless vs human (Waymo) | 0.15 – 0.21 | measured | [002](#claim-autonomous-vehicles-002) |
+| `dalys_per_road_death` | Road-injury DALYs per road death, non-fatal injuries included | 35 – 80 | speculation | [008](#claim-autonomous-vehicles-008) |
 
-⚠️ Assumptions (no source gives these values): **autonomous-vehicles-006**, **autonomous-vehicles-007**, **autonomous-vehicles-008**
+⚠️ Speculation (no source gives these values): claims [006](#claim-autonomous-vehicles-006), [007](#claim-autonomous-vehicles-007), [008](#claim-autonomous-vehicles-008)
 
 
 ## Why it might be much bigger, or much smaller
@@ -57,21 +72,6 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/autonomous-vehicles`.
 
-## How the number is made
-
-Each input above is a range fitted to the claims it cites, or a flagged assumption. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them.
-
-```
-driverless miles(t) = Waymo's 2026 annual rider-only miles (second quarter × 4)
-                      × all operators' driverless miles / Waymo's
-                      × growth to 2031, interpolated geometrically from 2026, counted(t)
-deaths averted(t)   = driverless miles(t) × human road-death rate per mile (one variant per
-                      future, D14) × (1 − injury-crash rate ratio, one variant per future)
-DALYs               = Σ_t deaths averted(t) × road-injury DALYs per road death
-```
-
-The model, with the reasoning behind each fit: [`models/autonomous_vehicles.py`](https://github.com/alecristia/aiwelfare/blob/main/models/autonomous_vehicles.py).
-
 ## What a full card would add
 
 - Driver-assistance systems with a human driver (e.g. SAE level 2, such as Tesla's FSD): far more miles than robotaxis, but no independent evidence on whether they reduce or add crashes at scale.
@@ -85,20 +85,23 @@ The model, with the reasoning behind each fit: [`models/autonomous_vehicles.py`]
 
 ## Sources
 
-Claim numbers match the table above. Each quote is checked against its source.
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
 
 - **Waymo LLC (2026).** *Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to June 2026*. Waymo (Safety Impact data hub, https://waymo.com/safety/impact/). <https://waymo.com/safety/impact/>
-  - **001** (CSV1, row "All Locations (mileage blended)"): “All Locations (mileage blended),271.329”
+  - <a id="claim-autonomous-vehicles-001"></a>**001** (CSV1, row "All Locations (mileage blended)"): “All Locations (mileage blended),271.329”
 - **Waymo LLC (2026).** *Waymo Safety Impact data hub, CSV1: rider-only miles per location, September 2020 to March 2026*. Waymo (Safety Impact data hub, https://waymo.com/safety/impact/). <https://waymo.com/safety/impact/>
-  - **009** (CSV1, row "All Locations (mileage blended)"): “All Locations (mileage blended),220.613”
+  - <a id="claim-autonomous-vehicles-009"></a>**009** (CSV1, row "All Locations (mileage blended)"): “All Locations (mileage blended),220.613”
 - **National Highway Traffic Safety Administration, National Center for Statistics and Analysis (2026).** *Overview of Motor Vehicle Traffic Crashes in 2024 (Traffic Safety Facts Research Note, DOT HS 813 791)*. US Department of Transportation, NHTSA. <https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791>
-  - **010** (p. 1): “decreased 5.6 percent from 1.26 in 2023 to 1.19 in 2024”
+  - <a id="claim-autonomous-vehicles-010"></a>**010** (p. 1): “decreased 5.6 percent from 1.26 in 2023 to 1.19 in 2024”
 - **Waymo LLC (2026).** *Waymo Safety Impact data hub, CSV3: collision counts and comparison to human benchmarks, September 2020 to June 2026*. Waymo (Safety Impact data hub, https://waymo.com/safety/impact/). <https://waymo.com/safety/impact/>
-  - **002** (CSV3, row "Any Injury, Any-injury-reported, All Locations (mileage blended), All Crashes"): “Any Injury,Any-injury-reported,All Locations (mileage blended),All Crashes,All Crashes,183”
-  - **004** (CSV3, row "Any Fatal, Any Fatal, All Locations (mileage blended), All Crashes"): “Any Fatal,Any Fatal,All Locations (mileage blended),All Crashes,All Crashes,2”
+  - <a id="claim-autonomous-vehicles-002"></a>**002** (CSV3, row "Any Injury, Any-injury-reported, All Locations (mileage blended), All Crashes"): “Any Injury,Any-injury-reported,All Locations (mileage blended),All Crashes,All Crashes,183”
+  - <a id="claim-autonomous-vehicles-004"></a>**004** (CSV3, row "Any Fatal, Any Fatal, All Locations (mileage blended), All Crashes"): “Any Fatal,Any Fatal,All Locations (mileage blended),All Crashes,All Crashes,2”
 - **Eric R. Teoh, David G. Kidd, Luke E. Riexinger (2026).** *Rise of the machines: crash experiences of highly automated vehicles and human drivers*. Insurance Institute for Highway Safety (IIHS). <https://www.iihs.org/research-areas/bibliography/ref/2374>
-  - **011** (p. 18, Table 5, row "Nonfatal injury" (rate ratio and 95% confidence interval)): “were involved in 81% fewer injury/fatal crashes per VMT”
-- **Assumptions, with no source:** 006, 007, 008 (flagged above).
+  - <a id="claim-autonomous-vehicles-011"></a>**011** (p. 18, Table 5, row "Nonfatal injury" (rate ratio and 95% confidence interval)): “were involved in 81% fewer injury/fatal crashes per VMT”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-autonomous-vehicles-006"></a>**006**: Driverless (no human driver) miles of all operators worldwide, as a multiple of Waymo's, 2026. Baidu's Apollo Go reports over 240 million cumulative fully driverless km (claim 005), about 150 million miles, against Waymo's 271 million cumulative miles (claim 001), so Apollo Go alone adds roughly half of Waymo's mileage. Other operators (e.g. Pony.ai, WeRide, Tesla, Zoox) report less and inconsistently. Read as a 90% range.
+  - <a id="claim-autonomous-vehicles-007"></a>**007**: Global driverless miles in 2031 as a multiple of 2026. Driverless mileage has grown several-fold a year recently, as robotaxi services expand to new cities and new operators enter; growth may slow with regulation, vehicle supply and incidents, or speed up if personal vehicles start driving without a driver. A wide range, read as a 90% range; growth is at least twofold.
+  - <a id="claim-autonomous-vehicles-008"></a>**008**: Road-injury DALYs per road death, counting both years of life lost and the non-fatal injuries that accompany each death in the same crashes and others. Road deaths fall disproportionately on young adults, so each costs several decades of life, and non-fatal injuries add years lived with disability on top. Multiplying deaths by this ratio turns a death rate into all road-injury DALYs, assuming AVs cut non-fatal harm in proportion. Read as a 90% range.
 
 ```
 aiwelfare cruxes risk/autonomous-vehicles                          # every parameter, by how much it moves the estimate
@@ -107,6 +110,6 @@ aiwelfare claims risk/autonomous-vehicles                          # every claim
 aiwelfare rerun risk/autonomous-vehicles                           # reproduce every number here
 ```
 
-*Inputs as of commit `3ce6cd0` · seed 20261125, 100,000 draws*
+*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
