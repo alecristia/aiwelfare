@@ -21,6 +21,8 @@ To change a decision, edit it here in the same pull request as the code change, 
 - **Licensing:** sources the repo may not redistribute (most papers; IHME data under its terms of use) are tracked by URL and checksum only. Users fetch them from the publisher with `datalad get`. Openly licensed sources are also mirrored to guard against broken links.
 - Contributors should not need to learn git-annex: common operations are wrapped in documented commands (see D10).
 
+**Amended 2026-12-08 (maintainer): private copies.** Files that no URL can provide (PDFs the maintainer supplied, and the GBD subdataset) are also kept in the maintainer's own Dropbox. They go there through a git-annex directory special remote, encrypted with the maintainer's GPG key (`encryption=hybrid`). The key and passphrase are kept in the maintainer's password manager. These are the maintainer's own copies, not redistribution. Encryption is needed because the GitHub repository is public: `encryption=shared` would publish the decryption key in the `git-annex` branch. Rejected: OSF (no new private projects), GIN and Dataverse (their terms require rights to the uploaded data, which publisher PDFs and IHME files may not meet). Procedure: `docs/sources.md`, section 6.
+
 ## D2. What gets a risk card
 
 **Status:** Decided
