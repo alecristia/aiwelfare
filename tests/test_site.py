@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from aiwelfare import explorer, site
+from aiwelfare import data, explorer, site
 from aiwelfare.cli import app
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -390,7 +390,7 @@ def test_refuses_to_clear_a_folder_it_did_not_write(tmp_path):
 
 def test_overview_has_tabs_cards_above_results_and_no_filters(built):
     index = (built / "index.html").read_text()
-    for tab in ("overview", "results", "left-out", "assumptions"):
+    for tab in ("overview", "results", "left-out", "references", "assumptions"):
         assert f'<a href="#{tab}">' in index and f'class="tab-panel" id="{tab}"' in index
     assert index.index('id="about"') < index.index('id="results"') < index.index('id="planned"')
     assert index.index('id="planned"') < index.index('id="chart"') < index.index('id="left-out"')
@@ -409,3 +409,23 @@ def test_card_pages_explain_the_number_first_and_link_claims_to_sources(built):
         anchors = set(re.findall(r'<a id="(claim-[\w-]+)"></a>', text))
         assert targets and targets <= anchors, (page.name, targets - anchors)
         assert "Assumptions (no source" not in text  # the reader-facing label is "speculation"
+
+
+def test_references_tab_lists_every_source_with_the_cards_that_use_it(built):
+    index = (built / "index.html").read_text()
+    panel = index[index.index('class="tab-panel" id="references"') :]
+    panel = panel[: panel.index('class="tab-panel" id="assumptions"')]
+    ds = data.load(ROOT)
+    for sid in ds.sources:
+        assert f'id="ref-{sid}"' in panel
+    # a source a card cites links to that card's sources section
+    assert 'href="cards/bio-misuse.html#sources"' in panel
+
+
+def test_card_table_follows_the_chart_order(built):
+    index = (built / "index.html").read_text()
+    spec = _spec(built)
+    cf = spec["default_counterfactual"]
+    chart = [r["href"] for _, m in explorer.ordered(explorer.canonical_rows(spec, cf)) for r in m]
+    table = index[index.index('id="planned"') : index.index('id="chart"')]
+    assert [h for h in re.findall(r'href="(cards/[\w-]+\.html)"', table)] == chart

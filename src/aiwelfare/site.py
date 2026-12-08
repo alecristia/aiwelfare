@@ -408,6 +408,80 @@ def roadmap_table(root: Path, heading: str) -> list[dict]:
     ]
 
 
+# ---- references ----------------------------------------------------------------
+
+
+def _sort_name(source: dict) -> str:
+    """Surname of the first author (the last word of a person's name; organisations as written)."""
+    first = (source.get("authors") or [source["id"]])[0]
+    return (first.split()[-1] if " " in first and "," not in first else first).lower()
+
+
+def references(ds, spec: dict) -> list[dict]:
+    """Every source record, with the cards on the site whose claims cite it (D1: by URL only)."""
+    cards = {c["risk"]: c for c in spec["cards"]}
+    used: dict[str, dict[str, int]] = {}
+    for claim in ds.claims.values():
+        if claim.get("source") and claim["risk"] in cards:
+            n = used.setdefault(claim["source"], {})
+            n[claim["risk"]] = n.get(claim["risk"], 0) + 1
+    baseline_sources = {b.get("source") for b in ds.baselines.values()}
+    out = []
+    for sid, src in ds.sources.items():
+        out.append(
+            {
+                "id": sid,
+                "authors": cardmod._authors(src.get("authors") or []),
+                "year": str(src.get("published", ""))[:4],
+                "title": src["title"],
+                "publisher": src.get("publisher", ""),
+                "link": src.get("landing_page") or src.get("url", ""),
+                "type": src.get("type", ""),
+                "cards": [
+                    {"risk": r, "title": cards[r]["title"], "href": cards[r]["href"], "claims": k}
+                    for r, k in sorted(used.get(sid, {}).items())
+                ],
+                "baselines": sid in baseline_sources,
+                "sort": (_sort_name(src), str(src.get("published", "")), sid),
+            }
+        )
+    return sorted(out, key=lambda r: r["sort"])
+
+
+def references_section(refs: list[dict]) -> str:
+    items = []
+    for r in refs:
+        uses = [
+            f'<a href="{html.escape(c["href"])}#sources">{html.escape(c["title"])}</a>'
+            f" ({c['claims']} claim{'s' if c['claims'] != 1 else ''})"
+            for c in r["cards"]
+        ]
+        if r["baselines"]:
+            uses.append("the baselines (grey reference lines)")
+        used = "Used by: " + "; ".join(uses) if uses else "On file; no card uses it yet"
+        link = (
+            f' <a href="{html.escape(r["link"])}">{html.escape(r["link"])}</a>' if r["link"] else ""
+        )
+        items.append(
+            f'<li id="ref-{html.escape(r["id"])}"><strong>{html.escape(r["authors"])} '
+            f"({html.escape(r['year'])}).</strong> <em>{html.escape(r['title'])}</em>."
+            + (f" {html.escape(r['publisher'])}." if r["publisher"] else "")
+            + link
+            + f'<br><span class="small">{html.escape(r["type"])} · {used}</span></li>'
+        )
+    n_used = sum(1 for r in refs if r["cards"] or r["baselines"])
+    return f"""<h2>References</h2>
+<p>Every source the project has recorded: {len(refs)} in all, {n_used} of them used by a card or by
+the baselines. Each card page lists, under "Sources", the claims it takes from each one, with the
+page and a short quote. The repository tracks sources by URL and checksum and does not
+redistribute them.</p>
+<p>How sources were found: each card's searches are logged in the
+<a href="{REPO_URL}/blob/main/related_work/search_log.md">search log</a>. Earlier estimates of AI's
+health effects that the search found, including ones no card uses, are in the
+<a href="{REPO_URL}/blob/main/docs/related-work.md">prior-work catalogue</a>.</p>
+<ul class="references">{"".join(items)}</ul>"""
+
+
 # ---- pages -----------------------------------------------------------------------
 
 
@@ -462,7 +536,7 @@ def _table(rows: list[dict], cols: list[str]) -> str:
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
 
 
-def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
+def index_page(root: Path, spec: dict, excluded: list[dict], refs: list[dict]) -> str:
     cf = spec["default_counterfactual"]
     default = explorer.State()
     svg = explorer.forest_svg(explorer.canonical_rows(spec, cf), spec["baselines"], spec, default)
@@ -505,8 +579,18 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
         r["Status"] = (
             "On the chart (triage)" if r["Status"].startswith("Triage built") else "Planned"
         )
+        r["href"] = titles.get(r["Card"], "")
         if r["Card"] in titles:  # link the cards that have pages
             r["Card"] = f"[{r['Card']}]({titles[r['Card']]})"
+    # Same order as the chart's rows under the default comparison (groups, then by size)
+    chart_order = [
+        row["href"]
+        for _, members in explorer.ordered(explorer.canonical_rows(spec, cf))
+        for row in members
+    ]
+    planned.sort(
+        key=lambda r: chart_order.index(r["href"]) if r["href"] in chart_order else len(chart_order)
+    )
     # A column whose cells are all the same says nothing.
     cols = ["Group", "Card", "Components"]
     if len({r["Status"] for r in planned}) > 1:
@@ -525,6 +609,7 @@ def index_page(root: Path, spec: dict, excluded: list[dict]) -> str:
             ("overview", "Overview"),
             ("results", "Results"),
             ("left-out", "What is left out"),
+            ("references", "References"),
             ("assumptions", "Change the assumptions"),
         )
     )
@@ -581,6 +666,10 @@ results. Every setting is in the page address.</p>
 <p>Harms that fall inside a card but that its DALY number leaves out.</p>
 <ul>{not_captured}</ul>
 </section>
+</div>
+
+<div class="tab-panel" id="references">
+{references_section(refs)}
 </div>
 
 <div class="tab-panel" id="assumptions">
@@ -679,7 +768,7 @@ def build_one(root: Path, out: Path, allow_regional: bool = False) -> dict:
     (out / "data/claims.json").write_text(
         json.dumps(claims_for_browser(ds, spec), indent=1, ensure_ascii=False) + "\n"
     )
-    (out / "index.html").write_text(index_page(root, spec, excluded))
+    (out / "index.html").write_text(index_page(root, spec, excluded, references(ds, spec)))
     (out / "cards").mkdir()
     for c in cards:
         src_dir = cardmod.output_dir(ds, c["risk"])
