@@ -1221,7 +1221,412 @@
   "The IEA's cases have no likelihoods; the model spreads futures evenly between the lowest and highest.",
   "How much cleaner grids get by 2031 is an assumption."
  ],
- "index_entries": [],
+ "index_entries": {
+  "source": "slattery-2025-mit-ai-risk-repository-v4",
+  "mapping": "related_work/mit-ai-risk-repository/mapping.csv",
+  "entries": 48,
+  "entries_total": 1835,
+  "frameworks": 27,
+  "frameworks_total": 75,
+  "top_subdomains": [
+   {
+    "id": "6.6",
+    "name": "Environmental harm",
+    "entries": 43
+   },
+   {
+    "id": "6.0",
+    "name": "Socioeconomic & Environmental (domain only)",
+    "entries": 5
+   }
+  ],
+  "list": [
+   {
+    "key": "03.06.00",
+    "subdomain": "6.6",
+    "framework": "Cunha2023",
+    "name": "Environmental and socioeconomic harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "05.15.00",
+    "subdomain": "6.6",
+    "framework": "Hagendorff2024",
+    "name": "Sustainability",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "10.09.00",
+    "subdomain": "6.6",
+    "framework": "Paes2023",
+    "name": "Environmental Impacts",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "11.05.05",
+    "subdomain": "6.6",
+    "framework": "Shelby2023",
+    "name": "Societal System Harms / Environmental harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "12.03.00",
+    "subdomain": "6.0",
+    "framework": "Sherman2023",
+    "name": "Environmental & Societal Impact",
+    "basis": "entry",
+    "why": "societal impact incl. labour"
+   },
+   {
+    "key": "13.01.06",
+    "subdomain": "6.6",
+    "framework": "Solaiman2023",
+    "name": "Impacts: The Technical Base System / Environmental Costs",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "13.02.05",
+    "subdomain": "6.6",
+    "framework": "Solaiman2023",
+    "name": "Impacts: People and Society / Ecosystem and Environment",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "15.02.05",
+    "subdomain": "6.6",
+    "framework": "Tan2022",
+    "name": "Second-Order Risks / Environmental",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "16.06.00",
+    "subdomain": "6.0",
+    "framework": "Weidinger2022",
+    "name": "Risk area 6: Environmental and Socioeconomic harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "16.06.01",
+    "subdomain": "6.6",
+    "framework": "Weidinger2022",
+    "name": "Risk area 6: Environmental and Socioeconomic harms / Environmental harms from operating LMs",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "17.06.00",
+    "subdomain": "6.0",
+    "framework": "Weidinger2021",
+    "name": "Automation, Access and Environmental Harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "17.06.01",
+    "subdomain": "6.6",
+    "framework": "Weidinger2021",
+    "name": "Automation, Access and Environmental Harms / Environmental harms from operation LMs",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "18.06.00",
+    "subdomain": "6.0",
+    "framework": "Weidinger2023",
+    "name": "Socioeconomic and environmental harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "18.06.02",
+    "subdomain": "6.6",
+    "framework": "Weidinger2023",
+    "name": "Socioeconomic and environmental harms / Environmental damage",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "31.06.00",
+    "subdomain": "6.6",
+    "framework": "EPIC2023",
+    "name": "Exacerbating Climate Change",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "32.04.00",
+    "subdomain": "6.6",
+    "framework": "Stahl2024",
+    "name": "Environmental impacts",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "39.02.00",
+    "subdomain": "6.6",
+    "framework": "Saghiri2022",
+    "name": "Energy Consumption",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "41.06.00",
+    "subdomain": "6.6",
+    "framework": "Allianz2018",
+    "name": "Environment",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "47.04.00",
+    "subdomain": "6.0",
+    "framework": "G'sell2024",
+    "name": "Environmental, economical, and societal challenges",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "47.04.05",
+    "subdomain": "6.6",
+    "framework": "G'sell2024",
+    "name": "Environmental, economical, and societal challenges / Environmental cost (energy consumption)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "47.04.06",
+    "subdomain": "6.6",
+    "framework": "G'sell2024",
+    "name": "Environmental, economical, and societal challenges / Environmental cost (water consumption)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "48.05.00",
+    "subdomain": "6.6",
+    "framework": "NIST2024",
+    "name": "Environmental Impacts",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "49.03.04",
+    "subdomain": "6.6",
+    "framework": "Bengio2024",
+    "name": "Systemic Risks / Risks to the environment",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "54.01.02",
+    "subdomain": "6.6",
+    "framework": "Leech2024",
+    "name": "Negative impacts of AI use / Environmental cost",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "56.03.00",
+    "subdomain": "6.6",
+    "framework": "GOS2023",
+    "name": "Environmental impacts",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.09.00",
+    "subdomain": "6.6",
+    "framework": "Abercrombie2024",
+    "name": "Environmental",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.09.01",
+    "subdomain": "6.6",
+    "framework": "Abercrombie2024",
+    "name": "Environmental / Biodiversity loss",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.09.02",
+    "subdomain": "6.6",
+    "framework": "Abercrombie2024",
+    "name": "Environmental / Carbon emissions",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.09.03",
+    "subdomain": "6.6",
+    "framework": "Abercrombie2024",
+    "name": "Environmental / Electronic waste",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.09.04",
+    "subdomain": "6.6",
+    "framework": "Abercrombie2024",
+    "name": "Environmental / Excessive energy consumption",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.09.05",
+    "subdomain": "6.6",
+    "framework": "Abercrombie2024",
+    "name": "Environmental / Excessive landfill",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.09.06",
+    "subdomain": "6.6",
+    "framework": "Abercrombie2024",
+    "name": "Environmental / Excessive water consumption",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.09.07",
+    "subdomain": "6.6",
+    "framework": "Abercrombie2024",
+    "name": "Environmental / Natural resource depletion",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.09.08",
+    "subdomain": "6.6",
+    "framework": "Abercrombie2024",
+    "name": "Environmental / Pollution",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "60.03.04",
+    "subdomain": "6.6",
+    "framework": "Bengio2025",
+    "name": "Systemic risks / Risks to the environment",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "61.01.05",
+    "subdomain": "6.6",
+    "framework": "Uuk2025",
+    "name": "Types of systemic risks from general-purpose AI / Environment",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "61.02.23",
+    "subdomain": "6.6",
+    "framework": "Uuk2025",
+    "name": "Sources of systemic risks from general-purpose AI / Energy-intensive processes",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.11.00",
+    "subdomain": "6.6",
+    "framework": "Gipiškis2024",
+    "name": "Negative Externality Domains (Manufacturing of AI Hardware)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.11.01",
+    "subdomain": "6.6",
+    "framework": "Gipiškis2024",
+    "name": "Negative Externality Domains (Manufacturing of AI Hardware) / Environmental harms from exploitation of natural resources",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.12.00",
+    "subdomain": "6.6",
+    "framework": "Gipiškis2024",
+    "name": "Negative Externality Domains (Running AI Hardware)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.12.01",
+    "subdomain": "6.6",
+    "framework": "Gipiškis2024",
+    "name": "Negative Externality Domains (Running AI Hardware) / Environmental harms from energy usage",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.39.00",
+    "subdomain": "6.6",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Environment)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.39.01",
+    "subdomain": "6.6",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Environment) / High energy consumption of large models",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "65.23.06",
+    "subdomain": "6.6",
+    "framework": "IBM2025",
+    "name": "Non-technical risks (Societal impact) / Impact on the environment",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "66.12.01",
+    "subdomain": "6.6",
+    "framework": "Li2025",
+    "name": "Environment / Pollution",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "66.12.02",
+    "subdomain": "6.6",
+    "framework": "Li2025",
+    "name": "Environment / Excessive energy consumption",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "68.05.00",
+    "subdomain": "6.6",
+    "framework": "Chin2025",
+    "name": "Environmental risk",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "71.03.01",
+    "subdomain": "6.6",
+    "framework": "Tang2025",
+    "name": "Environment / Nature",
+    "basis": "subdomain default",
+    "why": ""
+   }
+  ]
+ },
  "sources": [
   "chen-2026-data-center-air-quality",
   "ember-2026-yearly-electricity",
@@ -1458,12 +1863,24 @@
  "provenance": {
   "model": "models/environmental_footprint.py",
   "card_source": "cards/environmental-footprint.md",
-  "commit": "a8304a9",
+  "commit": "6f1b1f4",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "6f1b1f4",
+   "date": "2026-12-10",
+   "change": "Cards list their MIT AI Risk Repository entries (D3)",
+   "why": "Why: every card said \"mapping not done yet\" although the mapping of all 1,835 entries is done. The maintainer decided on 2026-12-10 what a card shows: how many frameworks name its pathways, its main subdomains with counts, and the full list collapsed, behind `aiwelfare index risk/<id>`."
+  },
+  {
+   "commit": "a1a8245",
+   "date": "2026-12-10",
+   "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
+   "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
+  },
   {
    "commit": "69aec14",
    "date": "2026-12-04",

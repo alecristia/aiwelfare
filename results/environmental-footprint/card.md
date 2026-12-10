@@ -96,6 +96,68 @@ All inputs, ranked: `aiwelfare cruxes risk/environmental-footprint`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+## In the MIT AI Risk Repository
+
+**27 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 48 entries (of 1,835). Main subdomains (entries): 6.6 Environmental harm (43), 6.0 Socioeconomic & Environmental (domain only) (5).
+
+<details>
+<summary>All 48 entries</summary>
+
+| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
+|---|---|---|---|---|
+| 03.06.00 | Cunha2023 | 6.6 | Environmental and socioeconomic harms | by subdomain |
+| 05.15.00 | Hagendorff2024 | 6.6 | Sustainability | by subdomain |
+| 10.09.00 | Paes2023 | 6.6 | Environmental Impacts | by subdomain |
+| 11.05.05 | Shelby2023 | 6.6 | Societal System Harms / Environmental harms | by subdomain |
+| 12.03.00 | Sherman2023 | 6.0 | Environmental & Societal Impact | one by one: societal impact incl. labour |
+| 13.01.06 | Solaiman2023 | 6.6 | Impacts: The Technical Base System / Environmental Costs | by subdomain |
+| 13.02.05 | Solaiman2023 | 6.6 | Impacts: People and Society / Ecosystem and Environment | by subdomain |
+| 15.02.05 | Tan2022 | 6.6 | Second-Order Risks / Environmental | by subdomain |
+| 16.06.00 | Weidinger2022 | 6.0 | Risk area 6: Environmental and Socioeconomic harms | by subdomain |
+| 16.06.01 | Weidinger2022 | 6.6 | Risk area 6: Environmental and Socioeconomic harms / Environmental harms from operating LMs | by subdomain |
+| 17.06.00 | Weidinger2021 | 6.0 | Automation, Access and Environmental Harms | by subdomain |
+| 17.06.01 | Weidinger2021 | 6.6 | Automation, Access and Environmental Harms / Environmental harms from operation LMs | by subdomain |
+| 18.06.00 | Weidinger2023 | 6.0 | Socioeconomic and environmental harms | by subdomain |
+| 18.06.02 | Weidinger2023 | 6.6 | Socioeconomic and environmental harms / Environmental damage | by subdomain |
+| 31.06.00 | EPIC2023 | 6.6 | Exacerbating Climate Change | by subdomain |
+| 32.04.00 | Stahl2024 | 6.6 | Environmental impacts | by subdomain |
+| 39.02.00 | Saghiri2022 | 6.6 | Energy Consumption | by subdomain |
+| 41.06.00 | Allianz2018 | 6.6 | Environment | by subdomain |
+| 47.04.00 | G'sell2024 | 6.0 | Environmental, economical, and societal challenges | by subdomain |
+| 47.04.05 | G'sell2024 | 6.6 | Environmental, economical, and societal challenges / Environmental cost (energy consumption) | by subdomain |
+| 47.04.06 | G'sell2024 | 6.6 | Environmental, economical, and societal challenges / Environmental cost (water consumption) | by subdomain |
+| 48.05.00 | NIST2024 | 6.6 | Environmental Impacts | by subdomain |
+| 49.03.04 | Bengio2024 | 6.6 | Systemic Risks / Risks to the environment | by subdomain |
+| 54.01.02 | Leech2024 | 6.6 | Negative impacts of AI use / Environmental cost | by subdomain |
+| 56.03.00 | GOS2023 | 6.6 | Environmental impacts | by subdomain |
+| 58.09.00 | Abercrombie2024 | 6.6 | Environmental | by subdomain |
+| 58.09.01 | Abercrombie2024 | 6.6 | Environmental / Biodiversity loss | by subdomain |
+| 58.09.02 | Abercrombie2024 | 6.6 | Environmental / Carbon emissions | by subdomain |
+| 58.09.03 | Abercrombie2024 | 6.6 | Environmental / Electronic waste | by subdomain |
+| 58.09.04 | Abercrombie2024 | 6.6 | Environmental / Excessive energy consumption | by subdomain |
+| 58.09.05 | Abercrombie2024 | 6.6 | Environmental / Excessive landfill | by subdomain |
+| 58.09.06 | Abercrombie2024 | 6.6 | Environmental / Excessive water consumption | by subdomain |
+| 58.09.07 | Abercrombie2024 | 6.6 | Environmental / Natural resource depletion | by subdomain |
+| 58.09.08 | Abercrombie2024 | 6.6 | Environmental / Pollution | by subdomain |
+| 60.03.04 | Bengio2025 | 6.6 | Systemic risks / Risks to the environment | by subdomain |
+| 61.01.05 | Uuk2025 | 6.6 | Types of systemic risks from general-purpose AI / Environment | by subdomain |
+| 61.02.23 | Uuk2025 | 6.6 | Sources of systemic risks from general-purpose AI / Energy-intensive processes | by subdomain |
+| 62.11.00 | Gipiškis2024 | 6.6 | Negative Externality Domains (Manufacturing of AI Hardware) | by subdomain |
+| 62.11.01 | Gipiškis2024 | 6.6 | Negative Externality Domains (Manufacturing of AI Hardware) / Environmental harms from exploitation of natural resources | by subdomain |
+| 62.12.00 | Gipiškis2024 | 6.6 | Negative Externality Domains (Running AI Hardware) | by subdomain |
+| 62.12.01 | Gipiškis2024 | 6.6 | Negative Externality Domains (Running AI Hardware) / Environmental harms from energy usage | by subdomain |
+| 62.39.00 | Gipiškis2024 | 6.6 | Impacts of AI (Environment) | by subdomain |
+| 62.39.01 | Gipiškis2024 | 6.6 | Impacts of AI (Environment) / High energy consumption of large models | by subdomain |
+| 65.23.06 | IBM2025 | 6.6 | Non-technical risks (Societal impact) / Impact on the environment | by subdomain |
+| 66.12.01 | Li2025 | 6.6 | Environment / Pollution | by subdomain |
+| 66.12.02 | Li2025 | 6.6 | Environment / Excessive energy consumption | by subdomain |
+| 68.05.00 | Chin2025 | 6.6 | Environmental risk | by subdomain |
+| 71.03.01 | Tang2025 | 6.6 | Environment / Nature | by subdomain |
+
+</details>
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/environmental-footprint`.
+
 
 ## Sources
 
@@ -149,6 +211,6 @@ aiwelfare claims risk/environmental-footprint                      # every claim
 aiwelfare rerun risk/environmental-footprint                       # reproduce every number here
 ```
 
-*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6f1b1f4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
