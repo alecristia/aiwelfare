@@ -1227,7 +1227,7 @@
   "entries": 48,
   "entries_total": 1835,
   "frameworks": 27,
-  "frameworks_total": 75,
+  "frameworks_total": 74,
   "top_subdomains": [
    {
     "id": "6.6",
@@ -1863,12 +1863,18 @@
  "provenance": {
   "model": "models/environmental_footprint.py",
   "card_source": "cards/environmental-footprint.md",
-  "commit": "ad92641",
+  "commit": "0f9074f",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "0f9074f",
+   "date": "2026-12-10",
+   "change": "`aiwelfare index entry/<key>`: an MIT entry's text, page and framework",
+   "why": "Why: to judge a mapping decision, a reader needs what the framework says, not only the risk's one-line name. The mapping script now also writes each entry's description, page and additional evidence, and each framework's full reference, from the database (CC BY 4.0, with attribution). `aiwelfare index entry/<key>` shows one entry in full, labelled quoted or possibly paraphrased; `index risk/<id> --text` adds the text to a card's list. The text stays off the cards and the website (maintainer)."
+  },
   {
    "commit": "ad92641",
    "date": "2026-12-10",
