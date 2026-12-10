@@ -1,7 +1,7 @@
 # aiwelfare: a traceable, order-of-magnitude map of AI’s health effects
 Lex Cristia
 
-*Draft for the author. Rendered from commit b771324 of the repository; every number and table below is computed when the report is rendered, so it follows the cards.*
+*Draft for the author. Rendered from commit a2740e0 of the repository; every number and table below is computed when the report is rendered, so it follows the cards.*
 
 ## Abstract (bullets for the author)
 
@@ -253,7 +253,7 @@ Three results stand out.
 
 Figure 2 shows the same test for the cards with a fixed sign, plotting the quantity the verdict rule reads: the upper end of the 90% interval.
 
-![Figure 2. Output of `aiwelfare stress all`: frozen-2026 comparison, the repository’s seed and draws. The two net cards are omitted because their sign changes. Dashed line: 1/1,000 of the smallest baseline.](report_files/figure-commonmark/stress-figure-output-1.png)
+![Figure 2. Output of `aiwelfare stress all`: frozen-2026 comparison, the repository’s seed and draws. The two net cards are omitted because their sign changes. Dashed line: 1/1,000 of the smallest baseline.](report_files/figure-commonmark/stress-figure-output-1.svg)
 
 For biological misuse, the upper end stays above the line even with all speculation low (460k). For autonomous vehicles and cyberattacks, it stays below the line even with all speculation high (46k and 130k). For the other 4 cards, the agent’s own range for its speculation straddles the line.
 
@@ -322,7 +322,7 @@ Table 3 shows what the cards say today. Given Section 3.3, the verdicts should b
 
 ## Code and data availability
 
-Code, claims, models and results are available at [github.com/alecristia/aiwelfare](https://github.com/alecristia/aiwelfare/). The website, a draft until the human check is done, is at [acristia.org/aiwelfare](https://acristia.org/aiwelfare/). All numbers in this report come from commit b771324, with seed 20261125 and 100,000 draws; the report’s source is `docs/outreach/report.qmd`.
+Code, claims, models and results are available at [github.com/alecristia/aiwelfare](https://github.com/alecristia/aiwelfare/). The website, a draft until the human check is done, is at [acristia.org/aiwelfare](https://acristia.org/aiwelfare/). All numbers in this report come from commit a2740e0, with seed 20261125 and 100,000 draws; the report’s source is `docs/outreach/report.qmd`.
 
 ## References
 
