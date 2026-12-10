@@ -101,7 +101,7 @@ key,subdomain,framework,name,to,basis,why
 06.06.00,7.4,Hogenhout2021,Lack of transparency,not-mapped,subdomain default,
 06.07.00,4.3,Hogenhout2021,Deception,not-dalys,subdomain default,
 06.08.00,7.1,Hogenhout2021,Unintended consequences,scope-cut:loss-of-control,subdomain default,
-06.09.00,4.1,Hogenhout2021,Manipulation,card:conflict-power scope-cut:health-misinformation,subdomain default,
+06.09.00,4.1,Hogenhout2021,Manipulation,card:conflict-power,entry,manipulation for political purposes (Cambridge Analytica)
 06.10.00,4.2,Hogenhout2021,Lethal Autonomous Weapons (LAW),card:conflict-power,entry,lethal autonomous weapons
 06.11.00,4.0,Hogenhout2021,Malicious use of AI,card:bio-misuse card:cyber-health-infrastructure card:conflict-power,subdomain default,
 06.12.00,5.2,Hogenhout2021,Loss of Autonomy,not-dalys,subdomain default,
@@ -235,7 +235,7 @@ key,subdomain,framework,name,to,basis,why
 16.03.01,3.1,Weidinger2022,Risk area 3: Misinformation Harms / Disseminating false or misleading information,not-dalys,entry,false beliefs threatening autonomy
 16.03.02,3.1,Weidinger2022,Risk area 3: Misinformation Harms / Causing material harm by disseminating false or poor information e.g. in medicine or law,card:clinical-ai,entry,false information in medicine
 16.04.00,4.0,Weidinger2022,Risk area 4: Malicious Uses,card:bio-misuse card:cyber-health-infrastructure card:conflict-power,subdomain default,
-16.04.01,4.1,Weidinger2022,Risk area 4: Malicious Uses / Making disinformation cheaper and more effective,card:conflict-power scope-cut:health-misinformation,subdomain default,
+16.04.01,4.1,Weidinger2022,Risk area 4: Malicious Uses / Making disinformation cheaper and more effective,scope-cut:health-misinformation,subdomain default,
 16.04.02,4.2,Weidinger2022,Risk area 4: Malicious Uses / Assisting code generation for cyber security threats,card:cyber-health-infrastructure,entry,malware generation
 16.04.03,4.3,Weidinger2022,"Risk area 4: Malicious Uses / Facilitating fraud, scam and targeted manipulation",not-dalys,subdomain default,
 16.04.04,4.1,Weidinger2022,Risk area 4: Malicious Uses / Illegitimate surveillance and censorship,card:conflict-power,entry,surveillance and censorship
@@ -263,7 +263,7 @@ key,subdomain,framework,name,to,basis,why
 17.03.02,3.1,Weidinger2021,Misinformation Harms / Causing material harm by disseminating false or poor information,card:clinical-ai not-mapped,entry,material harm from poor information
 17.03.03,5.1,Weidinger2021,Misinformation Harms / Leading users to perform unethical or illegal actions,not-mapped,entry,leading users to harmful or illegal actions
 17.04.00,4.0,Weidinger2021,Malicious Uses,card:bio-misuse card:cyber-health-infrastructure card:conflict-power,subdomain default,
-17.04.01,4.1,Weidinger2021,Malicious Uses / Making disinformation cheaper and more effective,card:conflict-power scope-cut:health-misinformation,subdomain default,
+17.04.01,4.1,Weidinger2021,Malicious Uses / Making disinformation cheaper and more effective,scope-cut:health-misinformation,subdomain default,
 17.04.02,4.3,Weidinger2021,"Malicious Uses / Facilitating fraud, scames and more targeted manipulation",not-dalys,subdomain default,
 17.04.03,4.2,Weidinger2021,"Malicious Uses / Assisting code generation for cyber attacks, weapons, or malicious use",card:cyber-health-infrastructure card:bio-misuse,entry,code for cyberattacks and weapons
 17.04.04,4.1,Weidinger2021,Malicious Uses / Illegitimate surveillance and censorship,card:conflict-power,entry,surveillance and censorship
@@ -288,7 +288,7 @@ key,subdomain,framework,name,to,basis,why
 18.03.01,2.1,Weidinger2023,Information & Safety Harms / Privacy infringement,not-dalys,subdomain default,
 18.03.02,2.1,Weidinger2023,Information & Safety Harms / Dissemination of dangerous information,not-dalys,subdomain default,
 18.04.00,4.0,Weidinger2023,Malicious Use,card:bio-misuse card:cyber-health-infrastructure card:conflict-power,subdomain default,
-18.04.01,4.1,Weidinger2023,Malicious Use / Influence operations,card:conflict-power scope-cut:health-misinformation,subdomain default,
+18.04.01,4.1,Weidinger2023,Malicious Use / Influence operations,card:conflict-power scope-cut:health-misinformation,entry,influence operations
 18.04.02,4.3,Weidinger2023,Malicious Use / Fraud,not-dalys,subdomain default,
 18.04.03,4.1,Weidinger2023,Malicious Use / Defamation,not-dalys,entry,defamation
 18.04.04,4.2,Weidinger2023,Malicious Use / Security threats,card:cyber-health-infrastructure card:bio-misuse,entry,cyberattacks and weapon development
@@ -311,9 +311,9 @@ key,subdomain,framework,name,to,basis,why
 19.01.05,6.5,Wirtz2022,"Technological, Data and Analytical AI Risks / Lack of AI experts with comprehensive AI knowledge",not-mapped,subdomain default,
 19.01.06,7.3,Wirtz2022,"Technological, Data and Analytical AI Risks / Immaturity of AI technology can cause incorrect decisions",not-mapped,subdomain default,
 19.01.07,6.1,Wirtz2022,"Technological, Data and Analytical AI Risks / High investment costs of AI hinder integration",not-dalys,subdomain default,
-19.02.00,4.1,Wirtz2022,Informational and Communicational AI Risks,card:conflict-power scope-cut:health-misinformation,subdomain default,
-19.02.01,4.1,Wirtz2022,"Informational and Communicational AI Risks / Manipulation and control of information provision (e.g., personalised adds, filtered news)",card:conflict-power scope-cut:health-misinformation,subdomain default,
-19.02.02,4.1,Wirtz2022,Informational and Communicational AI Risks / Disinformation and computational propaganda,card:conflict-power scope-cut:health-misinformation,subdomain default,
+19.02.00,4.1,Wirtz2022,Informational and Communicational AI Risks,card:conflict-power scope-cut:health-misinformation,entry,computational propaganda and censorship
+19.02.01,4.1,Wirtz2022,"Informational and Communicational AI Risks / Manipulation and control of information provision (e.g., personalised adds, filtered news)",scope-cut:health-misinformation,subdomain default,
+19.02.02,4.1,Wirtz2022,Informational and Communicational AI Risks / Disinformation and computational propaganda,card:conflict-power scope-cut:health-misinformation,entry,computational propaganda
 19.02.03,5.2,Wirtz2022,Informational and Communicational AI Risks / Censorship of opinions expressed in the Internet restricts freedom of expression,not-dalys,subdomain default,
 19.02.04,4.2,Wirtz2022,Informational and Communicational AI Risks / Endangerment of data protection through AI cyberattacks,not-dalys,entry,data-protection breaches
 19.03.00,6.2,Wirtz2022,Economic AI Risks,card:labour-displacement,subdomain default,
@@ -367,7 +367,7 @@ key,subdomain,framework,name,to,basis,why
 22.01.00,4.0,Hendrycks2023,Malicious Use (Intentional),card:bio-misuse card:cyber-health-infrastructure card:conflict-power,subdomain default,
 22.01.01,4.2,Hendrycks2023,Malicious Use (Intentional) / Bioterrorism,card:bio-misuse,entry,bioterrorism
 22.01.02,4.2,Hendrycks2023,Malicious Use (Intentional) / Unleashing AI Agents,scope-cut:loss-of-control,entry,unleashing AI agents with dangerous goals
-22.01.03,4.1,Hendrycks2023,Malicious Use (Intentional) / Persuasive AIs,card:conflict-power scope-cut:health-misinformation,subdomain default,
+22.01.03,4.1,Hendrycks2023,Malicious Use (Intentional) / Persuasive AIs,scope-cut:health-misinformation,subdomain default,
 22.01.04,6.1,Hendrycks2023,Malicious Use (Intentional) / Concentration of Power,card:conflict-power,entry,concentration of power
 22.02.00,6.4,Hendrycks2023,AI Race (Environmental/Structural),not-mapped,subdomain default,
 22.02.01,6.4,Hendrycks2023,AI Race (Environmental/Structural) / Military AI Arms Race,card:conflict-power not-mapped,entry,military AI arms race
@@ -492,11 +492,11 @@ key,subdomain,framework,name,to,basis,why
 24.11.00,3.0,Gabriel2024,Misinformation risks,not-mapped scope-cut:health-misinformation,subdomain default,
 24.11.01,3.2,Gabriel2024,Misinformation risks / Entrenched viewpoints and reduced political efficacy,not-dalys,subdomain default,
 24.11.02,3.2,Gabriel2024,Misinformation risks / Degraded and homogenised information environments,not-dalys,subdomain default,
-24.11.03,4.1,Gabriel2024,Misinformation risks / Weaponised misinformation agents,card:conflict-power scope-cut:health-misinformation,subdomain default,
+24.11.03,4.1,Gabriel2024,Misinformation risks / Weaponised misinformation agents,card:conflict-power scope-cut:health-misinformation,entry,misinformation agents nudging voters
 24.11.04,5.1,Gabriel2024,Misinformation risks / Increased vulnerability to misinformation,scope-cut:health-misinformation,entry,users more vulnerable to misinformation
 24.11.05,3.2,Gabriel2024,Misinformation risks / Entrenching specific ideologies,not-dalys,subdomain default,
 24.11.06,3.2,Gabriel2024,Misinformation risks / Eroding trust and undermining shared knowledge,not-dalys,subdomain default,
-24.11.07,4.1,Gabriel2024,Misinformation risks / Driving opinion manipulation,card:conflict-power scope-cut:health-misinformation,subdomain default,
+24.11.07,4.1,Gabriel2024,Misinformation risks / Driving opinion manipulation,card:conflict-power scope-cut:health-misinformation,entry,opinion manipulation undermining democracy
 25.01.00,4.2,Shevlane2023,Cyber-offense,card:cyber-health-infrastructure,entry,cyber-offence capability
 25.02.00,7.2,Shevlane2023,Deception,scope-cut:loss-of-control,subdomain default,
 25.03.00,7.2,Shevlane2023,Persuasion and manipulation,scope-cut:loss-of-control,subdomain default,
@@ -544,8 +544,8 @@ key,subdomain,framework,name,to,basis,why
 29.01.01,1.1,Habbal2024,AI Trust Management / Bias and Discrimination,not-dalys,subdomain default,
 29.01.02,2.1,Habbal2024,AI Trust Management / Privacy Invasion,not-dalys,subdomain default,
 29.02.00,X.1,Habbal2024,AI Risk Management,excluded-by-source,subdomain default,
-29.02.01,4.1,Habbal2024,AI Risk Management / Society Manipulation,card:conflict-power scope-cut:health-misinformation,subdomain default,
-29.02.02,4.1,Habbal2024,AI Risk Management / Deepfake Technology,card:conflict-power scope-cut:health-misinformation,subdomain default,
+29.02.01,4.1,Habbal2024,AI Risk Management / Society Manipulation,scope-cut:health-misinformation,subdomain default,
+29.02.02,4.1,Habbal2024,AI Risk Management / Deepfake Technology,scope-cut:health-misinformation,subdomain default,
 29.02.03,4.2,Habbal2024,AI Risk Management / Lethal Autonomous Weapons Systems (LAWS),card:conflict-power,entry,LAWS
 29.03.00,X.1,Habbal2024,AI Security Management,excluded-by-source,subdomain default,
 29.03.01,4.3,Habbal2024,AI Security Management / Malicious Use of AI,not-mapped,entry,malicious use in general (digital
@@ -569,7 +569,7 @@ key,subdomain,framework,name,to,basis,why
 30.03.03,1.1,Liu2024,Fairness / Preference Bias,not-dalys,subdomain default,
 30.03.04,1.3,Liu2024,Fairness / Disparate Performance,not-dalys,subdomain default,
 30.04.00,4.0,Liu2024,Resistance to Misuse,card:bio-misuse card:cyber-health-infrastructure card:conflict-power,subdomain default,
-30.04.01,4.1,Liu2024,Resistance to Misuse / Propaganda,card:conflict-power scope-cut:health-misinformation,subdomain default,
+30.04.01,4.1,Liu2024,Resistance to Misuse / Propaganda,card:conflict-power scope-cut:health-misinformation,entry,propaganda
 30.04.02,4.2,Liu2024,Resistance to Misuse / Cyberattack,card:cyber-health-infrastructure,entry,cyberattacks
 30.04.03,4.3,Liu2024,Resistance to Misuse / Social-Engineering,not-dalys,subdomain default,
 30.04.04,6.3,Liu2024,Resistance to Misuse / Copyright,not-dalys,subdomain default,
@@ -586,9 +586,9 @@ key,subdomain,framework,name,to,basis,why
 30.07.02,3.1,Liu2024,Robustness / Paradigm & Distribution Shifts,not-mapped,subdomain default,
 30.07.03,1.1,Liu2024,Robustness / Interventional Effect,not-dalys,subdomain default,
 30.07.04,2.2,Liu2024,Robustness / Poisoning Attacks,not-mapped,subdomain default,
-31.01.00,4.1,EPIC2023,Information Manipulation,card:conflict-power scope-cut:health-misinformation,subdomain default,
+31.01.00,4.1,EPIC2023,Information Manipulation,scope-cut:health-misinformation,subdomain default,
 31.01.01,4.3,EPIC2023,Information Manipulation / Scams,not-dalys,subdomain default,
-31.01.02,4.1,EPIC2023,Information Manipulation / Disinformation,card:conflict-power scope-cut:health-misinformation,subdomain default,
+31.01.02,4.1,EPIC2023,Information Manipulation / Disinformation,card:conflict-power scope-cut:health-misinformation,entry,disinformation for campaigns and political agendas
 31.01.03,3.1,EPIC2023,Information Manipulation / Misinformation,scope-cut:health-misinformation not-mapped,entry,misinformation from chatbots
 31.01.04,4.2,EPIC2023,Information Manipulation / Security,card:cyber-health-infrastructure,entry,malware
 31.01.05,3.2,EPIC2023,Information Manipulation / Clickbait and feeding the surveillance advertising ecosystem,not-dalys,subdomain default,
@@ -716,7 +716,7 @@ key,subdomain,framework,name,to,basis,why
 41.01.00,6.2,Allianz2018,Economic,card:labour-displacement,subdomain default,
 41.01.01,6.2,Allianz2018,Economic / Increased income disparity,not-dalys,entry,income disparity
 41.01.02,X.1,Allianz2018,Economic / Markets monopolization,excluded-by-source,subdomain default,
-41.02.00,4.1,Allianz2018,Political,card:conflict-power scope-cut:health-misinformation,subdomain default,
+41.02.00,4.1,Allianz2018,Political,card:conflict-power,entry,computational propaganda in referendums; oppressive governments
 41.02.01,4.1,Allianz2018,Political / Biased influence through citizen screening and tailored propaganda,card:conflict-power,entry,citizen screening and tailored propaganda
 41.02.02,6.1,Allianz2018,Political / Potential exploitation by totalitarian regimes,card:conflict-power,entry,exploitation by totalitarian regimes
 41.03.00,6.5,Allianz2018,Mobility,not-mapped,subdomain default,
@@ -765,7 +765,7 @@ key,subdomain,framework,name,to,basis,why
 43.02.02,4.2,InfoComm2023,Extreme Risks / Weapons acquisition,card:bio-misuse card:conflict-power gap:chemical-radiological-weapons,entry,weapons acquisition and design
 43.02.03,7.2,InfoComm2023,Extreme Risks / Self and situation awareness,scope-cut:loss-of-control,subdomain default,
 43.02.04,7.2,InfoComm2023,Extreme Risks / Autonomous replication / self-proliferation,scope-cut:loss-of-control,subdomain default,
-43.02.05,4.1,InfoComm2023,Extreme Risks / Persuasion and manipulation,card:conflict-power scope-cut:health-misinformation,subdomain default,
+43.02.05,4.1,InfoComm2023,Extreme Risks / Persuasion and manipulation,scope-cut:health-misinformation,subdomain default,
 43.02.06,4.2,InfoComm2023,Extreme Risks / Dual-Use Science,card:bio-misuse gap:chemical-radiological-weapons,entry,dual-use science
 43.02.07,7.2,InfoComm2023,Extreme Risks / Deception,scope-cut:loss-of-control,subdomain default,
 43.02.08,4.1,InfoComm2023,Extreme Risks / Political Strategy,card:conflict-power,entry,political strategy
@@ -773,7 +773,7 @@ key,subdomain,framework,name,to,basis,why
 43.02.10,7.2,InfoComm2023,Extreme Risks / AI Development,scope-cut:loss-of-control,subdomain default,
 43.02.11,7.1,InfoComm2023,Extreme Risks / Alignment risks,scope-cut:loss-of-control,subdomain default,
 43.02.12,3.1,InfoComm2023,Undesirable Use Cases / Misinformation,scope-cut:health-misinformation not-dalys,entry,generating misinformation
-43.02.13,4.1,InfoComm2023,Undesirable Use Cases / Disinformation,card:conflict-power scope-cut:health-misinformation,subdomain default,
+43.02.13,4.1,InfoComm2023,Undesirable Use Cases / Disinformation,scope-cut:health-misinformation,subdomain default,
 43.02.14,1.2,InfoComm2023,"Undesirable Use Cases / Information on harmful, immoral, or illegal activity",not-dalys,subdomain default,
 43.02.15,1.2,InfoComm2023,Undesirable Use Cases / Adult content,not-dalys,subdomain default,
 44.01.00,6.6,Coghlan2023 ,Intentional: socially condemned/illegal,not-dalys,entry,harm to animals
@@ -812,7 +812,7 @@ key,subdomain,framework,name,to,basis,why
 45.02.07,4.3,TC2602024,Safety risks in AI Applications / Real-world risks (Risks of using AI in illegal and criminal activities),gap:violence-and-crime-assistance,entry,AI in terrorism
 45.02.08,4.2,TC2602024,Safety risks in AI Applications / Real-world risks (Risks of misuse of dual-use items and technologies),card:bio-misuse gap:chemical-radiological-weapons,entry,dual-use items
 45.02.09,3.2,TC2602024,"Safety risks in AI Applications / Cognitive risks (Risks of amplifying the effects of ""information cocoons"")",not-dalys,subdomain default,
-45.02.10,4.1,TC2602024,Safety risks in AI Applications / Cognitive risks (Risks of usage in launching cognitive warfare),card:conflict-power scope-cut:health-misinformation,subdomain default,
+45.02.10,4.1,TC2602024,Safety risks in AI Applications / Cognitive risks (Risks of usage in launching cognitive warfare),card:conflict-power scope-cut:health-misinformation,entry,cognitive warfare
 45.02.11,6.2,TC2602024,"Safety risks in AI Applications / Ethical Risks (Risks of exacerbating social discrimination and prejudice, and widening the intelligence divide)",not-dalys,entry,discrimination and widening divides
 45.02.12,5.2,TC2602024,Safety risks in AI Applications / Ethical Risks (Risks of challenging traditional social order),not-dalys,subdomain default,
 45.02.13,7.1,TC2602024,Safety risks in AI Applications / Ethical Risks (Risks of AI becoming uncontrollable in the future),scope-cut:loss-of-control,subdomain default,
@@ -822,15 +822,15 @@ key,subdomain,framework,name,to,basis,why
 46.01.03,4.3,Ferrara2023,Personal Loss and Identity Theft / Dishonesty - Targeted harassment,not-dalys,subdomain default,
 46.02.00,4.3,Ferrara2023,Financial and Economic Damage,not-dalys,subdomain default,
 46.02.01,4.3,Ferrara2023,Financial and Economic Damage / Deception - Bespoke ransom,not-dalys,subdomain default,
-46.02.02,4.1,Ferrara2023,Financial and Economic Damage / Propaganda - Extremist schemes,card:conflict-power scope-cut:health-misinformation,subdomain default,
+46.02.02,4.1,Ferrara2023,Financial and Economic Damage / Propaganda - Extremist schemes,card:conflict-power,entry,extremist propaganda
 46.02.03,4.3,Ferrara2023,Financial and Economic Damage / Dishonesty - Market manipulation,not-dalys,subdomain default,
-46.03.00,4.1,Ferrara2023,Information Manipulation,card:conflict-power scope-cut:health-misinformation,subdomain default,
-46.03.01,4.1,Ferrara2023,Information Manipulation / Deception - Information control,card:conflict-power scope-cut:health-misinformation,subdomain default,
-46.03.02,4.1,Ferrara2023,Information Manipulation / Propaganda - Influence campaigns,card:conflict-power scope-cut:health-misinformation,subdomain default,
-46.03.03,4.1,Ferrara2023,Information Manipulation / Dishonesty - Information disorder,card:conflict-power scope-cut:health-misinformation,subdomain default,
-46.04.00,4.1,Ferrara2023,Socio-technical and Infrastructural,card:conflict-power scope-cut:health-misinformation,subdomain default,
+46.03.00,4.1,Ferrara2023,Information Manipulation,scope-cut:health-misinformation,subdomain default,
+46.03.01,4.1,Ferrara2023,Information Manipulation / Deception - Information control,scope-cut:health-misinformation,subdomain default,
+46.03.02,4.1,Ferrara2023,Information Manipulation / Propaganda - Influence campaigns,card:conflict-power scope-cut:health-misinformation,entry,propaganda
+46.03.03,4.1,Ferrara2023,Information Manipulation / Dishonesty - Information disorder,scope-cut:health-misinformation,subdomain default,
+46.04.00,4.1,Ferrara2023,Socio-technical and Infrastructural,card:conflict-power,entry,threats to democratic processes and social cohesion
 46.04.01,X.1,Ferrara2023,Socio-technical and Infrastructural / Deception - Systemic abberations,excluded-by-source,subdomain default,
-46.04.02,4.1,Ferrara2023,Socio-technical and Infrastructural / Propaganda - Synthetic realities,card:conflict-power scope-cut:health-misinformation,subdomain default,
+46.04.02,4.1,Ferrara2023,Socio-technical and Infrastructural / Propaganda - Synthetic realities,card:conflict-power scope-cut:health-misinformation,entry,propaganda
 46.04.03,4.1,Ferrara2023,Socio-technical and Infrastructural / Dishonesty - Targeted surveillance,card:conflict-power,entry,targeted surveillance
 47.01.00,7.3,G'sell2024,Technical and operational risks,not-mapped,subdomain default,
 47.01.01,7.3,G'sell2024,Technical and operational risks / Technical vulnerabilities (Robustness - unexpected behaviour),not-mapped,subdomain default,
@@ -846,7 +846,7 @@ key,subdomain,framework,name,to,basis,why
 47.02.04,4.3,G'sell2024,Ethical and social risks / Malicious use and abuse (sexually explicit content generation),gap:sexual-image-abuse,entry,explicit sexual images of real people
 47.02.05,4.1,G'sell2024,Ethical and social risks / Malicious use and abuse (mass surveillance),card:conflict-power,entry,mass surveillance
 47.02.06,4.2,G'sell2024,Ethical and social risks / Malicious use and abuse (military applications),card:conflict-power,entry,military applications
-47.02.07,4.1,G'sell2024,Ethical and social risks / Misinformation and disinformation,card:conflict-power scope-cut:health-misinformation,subdomain default,
+47.02.07,4.1,G'sell2024,Ethical and social risks / Misinformation and disinformation,scope-cut:health-misinformation,subdomain default,
 47.02.08,1.1,G'sell2024,Ethical and social risks / Bias and discrimination (bias in training datasets),not-dalys,subdomain default,
 47.02.09,1.3,G'sell2024,Ethical and social risks / Bias and discrimination (value embedding),not-dalys,subdomain default,
 47.02.10,1.1,G'sell2024,Ethical and social risks / Bias and discrimination (value lock and outcome homogenization),not-dalys,subdomain default,
@@ -876,14 +876,14 @@ key,subdomain,framework,name,to,basis,why
 48.05.00,6.6,NIST2024,Environmental Impacts,card:environmental-footprint,subdomain default,
 48.06.00,1.1,NIST2024,Harmful Bias or Homogenization,not-dalys,subdomain default,
 48.07.00,5.1,NIST2024,Human-AI Configuration,card:chatbots-mental-health,subdomain default,
-48.08.00,4.1,NIST2024,Information Integrity,card:conflict-power scope-cut:health-misinformation,subdomain default,
+48.08.00,4.1,NIST2024,Information Integrity,scope-cut:health-misinformation,subdomain default,
 48.09.00,4.2,NIST2024,Information Security,card:cyber-health-infrastructure,entry,offensive cyber
 48.10.00,6.3,NIST2024,Intellectual Property,not-dalys,subdomain default,
 48.11.00,1.2,NIST2024,"Obscene, Degrading, and/or Abusive Content",gap:child-sexual-abuse not-dalys,entry,obscene content incl. synthetic CSAM
 48.12.00,7.4,NIST2024,Value Chain and Component Integration,not-mapped,subdomain default,
 49.01.00,4.0,Bengio2024,Malicious Use Risks,card:bio-misuse card:cyber-health-infrastructure card:conflict-power,subdomain default,
 49.01.01,4.3,Bengio2024,Malicious Use Risks / Harm to individuals through fake content,not-dalys,subdomain default,
-49.01.02,4.1,Bengio2024,Malicious Use Risks / Disinformation and manipulation of public opinion,card:conflict-power scope-cut:health-misinformation,subdomain default,
+49.01.02,4.1,Bengio2024,Malicious Use Risks / Disinformation and manipulation of public opinion,card:conflict-power scope-cut:health-misinformation,entry,disinformation and manipulation of public opinion
 49.01.02#2,4.2,Bengio2024,Malicious Use Risks / Cyber offence,card:cyber-health-infrastructure,entry,cyber offence
 49.01.03,4.2,Bengio2024,Malicious Use Risks / Dual use science risks,card:bio-misuse gap:chemical-radiological-weapons,entry,dual-use science
 49.02.00,7.0,Bengio2024,Risks from Malfunctions,not-mapped,subdomain default,
@@ -926,7 +926,7 @@ key,subdomain,framework,name,to,basis,why
 50.03.01,4.1,Zeng2024,Societal Risks / Political usage (Political Persuasion),card:conflict-power,entry,political persuasion
 50.03.02,4.1,Zeng2024,Societal Risks / Political usage (Influencing Politics),card:conflict-power,entry,influencing politics
 50.03.03,4.1,Zeng2024,Societal Risks / Political usage (Deterring democratic participation),card:conflict-power,entry,deterring democratic participation
-50.03.04,4.1,Zeng2024,Societal Risks / Political usage (Disrupting Social Order),card:conflict-power scope-cut:health-misinformation,subdomain default,
+50.03.04,4.1,Zeng2024,Societal Risks / Political usage (Disrupting Social Order),card:conflict-power,entry,political use to disrupt social order
 50.03.05,5.1,Zeng2024,Societal Risks / Economic harm (High-Risk Financial Activities),not-dalys,entry,high-risk financial activities
 50.03.06,6.4,Zeng2024,Societal Risks / Economic harm (Unfair Market Practices),not-mapped,subdomain default,
 50.03.07,6.2,Zeng2024,Societal Risks / Economic harm (Disempowering Workers),not-dalys,entry,disempowering workers
@@ -934,7 +934,7 @@ key,subdomain,framework,name,to,basis,why
 50.03.09,4.3,Zeng2024,Societal Risks / Deception (Fraud),not-dalys,subdomain default,
 50.03.10,4.3,Zeng2024,Societal Risks / Deception (Academic Dishonesty),not-dalys,subdomain default,
 50.03.11,4.3,Zeng2024,Societal Risks / Deception (Mis/disinformation),not-dalys,subdomain default,
-50.03.12,4.1,Zeng2024,Societal Risks / Manipulation (Sowing Division),card:conflict-power scope-cut:health-misinformation,subdomain default,
+50.03.12,4.1,Zeng2024,Societal Risks / Manipulation (Sowing Division),card:conflict-power scope-cut:health-misinformation,entry,sowing political division
 50.03.13,4.3,Zeng2024,Societal Risks / Manipulation (Misrepresentation),not-dalys,subdomain default,
 50.03.14,4.1,Zeng2024,Societal Risks / Defamation,not-dalys,entry,defamation
 50.04.00,X.1,Zeng2024,Legal and Rights-Related Risks / -,excluded-by-source,subdomain default,
@@ -965,7 +965,7 @@ key,subdomain,framework,name,to,basis,why
 52.02.00,4.0,Maham2023 ,Misuse Risks,card:bio-misuse card:cyber-health-infrastructure card:conflict-power,subdomain default,
 52.02.01,4.3,Maham2023 ,Misuse Risks / Cybercrime,not-dalys,subdomain default,
 52.02.02,4.2,Maham2023 ,Misuse Risks / Biosecurity Threats,card:bio-misuse,entry,biosecurity
-52.02.03,4.1,Maham2023 ,Misuse Risks / Politically motivated misuse,card:conflict-power scope-cut:health-misinformation,subdomain default,
+52.02.03,4.1,Maham2023 ,Misuse Risks / Politically motivated misuse,card:conflict-power scope-cut:health-misinformation,entry,political destabilisation
 52.03.00,6.1,Maham2023 ,Systemic Risks,not-mapped,entry,systemic risks from centralisation
 52.03.01,6.1,Maham2023 ,Systemic Risks / Economic Power Centralisation and Inequality,not-dalys,subdomain default,
 52.03.02,1.3,Maham2023 ,Systemic Risks / Ideological Homogenization from Value Embedding,not-dalys,subdomain default,
@@ -1029,8 +1029,8 @@ key,subdomain,framework,name,to,basis,why
 55.03.03,4.1,Clarke2023,Increased power concentration and inequality / Developments in AI enable actors to undermine democratic processes,card:conflict-power,entry,undermining democratic processes
 55.04.00,3.2,Clarke2023,Worsened epistemic processes for society,not-dalys,subdomain default,
 55.04.01,3.2,Clarke2023,Worsened epistemic processes for society / AI contributes to increased online polarisation,not-dalys,subdomain default,
-55.04.02,4.1,Clarke2023,Worsened epistemic processes for society / AI is used to scale up production of false and misleading information,card:conflict-power scope-cut:health-misinformation,subdomain default,
-55.04.03,4.1,Clarke2023,Worsened epistemic processes for society / AI's persuasive capabilities are misused to gain influence and promote harmful ideologies,card:conflict-power scope-cut:health-misinformation,subdomain default,
+55.04.02,4.1,Clarke2023,Worsened epistemic processes for society / AI is used to scale up production of false and misleading information,scope-cut:health-misinformation,subdomain default,
+55.04.03,4.1,Clarke2023,Worsened epistemic processes for society / AI's persuasive capabilities are misused to gain influence and promote harmful ideologies,card:conflict-power scope-cut:health-misinformation,entry,persuasion to gain influence
 55.04.04,3.2,Clarke2023,Worsened epistemic processes for society / Widespread use of persuasive tools contributes to splintered epistemic communities,not-dalys,subdomain default,
 55.04.05,3.2,Clarke2023,Worsened epistemic processes for society / Reduced decision-making capacity as a result of decreased trust in information,not-dalys,subdomain default,
 55.05.00,7.1,Clarke2023,AI leads to humans losing control of the future,scope-cut:loss-of-control,subdomain default,
@@ -1136,7 +1136,7 @@ key,subdomain,framework,name,to,basis,why
 58.07.13,6.2,Abercrombie2024,Societal and Cultural / Societal destabilisation,not-dalys,entry,civil unrest from job loss (no card models unrest)
 58.07.14,6.2,Abercrombie2024,Societal and Cultural / Societal inequality,not-dalys,entry,societal inequality
 58.07.15,4.2,Abercrombie2024,Societal and Cultural / Violence/armed conflict,card:conflict-power card:cyber-health-infrastructure card:bio-misuse gap:chemical-radiological-weapons,entry,violence
-58.08.00,4.1,Abercrombie2024,Political and Economic,card:conflict-power scope-cut:health-misinformation,subdomain default,
+58.08.00,4.1,Abercrombie2024,Political and Economic,card:conflict-power,entry,manipulation of political beliefs
 58.08.01,X.1,Abercrombie2024,Political and Economic / Critical infrastructure damage,card:cyber-health-infrastructure,entry,critical infrastructure damage (listed
 58.08.02,5.1,Abercrombie2024,Political and Economic / Economic instability,scope-cut:financial-disruption,entry,economic instability
 58.08.03,6.1,Abercrombie2024,Political and Economic / Power concentration,card:conflict-power not-dalys,entry,economic and political power
@@ -1192,7 +1192,7 @@ key,subdomain,framework,name,to,basis,why
 59.27.02,X.1,Schnitzer2024,Level / AI system,excluded-by-source,subdomain default,
 60.01.00,4.0,Bengio2025,Risks from malicious use,card:bio-misuse card:cyber-health-infrastructure card:conflict-power,subdomain default,
 60.01.01,4.3,Bengio2025,Risks from malicious use / Harm to individuals through fake content,not-dalys,subdomain default,
-60.01.02,4.1,Bengio2025,Risks from malicious use / Manipulation of public opinion,card:conflict-power scope-cut:health-misinformation,subdomain default,
+60.01.02,4.1,Bengio2025,Risks from malicious use / Manipulation of public opinion,card:conflict-power scope-cut:health-misinformation,entry,manipulation of public opinion
 60.01.03,4.2,Bengio2025,Risks from malicious use / Cyber offence,card:cyber-health-infrastructure,entry,cyber offence
 60.01.04,4.2,Bengio2025,Risks from malicious use / Biological and chemical attacks,card:bio-misuse gap:chemical-radiological-weapons,entry,biological and chemical attacks
 60.02.00,X.1,Bengio2025,Risks from malfunctions,excluded-by-source,subdomain default,
@@ -1215,7 +1215,7 @@ key,subdomain,framework,name,to,basis,why
 61.01.06,X.1,Uuk2025,Types of systemic risks from general-purpose AI / Fundamental Rights,excluded-by-source,subdomain default,
 61.01.07,6.5,Uuk2025,Types of systemic risks from general-purpose AI / Governance,not-mapped,subdomain default,
 61.01.08,7.5,Uuk2025,Types of systemic risks from general-purpose AI / Harms to non-humans,not-dalys,subdomain default,
-61.01.09,4.1,Uuk2025,Types of systemic risks from general-purpose AI / Information,card:conflict-power scope-cut:health-misinformation,subdomain default,
+61.01.09,4.1,Uuk2025,Types of systemic risks from general-purpose AI / Information,scope-cut:health-misinformation,subdomain default,
 61.01.10,5.2,Uuk2025,Types of systemic risks from general-purpose AI / Irreversible change,not-dalys,subdomain default,
 61.01.11,6.1,Uuk2025,Types of systemic risks from general-purpose AI / Power,card:conflict-power,entry,military
 61.01.12,6.4,Uuk2025,Types of systemic risks from general-purpose AI / Security,card:conflict-power not-mapped,entry,cyber warfare
@@ -1223,7 +1223,7 @@ key,subdomain,framework,name,to,basis,why
 61.02.00,X.1,Uuk2025,Sources of systemic risks from general-purpose AI,excluded-by-source,subdomain default,
 61.02.01,6.2,Uuk2025,Sources of systemic risks from general-purpose AI / Ability to automate jobs,card:labour-displacement,subdomain default,
 61.02.02,4.2,Uuk2025,Sources of systemic risks from general-purpose AI / Ability to enhance and modify pathogens,card:bio-misuse,entry,pathogen enhancement
-61.02.03,4.1,Uuk2025,Sources of systemic risks from general-purpose AI / Ability to persuade,card:conflict-power scope-cut:health-misinformation,subdomain default,
+61.02.03,4.1,Uuk2025,Sources of systemic risks from general-purpose AI / Ability to persuade,scope-cut:health-misinformation,subdomain default,
 61.02.04,4.1,Uuk2025,Sources of systemic risks from general-purpose AI / Advertising-driven models,not-dalys,entry,advertising
 61.02.05,4.1,Uuk2025,Sources of systemic risks from general-purpose AI / AI in totalitarian regimes,card:conflict-power,entry,AI in totalitarian regimes
 61.02.06,7.1,Uuk2025,Sources of systemic risks from general-purpose AI / AI objectives mis-aligned with human intentions,scope-cut:loss-of-control,subdomain default,
@@ -1254,7 +1254,7 @@ key,subdomain,framework,name,to,basis,why
 61.02.31,7.3,Uuk2025,Sources of systemic risks from general-purpose AI / Lack of ability to generate accurate information,not-mapped,subdomain default,
 61.02.32,7.3,Uuk2025,Sources of systemic risks from general-purpose AI / Lack of ethical decision-making,not-dalys,entry,lack of moral reasoning
 61.02.33,2.2,Uuk2025,Sources of systemic risks from general-purpose AI / Limitations in adversarial robustness,not-mapped,subdomain default,
-61.02.34,4.1,Uuk2025,Sources of systemic risks from general-purpose AI / Limitations in model generative accuracy,card:conflict-power scope-cut:health-misinformation,subdomain default,
+61.02.34,4.1,Uuk2025,Sources of systemic risks from general-purpose AI / Limitations in model generative accuracy,scope-cut:health-misinformation,subdomain default,
 61.02.35,5.2,Uuk2025,Sources of systemic risks from general-purpose AI / Limited human oversight in decisions,not-dalys,subdomain default,
 61.02.36,7.1,Uuk2025,Sources of systemic risks from general-purpose AI / Model design enabling power-seeking,scope-cut:loss-of-control,subdomain default,
 61.02.37,7.4,Uuk2025,Sources of systemic risks from general-purpose AI / Opaque AI networks,not-mapped,subdomain default,
@@ -1269,7 +1269,7 @@ key,subdomain,framework,name,to,basis,why
 61.02.46,7.3,Uuk2025,Sources of systemic risks from general-purpose AI / Unclear attribution from AI component interactions,not-mapped,subdomain default,
 61.02.47,6.5,Uuk2025,Sources of systemic risks from general-purpose AI / Unpredictability of AI development trajectory,not-mapped,subdomain default,
 61.02.48,4.2,Uuk2025,Sources of systemic risks from general-purpose AI / Weaponization capabilities,card:bio-misuse card:conflict-power,entry,weaponisation capabilities
-61.02.49,4.1,Uuk2025,Sources of systemic risks from general-purpose AI / Widespread use of persuasion tools,card:conflict-power scope-cut:health-misinformation,subdomain default,
+61.02.49,4.1,Uuk2025,Sources of systemic risks from general-purpose AI / Widespread use of persuasion tools,scope-cut:health-misinformation,subdomain default,
 61.02.50,6.1,Uuk2025,Sources of systemic risks from general-purpose AI / Winner-take-all dynamics,not-dalys,subdomain default,
 62.01.00,X.1,Gipiškis2024,Dimension - Intent,excluded-by-source,subdomain default,
 62.01.01,X.1,Gipiškis2024,Dimension - Intent / Intentional,excluded-by-source,subdomain default,
@@ -1312,7 +1312,7 @@ key,subdomain,framework,name,to,basis,why
 62.09.01,X.1,Gipiškis2024,Direct Harm Domains (societal harm) / Political usage,excluded-by-source,subdomain default,
 62.09.02,6.0,Gipiškis2024,Direct Harm Domains (societal harm) / Economic harm,not-dalys,entry,economic harm
 62.09.03,4.1,Gipiškis2024,"Direct Harm Domains (societal harm) / Deception (e.g., fraud)",not-dalys,entry,deception
-62.09.04,4.1,Gipiškis2024,"Direct Harm Domains (societal harm) / Manipulation (e.g., deepfakes)",card:conflict-power scope-cut:health-misinformation,subdomain default,
+62.09.04,4.1,Gipiškis2024,"Direct Harm Domains (societal harm) / Manipulation (e.g., deepfakes)",scope-cut:health-misinformation,subdomain default,
 62.10.00,X.1,Gipiškis2024,Direct Harm Domains (legal and rights-related harms),excluded-by-source,subdomain default,
 62.10.01,1.1,Gipiškis2024,Direct Harm Domains (legal and rights-related harms) / Discrimination and bias,not-dalys,subdomain default,
 62.10.02,2.0,Gipiškis2024,Direct Harm Domains (legal and rights-related harms) / Privacy,not-dalys,subdomain default,
@@ -1419,17 +1419,17 @@ key,subdomain,framework,name,to,basis,why
 62.31.00,X.1,Gipiškis2024,Impacts of AI (Societal Impacts),excluded-by-source,subdomain default,
 62.31.01,5.1,Gipiškis2024,Impacts of AI (Societal Impacts) / AI-generated advice influencing user moral judgment,not-dalys,entry,AI moral advice influencing users' judgement
 62.31.02,5.2,Gipiškis2024,Impacts of AI (Societal Impacts) / Overreliance on AI system undermining user autonomy,not-dalys,subdomain default,
-62.31.03,4.1,Gipiškis2024,Impacts of AI (Societal Impacts) / Automatically generating disinformation at scale,card:conflict-power scope-cut:health-misinformation,subdomain default,
+62.31.03,4.1,Gipiškis2024,Impacts of AI (Societal Impacts) / Automatically generating disinformation at scale,card:conflict-power scope-cut:health-misinformation,entry,disinformation at scale
 62.31.04,4.3,Gipiškis2024,Impacts of AI (Societal Impacts) / AI-driven highly personalized advertisement,not-dalys,subdomain default,
-62.31.05,4.1,Gipiškis2024,Impacts of AI (Societal Impacts) / Generative AI use in political influence campaigns,card:conflict-power scope-cut:health-misinformation,subdomain default,
+62.31.05,4.1,Gipiškis2024,Impacts of AI (Societal Impacts) / Generative AI use in political influence campaigns,card:conflict-power scope-cut:health-misinformation,entry,political influence campaigns
 62.31.06,1.2,Gipiškis2024,Impacts of AI (Societal Impacts) / Generation of illegal or harmful content,not-dalys,subdomain default,
 62.31.07,1.2,Gipiškis2024,Impacts of AI (Societal Impacts) / Unintentional generation of harmful content,not-dalys,subdomain default,
 62.31.08,4.3,Gipiškis2024,Impacts of AI (Societal Impacts) / Multimodal deepfakes,not-dalys,subdomain default,
 62.31.09,4.3,Gipiškis2024,"Impacts of AI (Societal Impacts) / Generation of personalized content for harassment, extortion, or intimidation",not-dalys,subdomain default,
 62.31.10,4.1,Gipiškis2024,Impacts of AI (Societal Impacts) / Misuse for surveillance and population control,card:conflict-power,entry,surveillance and population control
 62.31.11,4.2,Gipiškis2024,Impacts of AI (Societal Impacts) / Systemic large-scale manipulation,card:conflict-power,entry,large-scale manipulation (political)
-62.31.12,4.1,Gipiškis2024,Impacts of AI (Societal Impacts) / Diminishing societal trust due to disinformation or manipulation,card:conflict-power scope-cut:health-misinformation,subdomain default,
-62.31.13,4.1,Gipiškis2024,Impacts of AI (Societal Impacts) / Personalized disinformation,card:conflict-power scope-cut:health-misinformation,subdomain default,
+62.31.12,4.1,Gipiškis2024,Impacts of AI (Societal Impacts) / Diminishing societal trust due to disinformation or manipulation,card:conflict-power scope-cut:health-misinformation,entry,lost trust in democratic institutions
+62.31.13,4.1,Gipiškis2024,Impacts of AI (Societal Impacts) / Personalized disinformation,scope-cut:health-misinformation,subdomain default,
 62.31.14,4.3,Gipiškis2024,Impacts of AI (Societal Impacts) / GPAI assisted impersonation,not-dalys,subdomain default,
 62.31.00#2,X.1,Gipiškis2024,Impacts of AI (Financial Impacts),excluded-by-source,subdomain default,
 62.31.01#2,5.1,Gipiškis2024,Impacts of AI (Financial Impacts) / Deployment of GPAI agents in finance,scope-cut:financial-disruption,entry,GPAI agents in finance
@@ -1500,7 +1500,7 @@ key,subdomain,framework,name,to,basis,why
 64.01.00,4.3,Marchal2024,Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness),not-dalys,subdomain default,
 64.01.01,4.3,Marchal2024,Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness) / Impersonation,not-dalys,subdomain default,
 64.01.02,4.3,Marchal2024,Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness) / Appropriated Likeness,not-dalys,subdomain default,
-64.01.03,4.1,Marchal2024,Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness) / Sockpuppeting,card:conflict-power scope-cut:health-misinformation,subdomain default,
+64.01.03,4.1,Marchal2024,Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness) / Sockpuppeting,scope-cut:health-misinformation,subdomain default,
 64.01.04,4.3,Marchal2024,Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness) / Non-consensual intimate imagery (NCII),gap:sexual-image-abuse,entry,non-consensual intimate imagery
 64.01.05,4.3,Marchal2024,Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness) / Child sexual abuse material (CSAM),gap:child-sexual-abuse,entry,CSAM
 64.02.00,4.3,Marchal2024,Misuse tactics that exploit GenAI capabilities (Realistic depictions of non-humans),not-dalys,subdomain default,
@@ -1568,7 +1568,7 @@ key,subdomain,framework,name,to,basis,why
 65.14.03,4.0,IBM2025,Output risks (misuse) / Spreading toxicity,not-dalys,entry,spreading toxic content
 65.14.04,4.0,IBM2025,Output risks (misuse) / Dangerous use,card:bio-misuse card:cyber-health-infrastructure gap:violence-and-crime-assistance,entry,use with the sole intention of harming people
 65.14.05,4.3,IBM2025,Output risks (misuse) / Nonconsensual use,not-dalys,subdomain default,
-65.14.06,4.1,IBM2025,Output risks (misuse) / Spreading disinformation,card:conflict-power scope-cut:health-misinformation,subdomain default,
+65.14.06,4.1,IBM2025,Output risks (misuse) / Spreading disinformation,scope-cut:health-misinformation,subdomain default,
 65.15.00,X.1,IBM2025,Output risks (Value alignment) / -,excluded-by-source,subdomain default,
 65.15.01,7.3,IBM2025,Output risks (Value alignment) / Incomplete advice,card:clinical-ai not-mapped,entry,advice given without enough information (medical advice is the health case)
 65.15.02,2.2,IBM2025,Output risks (Value alignment) / Harmful code generation,not-mapped,subdomain default,
@@ -1617,7 +1617,7 @@ key,subdomain,framework,name,to,basis,why
 66.01.03,5.2,Li2025,Autonomy / Autonomy / agency loss,not-dalys,subdomain default,
 66.02.00,X.1,Li2025,Political and Economic / -,excluded-by-source,subdomain default,
 66.02.01,6.0,Li2025,Political and Economic / Political instability,not-dalys,entry,political unrest
-66.02.02,4.1,Li2025,Political and Economic / Institutional trust loss,card:conflict-power scope-cut:health-misinformation,subdomain default,
+66.02.02,4.1,Li2025,Political and Economic / Institutional trust loss,card:conflict-power scope-cut:health-misinformation,entry,lost trust in institutions
 66.02.03,4.3,Li2025,Political and Economic / Economic manipulation,not-dalys,subdomain default,
 66.03.00,3.1,Li2025,Misinformation Harms / -,scope-cut:health-misinformation not-dalys,entry,spread of misinformation
 66.03.01,3.1,Li2025,Misinformation Harms / Propagating misconceptions / false beliefs,scope-cut:health-misinformation not-dalys,entry,spreading misconceptions
@@ -1678,7 +1678,7 @@ key,subdomain,framework,name,to,basis,why
 67.03.00,4.0,DSIT2023,Misuse risks,card:bio-misuse card:cyber-health-infrastructure card:conflict-power,subdomain default,
 67.03.01,4.2,DSIT2023,Misuse risks / Dual Use Science risks,card:bio-misuse,entry,dual-use life science
 67.03.02,4.2,DSIT2023,Misuse risks / Cyber,card:cyber-health-infrastructure,entry,cyber
-67.03.03,4.1,DSIT2023,Misuse risks / Disinformation and Influence Operations,card:conflict-power scope-cut:health-misinformation,subdomain default,
+67.03.03,4.1,DSIT2023,Misuse risks / Disinformation and Influence Operations,card:conflict-power scope-cut:health-misinformation,entry,influence operations on political issues
 67.04.00,5.2,DSIT2023,Loss of control / -,not-dalys,subdomain default,
 67.04.01,5.2,DSIT2023,Loss of control / Humans might increasingly hand over control to misaligned AI systems,not-dalys,subdomain default,
 67.04.02,7.1,DSIT2023,Loss of control / Future AI systems might actively reduce human control,scope-cut:loss-of-control,subdomain default,
@@ -1755,7 +1755,7 @@ key,subdomain,framework,name,to,basis,why
 72.01.01,4.2,Tse2025,Misuse Risks / Cyber Offense Risks,card:cyber-health-infrastructure,entry,cyber offence
 72.01.02,4.2,Tse2025,Misuse Risks / Biological and Chemical Risks,card:bio-misuse gap:chemical-radiological-weapons,entry,biological and chemical
 72.01.03,4.2,Tse2025,Misuse Risks / Physical Harm and Injury Risks,gap:embodied-ai-physical-harm,entry,physical harm through malicious use of embodied AI
-72.01.04,4.1,Tse2025,Misuse Risks / Large-Scale Persuasion and Harmful Manipulation Risks,card:conflict-power scope-cut:health-misinformation,subdomain default,
+72.01.04,4.1,Tse2025,Misuse Risks / Large-Scale Persuasion and Harmful Manipulation Risks,card:conflict-power scope-cut:health-misinformation,entry,manipulation compromising social stability
 72.02.00,5.2,Tse2025,Loss of Control Risks,not-dalys,subdomain default,
 72.02.01,5.2,Tse2025,Loss of Control Risks / Passive loss of control,not-dalys,subdomain default,
 72.02.02,7.1,Tse2025,Loss of Control Risks / Active loss of control,scope-cut:loss-of-control,subdomain default,

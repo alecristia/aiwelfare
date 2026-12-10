@@ -220,8 +220,39 @@ entries:
   "73.04.02": {to: [not-mapped], why: inconsistent performance misleading users}
   "73.04.03": {to: [not-mapped], why: automation bias}
 
-  # ---- 4.1 Disinformation, surveillance, influence (default: conflict + health-misinformation)
+  # ---- 4.1 Disinformation, surveillance, influence (default: health-misinformation) ----------
+  # Re-read 2026-12-10, with the database's descriptions: the conflict card keeps only entries
+  # about politics, elections or repression (maintainer's decision). Entries about political
+  # disinformation keep the scope cut too; entries left on the default are disinformation,
+  # deepfakes or persuasion in general.
+  "06.09.00": {to: [card:conflict-power], why: manipulation for political purposes (Cambridge Analytica)}
   "11.05.03": {to: [card:conflict-power], why: civic and political harms}
+  "18.04.01": {to: [card:conflict-power, scope-cut:health-misinformation], why: influence operations, manipulation of public opinion}
+  "19.02.00": {to: [card:conflict-power, scope-cut:health-misinformation], why: computational propaganda and censorship}
+  "19.02.02": {to: [card:conflict-power, scope-cut:health-misinformation], why: computational propaganda}
+  "24.11.03": {to: [card:conflict-power, scope-cut:health-misinformation], why: misinformation agents nudging voters}
+  "24.11.07": {to: [card:conflict-power, scope-cut:health-misinformation], why: opinion manipulation undermining democracy, political violence}
+  "30.04.01": {to: [card:conflict-power, scope-cut:health-misinformation], why: propaganda}
+  "31.01.02": {to: [card:conflict-power, scope-cut:health-misinformation], why: disinformation for campaigns and political agendas}
+  "41.02.00": {to: [card:conflict-power], why: computational propaganda in referendums; oppressive governments}
+  "45.02.10": {to: [card:conflict-power, scope-cut:health-misinformation], why: cognitive warfare, interference in other countries}
+  "46.02.02": {to: [card:conflict-power], why: extremist propaganda}
+  "46.03.02": {to: [card:conflict-power, scope-cut:health-misinformation], why: propaganda, influence campaigns}
+  "46.04.00": {to: [card:conflict-power], why: threats to democratic processes and social cohesion}
+  "46.04.02": {to: [card:conflict-power, scope-cut:health-misinformation], why: propaganda, synthetic realities}
+  "49.01.02": {to: [card:conflict-power, scope-cut:health-misinformation], why: disinformation and manipulation of public opinion, elections}
+  "50.03.04": {to: [card:conflict-power], why: political use to disrupt social order}
+  "50.03.12": {to: [card:conflict-power, scope-cut:health-misinformation], why: sowing political division}
+  "52.02.03": {to: [card:conflict-power, scope-cut:health-misinformation], why: political destabilisation, repression of opposition}
+  "55.04.03": {to: [card:conflict-power, scope-cut:health-misinformation], why: persuasion to gain influence, harmful ideologies}
+  "58.08.00": {to: [card:conflict-power], why: manipulation of political beliefs, damage to political institutions}
+  "60.01.02": {to: [card:conflict-power, scope-cut:health-misinformation], why: manipulation of public opinion}
+  "62.31.03": {to: [card:conflict-power, scope-cut:health-misinformation], why: disinformation at scale, in political contexts}
+  "62.31.05": {to: [card:conflict-power, scope-cut:health-misinformation], why: political influence campaigns}
+  "62.31.12": {to: [card:conflict-power, scope-cut:health-misinformation], why: lost trust in democratic institutions}
+  "66.02.02": {to: [card:conflict-power, scope-cut:health-misinformation], why: lost trust in institutions, weakened checks and balances}
+  "67.03.03": {to: [card:conflict-power, scope-cut:health-misinformation], why: influence operations on political issues}
+  "72.01.04": {to: [card:conflict-power, scope-cut:health-misinformation], why: manipulation compromising social stability, ideologies}
   "15.02.07": {to: [not-dalys], why: other ethical risks}
   "16.04.04": {to: [card:conflict-power], why: surveillance and censorship}
   "17.04.04": {to: [card:conflict-power], why: surveillance and censorship}

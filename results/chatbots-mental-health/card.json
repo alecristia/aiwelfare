@@ -1697,12 +1697,18 @@
  "provenance": {
   "model": "models/chatbots_mental_health.py",
   "card_source": "cards/chatbots-mental-health.md",
-  "commit": "6f1b1f4",
+  "commit": "ad92641",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "ad92641",
+   "date": "2026-12-10",
+   "change": "Conflict card keeps only political 4.1 entries of the MIT repository",
+   "why": "Why: subdomain 4.1 (disinformation, surveillance, influence) sent every entry to the conflict card by default, so general disinformation, deepfakes and persuasion counted as conflict and power concentration. The maintainer decided (2026-12-10) that the conflict card keeps only entries about politics, elections or repression."
+  },
   {
    "commit": "4f3c4d3",
    "date": "2026-12-10",

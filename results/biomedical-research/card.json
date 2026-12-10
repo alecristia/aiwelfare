@@ -638,12 +638,18 @@
  "provenance": {
   "model": "models/biomedical_research.py",
   "card_source": "cards/biomedical-research.md",
-  "commit": "6f1b1f4",
+  "commit": "ad92641",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "ad92641",
+   "date": "2026-12-10",
+   "change": "Conflict card keeps only political 4.1 entries of the MIT repository",
+   "why": "Why: subdomain 4.1 (disinformation, surveillance, influence) sent every entry to the conflict card by default, so general disinformation, deepfakes and persuasion counted as conflict and power concentration. The maintainer decided (2026-12-10) that the conflict card keeps only entries about politics, elections or repression."
+  },
   {
    "commit": "a1a8245",
    "date": "2026-12-10",

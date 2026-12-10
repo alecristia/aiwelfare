@@ -8,7 +8,7 @@ The cards were chosen from a list of pathways named in the search brief (`docs/r
 
 - **Source:** the repository's database, version 4 (3 December 2025, CC BY 4.0), registered as `slattery-2025-mit-ai-risk-repository-v4` and annexed (the xlsx file the mapping was made from, pinned by checksum). It holds **1,835 risk entries** (570 categories and 1,265 subcategories) from 74 frameworks, each coded by the repository's authors to one of 24 subdomains, to a domain only, or to "Excluded".
 - **Layer 1, the subdomains** (`related_work/mit-ai-risk-repository/subdomains.yaml`): each subdomain has a default destination and a one-line reason.
-- **Layer 2, the entries** (`related_work/mit-ai-risk-repository/entries.yaml`): 419 entries whose destination differs from their subdomain's default, each with its reason. Subdomains whose entries split across destinations were read entry by entry (weapons and cyberattacks, dangerous capabilities, robustness, false information, overreliance, disinformation and surveillance, power, employment, devaluation of effort, environment, the domain-only codes and every "Excluded" entry). The others were searched for health terms; their remaining entries take the default.
+- **Layer 2, the entries** (`related_work/mit-ai-risk-repository/entries.yaml`): 446 entries (419 before the 4.1 entries were re-read, 2026-12-10) whose destination differs from their subdomain's default, each with its reason. Subdomains whose entries split across destinations were read entry by entry (weapons and cyberattacks, dangerous capabilities, robustness, false information, overreliance, disinformation and surveillance, power, employment, devaluation of effort, environment, the domain-only codes and every "Excluded" entry). The others were searched for health terms; their remaining entries take the default.
 - **Result** (`build_mapping.py` writes `mapping.csv`, one row per entry, and `summary.json`): every one of the 1,835 entries has a destination; the script checks that every card, scope cut and entry ID it names exists.
 
 ```
@@ -25,10 +25,10 @@ An entry can have more than one destination (e.g. "CBRN weapons" goes to bio mis
 | Not mapped (`not-mapped`) | 439 | Causes and mechanisms rather than pathways: racing, weak governance, opacity, hallucination in general, jailbreaks, multi-agent failures, and harm *types* such as "loss of life". The project maps risks, not their causes (D3, amended 2026-12-10) |
 | Excluded by the repository's authors | 218 | Headings and non-risks the repository itself excludes; each was read, and 18 that name a health pathway or harm were remapped |
 | Scope cut: loss of control | 178 | Misalignment and dangerous capabilities of autonomous AI |
-| Conflict and power concentration | 148 | Political disinformation, surveillance, autocratisation, autonomous weapons, military AI, nuclear |
+| Conflict and power concentration | 125 | Political disinformation, surveillance, autocratisation, autonomous weapons, military AI, nuclear (148 before the 4.1 entries were re-read; see below) |
 | Cyberattacks on health and critical infrastructure | 70 | AI-assisted cyber offence; AI failures in critical infrastructure (on the card, not modelled) |
-| Scope cut: health misinformation | 65 | Disinformation and misinformation spreading through society |
 | Bio misuse | 62 | Bioweapons, dual-use life science, CBRN in general |
+| Scope cut: health misinformation | 59 | Disinformation, deepfakes and persuasion in general, spreading through society |
 | Chatbots and mental health | 51 | Emotional dependence, isolation, self-harm and suicide content (suicide and self-harm are not modelled on the card) |
 | Environmental footprint | 48 | Energy, emissions, water, e-waste, resource extraction (only air pollution is modelled) |
 | Labour displacement | 43 | Job loss to automation |
@@ -72,7 +72,8 @@ Each gap is either a new card, a component of an existing card, or a new scope c
 
 - **Suicide and self-harm** appear in 10+ entries. They belong to the chatbots-and-mental-health card. Since 2026-12-10 the card counts the suicide burden carried by depression (GBD 2010, Ferrari et al.); direct effects of chatbots on suicide are still not modelled.
 - **AI failures in critical infrastructure** (grids, water, nuclear power control; about 8 entries) belong to the cyberattacks card, which lists them as not modelled.
-- **The health-misinformation scope cut** collects 65 entries, more than five of the cards. The scope cut said its evidence was not yet searched.
+- **The 4.1 entries were re-read on 2026-12-10** (maintainer's decision), with the database's descriptions. Until then the subdomain's default sent every entry to both the conflict card and the health-misinformation scope cut. Now the default is the scope cut only. The conflict card keeps 48 of the subdomain's entries (71 before), each mapped one by one: those about politics, elections or repression (surveillance, censorship, propaganda, influence operations, election interference, trust in democratic institutions). Those about political disinformation keep the scope cut too. 23 entries about disinformation, deepfakes or persuasion in general left the conflict card. Reasons: `entries.yaml`, section 4.1.
+- **The health-misinformation scope cut** collects 59 entries, more than four of the cards. The scope cut said its evidence was not yet searched.
 - **The loss-of-control scope cut** collects 178 entries, the largest destination after the two catch-alls.
 - **The environmental-footprint card** gets 48 entries, most about energy, carbon and water; only the air-pollution part is modelled.
 
@@ -80,7 +81,7 @@ Each gap is either a new card, a component of an existing card, or a new scope c
 
 1. ~~A destination for causes and mechanisms.~~ **Decided 2026-12-10:** the 439 entries that describe causes, mechanisms or harm types are "not mapped", not a gap and not a card; scope cuts count as mapped (D3, amended).
 2. **The five gaps** (D2): for each, a new triage card, a component of an existing card, or a scope cut.
-3. **What the cards' `index_entries` hold.** **Decided 2026-12-10:** the number of frameworks naming the card's pathways and the main subdomains with counts; the full list of entries behind a CLI command (`aiwelfare index risk/<id>`), shown collapsed on the card page. **Built 2026-12-10** (`src/aiwelfare/mit_index.py`; counts are read from `mapping.csv`, so they change when the mapping does). Next, the 4.1 entries are re-read, so that the conflict card keeps only those about politics, elections or repression. Six cards have more than 40 entries, so this applies to all of them, not only conflict.
+3. **What the cards' `index_entries` hold.** **Decided 2026-12-10:** the number of frameworks naming the card's pathways and the main subdomains with counts; the full list of entries behind a CLI command (`aiwelfare index risk/<id>`), shown collapsed on the card page. **Built 2026-12-10** (`src/aiwelfare/mit_index.py`; counts are read from `mapping.csv`, so they change when the mapping does). **The 4.1 entries were re-read 2026-12-10**, so that the conflict card keeps only those about politics, elections or repression (see "Not gaps, but worth a look").
 4. **Spot-check** (agreed 2026-12-10): 30 entries from `mapping.csv`, 15 from the entry-level decisions and 15 from the subdomain defaults, drawn with a fixed seed. A disagreement rate above about 1 in 10 would call for a second reading of the searched (not read) subdomains.
 
 ## Not done yet
