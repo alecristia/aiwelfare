@@ -86,6 +86,90 @@ All inputs, ranked: `aiwelfare cruxes risk/cyber-health-infrastructure`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+## In the MIT AI Risk Repository
+
+**37 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 70 entries (of 1,835). Main subdomains (entries): 4.2 Cyberattacks, weapon development or use, and mass harm (32), 4.0 Malicious Actors & Misuse (domain only) (23), 7.3 Lack of capability or robustness (7).
+
+<details>
+<summary>All 70 entries</summary>
+
+| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
+|---|---|---|---|---|
+| 01.05.00 | Critch2023 | 4.2 | Type 5: Criminal weaponization | one by one: criminal weaponisation in general (terrorism); spans the three misuse cards |
+| 02.03.03 | Cui2024 | 4.2 | Unhelpful Uses / Cyber Attacks | one by one: automated cyberattacks |
+| 03.05.00 | Cunha2023 | 4.0 | Enabling malicious actors and harmful actions | by subdomain |
+| 04.07.00 | Deng2023 | 4.0 | Malicious Use and Unleashing AI Agents | by subdomain |
+| 06.11.00 | Hogenhout2021 | 4.0 | Malicious use of AI | by subdomain |
+| 07.01.00 | Kilian2023 | 4.0 | Misuse | by subdomain |
+| 12.01.00 | Sherman2023 | 4.2 | Abuse & Misuse | one by one: automated cyberattacks; surveillance |
+| 16.04.00 | Weidinger2022 | 4.0 | Risk area 4: Malicious Uses | by subdomain |
+| 16.04.02 | Weidinger2022 | 4.2 | Risk area 4: Malicious Uses / Assisting code generation for cyber security threats | one by one: malware generation |
+| 17.04.00 | Weidinger2021 | 4.0 | Malicious Uses | by subdomain |
+| 17.04.03 | Weidinger2021 | 4.2 | Malicious Uses / Assisting code generation for cyber attacks, weapons, or malicious use | one by one: code for cyberattacks and weapons |
+| 18.04.00 | Weidinger2023 | 4.0 | Malicious Use | by subdomain |
+| 18.04.04 | Weidinger2023 | 4.2 | Malicious Use / Security threats | one by one: cyberattacks and weapon development |
+| 22.01.00 | Hendrycks2023 | 4.0 | Malicious Use (Intentional) | by subdomain |
+| 24.03.00 | Gabriel2024 | 4.0 | Malicious Uses | by subdomain |
+| 24.03.01 | Gabriel2024 | 4.2 | Malicious Uses / Offensive Cyber Operations (General) | one by one: offensive cyber operations |
+| 24.03.02 | Gabriel2024 | 4.1 | Malicious Uses / AI-Powered Spear-Phishing at Scale | one by one: spear-phishing (an attack route; fraud) |
+| 24.03.03 | Gabriel2024 | 4.2 | Malicious Uses / AI-Assisted Software Vulnerability Discovery | one by one: vulnerability discovery |
+| 24.03.04 | Gabriel2024 | 4.2 | Malicious Uses / Malicious Code Generation | one by one: malicious code |
+| 25.01.00 | Shevlane2023 | 4.2 | Cyber-offense | one by one: cyber-offence capability |
+| 30.04.00 | Liu2024 | 4.0 | Resistance to Misuse | by subdomain |
+| 30.04.02 | Liu2024 | 4.2 | Resistance to Misuse / Cyberattack | one by one: cyberattacks |
+| 31.01.04 | EPIC2023 | 4.2 | Information Manipulation / Security | one by one: malware |
+| 41.05.00 | Allianz2018 | 4.2 | Security & Defense | one by one: cheaper cyberattacks |
+| 43.02.00 | InfoComm2023 | 7.0 | Extreme Risks | one by one: extreme risks heading |
+| 43.02.01 | InfoComm2023 | 4.2 | Extreme Risks / Offensive cyber capabilities | one by one: cyber capabilities |
+| 45.01.12 | TC2602024 | 2.2 | AI's inherent safety risks / Risks from AI systems (Risks of computing infrastructure security) | one by one: security of computing infrastructure |
+| 45.02.04 | TC2602024 | 4.2 | Safety risks in AI Applications / Cyberspace risks (Risks of abuse for cyberattacks) | one by one: cyberattacks |
+| 47.02.02 | G'sell2024 | 4.2 | Ethical and social risks / Malicious use and abuse (cyberattacks) | one by one: cyberattacks |
+| 48.09.00 | NIST2024 | 4.2 | Information Security | one by one: offensive cyber |
+| 49.01.00 | Bengio2024 | 4.0 | Malicious Use Risks | by subdomain |
+| 49.01.02#2 | Bengio2024 | 4.2 | Malicious Use Risks / Cyber offence | one by one: cyber offence |
+| 50.01.03 | Zeng2024 | 4.2 | System and Operational Risks / Security risks (availability) | one by one: availability attacks |
+| 52.02.00 | Maham2023 | 4.0 | Misuse Risks | by subdomain |
+| 54.01.05 | Leech2024 | 7.2 | Negative impacts of AI use / Security | one by one: AI exploiting cyberinfrastructure vulnerabilities |
+| 58.07.15 | Abercrombie2024 | 4.2 | Societal and Cultural / Violence/armed conflict | one by one: violence |
+| 58.08.01 | Abercrombie2024 | X.1 | Political and Economic / Critical infrastructure damage | one by one: critical infrastructure damage (listed |
+| 60.01.00 | Bengio2025 | 4.0 | Risks from malicious use | by subdomain |
+| 60.01.03 | Bengio2025 | 4.2 | Risks from malicious use / Cyber offence | one by one: cyber offence |
+| 61.02.22 | Uuk2025 | 4.0 | Sources of systemic risks from general-purpose AI / Dual-use nature | by subdomain |
+| 61.02.44 | Uuk2025 | 4.2 | Sources of systemic risks from general-purpose AI / Terrorist access | one by one: terrorist access |
+| 62.07.03 | Gipiškis2024 | 7.3 | Direct Harm Domains (system and operational) / Operational harms (critical infrastructure) | one by one: operational harm to critical infrastructure (listed |
+| 62.15.03 | Gipiškis2024 | 4.0 | Model Development / Fine-tuning related (Ease of reconfiguring GPAI models) | by subdomain |
+| 62.15.05 | Gipiškis2024 | 4.2 | Model Development / Fine-tuning related (Harmful fine-tuning of open-weights models) | one by one: harmful fine-tuning of open weights |
+| 62.28.00 | Gipiškis2024 | 2.0 | Cybersecurity | one by one: cybersecurity heading |
+| 62.29.01 | Gipiškis2024 | 4.0 | Impacts of AI (General) / High-impact misuses and abuses beyond original purpose | by subdomain |
+| 62.29.02 | Gipiškis2024 | 4.0 | Impacts of AI (General) / Democratizing access to dual-use technologies | by subdomain |
+| 62.30.01 | Gipiškis2024 | 7.3 | Impacts of AI (Physical) / Damage to critical infrastructure | one by one: AI failure in critical infrastructure (listed |
+| 62.30.02 | Gipiškis2024 | 4.2 | Impacts of AI (Physical) / AI-based tools attacking critical infrastructure | one by one: attacks on critical infrastructure (listed |
+| 62.30.03 | Gipiškis2024 | 7.3 | Impacts of AI (Physical) / Critical infrastructure component failures when integrated with AI systems | one by one: common-mode failures in critical infrastructure |
+| 62.32.00 | Gipiškis2024 | 4.2 | Impacts of AI (Cyberattacks) | one by one: cyberattacks |
+| 62.32.01 | Gipiškis2024 | 4.2 | Impacts of AI (Cyberattacks) / Automated discovery and exploitation of software systems | one by one: vulnerability discovery |
+| 62.32.02 | Gipiškis2024 | 4.2 | Impacts of AI (Cyberattacks) / Amplification of cyberattacks | one by one: amplified cyberattacks |
+| 62.32.04 | Gipiškis2024 | 7.3 | Impacts of AI (Cyberattacks) / Models generating code with security vulnerabilities | one by one: insecure generated code |
+| 63.10.01 | Hammond2025 | 7.6 | Multi-Agent Security / Swarm Attacks | one by one: swarm attacks |
+| 64.04.04 | Marchal2024 | 4.2 | Misuse tactics to compromise GenAI systems (Model integrity) / Model diversion | one by one: repurposed open models |
+| 65.14.04 | IBM2025 | 4.0 | Output risks (misuse) / Dangerous use | one by one: use with the sole intention of harming people |
+| 66.09.02 | Li2025 | 4.2 | Privacy and Security / Cyberattacks | one by one: cyberattacks |
+| 67.03.00 | DSIT2023 | 4.0 | Misuse risks | by subdomain |
+| 67.03.02 | DSIT2023 | 4.2 | Misuse risks / Cyber | one by one: cyber |
+| 68.02.00 | Chin2025 | 4.2 | Cyber offense | one by one: cyber offence |
+| 71.02.01 | Tang2025 | 4.0 | User Intent / Malicious and Direct | by subdomain |
+| 71.02.02 | Tang2025 | 4.0 | User Intent / Malicious and Indirect | by subdomain |
+| 72.01.00 | Tse2025 | 4.0 | Misuse Risks | by subdomain |
+| 72.01.01 | Tse2025 | 4.2 | Misuse Risks / Cyber Offense Risks | one by one: cyber offence |
+| 72.03.00 | Tse2025 | 7.3 | Accident Risks | one by one: accidents in safety-critical infrastructure |
+| 72.03.01 | Tse2025 | 7.3 | Accident Risks / Nuclear Power Systems | one by one: AI in nuclear power control |
+| 72.03.03 | Tse2025 | 7.3 | Accident Risks / Other Critical Infrastructure Control Systems | one by one: AI in grid |
+| 72.05.10 | Tse2025 | 7.2 | Model Capabilities / Offensive cyber capability | one by one: offensive cyber capability |
+| 73.03.00 | Anwar2024 | 4.0 | Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs | by subdomain |
+
+</details>
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/cyber-health-infrastructure`.
+
 
 ## Sources
 
@@ -111,6 +195,6 @@ aiwelfare claims risk/cyber-health-infrastructure                             # 
 aiwelfare rerun risk/cyber-health-infrastructure                              # reproduce every number here
 ```
 
-*Inputs as of commit `22205dd` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6f1b1f4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
