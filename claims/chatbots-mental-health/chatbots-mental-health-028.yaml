@@ -1,0 +1,29 @@
+id: chatbots-mental-health-028
+risk: chatbots-mental-health
+claim_type: estimate
+source: ferrari-2013-depression-burden-gbd2010
+locator:
+  page: 6
+  table: Table 3
+quote: Total YLDs in 2010
+quantity: mdd_ylds_global_2010
+description: Global years lived with disability from major depressive disorder in GBD 2010.
+value:
+  point: 63179247
+units: YLDs per year
+geography: global
+time_window:
+  start: 2010
+  end: 2010
+  per: year
+counterfactual: not-applicable
+conditions: GBD 2010, MDD as the underlying cause (no deaths are attributed to MDD as a cause), all ages and both
+  sexes.
+evidence_type: measured-data
+evidence_basis: modelled
+tags:
+- baseline
+notes: Table 3, row "Total YLDs in 2010", column MDD, 63,179,247 (dysthymia 11,084,100; depressive disorders
+  74,261,500). No uncertainty interval is given in the table. PDF page 6.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-10'

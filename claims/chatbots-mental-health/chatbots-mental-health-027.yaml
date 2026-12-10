@@ -1,0 +1,34 @@
+id: chatbots-mental-health-027
+risk: chatbots-mental-health
+claim_type: estimate
+source: ferrari-2013-depression-burden-gbd2010
+locator:
+  page: 6
+  section: Results, Attributable Burden
+quote: close to half (46.1% [28.03%–60.8%]) of DALYs originally allocated to suicide
+quantity: share_of_suicide_dalys_attributable_to_mdd
+description: Share of global suicide DALYs in 2010 attributable to major depressive disorder as a risk factor.
+value:
+  interval:
+    low: 0.2803
+    mid: 0.461
+    high: 0.608
+    kind: ci95
+units: share of suicide DALYs (0-1)
+geography: global
+time_window:
+  start: 2010
+  end: 2010
+  per: year
+counterfactual: not-applicable
+conditions: GBD 2010 comparative risk assessment; MDD as a risk factor for suicide, with a pooled relative risk and
+  MDD prevalence; suicide DALYs that GBD 2010 allocated to self-harm.
+evidence_type: measured-data
+evidence_basis: modelled
+tags:
+- severity
+notes: The quote continues "(included as intentional injuries in the GBD cause list) could be re-attributed to MDD."
+  The same paragraph says MDD "explained a further 16 million DALYs" as a risk factor for suicide (46.1% of the 36.2
+  million suicide DALYs in claim 026). GBD 95% uncertainty interval, recorded as ci95. PDF page 6.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-10'

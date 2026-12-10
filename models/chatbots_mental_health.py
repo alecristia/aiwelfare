@@ -19,8 +19,17 @@ Model (per simulated future, per year t in WINDOW; both components are magnitude
                 × share who use chatbots for support
                 × disability weight × (trial effect in points × share retained ÷ baseline score)
 
-Both components are prevalence-based: a case lasting a year counts its disability weight once.
-Suicide, psychosis and other outcomes are not modelled (see the card).
+    suicide (harm) and suicide averted (benefit), through depression
+        suicide DALYs per depression YLD = suicide DALYs (GBD 2010)
+                                           × share attributable to major depression
+                                           ÷ major depression's YLDs (GBD 2010)
+        DALYs = depression harm (or therapy benefit) × suicide DALYs per depression YLD
+
+Both depression components are prevalence-based: a case lasting a year counts its disability
+weight once. The suicide components assume that depression caused (or relieved) by chatbots
+carries the average suicide risk of depression, per year lived with it. Direct effects of
+chatbots on suicide (encouragement, or referral to crisis lines) are not modelled; nor are
+psychosis and other outcomes (see the card).
 
 Counterfactuals (VISION.md, Modelling decisions §1):
     no-ai        all heavy use counts
@@ -54,6 +63,8 @@ BREAKDOWN_NOT_MODELLED = "Not attempted in triage (D18); not yet supported for n
 COMPONENTS = {
     "depression": ("harm", "depression linked to heavy personal chatbot use"),
     "therapy": ("benefit", "therapy-like support for people with depression"),
+    "suicide": ("harm", "suicide burden of the extra depression"),
+    "suicide_averted": ("benefit", "suicide burden of the depression relieved"),
 }
 C = "chatbots-mental-health-{:03d}".format
 
@@ -174,6 +185,31 @@ def params(ds):
             "symptoms, assuming disability falls in proportion to PHQ-9 points.",
             fixed=True,
         ),
+        Param(
+            "suicide_dalys_2010",
+            "Global suicide DALYs, GBD 2010",
+            [C(26)],
+            fixed(v(26)["interval"]["mid"]),
+            "Central value; its uncertainty is carried by the attributable share, which GBD "
+            "estimated from the same data.",
+            fixed=True,
+        ),
+        Param(
+            "mdd_suicide_share",
+            "Share of suicide DALYs attributable to major depression, GBD 2010",
+            [C(27)],
+            lognormal_ci(*_iv(v(27))),
+            "Lognormal through the stated 95% uncertainty interval.",
+        ),
+        Param(
+            "mdd_ylds_2010",
+            "Global YLDs from major depression, GBD 2010",
+            [C(28)],
+            fixed(v(28)["point"]),
+            "Taken as stated. Dividing suicide DALYs attributable to depression by depression's "
+            "YLDs gives the suicide burden per year lived with depression (about 0.26).",
+            fixed=True,
+        ),
     ]
 
 
@@ -209,4 +245,10 @@ def simulate(x, counterfactual):
         effect_points * np.minimum(x["effect_transfer"], 1.0) / x["baseline_score"], 1.0
     )
     benefit = users * x["prev_heavy_users"] * np.minimum(x["seeking_support"], 1.0) * dw * relief
-    return {"depression": harm, "therapy": benefit}
+    suicide_per_yld = x["suicide_dalys_2010"] * x["mdd_suicide_share"] / x["mdd_ylds_2010"]
+    return {
+        "depression": harm,
+        "therapy": benefit,
+        "suicide": harm * suicide_per_yld,
+        "suicide_averted": benefit * suicide_per_yld,
+    }

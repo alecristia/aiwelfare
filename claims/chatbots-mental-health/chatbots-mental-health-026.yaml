@@ -1,0 +1,31 @@
+id: chatbots-mental-health-026
+risk: chatbots-mental-health
+claim_type: estimate
+source: ferrari-2014-suicide-attributable-burden
+locator:
+  page: 1
+  section: Abstract, Results
+quote: of the 36.2 million (26.5–44.3 million) DALYs allocated to suicide in 2010
+quantity: suicide_dalys_global_2010
+description: Global DALYs from suicide in GBD 2010.
+value:
+  interval:
+    low: 26500000
+    mid: 36200000
+    high: 44300000
+    kind: ci95
+units: DALYs per year
+geography: global
+time_window:
+  start: 2010
+  end: 2010
+  per: year
+counterfactual: not-applicable
+conditions: GBD 2010 cause 'self-harm' (suicide), all ages and both sexes.
+evidence_type: measured-data
+evidence_basis: modelled
+tags:
+- baseline
+notes: GBD 95% uncertainty interval, recorded as ci95.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-10'
