@@ -610,6 +610,27 @@ def test_report_whatif_matches_the_cli():
     assert w["median"] == pytest.approx(out["yours"]["median"])
 
 
+def test_report_flowcharts_use_the_repository_counts():
+    from aiwelfare import flowcharts, report
+
+    r = report.load(ROOT)
+    inv = report.inventory(r)
+    c = flowcharts.search_counts(ROOT)
+    assert (c["claims"], c["speculation"], c["cited"]) == (
+        inv["claims"],
+        inv["speculation_claims"],
+        inv["sources"],
+    )
+    svg = flowcharts.search_flow(ROOT)
+    assert svg.startswith("<svg") and f"{c['claims']} claims" in svg
+    m = flowcharts.mapping_counts(ROOT)
+    summary = json.loads((ROOT / mit_index.SUMMARY).read_text())
+    assert m["entries"] == summary["entries"] and m["frameworks"] == summary["frameworks"]
+    assert m["on_cards"] <= sum(n for _, n in m["per_card"])  # an entry can go to two cards
+    svg = flowcharts.mapping_flow(ROOT)
+    assert f"{m['entries']:,} MIT entries" in svg and f"Not mapped: {m['not_mapped']}" in svg
+
+
 @pytest.mark.parametrize(
     "v, kind, expected",
     [(2_000, "risk", "2.0k"), (2_000, "benefit", "2.0k averted"), (-2_000, "net", "2.0k averted"),

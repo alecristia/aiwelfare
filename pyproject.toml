@@ -47,6 +47,7 @@ select = ["E", "F", "I", "B", "UP"]
 "src/aiwelfare/card.py" = ["E501"]
 "src/aiwelfare/cli.py" = ["E501"]
 "src/aiwelfare/site.py" = ["E501"]
+"src/aiwelfare/flowcharts.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

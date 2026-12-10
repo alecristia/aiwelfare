@@ -19,7 +19,7 @@ jupyter: python3
 # repository's seed (src/aiwelfare/report.py). Render with `datalad run` (docs/outreach/README.md).
 from pathlib import Path
 
-from aiwelfare import engine
+from aiwelfare import engine, flowcharts
 from aiwelfare import report as R
 from aiwelfare.dotplot import fmt
 
@@ -203,15 +203,40 @@ The cards were defined from the top down, to avoid one card per pathway that the
 - entries the repository's own authors exclude (`{python} mit["excluded"]`), each of which was read;
 - a **gap**: a health pathway with no card and no scope cut.
 
-The mapping found `{python} len(gaps)` gaps (`{python} mit["only_gaps"]` entries map only to a gap): chemical and radiological weapons (`{python} gaps["chemical-radiological-weapons"]` entries), help with violence and crime (`{python} gaps["violence-and-crime-assistance"]`), child sexual abuse (`{python} gaps["child-sexual-abuse"]`), physical harm from embodied AI such as robots and drones (`{python} gaps["embodied-ai-physical-harm"]`), and non-consensual sexual images (`{python} gaps["sexual-image-abuse"]`). None needs a new card. The maintainer assigned each to an existing card or a scope cut: chemical weapons to biological misuse; terrorism, including attacks with drones, to conflict; sexual image abuse to the chatbots card, widened to generative AI and mental health; robot accidents to autonomous vehicles, widened to robots; interpersonal crime and child sexual abuse become scope cuts, because no source links AI to their rates. The new components are not yet modelled. A disagreement found while mapping was also settled: general disinformation is not counted on the conflict card; only entries about politics, elections or repression are.
+The mapping found `{python} len(gaps)` gaps (`{python} mit["only_gaps"]` entries map only to a gap): chemical and radiological weapons (`{python} gaps["chemical-radiological-weapons"]` entries), help with violence and crime (`{python} gaps["violence-and-crime-assistance"]`), child sexual abuse (`{python} gaps["child-sexual-abuse"]`), physical harm from embodied AI such as robots and drones (`{python} gaps["embodied-ai-physical-harm"]`), and non-consensual sexual images (`{python} gaps["sexual-image-abuse"]`). None needs a new card. The maintainer assigned each to an existing card or a scope cut: chemical weapons to biological misuse; terrorism, including attacks with drones, to conflict; sexual image abuse to the chatbots card, widened to generative AI and mental health; robot accidents to autonomous vehicles, widened to robots; interpersonal crime and child sexual abuse become scope cuts, because no source links AI to their rates. The new components are not yet modelled. A disagreement found while mapping was also settled: general disinformation is not counted on the conflict card; only entries about politics, elections or repression are. Figure 1 shows the whole flow, from the ideas the cards came from to where each entry went.
+
+```{python}
+#| output: asis
+Path("figures").mkdir(exist_ok=True)
+Path("figures/mapping-flow.svg").write_text(flowcharts.mapping_flow(root))
+print(
+    "![Figure 1. Where the cards' pathways came from, and where each entry of the MIT AI Risk "
+    "Repository went. An entry can go to more than one destination, so the counts on the right "
+    "add up to more than the total. The dashed arrow: each gap was assigned to an existing card "
+    "or a scope cut (2026-12-10). One entry with its text in the source framework: "
+    "`aiwelfare index entry/<key>`.](figures/mapping-flow.svg)"
+)
+```
 
 These counts measure how often frameworks mention a pathway, not how large it is. The frameworks are mostly about general-purpose AI, so sector uses such as medicine and driving are rare in them while they are among the better-measured pathways here, and the benefit cards have no entries at all. The mapping is one agent's reading; a spot-check by the maintainer is planned (Section 4).
 
 ### 2.4 Finding sources
 
-Sources were found in two stages, summarised in Figure 1 in the style of a PRISMA flow diagram (Page et al., 2021).
+Sources were found in two stages, summarised in Figure 2 in the style of a PRISMA flow diagram (Page et al., 2021).
 
-*[Figure 1, to draw: search flow, from `related_work/search_log.md`. The* Lancet *Commission's claims form a reference set, not used by any card.]*
+```{python}
+#| output: asis
+Path("figures").mkdir(exist_ok=True)
+Path("figures/search-flow.svg").write_text(flowcharts.search_flow(root))
+sc_counts = flowcharts.search_counts(root)
+print(
+    "![Figure 2. How sources and claims were found, in the style of a PRISMA flow diagram. "
+    "Counts of queries and screened results are from `related_work/search_log.md`; the others "
+    "are computed from the repository's files. Registered sources include some no card cites, "
+    f"such as the *Lancet* Commission, whose {sc_counts['reference_claims']} claims form a "
+    "reference set.](figures/search-flow.svg)"
+)
+```
 
 **Stage 1: a search for prior work (2026-11-25 and 27).** The aim was to find any work that had already estimated AI's health effects, and the main evidence for each pathway. The agent followed a written brief that listed the pathways to cover, the kinds of source to admit and a stopping rule: stop after two consecutive rounds with no new item of the two most relevant kinds. It ran four rounds of web searches (57 queries, about 620 results screened). Rounds 1–3 covered the pathways in the brief, and round 4 followed forward citations from the closest items. It used Europe PMC for abstracts when publishers blocked automated access. The maintainer's review found that the brief had not named two pathways, AI-enabled autocratisation and AI in armed conflict, so a fifth, targeted round of eight queries followed. Each item opened and read was catalogued in one of five tiers, from multi-risk syntheses (A) to methods (D) and adjacent evidence (E). Every query is logged with what it found, including queries that found nothing.
 
@@ -330,11 +355,11 @@ Three results stand out.
 2. **All speculative inputs together change `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` verdicts.** Only `{python} names(sc["robust"])` keep their verdict at both ends. Their verdicts are robust to speculation as the agent bounded it. Whether those bounds are wide enough is a separate question this test cannot answer.
 3. **For both net cards, speculation decides the sign.** With every speculative input at one end, clinical AI's median is `{python} net_extremes("clinical-ai")[0]` DALYs; at the other end it is `{python} net_extremes("clinical-ai")[1]`. Chatbots and mental health goes from `{python} net_extremes("chatbots-mental-health")[0]` to `{python} net_extremes("chatbots-mental-health")[1]`. Fixing inputs removes spread, so part of the move from "unknown" to a definite verdict is mechanical. The reversal of sign is not.
 
-Figure 2 shows the same test for the cards with a fixed sign, plotting the quantity the verdict rule reads: the upper end of the 90% interval.
+Figure 3 shows the same test for the cards with a fixed sign, plotting the quantity the verdict rule reads: the upper end of the 90% interval.
 
 ```{python}
 #| label: stress-figure
-#| fig-cap: "Figure 2. Output of `aiwelfare stress all`: frozen-2026 comparison, the repository's seed and draws. The two net cards are omitted because their sign changes. Dashed line: 1/1,000 of the smallest baseline."
+#| fig-cap: "Figure 3. Output of `aiwelfare stress all`: frozen-2026 comparison, the repository's seed and draws. The two net cards are omitted because their sign changes. Dashed line: 1/1,000 of the smallest baseline."
 R.stress_figure(r, stress);
 ```
 
