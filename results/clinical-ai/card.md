@@ -117,7 +117,7 @@ All inputs, ranked: `aiwelfare cruxes risk/clinical-ai`.
 
 ## In the MIT AI Risk Repository
 
-**13 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 13 entries (of 1,835). Main subdomains (entries): 3.1 False or misleading information (7), 5.1 Overreliance and unsafe use (3), 7.3 Lack of capability or robustness (2).
+**13 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 13 entries (of 1,835). Main subdomains (entries): 3.1 False or misleading information (7), 5.1 Overreliance and unsafe use (3), 7.3 Lack of capability or robustness (2).
 
 <details>
 <summary>All 13 entries</summary>
@@ -140,7 +140,7 @@ All inputs, ranked: `aiwelfare cruxes risk/clinical-ai`.
 
 </details>
 
-*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/clinical-ai`.
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/clinical-ai`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
 
 
 ## Sources
@@ -193,6 +193,6 @@ aiwelfare claims risk/clinical-ai                            # every claim, with
 aiwelfare rerun risk/clinical-ai                             # reproduce every number here
 ```
 
-*Inputs as of commit `ad92641` · seed 20261125, 100,000 draws*
+*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
