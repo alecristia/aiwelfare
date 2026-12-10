@@ -82,6 +82,23 @@ All inputs, ranked: `aiwelfare cruxes risk/autonomous-vehicles`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+## In the MIT AI Risk Repository
+
+**3 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 3 entries (of 1,835). Main subdomains (entries): 7.3 Lack of capability or robustness (3).
+
+<details>
+<summary>All 3 entries</summary>
+
+| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
+|---|---|---|---|---|
+| 06.01.00 | Hogenhout2021 | 7.3 | Incompetence | one by one: AI failing at its job |
+| 59.01.00 | Schnitzer2024 | 7.3 | Inadequate specification of ODD | one by one: operational design domain |
+| 62.07.04 | Gipiškis2024 | 7.3 | Direct Harm Domains (system and operational) / Operational harms (other physical systems e.g., transport) | one by one: transport and other physical systems |
+
+</details>
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/autonomous-vehicles`.
+
 
 ## Sources
 
@@ -110,6 +127,6 @@ aiwelfare claims risk/autonomous-vehicles                          # every claim
 aiwelfare rerun risk/autonomous-vehicles                           # reproduce every number here
 ```
 
-*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6f1b1f4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
