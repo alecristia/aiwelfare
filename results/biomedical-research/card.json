@@ -567,7 +567,16 @@
  "neighbour": null,
  "extras": {},
  "limitations": [],
- "index_entries": [],
+ "index_entries": {
+  "source": "slattery-2025-mit-ai-risk-repository-v4",
+  "mapping": "related_work/mit-ai-risk-repository/mapping.csv",
+  "entries": 0,
+  "entries_total": 1835,
+  "frameworks": 0,
+  "frameworks_total": 75,
+  "top_subdomains": [],
+  "list": []
+ },
  "sources": [
   "insilico-2026-rentosertib-phase-3",
   "jayatunga-2024-ai-drugs-clinical-trials",
@@ -629,12 +638,18 @@
  "provenance": {
   "model": "models/biomedical_research.py",
   "card_source": "cards/biomedical-research.md",
-  "commit": "22205dd",
+  "commit": "6f1b1f4",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "a1a8245",
+   "date": "2026-12-10",
+   "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
+   "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
+  },
   {
    "commit": "22205dd",
    "date": "2026-12-08",

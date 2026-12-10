@@ -88,6 +88,12 @@ All inputs, ranked: `aiwelfare cruxes risk/biomedical-research`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+## In the MIT AI Risk Repository
+
+No entry of the MIT AI Risk Repository (1,835 entries from 75 frameworks) maps to this card.
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/biomedical-research`.
+
 
 ## Sources
 
@@ -116,6 +122,6 @@ aiwelfare claims risk/biomedical-research                                  # eve
 aiwelfare rerun risk/biomedical-research                                   # reproduce every number here
 ```
 
-*Inputs as of commit `22205dd` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6f1b1f4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
