@@ -84,7 +84,7 @@ All inputs, ranked: `aiwelfare cruxes risk/autonomous-vehicles`.
 
 ## In the MIT AI Risk Repository
 
-**3 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 3 entries (of 1,835). Main subdomains (entries): 7.3 Lack of capability or robustness (3).
+**3 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 3 entries (of 1,835). Main subdomains (entries): 7.3 Lack of capability or robustness (3).
 
 <details>
 <summary>All 3 entries</summary>
@@ -97,7 +97,7 @@ All inputs, ranked: `aiwelfare cruxes risk/autonomous-vehicles`.
 
 </details>
 
-*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/autonomous-vehicles`.
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/autonomous-vehicles`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
 
 
 ## Sources
@@ -127,6 +127,6 @@ aiwelfare claims risk/autonomous-vehicles                          # every claim
 aiwelfare rerun risk/autonomous-vehicles                           # reproduce every number here
 ```
 
-*Inputs as of commit `ad92641` · seed 20261125, 100,000 draws*
+*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

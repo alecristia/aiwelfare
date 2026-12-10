@@ -110,6 +110,7 @@ uv run aiwelfare show risk/bio-misuse          # a card
 uv run aiwelfare cruxes risk/bio-misuse        # what moves the estimate most
 uv run aiwelfare claims risk/bio-misuse        # every claim, with its source and quote
 uv run aiwelfare whatif risk/bio-misuse --set progress_2031=0.5
+uv run aiwelfare stress all                    # does each verdict survive its own speculation?
 ```
 
 Every command takes `--json`.

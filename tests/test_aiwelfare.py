@@ -150,6 +150,8 @@ JSON_COMMANDS = [
     ["refs", REAL, "--work", "workload-scheduling"],
     ["not-captured", REAL, "--refs"],
     ["index", REAL],
+    ["index", REAL, "--text"],
+    ["index", "entry/52.02.03"],
     ["log", REAL],
     ["check-quotes", TAIL],
     ["sample-check", "--seed", "1", "--size", "3"],
@@ -159,6 +161,7 @@ JSON_COMMANDS = [
     ["compare", TAIL, "baseline/air-pollution"],
     ["compare", TAIL, REAL],
     ["flip", TAIL, REAL],
+    ["stress", REAL],
     ["show", "risk/chatbots-mental-health"],
     ["dist", "risk/chatbots-mental-health", "--component", "therapy"],
 ]
@@ -286,6 +289,37 @@ def test_cards_show_index_summary_and_collapsed_list(as_full_card):
     assert "<details>\n<summary>All 13 entries</summary>\n<table>" in page
     r = runner.invoke(app, ["index", "risk/biomedical-research", "--json"])
     assert json.loads(r.output)["entries"] == 0  # the repository lists only harms
+
+
+def test_index_entry_shows_its_text_page_and_reference():
+    """`aiwelfare index entry/<key>`: the database's text with pages, and the framework."""
+    e = mit_index.entry(ROOT, "52.02.03")  # Maham2023, politically motivated misuse
+    assert e["description"].startswith('"General purpose AI models could exacerbate')
+    assert e["page"] == "31" and len(e["additional"]) == 4
+    assert e["reference"]["title"].startswith("Governing General Purpose AI")
+    assert "CC BY 4.0" in e["source"]
+    out = runner.invoke(app, ["index", "entry/46.02.02"]).output  # description is "-"
+    assert "none in the database" in out
+    r = runner.invoke(app, ["index", "entry/99.99.99"])
+    assert r.exit_code != 0 and "no entry" in r.output
+
+
+def test_every_mapped_entry_has_text_and_a_reference():
+    rows = mit_index._rows(ROOT)
+    texts = mit_index.texts(ROOT)
+    refs = json.loads((ROOT / mit_index.FRAMEWORKS).read_text())["frameworks"]
+    papers = {f["paper_id"] for f in refs.values()}
+    assert {r["key"] for r in rows} == set(texts)
+    assert {r["paper_id"] for r in rows} <= papers
+    summary = json.loads((ROOT / mit_index.SUMMARY).read_text())
+    assert summary["frameworks"] == len({r["paper_id"] for r in rows})
+
+
+def test_entry_text_stays_off_the_cards():
+    """The database's text is for the CLI only (maintainer, 2026-12-10), not cards or site."""
+    for risk in TRIAGE_RISKS:
+        ix = mit_index.card_index(ROOT, risk)
+        assert all("description" not in e for e in ix["list"])
 
 
 @pytest.mark.parametrize("risk", TRIAGE_RISKS)
@@ -500,3 +534,109 @@ def test_check_quotes_finds_missing_and_unchecked(scratch):
     assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "missing"
     page.unlink()
     assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "unchecked"
+
+
+def test_stress_test_pins_the_cards_own_ranges():
+    """`stress` (docs/checking.md, section 3): its unpinned run is the published verdict, the
+    decider is pinned at the values `cruxes` uses, and only speculative inputs are pinned."""
+    from aiwelfare import stress
+
+    ds = data.load(ROOT)
+    risk = "labour-displacement"
+    res = stress.stress_test(ds, risk, n=20_000)
+    model = engine.Model.load(ds, risk)
+    rows = engine.cruxes(model, "frozen-2026")
+    top = rows[0]
+    assert res["deciding"]["param"] == top["param"]
+    assert res["deciding"]["low"]["fixed"] == {top["param"]: top["settings"]["low"]}
+    assert res["deciding"]["high"]["fixed"] == {top["param"]: top["settings"]["high"]}
+    spec = {r["param"] for r in rows if r["basis"] == "speculation"}
+    assert set(res["speculation"]["params"]) == spec
+    assert set(res["speculation"]["down"]["fixed"]) == spec
+    assert res["speculation"]["down"]["expected_value"] <= res["published"]["expected_value"]
+    assert res["speculation"]["up"]["expected_value"] >= res["published"]["expected_value"]
+    published = json.loads((ROOT / "results" / risk / "card.json").read_text())["triage"]
+    full = stress.stress_test(ds, risk)
+    assert full["published"]["verdict"] == published["verdict"]
+
+
+def test_stress_changed_flags_only_differing_verdicts():
+    from aiwelfare import stress
+
+    run = {"verdict": "small"}
+    res = {
+        "published": run,
+        "deciding": {"low": run, "high": {"verdict": "plausibly large"}},
+        "speculation": {"down": run, "up": None},
+    }
+    assert stress.changed(res) == {
+        "deciding_low": False,
+        "deciding_high": True,
+        "speculation_down": False,
+        "speculation_up": False,
+    }
+
+
+# ---- outreach report (docs/outreach/report.qmd) ---------------------------------------------
+
+
+def test_report_numbers_come_from_the_cards():
+    """The report's tables and counts are read from the generated cards, not typed in."""
+    from aiwelfare import report
+
+    r = report.load(ROOT)
+    assert {c["risk"] for c in r["cards"]} == set(TRIAGE_RISKS)
+    order = [report.VERDICT_ORDER[c["triage"]["verdict"]] for c in r["cards"]]
+    assert order == sorted(order)
+    inv = report.inventory(r)
+    assert inv["params"] == sum(len(c["params"]) for c in r["cards"])
+    assert sum(inv["params_by_basis"].values()) == inv["params"]
+    assert inv["threshold"] == pytest.approx(inv["smallest_baseline"] / 1000)
+    table = report.estimates_table(r).splitlines()
+    assert len(table) == 2 + len(TRIAGE_RISKS)
+    bio = r["by_id"]["bio-misuse"]
+    assert report.fmt(bio["summary"]["median"]) in "\n".join(table)
+    assert sum(report.verdict_counts(r).values()) == len(TRIAGE_RISKS)
+
+
+def test_report_whatif_matches_the_cli():
+    from aiwelfare import report
+
+    r = report.load(ROOT)
+    w = report.whatif(r, "bio-misuse", {"progress_2031": 0.05})
+    out = json.loads(
+        runner.invoke(app, ["whatif", TAIL, "--set", "progress_2031=0.05", "--json"]).output
+    )
+    assert w["median"] == pytest.approx(out["yours"]["median"])
+
+
+def test_report_flowcharts_use_the_repository_counts():
+    from aiwelfare import flowcharts, report
+
+    r = report.load(ROOT)
+    inv = report.inventory(r)
+    c = flowcharts.search_counts(ROOT)
+    assert (c["claims"], c["speculation"], c["cited"]) == (
+        inv["claims"],
+        inv["speculation_claims"],
+        inv["sources"],
+    )
+    svg = flowcharts.search_flow(ROOT)
+    assert svg.startswith("<svg") and f"{c['claims']} claims" in svg
+    m = flowcharts.mapping_counts(ROOT)
+    summary = json.loads((ROOT / mit_index.SUMMARY).read_text())
+    assert m["entries"] == summary["entries"] and m["frameworks"] == summary["frameworks"]
+    assert m["on_cards"] <= sum(n for _, n in m["per_card"])  # an entry can go to two cards
+    svg = flowcharts.mapping_flow(ROOT)
+    assert f"{m['entries']:,} MIT entries" in svg and f"Not mapped: {m['not_mapped']}" in svg
+
+
+@pytest.mark.parametrize(
+    "v, kind, expected",
+    [(2_000, "risk", "2.0k"), (2_000, "benefit", "2.0k averted"), (-2_000, "net", "2.0k averted"),
+     (2_000, "net", "2.0k lost")],
+)
+def test_report_states_direction(v, kind, expected):
+    from aiwelfare import report
+
+    assert report.dalys(v, kind) == expected

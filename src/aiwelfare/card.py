@@ -679,7 +679,8 @@ def _index_section(a: dict, heading: str = "## In the MIT AI Risk Repository") -
     L += [
         "*An entry is one risk as one framework states it; the mapping and its limits: "
         "`docs/coverage-mit-ai-risk-repository.md`.* "
-        f"Every entry: `aiwelfare index risk/{a['risk']}`.",
+        f"Every entry: `aiwelfare index risk/{a['risk']}`; one entry with its text in the "
+        "framework and the page: `aiwelfare index entry/<key>`.",
         "",
     ]
     return L

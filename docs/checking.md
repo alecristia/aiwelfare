@@ -41,6 +41,12 @@ From the cards built on 2026-12-08 (`confidence` in each `results/<id>/card.json
 - In **8 of the 9 cards**, the parameter that decides the verdict ("Decided by") is **speculation**. The exception is environmental footprint, decided by a modelled input.
 - In 8 of the 9 cards, **70–100% of the swing** comes from inputs based on speculation or expert judgement. The exception is environmental footprint, at 12%.
 
+Being the top crux is not the same as deciding the verdict. `aiwelfare stress all` (added 2026-12-08) applies the D18 verdict rule again with speculative inputs pinned at the ends of each card's own ranges:
+- Pinning the deciding input alone at its 5th or 95th percentile changes the verdict of 4 of the 9 cards: labour displacement, chatbots and mental health, and clinical AI (all decided by speculation), and environmental footprint (decided by a modelled input; its one speculative input also moves it across the line).
+- Pinning **every** speculative input at once, at the end that lowers and then raises the expected value, changes the verdict of 6 of the 9 cards. Only autonomous vehicles, bio misuse and cyberattacks keep their verdict at both ends. Both net cards change sign.
+
+This is a stress test, not a scenario: a future in which every speculative input sits at a 5th or 95th percentile at once is unlikely if they are independent. It shows that the verdicts rest on speculation as the agent bounded it; it cannot show whether those bounds are wide enough.
+
 So the claim sample, which checks sourced claims against their sources, checks the inputs that move the estimates least. It is still worth doing: an extraction error is cheap to find and embarrassing to publish. But for the verdicts, the checks that matter most are on the speculative inputs (D), the formulas (B), and whether better evidence exists for the deciding quantity (E). Where better evidence exists, a speculative input could become a sourced one.
 
 ## 4. Checks, layer by layer

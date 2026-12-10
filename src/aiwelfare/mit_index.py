@@ -16,6 +16,8 @@ from pathlib import Path
 MIT_DIR = "related_work/mit-ai-risk-repository"
 MAPPING = f"{MIT_DIR}/mapping.csv"
 SUMMARY = f"{MIT_DIR}/summary.json"
+TEXTS = f"{MIT_DIR}/entry_texts.json"  # CC BY 4.0, from the database; CLI only, not on cards
+FRAMEWORKS = f"{MIT_DIR}/frameworks.json"
 TOP_SUBDOMAINS = 3  # as in the Related work tab's table
 
 
@@ -37,8 +39,8 @@ def card_index(root: Path, risk: str) -> dict:
         "mapping": MAPPING,
         "entries": len(mine),
         "entries_total": len(rows),
-        "frameworks": len({r["framework"].strip() for r in mine}),
-        "frameworks_total": len({r["framework"].strip() for r in rows}),
+        "frameworks": len({r["paper_id"] for r in mine}),
+        "frameworks_total": len({r["paper_id"] for r in rows}),
         "top_subdomains": [
             {"id": k, "name": names.get(k, ""), "entries": n}
             for k, n in subs.most_common(TOP_SUBDOMAINS)
@@ -55,6 +57,47 @@ def card_index(root: Path, risk: str) -> dict:
             for r in mine
         ],
     }
+
+
+def attribution(root: Path) -> str:
+    return json.loads((root / TEXTS).read_text())["_source"]
+
+
+def texts(root: Path) -> dict:
+    return json.loads((root / TEXTS).read_text())["entries"]
+
+
+def entry(root: Path, key: str) -> dict:
+    """One entry in full: its mapping, its text in the database, and its framework's reference.
+    Raises KeyError for an unknown key."""
+    row = next((r for r in _rows(root) if r["key"] == key), None)
+    if row is None:
+        raise KeyError(key)
+    names = json.loads((root / SUMMARY).read_text())["subdomain_names"]
+    refs = json.loads((root / FRAMEWORKS).read_text())["frameworks"]
+    ref = next((f for f in refs.values() if f["paper_id"] == row["paper_id"]), None)
+    text = texts(root)[key]
+    return {
+        "key": key,
+        "name": row["name"],
+        "subdomain": row["subdomain"].strip(),
+        "subdomain_name": names.get(row["subdomain"].strip(), ""),
+        "framework": row["framework"].strip(),
+        "reference": ref,
+        "to": row["to"].split(),
+        "basis": row["basis"],
+        "why": row["why"],
+        **text,
+        "has_description": text["description"] not in ("", "-"),
+        "source": attribution(root),
+    }
+
+
+def reference_line(ref: dict | None) -> str:
+    if not ref:
+        return "reference not found in the database"
+    link = f"https://doi.org/{ref['doi']}" if ref.get("doi") else ref.get("url", "")
+    return f"{ref['authors_short']} ({ref['year']}). {ref['title']}. {link}".strip()
 
 
 def summary_line(ix: dict) -> str:
