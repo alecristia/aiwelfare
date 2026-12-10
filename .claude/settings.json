@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run aiwelfare --help)",
+      "Bash(uv run aiwelfare validate)",
+      "Bash(uv run aiwelfare validate *)",
+      "Bash(uv run aiwelfare check-quotes)",
+      "Bash(uv run aiwelfare check-quotes *)",
+      "Bash(uv run aiwelfare show *)",
+      "Bash(uv run aiwelfare cruxes *)",
+      "Bash(uv run aiwelfare sources *)",
+      "Bash(uv run aiwelfare claims *)",
+      "Bash(uv run aiwelfare dist *)",
+      "Bash(uv run aiwelfare whatif *)",
+      "Bash(uv run aiwelfare compare *)",
+      "Bash(uv run aiwelfare flip *)",
+      "Bash(uv run aiwelfare breakdown *)",
+      "Bash(uv run aiwelfare model *)",
+      "Bash(uv run aiwelfare work *)",
+      "Bash(uv run aiwelfare refs *)",
+      "Bash(uv run aiwelfare not-captured *)",
+      "Bash(uv run aiwelfare log *)",
+      "Bash(uv run pytest)",
+      "Bash(uv run pytest -q)",
+      "Bash(uv run ruff check src tests models)",
+      "Bash(git annex whereis *)",
+      "Bash(git annex lookupkey *)",
+      "Bash(shasum *)",
+      "Bash(textutil -convert txt -stdout *)"
+    ]
+  }
+}
