@@ -90,9 +90,9 @@ All inputs, ranked: `aiwelfare cruxes risk/biomedical-research`.
 
 ## In the MIT AI Risk Repository
 
-No entry of the MIT AI Risk Repository (1,835 entries from 75 frameworks) maps to this card.
+No entry of the MIT AI Risk Repository (1,835 entries from 74 frameworks) maps to this card.
 
-*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/biomedical-research`.
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/biomedical-research`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
 
 
 ## Sources
@@ -122,6 +122,6 @@ aiwelfare claims risk/biomedical-research                                  # eve
 aiwelfare rerun risk/biomedical-research                                   # reproduce every number here
 ```
 
-*Inputs as of commit `ad92641` · seed 20261125, 100,000 draws*
+*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
