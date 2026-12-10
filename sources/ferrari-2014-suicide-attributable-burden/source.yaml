@@ -1,0 +1,25 @@
+id: ferrari-2014-suicide-attributable-burden
+title: "The Burden Attributable to Mental and Substance Use Disorders as Risk Factors for Suicide: Findings from the Global Burden of Disease Study 2010"
+authors: ["Alize J. Ferrari", "Rosana E. Norman", "Greg Freedman", "Amanda J. Baxter", "Jane E. Pirkis", "et al."]
+publisher: "PLOS ONE 9(4): e91936"
+type: peer-reviewed
+evidence_date: "2010"
+published: "2014-04-02"
+version: "Publisher PDF (printable), as accessed 2026-12-10"
+accessed: 2026-12-10
+url: https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0091936&type=printable
+landing_page: https://doi.org/10.1371/journal.pone.0091936
+doi: 10.1371/journal.pone.0091936
+license: CC BY
+redistribution: open
+sha256: 9de4d7054dc049b7cf65b370a1f44010de0b015062d9d2dd6a6c4616b42a9f9a
+evidence_basis: [measured, modelled]
+author_interests:
+  - kind: funder
+    note: >
+      Some authors' centre is funded by the Queensland Department of Health; some received GBD
+      funding from the Bill & Melinda Gates Foundation. The authors declare no competing interests.
+notes: >
+  Suicide DALYs in GBD 2010 and the share attributable to each mental and substance use disorder,
+  from pooled relative risks (Table 1; MDD 19.9, 95% UI 9.5-41.7) and prevalence. Added with the
+  file via git annex addurl (datalad download-url failed on this URL).

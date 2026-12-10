@@ -1,0 +1,23 @@
+id: saeri-2026-delphi-ai-risks-data
+title: "AIRI Delphi Expert Elicitation: Data and Code"
+authors: ["Alexander K. Saeri", "Jess Graham", "Michael Noetel", "Peter Slattery", "et al."]
+publisher: OSF (project pj2qr)
+type: dataset
+evidence_date: "2025"
+published: "2026-06-04"
+version: "OSF file 'data and code.zip' as accessed 2026-12-08 (project last modified 2026-06-04)"
+accessed: 2026-12-08
+url: https://osf.io/download/6d58m/
+landing_page: https://osf.io/pj2qr
+redistribution: url-only
+sha256: 69142cb2e23b903546afe63b0fb23db3c8da23f95f5903378f885e7db2a1e5de
+evidence_basis: [expert-judgement]
+author_interests:
+  - kind: none-identified
+    note: Same team as saeri-2026-delphi-ai-risks.
+notes: >
+  The data behind saeri-2026-delphi-ai-risks. The zip holds an R snapshot
+  (safe_for_osf/delphi_snapshot.rds) whose element severity_aggregate gives, per subdomain,
+  scenario (bau, pm) and severity level, the panel's mean probability with a bootstrap 95% CI;
+  and safe_for_osf/outputs/statistical_tests/bau_pm_shift_tests.csv, with mean severity per
+  subdomain under both scenarios. No licence is stated on OSF, so the file is url-only.

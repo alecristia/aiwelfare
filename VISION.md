@@ -21,6 +21,7 @@ This page explains the project's choices in plain language. The details are in t
 | For | Read |
 |---|---|
 | How sources were found: the literature search, its method, every query run, and its known gaps | [`docs/related-work.md`](docs/related-work.md), which links the search brief, the search log and the catalogue of prior work |
+| Whether the cards miss a pathway: every entry of the MIT AI Risk Repository mapped to a card, a scope cut, or "not counted in DALYs", and the gaps found (a draft under review) | [`docs/coverage-mit-ai-risk-repository.md`](docs/coverage-mit-ai-risk-repository.md) |
 | How a source enters the repo, and how claims are extracted from it | [`docs/sources.md`](docs/sources.md) |
 | The binding implementation decisions behind everything below (D1, D2, …) | [`docs/decisions.md`](docs/decisions.md) |
 | How each card's number is computed | each card's model, `models/<card>.py`, whose docstring states the formula; each card page shows it under "How the number is made" |

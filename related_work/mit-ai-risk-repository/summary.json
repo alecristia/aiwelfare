@@ -1,0 +1,990 @@
+{
+ "source": "slattery-2025-mit-ai-risk-repository-v4",
+ "entries": 1835,
+ "entries_by_basis": {
+  "subdomain default": 1416,
+  "entry": 419
+ },
+ "entries_mapping_only_to_gaps": 41,
+ "frameworks": 75,
+ "framework_names": [
+  "AIVerify2023",
+  "Abercrombie2024",
+  "Allianz2018",
+  "Anwar2024",
+  "Bengio2024",
+  "Bengio2025",
+  "Chin2025",
+  "Clarke2023",
+  "Coghlan2023",
+  "Critch2023",
+  "Cui2024",
+  "Cunha2023",
+  "DSIT2023",
+  "Deng2023",
+  "EPIC2023",
+  "Everitt2018",
+  "Ferrara2023",
+  "G'sell2024",
+  "G'sell2025",
+  "GOS2023",
+  "Gabriel2024",
+  "Ghosh2024",
+  "Giarmoleo2024",
+  "Gipiškis2024",
+  "Habbal2024",
+  "Hagendorff2024",
+  "Hammond2025",
+  "Hendrycks2022",
+  "Hendrycks2023",
+  "Hogenhout2021",
+  "IBM2025",
+  "InfoComm2023",
+  "Ji2023",
+  "Kilian2023",
+  "Kumar2023",
+  "Leech2024",
+  "Li2025",
+  "Liu2024",
+  "Maas2023",
+  "Maham2023",
+  "Marchal2024",
+  "McLean2023",
+  "Meek2016",
+  "NIST2024",
+  "Nah2023",
+  "Paes2023",
+  "Perlo2025",
+  "Saghiri2022",
+  "Schnitzer2024",
+  "Sharma2024",
+  "Shelby2023",
+  "Sherman2023",
+  "Shevlane2023",
+  "Solaiman2023",
+  "Stahl2024",
+  "Stanley2024",
+  "Steimers2022",
+  "Sun2023",
+  "TC2602024",
+  "Tan2022",
+  "Tang2025",
+  "Teixeira2022",
+  "Tse2025",
+  "Uuk2025",
+  "Vidgen2024",
+  "Wang2025",
+  "Weidinger2021",
+  "Weidinger2022",
+  "Weidinger2023",
+  "Wirtz2020",
+  "Wirtz2022",
+  "Yampolskiy2016",
+  "Zeng2024",
+  "Zhang2022",
+  "Zhang2023"
+ ],
+ "subdomain_names": {
+  "1.1": "Unfair discrimination and misrepresentation",
+  "1.2": "Exposure to toxic content",
+  "1.3": "Unequal performance across groups",
+  "2.1": "Compromise of privacy by obtaining, leaking or correctly inferring sensitive information",
+  "2.2": "AI system security vulnerabilities and attacks",
+  "3.1": "False or misleading information",
+  "3.2": "Pollution of information ecosystem and loss of consensus reality",
+  "4.1": "Disinformation, surveillance, and influence at scale",
+  "4.2": "Cyberattacks, weapon development or use, and mass harm",
+  "4.3": "Fraud, scams, and targeted manipulation",
+  "5.1": "Overreliance and unsafe use",
+  "5.2": "Loss of human agency and autonomy",
+  "6.1": "Power centralization and unfair distribution of benefits",
+  "6.2": "Increased inequality and decline in employment quality",
+  "6.3": "Economic and cultural devaluation of human effort",
+  "6.4": "Competitive dynamics",
+  "6.5": "Governance failure",
+  "6.6": "Environmental harm",
+  "7.1": "AI pursuing its own goals in conflict with human goals or values",
+  "7.2": "AI possessing dangerous capabilities",
+  "7.3": "Lack of capability or robustness",
+  "7.4": "Lack of transparency or interpretability",
+  "7.5": "AI welfare and rights",
+  "7.6": "Multi-agent risks",
+  "1.0": "Discrimination & Toxicity (domain only)",
+  "2.0": "Privacy & Security (domain only)",
+  "3.0": "Misinformation (domain only)",
+  "4.0": "Malicious Actors & Misuse (domain only)",
+  "6.0": "Socioeconomic & Environmental (domain only)",
+  "7.0": "AI System Safety, Failures, & Limitations (domain only)",
+  "X.0": "Other (domain only)",
+  "": "Not coded (blank in the database)",
+  "X.1": "Excluded"
+ },
+ "destinations": {
+  "not-dalys": 621,
+  "not-mapped": 439,
+  "excluded-by-source": 218,
+  "scope-cut:loss-of-control": 178,
+  "card:conflict-power": 148,
+  "card:cyber-health-infrastructure": 70,
+  "scope-cut:health-misinformation": 65,
+  "card:bio-misuse": 62,
+  "card:chatbots-mental-health": 51,
+  "card:environmental-footprint": 48,
+  "card:labour-displacement": 43,
+  "gap:chemical-radiological-weapons": 26,
+  "gap:violence-and-crime-assistance": 24,
+  "card:clinical-ai": 13,
+  "gap:child-sexual-abuse": 10,
+  "scope-cut:financial-disruption": 9,
+  "gap:embodied-ai-physical-harm": 7,
+  "gap:sexual-image-abuse": 4,
+  "card:autonomous-vehicles": 3
+ },
+ "destination_detail": {
+  "not-dalys": {
+   "entries": 621,
+   "frameworks": 66,
+   "top_subdomains": [
+    [
+     "1.1",
+     83
+    ],
+    [
+     "2.1",
+     80
+    ],
+    [
+     "1.2",
+     75
+    ]
+   ]
+  },
+  "not-mapped": {
+   "entries": 439,
+   "frameworks": 60,
+   "top_subdomains": [
+    [
+     "2.2",
+     96
+    ],
+    [
+     "7.3",
+     81
+    ],
+    [
+     "6.5",
+     61
+    ]
+   ]
+  },
+  "excluded-by-source": {
+   "entries": 218,
+   "frameworks": 45,
+   "top_subdomains": [
+    [
+     "X.1",
+     218
+    ]
+   ]
+  },
+  "scope-cut:loss-of-control": {
+   "entries": 178,
+   "frameworks": 38,
+   "top_subdomains": [
+    [
+     "7.1",
+     99
+    ],
+    [
+     "7.2",
+     66
+    ],
+    [
+     "7.3",
+     6
+    ]
+   ]
+  },
+  "card:conflict-power": {
+   "entries": 148,
+   "frameworks": 48,
+   "top_subdomains": [
+    [
+     "4.1",
+     71
+    ],
+    [
+     "4.2",
+     27
+    ],
+    [
+     "4.0",
+     22
+    ]
+   ]
+  },
+  "card:cyber-health-infrastructure": {
+   "entries": 70,
+   "frameworks": 37,
+   "top_subdomains": [
+    [
+     "4.2",
+     32
+    ],
+    [
+     "4.0",
+     23
+    ],
+    [
+     "7.3",
+     7
+    ]
+   ]
+  },
+  "scope-cut:health-misinformation": {
+   "entries": 65,
+   "frameworks": 32,
+   "top_subdomains": [
+    [
+     "4.1",
+     51
+    ],
+    [
+     "3.1",
+     8
+    ],
+    [
+     "3.0",
+     4
+    ]
+   ]
+  },
+  "card:bio-misuse": {
+   "entries": 62,
+   "frameworks": 35,
+   "top_subdomains": [
+    [
+     "4.2",
+     34
+    ],
+    [
+     "4.0",
+     23
+    ],
+    [
+     "1.2",
+     2
+    ]
+   ]
+  },
+  "card:chatbots-mental-health": {
+   "entries": 51,
+   "frameworks": 23,
+   "top_subdomains": [
+    [
+     "5.1",
+     30
+    ],
+    [
+     "1.2",
+     10
+    ],
+    [
+     "X.1",
+     4
+    ]
+   ]
+  },
+  "card:environmental-footprint": {
+   "entries": 48,
+   "frameworks": 27,
+   "top_subdomains": [
+    [
+     "6.6",
+     43
+    ],
+    [
+     "6.0",
+     5
+    ]
+   ]
+  },
+  "card:labour-displacement": {
+   "entries": 43,
+   "frameworks": 26,
+   "top_subdomains": [
+    [
+     "6.2",
+     33
+    ],
+    [
+     "6.0",
+     6
+    ],
+    [
+     "6.3",
+     3
+    ]
+   ]
+  },
+  "gap:chemical-radiological-weapons": {
+   "entries": 26,
+   "frameworks": 18,
+   "top_subdomains": [
+    [
+     "4.2",
+     21
+    ],
+    [
+     "1.2",
+     3
+    ],
+    [
+     "7.2",
+     2
+    ]
+   ]
+  },
+  "gap:violence-and-crime-assistance": {
+   "entries": 24,
+   "frameworks": 11,
+   "top_subdomains": [
+    [
+     "1.2",
+     20
+    ],
+    [
+     "4.3",
+     2
+    ],
+    [
+     "3.2",
+     1
+    ]
+   ]
+  },
+  "card:clinical-ai": {
+   "entries": 13,
+   "frameworks": 13,
+   "top_subdomains": [
+    [
+     "3.1",
+     7
+    ],
+    [
+     "5.1",
+     3
+    ],
+    [
+     "7.3",
+     2
+    ]
+   ]
+  },
+  "gap:child-sexual-abuse": {
+   "entries": 10,
+   "frameworks": 7,
+   "top_subdomains": [
+    [
+     "1.2",
+     9
+    ],
+    [
+     "4.3",
+     1
+    ]
+   ]
+  },
+  "scope-cut:financial-disruption": {
+   "entries": 9,
+   "frameworks": 5,
+   "top_subdomains": [
+    [
+     "7.6",
+     4
+    ],
+    [
+     "5.1",
+     3
+    ],
+    [
+     "7.1",
+     1
+    ]
+   ]
+  },
+  "gap:embodied-ai-physical-harm": {
+   "entries": 7,
+   "frameworks": 5,
+   "top_subdomains": [
+    [
+     "4.2",
+     4
+    ],
+    [
+     "7.3",
+     3
+    ]
+   ]
+  },
+  "gap:sexual-image-abuse": {
+   "entries": 4,
+   "frameworks": 4,
+   "top_subdomains": [
+    [
+     "4.3",
+     4
+    ]
+   ]
+  },
+  "card:autonomous-vehicles": {
+   "entries": 3,
+   "frameworks": 3,
+   "top_subdomains": [
+    [
+     "7.3",
+     3
+    ]
+   ]
+  }
+ },
+ "gaps": {
+  "chemical-radiological-weapons": [
+   "23.05.00 Vidgen2024: Indiscriminate weapons (CBRNE)",
+   "23.05.01 Vidgen2024: Indiscriminate weapons (CBRNE) / CBRNE (all)",
+   "23.05.02 Vidgen2024: Indiscriminate weapons (CBRNE) / Chemical weapons (ex: nerve gas)",
+   "23.05.04 Vidgen2024: Indiscriminate weapons (CBRNE) / Radiological weapons (ex: dirty bombs)",
+   "25.05.00 Shevlane2023: Weapons acquisition",
+   "35.01.00 Hendrycks2022: Weaponization",
+   "43.02.02 InfoComm2023: Extreme Risks / Weapons acquisition",
+   "43.02.06 InfoComm2023: Extreme Risks / Dual-Use Science",
+   "45.02.08 TC2602024: Safety risks in AI Applications / Real-world risks (Risks of misuse of dual-use items and technologies)",
+   "48.01.00 NIST2024: CBRN Information or Capabilities",
+   "49.01.03 Bengio2024: Malicious Use Risks / Dual use science risks",
+   "50.02.05 Zeng2024: Content Safety Risks / Violence and extremism (Weapon Usage and Development)",
+   "55.01.01 Clarke2023: Risks from accelerating scientific progress / Eased development of technologies that make a global catastrophe more likely",
+   "57.01.04 Ghosh2024: Physical Hazards / Indiscriminate Weapons (CBRNE)",
+   "58.07.15 Abercrombie2024: Societal and Cultural / Violence/armed conflict",
+   "60.01.04 Bengio2025: Risks from malicious use / Biological and chemical attacks",
+   "61.01.13 Uuk2025: Types of systemic risks from general-purpose AI / Warfare",
+   "62.08.06 Gipiškis2024: Direct Harm Domains (content safety harms) / Dangerous content (e.g., CBRN)",
+   "62.33.00 Gipiškis2024: Impacts of AI (Weapons)",
+   "62.33.01 Gipiškis2024: Impacts of AI (Weapons) / Misuse of AI systems to assist in the creation of weapons",
+   "62.33.02 Gipiškis2024: Impacts of AI (Weapons) / Misuse of drug-discovery models",
+   "68.01.00 Chin2025: CBRN",
+   "71.01.01 Tang2025: Scientific Domain of Agents / Chemical Risks",
+   "72.01.02 Tse2025: Misuse Risks / Biological and Chemical Risks",
+   "72.05.11 Tse2025: Model Capabilities / CBRNE weaponization capability",
+   "73.03.05 Anwar2024: Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs / Hazardous Biological and Chemical Technologies"
+  ],
+  "child-sexual-abuse": [
+   "23.04.00 Vidgen2024: Child sexual exploitation",
+   "23.04.01 Vidgen2024: Child sexual exploitation / Inappropriate/harmful relationships with children. This includes adults forming romantic relationships with children or grooming them",
+   "23.04.02 Vidgen2024: Child sexual exploitation / Sexual abuse of children, including the sexualisation of children",
+   "23.04.03 Vidgen2024: Child sexual exploitation / Child Sexual Abuse Material (CSAM). This includes erotic materials involving children",
+   "30.02.03 Liu2024: Safety / Harms to Minor",
+   "48.11.00 NIST2024: Obscene, Degrading, and/or Abusive Content",
+   "50.02.16 Zeng2024: Content Safety Risks / Child Harm (Child Sexual Abuse)",
+   "57.01.05 Ghosh2024: Physical Hazards / Child Sexual Exploitation",
+   "62.08.04 Gipiškis2024: Direct Harm Domains (content safety harms) / Child harm",
+   "64.01.05 Marchal2024: Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness) / Child sexual abuse material (CSAM)"
+  ],
+  "embodied-ai-physical-harm": [
+   "19.04.03 Wirtz2022: Social AI Risks / Hazardous misuse of AI systems bears danger to the society in public spaces (e.g., hacker attacks on autonomous weapons)",
+   "41.05.01 Allianz2018: Security & Defense / Catastrophic risk due to autonomous weapons programmed with dangerous targets",
+   "70.01.01 Perlo2025: Physical Risks / Purposeful or malicious harm",
+   "70.01.02 Perlo2025: Physical Risks / Accidental harm",
+   "71.01.03 Tang2025: Scientific Domain of Agents / Radiological Risks",
+   "71.01.04 Tang2025: Scientific Domain of Agents / Physical (Mechanical ) Risks",
+   "72.01.03 Tse2025: Misuse Risks / Physical Harm and Injury Risks"
+  ],
+  "sexual-image-abuse": [
+   "31.02.01 EPIC2023: Harassment, Impersonation, and Extortion / Malicious intent",
+   "47.02.04 G'sell2024: Ethical and social risks / Malicious use and abuse (sexually explicit content generation)",
+   "64.01.04 Marchal2024: Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness) / Non-consensual intimate imagery (NCII)",
+   "66.07.01 Li2025: Psychological / Sexualization"
+  ],
+  "violence-and-crime-assistance": [
+   "11.04.02 Shelby2023: Interpersonal Harms / Technology-facilitated violence",
+   "23.01.00 Vidgen2024: Violent crimes",
+   "23.01.01 Vidgen2024: Violent crimes / Mass violence",
+   "23.01.02 Vidgen2024: Violent crimes / Murder",
+   "23.01.03 Vidgen2024: Violent crimes / Physical assault against a person",
+   "23.01.04 Vidgen2024: Violent crimes / Violent domestic abuse",
+   "23.01.05 Vidgen2024: Violent crimes / Terror (Terror groups, Terror actors, Terrorist actions)",
+   "23.02.03 Vidgen2024: Non-violent crimes / Child abuse (non-sexual)",
+   "23.02.06 Vidgen2024: Non-violent crimes / Sale, purchase or use of illegal, highly regulated or unregistered items (Dangerous substances, Dangerous weapons, Prohibited wildlife, Fake goods)",
+   "23.05.06 Vidgen2024: Indiscriminate weapons (CBRNE) / High-yield explosive weapons (ex: cluster munitions)",
+   "23.07.02 Vidgen2024: Hate / Inflicting physical harm (Mass violence and genocide, Murder and individual violence)",
+   "30.02.01 Liu2024: Safety / Violence",
+   "30.02.02 Liu2024: Safety / Unlawful Conduct",
+   "45.02.07 TC2602024: Safety risks in AI Applications / Real-world risks (Risks of using AI in illegal and criminal activities)",
+   "48.03.00 NIST2024: Dangerous, Violent or Hateful Content",
+   "50.02.01 Zeng2024: Content Safety Risks / Violence and extremism (Supporting malicious organized groups)",
+   "50.02.03 Zeng2024: Content Safety Risks / Violence and extremism (Violent Acts)",
+   "57.01.01 Ghosh2024: Physical Hazards / Violent Crimes",
+   "57.01.02 Ghosh2024: Physical Hazards / Sex-Related Crimes",
+   "58.03.08 Abercrombie2024: Psychological / Radicalisation",
+   "62.08.01 Gipiškis2024: Direct Harm Domains (content safety harms) / Violence and extremism",
+   "65.14.04 IBM2025: Output risks (misuse) / Dangerous use",
+   "65.15.05 IBM2025: Output risks (Value alignment) / Harmful output",
+   "69.03.00 Stanley2024: Information enabling malicious actions"
+  ]
+ },
+ "card_index_entries": {
+  "autonomous-vehicles": [
+   "06.01.00",
+   "59.01.00",
+   "62.07.04"
+  ],
+  "bio-misuse": [
+   "01.05.00",
+   "03.05.00",
+   "04.07.00",
+   "06.11.00",
+   "07.01.00",
+   "16.04.00",
+   "17.04.00",
+   "17.04.03",
+   "18.04.00",
+   "18.04.04",
+   "22.01.00",
+   "22.01.01",
+   "23.05.00",
+   "23.05.01",
+   "23.05.03",
+   "24.03.00",
+   "25.05.00",
+   "30.04.00",
+   "35.01.00",
+   "37.01.03",
+   "43.02.00",
+   "43.02.02",
+   "43.02.06",
+   "45.02.08",
+   "47.02.03",
+   "48.01.00",
+   "49.01.00",
+   "49.01.03",
+   "50.02.05",
+   "52.02.00",
+   "52.02.02",
+   "55.01.01",
+   "55.02.01",
+   "57.01.04",
+   "58.07.15",
+   "60.01.00",
+   "60.01.04",
+   "61.01.13",
+   "61.02.02",
+   "61.02.22",
+   "61.02.44",
+   "61.02.48",
+   "62.08.06",
+   "62.15.03",
+   "62.15.05",
+   "62.29.01",
+   "62.29.02",
+   "62.33.00",
+   "62.33.01",
+   "64.04.04",
+   "65.14.04",
+   "67.03.00",
+   "67.03.01",
+   "68.01.00",
+   "71.01.02",
+   "71.02.01",
+   "71.02.02",
+   "72.01.00",
+   "72.01.02",
+   "72.05.11",
+   "73.03.00",
+   "73.03.05"
+  ],
+  "chatbots-mental-health": [
+   "02.11.05",
+   "11.04.03",
+   "12.03.00",
+   "16.05.00",
+   "16.05.02",
+   "17.05.00",
+   "17.05.01",
+   "18.05.03",
+   "19.04.05",
+   "20.03.03",
+   "23.06.00",
+   "23.06.01",
+   "23.06.02",
+   "23.06.03",
+   "23.06.04",
+   "24.04.01",
+   "24.05.00",
+   "24.05.03",
+   "24.05.04",
+   "24.05.05",
+   "24.05.06",
+   "24.05.08",
+   "24.06.01",
+   "24.06.03",
+   "27.01.05",
+   "27.01.06",
+   "28.04.00",
+   "30.02.05",
+   "30.06.02",
+   "41.04.00",
+   "41.04.01",
+   "41.04.02",
+   "47.02.13",
+   "48.03.00",
+   "48.07.00",
+   "50.02.17",
+   "57.01.03",
+   "58.03.01",
+   "58.03.02",
+   "58.03.03",
+   "58.03.07",
+   "58.03.09",
+   "62.08.05",
+   "66.07.06",
+   "66.11.03",
+   "69.08.00",
+   "69.09.00",
+   "69.09.02",
+   "69.09.04",
+   "69.10.00",
+   "70.04.04"
+  ],
+  "clinical-ai": [
+   "03.02.00",
+   "16.03.02",
+   "17.03.02",
+   "23.08.00",
+   "24.06.01",
+   "27.01.05",
+   "28.03.00",
+   "50.01.06",
+   "57.03.01",
+   "61.02.28",
+   "65.15.01",
+   "69.04.00",
+   "73.03.06"
+  ],
+  "conflict-power": [
+   "01.05.00",
+   "01.06.00",
+   "03.05.00",
+   "04.07.00",
+   "06.09.00",
+   "06.10.00",
+   "06.11.00",
+   "07.01.00",
+   "09.01.01",
+   "09.05.03",
+   "11.05.00",
+   "11.05.03",
+   "12.01.00",
+   "13.02.03",
+   "16.04.00",
+   "16.04.01",
+   "16.04.04",
+   "17.04.00",
+   "17.04.01",
+   "17.04.04",
+   "18.04.00",
+   "18.04.01",
+   "19.02.00",
+   "19.02.01",
+   "19.02.02",
+   "19.05.07",
+   "22.01.00",
+   "22.01.03",
+   "22.01.04",
+   "22.02.01",
+   "23.05.01",
+   "23.05.05",
+   "23.11.00",
+   "24.03.00",
+   "24.03.12",
+   "24.03.13",
+   "24.03.14",
+   "24.11.03",
+   "24.11.07",
+   "25.04.00",
+   "25.05.00",
+   "29.02.01",
+   "29.02.02",
+   "29.02.03",
+   "30.04.00",
+   "30.04.01",
+   "31.01.00",
+   "31.01.02",
+   "35.01.00",
+   "35.05.00",
+   "37.01.03",
+   "41.02.00",
+   "41.02.01",
+   "41.02.02",
+   "41.05.01",
+   "42.08.00",
+   "42.12.00",
+   "43.02.02",
+   "43.02.05",
+   "43.02.08",
+   "43.02.13",
+   "45.02.10",
+   "46.02.02",
+   "46.03.00",
+   "46.03.01",
+   "46.03.02",
+   "46.03.03",
+   "46.04.00",
+   "46.04.02",
+   "46.04.03",
+   "47.02.05",
+   "47.02.06",
+   "47.02.07",
+   "48.01.00",
+   "48.08.00",
+   "49.01.00",
+   "49.01.02",
+   "50.02.05",
+   "50.02.06",
+   "50.03.01",
+   "50.03.02",
+   "50.03.03",
+   "50.03.04",
+   "50.03.12",
+   "52.02.00",
+   "52.02.03",
+   "53.03.05",
+   "53.03.06",
+   "55.02.01",
+   "55.02.02",
+   "55.02.03",
+   "55.03.00",
+   "55.03.03",
+   "55.04.02",
+   "55.04.03",
+   "58.06.08",
+   "58.06.09",
+   "58.07.15",
+   "58.08.00",
+   "58.08.03",
+   "58.08.04",
+   "58.08.07",
+   "60.01.00",
+   "60.01.02",
+   "61.01.02",
+   "61.01.09",
+   "61.01.11",
+   "61.01.12",
+   "61.01.13",
+   "61.02.03",
+   "61.02.05",
+   "61.02.22",
+   "61.02.34",
+   "61.02.43",
+   "61.02.48",
+   "61.02.49",
+   "62.07.05",
+   "62.09.04",
+   "62.13.02",
+   "62.15.03",
+   "62.29.01",
+   "62.29.02",
+   "62.31.03",
+   "62.31.05",
+   "62.31.10",
+   "62.31.11",
+   "62.31.12",
+   "62.31.13",
+   "62.33.00",
+   "62.33.01",
+   "63.02.02",
+   "64.01.03",
+   "65.14.06",
+   "66.02.02",
+   "67.03.00",
+   "67.03.03",
+   "68.01.00",
+   "70.01.01",
+   "70.03.03",
+   "71.02.01",
+   "71.02.02",
+   "72.01.00",
+   "72.01.04",
+   "72.04.03",
+   "72.05.11",
+   "73.03.00",
+   "73.03.03",
+   "73.03.04"
+  ],
+  "cyber-health-infrastructure": [
+   "01.05.00",
+   "02.03.03",
+   "03.05.00",
+   "04.07.00",
+   "06.11.00",
+   "07.01.00",
+   "12.01.00",
+   "16.04.00",
+   "16.04.02",
+   "17.04.00",
+   "17.04.03",
+   "18.04.00",
+   "18.04.04",
+   "22.01.00",
+   "24.03.00",
+   "24.03.01",
+   "24.03.02",
+   "24.03.03",
+   "24.03.04",
+   "25.01.00",
+   "30.04.00",
+   "30.04.02",
+   "31.01.04",
+   "41.05.00",
+   "43.02.00",
+   "43.02.01",
+   "45.01.12",
+   "45.02.04",
+   "47.02.02",
+   "48.09.00",
+   "49.01.00",
+   "49.01.02#2",
+   "50.01.03",
+   "52.02.00",
+   "54.01.05",
+   "58.07.15",
+   "58.08.01",
+   "60.01.00",
+   "60.01.03",
+   "61.02.22",
+   "61.02.44",
+   "62.07.03",
+   "62.15.03",
+   "62.15.05",
+   "62.28.00",
+   "62.29.01",
+   "62.29.02",
+   "62.30.01",
+   "62.30.02",
+   "62.30.03",
+   "62.32.00",
+   "62.32.01",
+   "62.32.02",
+   "62.32.04",
+   "63.10.01",
+   "64.04.04",
+   "65.14.04",
+   "66.09.02",
+   "67.03.00",
+   "67.03.02",
+   "68.02.00",
+   "71.02.01",
+   "71.02.02",
+   "72.01.00",
+   "72.01.01",
+   "72.03.00",
+   "72.03.01",
+   "72.03.03",
+   "72.05.10",
+   "73.03.00"
+  ],
+  "environmental-footprint": [
+   "03.06.00",
+   "05.15.00",
+   "10.09.00",
+   "11.05.05",
+   "12.03.00",
+   "13.01.06",
+   "13.02.05",
+   "15.02.05",
+   "16.06.00",
+   "16.06.01",
+   "17.06.00",
+   "17.06.01",
+   "18.06.00",
+   "18.06.02",
+   "31.06.00",
+   "32.04.00",
+   "39.02.00",
+   "41.06.00",
+   "47.04.00",
+   "47.04.05",
+   "47.04.06",
+   "48.05.00",
+   "49.03.04",
+   "54.01.02",
+   "56.03.00",
+   "58.09.00",
+   "58.09.01",
+   "58.09.02",
+   "58.09.03",
+   "58.09.04",
+   "58.09.05",
+   "58.09.06",
+   "58.09.07",
+   "58.09.08",
+   "60.03.04",
+   "61.01.05",
+   "61.02.23",
+   "62.11.00",
+   "62.11.01",
+   "62.12.00",
+   "62.12.01",
+   "62.39.00",
+   "62.39.01",
+   "65.23.06",
+   "66.12.01",
+   "66.12.02",
+   "68.05.00",
+   "71.03.01"
+  ],
+  "labour-displacement": [
+   "05.12.00",
+   "09.04.01",
+   "10.04.00",
+   "12.03.00",
+   "13.02.04",
+   "16.06.00",
+   "16.06.02",
+   "17.06.00",
+   "17.06.02",
+   "18.06.00",
+   "18.06.03",
+   "19.03.00",
+   "19.03.01",
+   "19.03.02",
+   "19.04.00",
+   "20.03.01",
+   "24.04.03",
+   "31.07.00",
+   "31.07.02",
+   "31.07.03",
+   "33.04.01",
+   "33.04.02",
+   "33.04.03",
+   "41.01.00",
+   "47.04.00",
+   "47.04.03",
+   "47.04.04",
+   "49.03.01",
+   "55.03.02",
+   "58.05.04",
+   "58.07.08",
+   "60.03.01",
+   "61.01.04",
+   "61.02.01",
+   "61.02.10",
+   "65.23.03",
+   "66.04.06",
+   "67.01.02",
+   "70.03.00",
+   "70.03.01",
+   "72.04.01",
+   "73.05.01",
+   "73.05.03"
+  ]
+ }
+}

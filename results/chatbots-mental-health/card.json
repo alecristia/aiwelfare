@@ -5,7 +5,7 @@
  "stage": "triage",
  "triage": {
   "threshold_dalys": 307502.895,
-  "upper_magnitude": 8867796.473019477,
+  "upper_magnitude": 11001989.172754666,
   "verdict": "unknown",
   "reason": "the net is harmful in 68% of futures, so even its direction is unsettled",
   "deciding_assumption": {
@@ -19,7 +19,9 @@
   "full_card_would_add": [
    "Causal evidence on depression: a randomised or quasi-experimental study of chatbot use with depression measured over months. Today's figure rests on a cross-sectional association.",
    "Baseline prevalence of depression from GBD, by country, instead of a US online sample's (which runs high).",
-   "Suicide, self-harm and psychosis: OpenAI reports how many users show signs of each, but not whether chatbots make them more or less likely.",
+   "Direct effects on suicide and self-harm, beyond those carried through depression: chatbots that encourage self-harm, or that refer people in crisis to help. OpenAI reports how many users show signs of suicidal planning, but not whether chatbots make suicide more or less likely.",
+   "Psychosis: OpenAI reports how many users show signs of it, but not whether chatbots make it more or less likely.",
+   "Suicide burden per year of depression from a recent GBD round, by country; today's figure is GBD 2010's global average.",
    "The severity mix of depression among heavy chatbot users, to weight GBD's mild, moderate and severe disability weights instead of spanning them.",
    "Loneliness and dependence, which the one randomised trial measured but which DALYs do not capture."
   ],
@@ -33,7 +35,7 @@
   }
  },
  "one_line": "Heavy personal chatbot use goes with more depression, but nobody knows how much of that the chatbots cause; and chatbots used for support may help some people with depression.",
- "scope_note": "Global. Harm: depression linked to heavy personal chatbot use, counted only as far as use causes it. Benefit: therapy-like support for people with depression. Suicide, psychosis and other outcomes are not modelled.",
+ "scope_note": "Global. Harm: depression linked to heavy personal chatbot use, counted only as far as use causes it, and the suicide burden that depression carries. Benefit: therapy-like support for people with depression, and the suicide burden averted with it. Suicide is counted only through depression, at GBD's average suicide burden per year lived with depression; direct effects of chatbots on suicide (encouragement, crisis referral), psychosis and other outcomes are not modelled.",
  "geography": "global",
  "window": [
   2027,
@@ -42,36 +44,36 @@
  "counterfactual": "frozen-2026",
  "counterfactual_label": "AI frozen at 2026 levels",
  "summary": {
-  "expected_value": 1579020.919055752,
-  "median": 423484.10392708983,
-  "p05": -2164047.091967508,
-  "p95": 8867796.473019477,
+  "expected_value": 1958027.6690626654,
+  "median": 523356.6320963399,
+  "p05": -2686883.5058097616,
+  "p95": 11001989.172754666,
   "share_zero": 0.01076,
   "share_net_harm": 0.67998,
-  "top5_share_of_ev": 0.3456080356033369,
+  "top5_share_of_ev": 0.34931337614153235,
   "tail_dominated": false,
   "tail_dominated_components": [],
   "dotplot_quantiles": [
-   -3656032.905549878,
-   -1471172.0366190914,
-   -779756.1372594552,
-   -425136.64728465426,
-   -209347.41110364508,
-   -68015.57206675966,
-   8144.1015388192145,
-   100665.19110251454,
-   212768.86569973498,
-   344836.5911134196,
-   507391.34678506316,
-   705999.8822795552,
-   948374.1708945276,
-   1257368.0773187778,
-   1660554.3731221862,
-   2205135.534959443,
-   2975907.17025815,
-   4236053.334908738,
-   6564158.797509694,
-   13663334.54860042
+   -4543011.502238041,
+   -1826316.7077723746,
+   -965642.4034432827,
+   -526449.7466199987,
+   -259292.89747877425,
+   -84438.86455588734,
+   10086.990688301683,
+   124744.62448315494,
+   262893.15119564364,
+   427186.6339010699,
+   630497.6519807931,
+   875632.1050905883,
+   1179901.0385687693,
+   1560620.276544716,
+   2060869.2293989891,
+   2731507.391344663,
+   3699875.881466394,
+   5267299.749018221,
+   8174015.181346128,
+   16962955.706008717
   ],
   "components": {
    "depression": {
@@ -139,6 +141,72 @@
      3753549.176962758,
      6787946.378971757
     ]
+   },
+   "suicide": {
+    "role": "harm",
+    "label": "suicide burden of the extra depression",
+    "expected_value": 706817.3007150454,
+    "median": 310292.7459813809,
+    "p05": 26327.223581595135,
+    "p95": 2671391.696620146,
+    "share_zero": 0.01076,
+    "top5_share_of_ev": 0.34931337614153235,
+    "tail_dominated": false,
+    "dotplot_quantiles": [
+     12717.890160490235,
+     38029.78585843784,
+     60944.581001677,
+     84156.40815729057,
+     109086.23196576152,
+     136862.94076078956,
+     167325.88684769336,
+     201738.9626401863,
+     240530.07254362773,
+     285210.0307105813,
+     338084.19483876566,
+     399343.54768205713,
+     472438.51371440676,
+     565562.3593418093,
+     684682.9422852095,
+     837655.9937500084,
+     1055856.5015312082,
+     1402253.058803522,
+     2044273.2330417156,
+     3913611.749784816
+    ]
+   },
+   "suicide_averted": {
+    "role": "benefit",
+    "label": "suicide burden of the depression relieved",
+    "expected_value": 327810.55070813186,
+    "median": 163713.63296012848,
+    "p05": 16798.457962721408,
+    "p95": 1150956.584955822,
+    "share_zero": 0.01076,
+    "top5_share_of_ev": 0.31772084000260037,
+    "tail_dominated": false,
+    "dotplot_quantiles": [
+     8073.561680762089,
+     23714.729822573037,
+     36499.642836726154,
+     49582.09146737734,
+     62845.08193608772,
+     77232.02383903255,
+     92976.57298565176,
+     110141.51356870335,
+     129433.59289032551,
+     151667.3024049033,
+     176825.68381976653,
+     206224.1831303879,
+     240927.3996510236,
+     283690.9665294463,
+     336106.4169481136,
+     405043.7374994552,
+     500651.0667097527,
+     648214.2291325814,
+     907053.3312333056,
+     1669528.0407758849
+    ]
    }
   },
   "signed": true
@@ -146,45 +214,45 @@
  "confidence": {
   "level": "low",
   "tail_dominated": false,
-  "top5_share_of_ev": 0.3456080356033369,
-  "swing_share_expert_or_speculation": 0.8045798531619665,
-  "swing_share_measured": 0.09684550816540922,
+  "top5_share_of_ev": 0.34931337614153235,
+  "swing_share_expert_or_speculation": 0.7982363799275752,
+  "swing_share_measured": 0.09606405422332866,
   "triage": true
  },
  "by_counterfactual": {
   "no-ai": {
    "label": "No modern AI",
    "modelled": true,
-   "expected_value": 4594433.558402087,
-   "median": 1587196.6964466427,
-   "p05": -6392742.952002509,
-   "p95": 25174516.48280908,
+   "expected_value": 5698393.41260855,
+   "median": 1969099.2430257187,
+   "p05": -7920388.289311541,
+   "p95": 31208690.964141477,
    "share_zero": 0.0,
    "share_net_harm": 0.68728,
-   "top5_share_of_ev": 0.3085609193346714,
+   "top5_share_of_ev": 0.3131750466272199,
    "tail_dominated": false,
    "tail_dominated_components": [],
    "dotplot_quantiles": [
-    -10370326.1869953,
-    -4503427.991101621,
-    -2526551.100560202,
-    -1463921.2139943335,
-    -787403.3018790127,
-    -302128.1952522499,
-    93421.06914079362,
-    467510.0416116003,
-    873541.7671084156,
-    1333082.7279672325,
-    1859369.0083731331,
-    2497951.2431827565,
-    3272543.033434838,
-    4210728.590270056,
-    5408086.1899933675,
-    6959386.634644947,
-    9250887.853627183,
-    12787983.301123912,
-    19113764.63947974,
-    37373887.20393419
+    -12834066.004875373,
+    -5584617.937382377,
+    -3131190.1014603907,
+    -1807598.0776732573,
+    -978274.5056302431,
+    -374088.1941052795,
+    115598.01078415544,
+    577949.9706236926,
+    1084461.7170009846,
+    1651696.3606240007,
+    2304234.915453613,
+    3097352.2902068407,
+    4056105.8341995426,
+    5215473.9736674875,
+    6698552.275141285,
+    8639630.823505297,
+    11496592.882691558,
+    15849410.025233863,
+    23769297.56576249,
+    46399654.74174344
    ],
    "components": {
     "depression": {
@@ -252,6 +320,72 @@
       10360641.336690184,
       18072632.30020636
      ]
+    },
+    "suicide": {
+     "role": "harm",
+     "label": "suicide burden of the extra depression",
+     "expected_value": 2058240.0857618372,
+     "median": 1026208.1576816423,
+     "p05": 140525.49092255768,
+     "p95": 7379859.507211477,
+     "share_zero": 0.0,
+     "top5_share_of_ev": 0.3131750466272199,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      95025.93725045351,
+      179778.0619869827,
+      258440.43296606085,
+      334531.8154529173,
+      415270.1371822135,
+      501058.5299231445,
+      594854.6154634666,
+      698848.6370935057,
+      817028.3643391104,
+      951938.8663984926,
+      1107485.2885168467,
+      1287846.2481060459,
+      1501215.317513844,
+      1761002.0765771554,
+      2093043.5255483587,
+      2534298.686306424,
+      3133485.339465713,
+      4071106.3027362204,
+      5783961.526879243,
+      10531320.187355472
+     ]
+    },
+    "suicide_averted": {
+     "role": "benefit",
+     "label": "suicide burden of the depression relieved",
+     "expected_value": 954280.2315553745,
+     "median": 537320.9870239331,
+     "p05": 91894.15931412761,
+     "p95": 3142834.550933028,
+     "share_zero": 0.0,
+     "top5_share_of_ev": 0.28302500514266987,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      65186.88437952212,
+      114381.97845561104,
+      156092.36222962284,
+      196682.67436983992,
+      237822.01206832033,
+      281491.4730006899,
+      329809.391023962,
+      382745.3566289407,
+      439163.7202047954,
+      503295.4222431825,
+      574890.1664713182,
+      659611.3303597162,
+      756651.660141941,
+      874629.9317741994,
+      1021023.4213081332,
+      1212812.100150043,
+      1464297.5031448682,
+      1845663.1988461642,
+      2506084.658653619,
+      4418435.4294706425
+     ]
     }
    },
    "signed": true
@@ -259,36 +393,36 @@
   "frozen-2026": {
    "label": "AI frozen at 2026 levels",
    "modelled": true,
-   "expected_value": 1579020.919055752,
-   "median": 423484.10392708983,
-   "p05": -2164047.091967508,
-   "p95": 8867796.473019477,
+   "expected_value": 1958027.6690626654,
+   "median": 523356.6320963399,
+   "p05": -2686883.5058097616,
+   "p95": 11001989.172754666,
    "share_zero": 0.01076,
    "share_net_harm": 0.67998,
-   "top5_share_of_ev": 0.3456080356033369,
+   "top5_share_of_ev": 0.34931337614153235,
    "tail_dominated": false,
    "tail_dominated_components": [],
    "dotplot_quantiles": [
-    -3656032.905549878,
-    -1471172.0366190914,
-    -779756.1372594552,
-    -425136.64728465426,
-    -209347.41110364508,
-    -68015.57206675966,
-    8144.1015388192145,
-    100665.19110251454,
-    212768.86569973498,
-    344836.5911134196,
-    507391.34678506316,
-    705999.8822795552,
-    948374.1708945276,
-    1257368.0773187778,
-    1660554.3731221862,
-    2205135.534959443,
-    2975907.17025815,
-    4236053.334908738,
-    6564158.797509694,
-    13663334.54860042
+    -4543011.502238041,
+    -1826316.7077723746,
+    -965642.4034432827,
+    -526449.7466199987,
+    -259292.89747877425,
+    -84438.86455588734,
+    10086.990688301683,
+    124744.62448315494,
+    262893.15119564364,
+    427186.6339010699,
+    630497.6519807931,
+    875632.1050905883,
+    1179901.0385687693,
+    1560620.276544716,
+    2060869.2293989891,
+    2731507.391344663,
+    3699875.881466394,
+    5267299.749018221,
+    8174015.181346128,
+    16962955.706008717
    ],
    "components": {
     "depression": {
@@ -356,6 +490,72 @@
       3753549.176962758,
       6787946.378971757
      ]
+    },
+    "suicide": {
+     "role": "harm",
+     "label": "suicide burden of the extra depression",
+     "expected_value": 706817.3007150454,
+     "median": 310292.7459813809,
+     "p05": 26327.223581595135,
+     "p95": 2671391.696620146,
+     "share_zero": 0.01076,
+     "top5_share_of_ev": 0.34931337614153235,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      12717.890160490235,
+      38029.78585843784,
+      60944.581001677,
+      84156.40815729057,
+      109086.23196576152,
+      136862.94076078956,
+      167325.88684769336,
+      201738.9626401863,
+      240530.07254362773,
+      285210.0307105813,
+      338084.19483876566,
+      399343.54768205713,
+      472438.51371440676,
+      565562.3593418093,
+      684682.9422852095,
+      837655.9937500084,
+      1055856.5015312082,
+      1402253.058803522,
+      2044273.2330417156,
+      3913611.749784816
+     ]
+    },
+    "suicide_averted": {
+     "role": "benefit",
+     "label": "suicide burden of the depression relieved",
+     "expected_value": 327810.55070813186,
+     "median": 163713.63296012848,
+     "p05": 16798.457962721408,
+     "p95": 1150956.584955822,
+     "share_zero": 0.01076,
+     "top5_share_of_ev": 0.31772084000260037,
+     "tail_dominated": false,
+     "dotplot_quantiles": [
+      8073.561680762089,
+      23714.729822573037,
+      36499.642836726154,
+      49582.09146737734,
+      62845.08193608772,
+      77232.02383903255,
+      92976.57298565176,
+      110141.51356870335,
+      129433.59289032551,
+      151667.3024049033,
+      176825.68381976653,
+      206224.1831303879,
+      240927.3996510236,
+      283690.9665294463,
+      336106.4169481136,
+      405043.7374994552,
+      500651.0667097527,
+      648214.2291325814,
+      907053.3312333056,
+      1669528.0407758849
+     ]
     }
    },
    "signed": true
@@ -374,13 +574,13 @@
    "claims": [
     "chatbots-mental-health-014"
    ],
-   "ev_low": -973668.7173359651,
-   "ev_high": 7839136.238306958,
+   "ev_low": -1208615.7351057776,
+   "ev_high": 9730360.859109987,
    "settings": {
     "low": 0.019791132086259683,
     "high": 0.4929870978829368
    },
-   "swing": 8812804.955642924,
+   "swing": 10938976.594215764,
    "swing_kind": "absolute"
   },
   {
@@ -390,13 +590,13 @@
    "claims": [
     "chatbots-mental-health-019"
    ],
-   "ev_low": 2529871.2258390114,
-   "ev_high": -514811.78858358937,
+   "ev_low": 3140151.2596100005,
+   "ev_high": -639221.8221183907,
    "settings": {
     "low": 0.04884364195990911,
     "high": 0.49809037414553053
    },
-   "swing": 3044683.0144226006,
+   "swing": 3779373.0817283913,
    "swing_kind": "absolute"
   },
   {
@@ -406,13 +606,13 @@
    "claims": [
     "chatbots-mental-health-021"
    ],
-   "ev_low": 337792.9545828226,
-   "ev_high": 3023024.9423169945,
+   "ev_low": 419169.2428194152,
+   "ev_high": 3751289.2406538613,
    "settings": {
     "low": 1.195458851311754,
     "high": 2.993038778029058
    },
-   "swing": 2685231.987734172,
+   "swing": 3332119.997834446,
    "swing_kind": "absolute"
   },
   {
@@ -424,13 +624,13 @@
     "chatbots-mental-health-024",
     "chatbots-mental-health-025"
    ],
-   "ev_low": 659677.8799545417,
-   "ev_high": 3022934.537572229,
+   "ev_low": 818585.7929102102,
+   "ev_high": 3751120.570428619,
    "settings": {
     "low": 0.14518328919219542,
     "high": 0.6652937630827754
    },
-   "swing": 2363256.6576176872,
+   "swing": 2932534.777518409,
    "swing_kind": "absolute"
   },
   {
@@ -440,13 +640,13 @@
    "claims": [
     "chatbots-mental-health-006"
    ],
-   "ev_low": 370912.06215411884,
-   "ev_high": 2692714.0490969582,
+   "ev_low": 459985.25815326854,
+   "ev_high": 3341438.8883932056,
    "settings": {
     "low": 1.1716969247744022,
     "high": 1.4303268280776809
    },
-   "swing": 2321801.9869428393,
+   "swing": 2881453.630239937,
    "swing_kind": "absolute"
   },
   {
@@ -456,13 +656,13 @@
    "claims": [
     "chatbots-mental-health-018"
    ],
-   "ev_low": 2334194.169420294,
-   "ev_high": 201600.53402862587,
+   "ev_low": 2897289.564557723,
+   "ev_high": 250228.05621956458,
    "settings": {
     "low": 0.09879524511489382,
     "high": 0.49881033155624643
    },
-   "swing": 2132593.635391668,
+   "swing": 2647061.508338158,
    "swing_kind": "absolute"
   },
   {
@@ -472,13 +672,13 @@
    "claims": [
     "chatbots-mental-health-012"
    ],
-   "ev_low": 839445.352099923,
-   "ev_high": 2518907.511006463,
+   "ev_low": 1042514.3146258163,
+   "ev_high": 3128252.6383327204,
    "settings": {
     "low": 0.14988204399244162,
     "high": 0.44974816458644484
    },
-   "swing": 1679462.15890654,
+   "swing": 2085738.323706904,
    "swing_kind": "absolute"
   },
   {
@@ -488,13 +688,29 @@
    "claims": [
     "chatbots-mental-health-013"
    ],
-   "ev_low": 1098583.2218479656,
-   "ev_high": 2033035.6137649124,
+   "ev_low": 1363668.2492459984,
+   "ev_high": 2523601.363048339,
    "settings": {
     "low": 1.296697509176176,
     "high": 2.3996654636695807
    },
-   "swing": 934452.3919169467,
+   "swing": 1159933.1138023403,
+   "swing_kind": "absolute"
+  },
+  {
+   "param": "mdd_suicide_share",
+   "description": "Share of suicide DALYs attributable to major depression, GBD 2010",
+   "basis": "modelled",
+   "claims": [
+    "chatbots-mental-health-027"
+   ],
+   "ev_low": 1778812.4343544422,
+   "ev_high": 2016749.6944059464,
+   "settings": {
+    "low": 0.29899986072767204,
+    "high": 0.5724469476900275
+   },
+   "swing": 237937.26005150424,
    "swing_kind": "absolute"
   }
  ],
@@ -507,7 +723,7 @@
    "label": "air pollution",
    "geography": "global",
    "dalys_window": 1161541885,
-   "ratio": 0.0013594179766111077,
+   "ratio": 0.0016857142168942667,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -515,7 +731,7 @@
    "label": "child and maternal malnutrition",
    "geography": "global",
    "dalys_window": 1379280170,
-   "ratio": 0.0011448152111515908,
+   "ratio": 0.0014196011163291541,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -523,7 +739,7 @@
    "label": "high fasting plasma glucose",
    "geography": "global",
    "dalys_window": 808901880,
-   "ratio": 0.0019520549501699169,
+   "ratio": 0.0024205997259675862,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -531,7 +747,7 @@
    "label": "high systolic blood pressure",
    "geography": "global",
    "dalys_window": 1167556255,
-   "ratio": 0.0013524152796010262,
+   "ratio": 0.0016770306875386193,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -539,7 +755,7 @@
    "label": "tobacco",
    "geography": "global",
    "dalys_window": 1018669645,
-   "ratio": 0.0015500814486876676,
+   "ratio": 0.0019221419610109865,
    "source": "ihme-gbd-2023-risk-factors"
   },
   {
@@ -547,7 +763,7 @@
    "label": "unsafe water, sanitation and handwashing",
    "geography": "global",
    "dalys_window": 307502895,
-   "ratio": 0.005134979035094131,
+   "ratio": 0.006367509707714021,
    "source": "ihme-gbd-2023-risk-factors"
   }
  ],
@@ -763,6 +979,51 @@
     "chatbots-mental-health-022"
    ],
    "fit": "Taken as stated: the trial effect is read as a share of the trial participants' symptoms, assuming disability falls in proportion to PHQ-9 points."
+  },
+  {
+   "param": "suicide_dalys_2010",
+   "description": "Global suicide DALYs, GBD 2010",
+   "value": "36M",
+   "fixed": true,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-026"
+   ],
+   "fit": "Central value; its uncertainty is carried by the attributable share, which GBD estimated from the same data."
+  },
+  {
+   "param": "mdd_suicide_share",
+   "description": "Share of suicide DALYs attributable to major depression, GBD 2010",
+   "value": "0.30 – 0.57",
+   "fixed": false,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-027"
+   ],
+   "fit": "Lognormal through the stated 95% uncertainty interval."
+  },
+  {
+   "param": "mdd_ylds_2010",
+   "description": "Global YLDs from major depression, GBD 2010",
+   "value": "63M",
+   "fixed": true,
+   "categorical": false,
+   "basis": "modelled",
+   "evidence_types": [
+    "measured-data"
+   ],
+   "claims": [
+    "chatbots-mental-health-028"
+   ],
+   "fit": "Taken as stated. Dividing suicide DALYs attributable to depression by depression's YLDs gives the suicide burden per year lived with depression (about 0.26)."
   }
  ],
  "evidence": {
@@ -796,9 +1057,14 @@
     "chatbots-mental-health-022",
     "chatbots-mental-health-023",
     "chatbots-mental-health-024",
-    "chatbots-mental-health-025"
+    "chatbots-mental-health-025",
+    "chatbots-mental-health-026",
+    "chatbots-mental-health-027",
+    "chatbots-mental-health-028"
    ],
    "sources": [
+    "ferrari-2013-depression-burden-gbd2010",
+    "ferrari-2014-suicide-attributable-burden",
     "heinz-2025-therabot-rct-fulltext",
     "openai-2025-sensitive-conversations",
     "openai-2026-healthcare-ally",
@@ -858,13 +1124,15 @@
  "index_entries": [],
  "sources": [
   "fang-2025-chatbot-psychosocial-rct",
+  "ferrari-2013-depression-burden-gbd2010",
+  "ferrari-2014-suicide-attributable-burden",
   "heinz-2025-therabot-rct-fulltext",
   "openai-2025-sensitive-conversations",
   "openai-2026-healthcare-ally",
   "perlis-2026-genai-depression",
   "salomon-2015-gbd-disability-weights"
  ],
- "formula": "heavy users(t) = ChatGPT weekly users × all chatbots / ChatGPT\n                 × share of weekly users who use chatbots daily for personal purposes\n                 × growth to 2031, geometric from 2026, counted(t)\n\nharm (depression)\n    extra cases(t) = heavy users(t) × (prevalence of at least moderate depression at the\n                     observed odds ratio − prevalence among lighter users)\n                     × share of that association that use causes\n    DALYs          = Σ_t extra cases(t) × disability weight\n\nbenefit (therapy-like support)\n    DALYs = Σ_t heavy users(t) × prevalence of at least moderate depression among them\n            × share who use chatbots for support\n            × disability weight × (trial effect in points × share retained ÷ baseline score)",
+ "formula": "heavy users(t) = ChatGPT weekly users × all chatbots / ChatGPT\n                 × share of weekly users who use chatbots daily for personal purposes\n                 × growth to 2031, geometric from 2026, counted(t)\n\nharm (depression)\n    extra cases(t) = heavy users(t) × (prevalence of at least moderate depression at the\n                     observed odds ratio − prevalence among lighter users)\n                     × share of that association that use causes\n    DALYs          = Σ_t extra cases(t) × disability weight\n\nbenefit (therapy-like support)\n    DALYs = Σ_t heavy users(t) × prevalence of at least moderate depression among them\n            × share who use chatbots for support\n            × disability weight × (trial effect in points × share retained ÷ baseline score)\n\nsuicide (harm) and suicide averted (benefit), through depression\n    suicide DALYs per depression YLD = suicide DALYs (GBD 2010)\n                                       × share attributable to major depression\n                                       ÷ major depression's YLDs (GBD 2010)\n    DALYs = depression harm (or therapy benefit) × suicide DALYs per depression YLD",
  "citations": [
   {
    "id": "openai-2026-healthcare-ally",
@@ -955,17 +1223,58 @@
      "quote": "MDD symptoms (as measured by PHQ-9)"
     }
    ]
+  },
+  {
+   "id": "ferrari-2014-suicide-attributable-burden",
+   "authors": "Alize J. Ferrari et al.",
+   "year": "2014",
+   "title": "The Burden Attributable to Mental and Substance Use Disorders as Risk Factors for Suicide: Findings from the Global Burden of Disease Study 2010",
+   "publisher": "PLOS ONE 9(4): e91936",
+   "link": "https://doi.org/10.1371/journal.pone.0091936",
+   "claims": [
+    {
+     "claim": "chatbots-mental-health-026",
+     "locator": "p. 1, Abstract, Results",
+     "quote": "of the 36.2 million (26.5–44.3 million) DALYs allocated to suicide in 2010"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-2013-depression-burden-gbd2010",
+   "authors": "Alize J. Ferrari et al.",
+   "year": "2013",
+   "title": "Burden of Depressive Disorders by Country, Sex, Age, and Year: Findings from the Global Burden of Disease Study 2010",
+   "publisher": "PLOS Medicine 10(11): e1001547",
+   "link": "https://doi.org/10.1371/journal.pmed.1001547",
+   "claims": [
+    {
+     "claim": "chatbots-mental-health-027",
+     "locator": "p. 6, Results, Attributable Burden",
+     "quote": "close to half (46.1% [28.03%–60.8%]) of DALYs originally allocated to suicide"
+    },
+    {
+     "claim": "chatbots-mental-health-028",
+     "locator": "p. 6, Table 3",
+     "quote": "Total YLDs in 2010"
+    }
+   ]
   }
  ],
  "provenance": {
   "model": "models/chatbots_mental_health.py",
   "card_source": "cards/chatbots-mental-health.md",
-  "commit": "a8304a9",
+  "commit": "4f3c4d3",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "4f3c4d3",
+   "date": "2026-12-10",
+   "change": "Chatbots card: count the suicide burden carried by depression",
+   "why": "Frameworks name suicide more often than the depression pathway the card models, and GBD gives its burden: 46% of suicide DALYs are attributable to major depression (Ferrari et al. 2013, 2014). Spread over depression's YLDs, that adds about 0.26 suicide DALYs per year lived with depression, applied to both the depression caused and the depression relieved. The verdict is unchanged (net harm in 68% of futures); the net expected harm rises by about a quarter. Direct effects of chatbots on suicide stay unmodelled."
+  },
   {
    "commit": "329c3fb",
    "date": "2026-12-04",

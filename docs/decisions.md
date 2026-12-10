@@ -46,6 +46,7 @@ Candidates that fail these tests are components of a broader card, entries in th
 
 - Every entry in the MIT AI Risk Repository (1,600+ risks from 65 frameworks as of v4, December 2025) is mapped to **either** a card **or** the "not captured in DALYs" register.
 - An entry that maps to neither is a coverage gap and must be logged as an issue.
+- **Amended 2026-12-10 (maintainer):** two more destinations. A scope cut (`docs/roadmap.md`) counts as mapped. An entry that describes a cause or mechanism (racing between developers, weak governance, opacity, hallucination in general, jailbreaks) or a harm type ("loss of life") rather than a pathway is **not mapped**, and is not a gap: the project maps risks, not their causes, dependencies or solutions. Reports on the mapping state this as a limitation. The mapping and its gaps: `docs/coverage-mit-ai-risk-repository.md`.
 - The International AI Safety Report's categories (malicious use, malfunctions, systemic risks) are used to group cards (see D7).
 
 ## D4. Risk card structure

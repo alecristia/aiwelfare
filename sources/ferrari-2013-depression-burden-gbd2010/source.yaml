@@ -1,0 +1,27 @@
+id: ferrari-2013-depression-burden-gbd2010
+title: "Burden of Depressive Disorders by Country, Sex, Age, and Year: Findings from the Global Burden of Disease Study 2010"
+authors: ["Alize J. Ferrari", "Fiona J. Charlson", "Rosana E. Norman", "Scott B. Patten", "Greg Freedman", "Christopher J. L. Murray", "Theo Vos", "Harvey A. Whiteford"]
+publisher: "PLOS Medicine 10(11): e1001547"
+type: peer-reviewed
+evidence_date: "2010"
+published: "2013-11-05"
+version: "Publisher PDF (printable), as accessed 2026-12-10"
+accessed: 2026-12-10
+url: https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.1001547&type=printable
+landing_page: https://doi.org/10.1371/journal.pmed.1001547
+doi: 10.1371/journal.pmed.1001547
+license: CC BY
+redistribution: open
+sha256: 7b153cb84078b68c637ebd6514bf290ac7d66000ace22086db5ad860a5f8ccd4
+evidence_basis: [measured, modelled]
+author_interests:
+  - kind: funder
+    note: >
+      Some authors' centre is funded by the Queensland Department of Health; some received GBD
+      funding from the Bill & Melinda Gates Foundation. The authors declare no competing interests.
+notes: >
+  GBD 2010 burden of major depressive disorder (MDD) and dysthymia. Table 3 gives total YLDs; the
+  'Attributable Burden' section gives the suicide DALYs attributable to MDD as a risk factor
+  (counterfactual estimation with a pooled relative risk), which GBD 2010 itself allocated to
+  self-harm rather than to MDD. Added with the file via git annex addurl (datalad download-url
+  failed on this URL).
