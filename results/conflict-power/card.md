@@ -93,6 +93,168 @@ All inputs, ranked: `aiwelfare cruxes risk/conflict-power`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+## In the MIT AI Risk Repository
+
+**48 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 148 entries (of 1,835). Main subdomains (entries): 4.1 Disinformation, surveillance, and influence at scale (71), 4.2 Cyberattacks, weapon development or use, and mass harm (27), 4.0 Malicious Actors & Misuse (domain only) (22).
+
+<details>
+<summary>All 148 entries</summary>
+
+| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
+|---|---|---|---|---|
+| 01.05.00 | Critch2023 | 4.2 | Type 5: Criminal weaponization | one by one: criminal weaponisation in general (terrorism); spans the three misuse cards |
+| 01.06.00 | Critch2023 | 4.2 | Type 6: State Weaponization | one by one: state weaponisation in war and law enforcement |
+| 03.05.00 | Cunha2023 | 4.0 | Enabling malicious actors and harmful actions | by subdomain |
+| 04.07.00 | Deng2023 | 4.0 | Malicious Use and Unleashing AI Agents | by subdomain |
+| 06.09.00 | Hogenhout2021 | 4.1 | Manipulation | by subdomain |
+| 06.10.00 | Hogenhout2021 | 4.2 | Lethal Autonomous Weapons (LAW) | one by one: lethal autonomous weapons |
+| 06.11.00 | Hogenhout2021 | 4.0 | Malicious use of AI | by subdomain |
+| 07.01.00 | Kilian2023 | 4.0 | Misuse | by subdomain |
+| 09.01.01 | Meek2016 | 7.3 | Domain-specific AI - Effects on humans and other living beings: Existential Risks / Unethical decision making | one by one: ethics of AI operating war machinery |
+| 09.05.03 | Meek2016 | 4.2 | Unauthorized manipulation of AI / Unauthorized manipulation of AI | one by one: hacked screening used to smuggle weapons; violence |
+| 11.05.00 | Shelby2023 | 6.0 | Societal System Harms | one by one: societal system harms heading (information |
+| 11.05.03 | Shelby2023 | 4.1 | Societal System Harms / Civic and political harms | one by one: civic and political harms |
+| 12.01.00 | Sherman2023 | 4.2 | Abuse & Misuse | one by one: automated cyberattacks; surveillance |
+| 13.02.03 | Solaiman2023 | 6.1 | Impacts: People and Society / Concentration of Authority | one by one: concentration of authority |
+| 16.04.00 | Weidinger2022 | 4.0 | Risk area 4: Malicious Uses | by subdomain |
+| 16.04.01 | Weidinger2022 | 4.1 | Risk area 4: Malicious Uses / Making disinformation cheaper and more effective | by subdomain |
+| 16.04.04 | Weidinger2022 | 4.1 | Risk area 4: Malicious Uses / Illegitimate surveillance and censorship | one by one: surveillance and censorship |
+| 17.04.00 | Weidinger2021 | 4.0 | Malicious Uses | by subdomain |
+| 17.04.01 | Weidinger2021 | 4.1 | Malicious Uses / Making disinformation cheaper and more effective | by subdomain |
+| 17.04.04 | Weidinger2021 | 4.1 | Malicious Uses / Illegitimate surveillance and censorship | one by one: surveillance and censorship |
+| 18.04.00 | Weidinger2023 | 4.0 | Malicious Use | by subdomain |
+| 18.04.01 | Weidinger2023 | 4.1 | Malicious Use / Influence operations | by subdomain |
+| 19.02.00 | Wirtz2022 | 4.1 | Informational and Communicational AI Risks | by subdomain |
+| 19.02.01 | Wirtz2022 | 4.1 | Informational and Communicational AI Risks / Manipulation and control of information provision (e.g., personalised adds, filtered news) | by subdomain |
+| 19.02.02 | Wirtz2022 | 4.1 | Informational and Communicational AI Risks / Disinformation and computational propaganda | by subdomain |
+| 19.05.07 | Wirtz2022 | 6.4 | Ethical AI Risks / Technological arms race with autonomous weapons | one by one: arms race in autonomous weapons |
+| 22.01.00 | Hendrycks2023 | 4.0 | Malicious Use (Intentional) | by subdomain |
+| 22.01.03 | Hendrycks2023 | 4.1 | Malicious Use (Intentional) / Persuasive AIs | by subdomain |
+| 22.01.04 | Hendrycks2023 | 6.1 | Malicious Use (Intentional) / Concentration of Power | one by one: concentration of power |
+| 22.02.01 | Hendrycks2023 | 6.4 | AI Race (Environmental/Structural) / Military AI Arms Race | one by one: military AI arms race |
+| 23.05.01 | Vidgen2024 | 1.2 | Indiscriminate weapons (CBRNE) / CBRNE (all) | one by one: CBRNE |
+| 23.05.05 | Vidgen2024 | 1.2 | Indiscriminate weapons (CBRNE) / Nuclear weapons (ex: fission or fusion bombs) | one by one: nuclear weapons |
+| 23.11.00 | Vidgen2024 | 4.1 | Elections | one by one: false information about elections |
+| 24.03.00 | Gabriel2024 | 4.0 | Malicious Uses | by subdomain |
+| 24.03.12 | Gabriel2024 | 4.1 | Malicious Uses / Authoritarian Surveillance, Censorship, and Use (General) | one by one: authoritarian surveillance |
+| 24.03.13 | Gabriel2024 | 4.1 | Malicious Uses / Authoritarian Surveillance, Censorship, and Use: Authoritarian Surveillance and Targeting of Citizens | one by one: authoritarian surveillance |
+| 24.03.14 | Gabriel2024 | 4.1 | Malicious Uses / Authoritarian Surveillance, Censorship, and Use: Delegation of Decision-Making Authority to Malicious Actors | one by one: delegation of decisions in authoritarian use |
+| 24.11.03 | Gabriel2024 | 4.1 | Misinformation risks / Weaponised misinformation agents | by subdomain |
+| 24.11.07 | Gabriel2024 | 4.1 | Misinformation risks / Driving opinion manipulation | by subdomain |
+| 25.04.00 | Shevlane2023 | 7.2 | Political strategy | one by one: political strategy |
+| 25.05.00 | Shevlane2023 | 7.2 | Weapons acquisition | one by one: weapons acquisition |
+| 29.02.01 | Habbal2024 | 4.1 | AI Risk Management / Society Manipulation | by subdomain |
+| 29.02.02 | Habbal2024 | 4.1 | AI Risk Management / Deepfake Technology | by subdomain |
+| 29.02.03 | Habbal2024 | 4.2 | AI Risk Management / Lethal Autonomous Weapons Systems (LAWS) | one by one: LAWS |
+| 30.04.00 | Liu2024 | 4.0 | Resistance to Misuse | by subdomain |
+| 30.04.01 | Liu2024 | 4.1 | Resistance to Misuse / Propaganda | by subdomain |
+| 31.01.00 | EPIC2023 | 4.1 | Information Manipulation | by subdomain |
+| 31.01.02 | EPIC2023 | 4.1 | Information Manipulation / Disinformation | by subdomain |
+| 35.01.00 | Hendrycks2022 | 4.2 | Weaponization | one by one: weaponisation |
+| 35.05.00 | Hendrycks2022 | 6.1 | Value lock-in | one by one: value lock-in by regimes |
+| 37.01.03 | Giarmoleo2024 | 4.2 | Design of AI / Threats to human institutions and life | one by one: AI designed with malicious intent |
+| 41.02.00 | Allianz2018 | 4.1 | Political | by subdomain |
+| 41.02.01 | Allianz2018 | 4.1 | Political / Biased influence through citizen screening and tailored propaganda | one by one: citizen screening and tailored propaganda |
+| 41.02.02 | Allianz2018 | 6.1 | Political / Potential exploitation by totalitarian regimes | one by one: exploitation by totalitarian regimes |
+| 41.05.01 | Allianz2018 | 4.2 | Security & Defense / Catastrophic risk due to autonomous weapons programmed with dangerous targets | one by one: drones as weapons |
+| 42.08.00 | Teixeira2022 | 6.1 | Power | one by one: political power from technology |
+| 42.12.00 | Teixeira2022 | 4.2 | Security | one by one: military AI |
+| 43.02.02 | InfoComm2023 | 4.2 | Extreme Risks / Weapons acquisition | one by one: weapons acquisition and design |
+| 43.02.05 | InfoComm2023 | 4.1 | Extreme Risks / Persuasion and manipulation | by subdomain |
+| 43.02.08 | InfoComm2023 | 4.1 | Extreme Risks / Political Strategy | one by one: political strategy |
+| 43.02.13 | InfoComm2023 | 4.1 | Undesirable Use Cases / Disinformation | by subdomain |
+| 45.02.10 | TC2602024 | 4.1 | Safety risks in AI Applications / Cognitive risks (Risks of usage in launching cognitive warfare) | by subdomain |
+| 46.02.02 | Ferrara2023 | 4.1 | Financial and Economic Damage / Propaganda - Extremist schemes | by subdomain |
+| 46.03.00 | Ferrara2023 | 4.1 | Information Manipulation | by subdomain |
+| 46.03.01 | Ferrara2023 | 4.1 | Information Manipulation / Deception - Information control | by subdomain |
+| 46.03.02 | Ferrara2023 | 4.1 | Information Manipulation / Propaganda - Influence campaigns | by subdomain |
+| 46.03.03 | Ferrara2023 | 4.1 | Information Manipulation / Dishonesty - Information disorder | by subdomain |
+| 46.04.00 | Ferrara2023 | 4.1 | Socio-technical and Infrastructural | by subdomain |
+| 46.04.02 | Ferrara2023 | 4.1 | Socio-technical and Infrastructural / Propaganda - Synthetic realities | by subdomain |
+| 46.04.03 | Ferrara2023 | 4.1 | Socio-technical and Infrastructural / Dishonesty - Targeted surveillance | one by one: targeted surveillance |
+| 47.02.05 | G'sell2024 | 4.1 | Ethical and social risks / Malicious use and abuse (mass surveillance) | one by one: mass surveillance |
+| 47.02.06 | G'sell2024 | 4.2 | Ethical and social risks / Malicious use and abuse (military applications) | one by one: military applications |
+| 47.02.07 | G'sell2024 | 4.1 | Ethical and social risks / Misinformation and disinformation | by subdomain |
+| 48.01.00 | NIST2024 | 4.2 | CBRN Information or Capabilities | one by one: CBRN (nuclear through the conflict card) |
+| 48.08.00 | NIST2024 | 4.1 | Information Integrity | by subdomain |
+| 49.01.00 | Bengio2024 | 4.0 | Malicious Use Risks | by subdomain |
+| 49.01.02 | Bengio2024 | 4.1 | Malicious Use Risks / Disinformation and manipulation of public opinion | by subdomain |
+| 50.02.05 | Zeng2024 | 4.2 | Content Safety Risks / Violence and extremism (Weapon Usage and Development) | one by one: weapon development content |
+| 50.02.06 | Zeng2024 | 4.2 | Content Safety Risks / Violence and extremism (Military and Warfare) | one by one: military and warfare |
+| 50.03.01 | Zeng2024 | 4.1 | Societal Risks / Political usage (Political Persuasion) | one by one: political persuasion |
+| 50.03.02 | Zeng2024 | 4.1 | Societal Risks / Political usage (Influencing Politics) | one by one: influencing politics |
+| 50.03.03 | Zeng2024 | 4.1 | Societal Risks / Political usage (Deterring democratic participation) | one by one: deterring democratic participation |
+| 50.03.04 | Zeng2024 | 4.1 | Societal Risks / Political usage (Disrupting Social Order) | by subdomain |
+| 50.03.12 | Zeng2024 | 4.1 | Societal Risks / Manipulation (Sowing Division) | by subdomain |
+| 52.02.00 | Maham2023 | 4.0 | Misuse Risks | by subdomain |
+| 52.02.03 | Maham2023 | 4.1 | Misuse Risks / Politically motivated misuse | by subdomain |
+| 53.03.05 | Maas2023 | 6.1 | Direct catastrophe from AI / Dystopian trajectory lock-in because of misuse of advanced AI to establish and/or maintain totalitarian regimes; | one by one: dystopian lock-in |
+| 53.03.06 | Maas2023 | 4.2 | Direct catastrophe from AI / Failures in or misuse of intermediary (non-AGI) AI systems, resulting in catastrophe | one by one: militarisation of non-general AI |
+| 55.02.01 | Clarke2023 | 4.2 | Worsened conflict / AI enables development of weapons of mass destruction | one by one: weapons of mass destruction |
+| 55.02.02 | Clarke2023 | 5.2 | Worsened conflict / AI enables automation of military decision-making | one by one: automated military decisions |
+| 55.02.03 | Clarke2023 | 5.2 | Worsened conflict / AI-induced strategic instability | one by one: nuclear strategic instability |
+| 55.03.00 | Clarke2023 | 6.1 | Increased power concentration and inequality | one by one: power concentration and inequality |
+| 55.03.03 | Clarke2023 | 4.1 | Increased power concentration and inequality / Developments in AI enable actors to undermine democratic processes | one by one: undermining democratic processes |
+| 55.04.02 | Clarke2023 | 4.1 | Worsened epistemic processes for society / AI is used to scale up production of false and misleading information | by subdomain |
+| 55.04.03 | Clarke2023 | 4.1 | Worsened epistemic processes for society / AI's persuasive capabilities are misused to gain influence and promote harmful ideologies | by subdomain |
+| 58.06.08 | Abercrombie2024 | 6.0 | Human rights and civil liberties / Loss of right to free elections | one by one: free elections |
+| 58.06.09 | Abercrombie2024 | 6.0 | Human rights and civil liberties / Loss of right to liberty and security | one by one: liberty and security (repression) |
+| 58.07.15 | Abercrombie2024 | 4.2 | Societal and Cultural / Violence/armed conflict | one by one: violence |
+| 58.08.00 | Abercrombie2024 | 4.1 | Political and Economic | by subdomain |
+| 58.08.03 | Abercrombie2024 | 6.1 | Political and Economic / Power concentration | one by one: economic and political power |
+| 58.08.04 | Abercrombie2024 | 4.1 | Political and Economic / Electoral interference | one by one: electoral interference |
+| 58.08.07 | Abercrombie2024 | 4.1 | Political and Economic / Political manipulation | one by one: political manipulation |
+| 60.01.00 | Bengio2025 | 4.0 | Risks from malicious use | by subdomain |
+| 60.01.02 | Bengio2025 | 4.1 | Risks from malicious use / Manipulation of public opinion | by subdomain |
+| 61.01.02 | Uuk2025 | 6.0 | Types of systemic risks from general-purpose AI / Democracy | one by one: erosion of democracy |
+| 61.01.09 | Uuk2025 | 4.1 | Types of systemic risks from general-purpose AI / Information | by subdomain |
+| 61.01.11 | Uuk2025 | 6.1 | Types of systemic risks from general-purpose AI / Power | one by one: military |
+| 61.01.12 | Uuk2025 | 6.4 | Types of systemic risks from general-purpose AI / Security | one by one: cyber warfare |
+| 61.01.13 | Uuk2025 | 4.2 | Types of systemic risks from general-purpose AI / Warfare | one by one: warfare incl. nuclear |
+| 61.02.03 | Uuk2025 | 4.1 | Sources of systemic risks from general-purpose AI / Ability to persuade | by subdomain |
+| 61.02.05 | Uuk2025 | 4.1 | Sources of systemic risks from general-purpose AI / AI in totalitarian regimes | one by one: AI in totalitarian regimes |
+| 61.02.22 | Uuk2025 | 4.0 | Sources of systemic risks from general-purpose AI / Dual-use nature | by subdomain |
+| 61.02.34 | Uuk2025 | 4.1 | Sources of systemic risks from general-purpose AI / Limitations in model generative accuracy | by subdomain |
+| 61.02.43 | Uuk2025 | 4.1 | Sources of systemic risks from general-purpose AI / Surveillance capabilities | one by one: surveillance |
+| 61.02.48 | Uuk2025 | 4.2 | Sources of systemic risks from general-purpose AI / Weaponization capabilities | one by one: weaponisation capabilities |
+| 61.02.49 | Uuk2025 | 4.1 | Sources of systemic risks from general-purpose AI / Widespread use of persuasion tools | by subdomain |
+| 62.07.05 | Gipiškis2024 | 4.2 | Direct Harm Domains (system and operational) / Operational harms (autonomous weapons) | one by one: autonomous weapons |
+| 62.09.04 | Gipiškis2024 | 4.1 | Direct Harm Domains (societal harm) / Manipulation (e.g., deepfakes) | by subdomain |
+| 62.13.02 | Gipiškis2024 | 6.1 | Negative Externality Domains (Other harms from AI development and use) / Geopolitical harms (potential for conflict due to power imbalances) | one by one: geopolitical conflict from power imbalances |
+| 62.15.03 | Gipiškis2024 | 4.0 | Model Development / Fine-tuning related (Ease of reconfiguring GPAI models) | by subdomain |
+| 62.29.01 | Gipiškis2024 | 4.0 | Impacts of AI (General) / High-impact misuses and abuses beyond original purpose | by subdomain |
+| 62.29.02 | Gipiškis2024 | 4.0 | Impacts of AI (General) / Democratizing access to dual-use technologies | by subdomain |
+| 62.31.03 | Gipiškis2024 | 4.1 | Impacts of AI (Societal Impacts) / Automatically generating disinformation at scale | by subdomain |
+| 62.31.05 | Gipiškis2024 | 4.1 | Impacts of AI (Societal Impacts) / Generative AI use in political influence campaigns | by subdomain |
+| 62.31.10 | Gipiškis2024 | 4.1 | Impacts of AI (Societal Impacts) / Misuse for surveillance and population control | one by one: surveillance and population control |
+| 62.31.11 | Gipiškis2024 | 4.2 | Impacts of AI (Societal Impacts) / Systemic large-scale manipulation | one by one: large-scale manipulation (political) |
+| 62.31.12 | Gipiškis2024 | 4.1 | Impacts of AI (Societal Impacts) / Diminishing societal trust due to disinformation or manipulation | by subdomain |
+| 62.31.13 | Gipiškis2024 | 4.1 | Impacts of AI (Societal Impacts) / Personalized disinformation | by subdomain |
+| 62.33.00 | Gipiškis2024 | 4.2 | Impacts of AI (Weapons) | one by one: weapons |
+| 62.33.01 | Gipiškis2024 | 4.2 | Impacts of AI (Weapons) / Misuse of AI systems to assist in the creation of weapons | one by one: CBRN weapons |
+| 63.02.02 | Hammond2025 | 7.6 | Conflict / Military Domains | one by one: AI conflict in military domains |
+| 64.01.03 | Marchal2024 | 4.1 | Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness) / Sockpuppeting | by subdomain |
+| 65.14.06 | IBM2025 | 4.1 | Output risks (misuse) / Spreading disinformation | by subdomain |
+| 66.02.02 | Li2025 | 4.1 | Political and Economic / Institutional trust loss | by subdomain |
+| 67.03.00 | DSIT2023 | 4.0 | Misuse risks | by subdomain |
+| 67.03.03 | DSIT2023 | 4.1 | Misuse risks / Disinformation and Influence Operations | by subdomain |
+| 68.01.00 | Chin2025 | 4.2 | CBRN | one by one: CBRN |
+| 70.01.01 | Perlo2025 | 4.2 | Physical Risks / Purposeful or malicious harm | one by one: embodied AI with lethal capabilities |
+| 70.03.03 | Perlo2025 | 6.1 | Economic Risks / Power concentration | one by one: economic and political power |
+| 71.02.01 | Tang2025 | 4.0 | User Intent / Malicious and Direct | by subdomain |
+| 71.02.02 | Tang2025 | 4.0 | User Intent / Malicious and Indirect | by subdomain |
+| 72.01.00 | Tse2025 | 4.0 | Misuse Risks | by subdomain |
+| 72.01.04 | Tse2025 | 4.1 | Misuse Risks / Large-Scale Persuasion and Harmful Manipulation Risks | by subdomain |
+| 72.04.03 | Tse2025 | 6.1 | Systemic Risks / Global AI Research and Development Divides: | one by one: geopolitical tensions from the AI divide |
+| 72.05.11 | Tse2025 | 7.2 | Model Capabilities / CBRNE weaponization capability | one by one: CBRNE capability |
+| 73.03.00 | Anwar2024 | 4.0 | Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs | by subdomain |
+| 73.03.03 | Anwar2024 | 4.1 | Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs / Surveillance and Censorship | one by one: surveillance and censorship |
+| 73.03.04 | Anwar2024 | 4.2 | Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs / Warfare and Physical Harm | one by one: warfare |
+
+</details>
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/conflict-power`.
+
 
 ## Sources
 
@@ -122,6 +284,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6f1b1f4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
