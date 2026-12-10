@@ -542,3 +542,47 @@ def test_stress_changed_flags_only_differing_verdicts():
         "speculation_down": False,
         "speculation_up": False,
     }
+
+
+# ---- outreach report (docs/outreach/report.qmd) ---------------------------------------------
+
+
+def test_report_numbers_come_from_the_cards():
+    """The report's tables and counts are read from the generated cards, not typed in."""
+    from aiwelfare import report
+
+    r = report.load(ROOT)
+    assert {c["risk"] for c in r["cards"]} == set(TRIAGE_RISKS)
+    order = [report.VERDICT_ORDER[c["triage"]["verdict"]] for c in r["cards"]]
+    assert order == sorted(order)
+    inv = report.inventory(r)
+    assert inv["params"] == sum(len(c["params"]) for c in r["cards"])
+    assert sum(inv["params_by_basis"].values()) == inv["params"]
+    assert inv["threshold"] == pytest.approx(inv["smallest_baseline"] / 1000)
+    table = report.estimates_table(r).splitlines()
+    assert len(table) == 2 + len(TRIAGE_RISKS)
+    bio = r["by_id"]["bio-misuse"]
+    assert report.fmt(bio["summary"]["median"]) in "\n".join(table)
+    assert sum(report.verdict_counts(r).values()) == len(TRIAGE_RISKS)
+
+
+def test_report_whatif_matches_the_cli():
+    from aiwelfare import report
+
+    r = report.load(ROOT)
+    w = report.whatif(r, "bio-misuse", {"progress_2031": 0.05})
+    out = json.loads(
+        runner.invoke(app, ["whatif", TAIL, "--set", "progress_2031=0.05", "--json"]).output
+    )
+    assert w["median"] == pytest.approx(out["yours"]["median"])
+
+
+@pytest.mark.parametrize(
+    "v, kind, expected",
+    [(2_000, "risk", "2.0k"), (2_000, "benefit", "2.0k averted"), (-2_000, "net", "2.0k averted"),
+     (2_000, "net", "2.0k lost")],
+)
+def test_report_states_direction(v, kind, expected):
+    from aiwelfare import report
+
+    assert report.dalys(v, kind) == expected
