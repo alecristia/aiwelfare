@@ -25,6 +25,8 @@ Create `sources/<source-id>/source.yaml` (schema: `src/aiwelfare/schema/source.s
 datalad download-url -d . -O sources/<source-id>/ <url>
 ```
 
+If `download-url` fails on a URL that works in a browser or with `curl` (it did on PLoS's PDF links in December 2026), `git annex addurl --file sources/<source-id>/<file> <url>` records the same URL and checksum.
+
 - **`id`**: `<first-author>-<year>-<short-slug>`, kebab-case. It never changes, even if the source is retitled.
 - **`version`**: the exact version read (e.g. `arXiv v4, 2026-06-08`). If a new version appears, add it as a **new source** with its own ID and mark the old one `superseded_by`. Never silently swap the file under an existing ID: published claims point to it.
 - **`redistribution`** controls what DataLad does with the file:

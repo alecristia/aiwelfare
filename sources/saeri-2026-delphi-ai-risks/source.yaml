@@ -1,0 +1,24 @@
+id: saeri-2026-delphi-ai-risks
+title: "Prioritization of Risks from Artificial Intelligence: A Delphi Study of 272 International Experts"
+authors: ["Alexander K. Saeri", "Jess Graham", "Michael Noetel", "Peter Slattery", "et al."]
+publisher: arXiv
+type: expert-survey
+evidence_date: "2025"
+published: "2026-06-03"
+version: "arXiv:2606.04490v1, 2026-06-03"
+accessed: 2026-12-08
+url: https://arxiv.org/pdf/2606.04490v1
+landing_page: https://arxiv.org/abs/2606.04490v1
+redistribution: url-only
+sha256: 17a0e537625412b83338dc60eb84cc8a8793acbad3bd91d2a1bb435956d072a6
+evidence_basis: [expert-judgement]
+author_interests:
+  - kind: none-identified
+    note: Academic team (MIT AI Risk Initiative, University of Queensland and others); the authors also maintain the MIT AI Risk Repository whose 24 subdomains the study uses.
+notes: >
+  Three-round Delphi; experts gave, for each of the 24 MIT AI Risk Repository subdomains,
+  probabilities over five severity levels for late 2025 to late 2030, under 'business as usual'
+  and 'pragmatic mitigations'. 'Catastrophic' means more than 1 million deaths OR more than
+  USD 100B financial loss OR civilisation-scale intangible harm (Supplementary File 4), so the
+  levels are not death counts. Table 1 gives catastrophic probabilities for five subdomains; the
+  rest are in figures, and the panel means are in the OSF data (saeri-2026-delphi-ai-risks-data).

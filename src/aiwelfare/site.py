@@ -485,6 +485,65 @@ health effects that the search found, including ones no card uses, are in the
 # ---- pages -----------------------------------------------------------------------
 
 
+# ---- related work ---------------------------------------------------------------
+
+MIT_SUMMARY = "related_work/mit-ai-risk-repository/summary.json"
+
+
+def mit_table(root: Path, spec: dict) -> str:
+    """One row per card, plus the entries left unmapped, from the mapping's summary (D3)."""
+    s = json.loads((root / MIT_SUMMARY).read_text())
+    detail, names = s["destination_detail"], s["subdomain_names"]
+
+    def row(label: str, dest: str) -> str:
+        d = detail.get(dest, {"entries": 0, "frameworks": 0, "top_subdomains": []})
+        subs = ", ".join(
+            f"{html.escape(k)} {html.escape(names.get(k, ''))} ({n})"
+            for k, n in d["top_subdomains"]
+        )
+        return (
+            f"<tr><td>{label}</td><td>{d['entries']}</td>"
+            f"<td>{d['frameworks']}</td><td>{subs or 'none'}</td></tr>"
+        )
+
+    cards = sorted(
+        spec["cards"],
+        key=lambda c: -detail.get(f"card:{c['risk']}", {"entries": 0})["entries"],
+    )
+    rows = [
+        row(f'<a href="{c["href"]}">{html.escape(c["title"])}</a>', f"card:{c['risk']}")
+        for c in cards
+    ]
+    rows.append(row("<em>Not mapped: causes and mechanisms, not pathways</em>", "not-mapped"))
+    other = sum(
+        n for k, n in s["destinations"].items() if not k.startswith("card:") and k != "not-mapped"
+    )
+    return f"""<table class="mit">
+<thead><tr><th>Card</th><th>Entries</th><th>Frameworks (of {s["frameworks"]})</th>
+<th>Main subdomains (entries)</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table>
+<p class="small"><strong>Reading the table.</strong> The repository holds {s["entries"]:,}
+entries. An <em>entry</em> is one risk as one framework states it; frameworks often state the same
+risk several times in different words, so entries measure how much is written about a risk.
+<em>Frameworks</em> counts the distinct publications (of the {s["frameworks"]} in the repository)
+that name the risk at least once: a better measure of how widely it is recognised. The repository
+sorts every entry into 7 domains and 24 subdomains, numbered as domain.subdomain: 4.1 is the first
+subdomain of domain 4, "Malicious actors". A code ending in .0 (4.0) marks entries the repository
+placed in a domain but no subdomain; X.1 marks entries it judged out of its own scope, which this
+project read one by one. <em>Main subdomains</em> are the three that contribute most entries to the
+row. An entry can go to more than one card. Not shown: {other:,} assignments
+to pathways the project leaves out (such as loss of control), to harms not counted in DALYs (such
+as privacy or fairness), to gaps, and entries the repository itself excludes; all are on the
+coverage page linked below. The faster-biomedical-research card has no entries because the
+repository lists only harms.</p>"""
+
+
+def related_work_section(root: Path, spec: dict) -> str:
+    text = (root / "docs/related-work-tab.md").read_text().replace("REPO/", f"{REPO_URL}/")
+    before, after = text.split("{{mit_table}}")
+    return markdown(before) + "\n" + mit_table(root, spec) + "\n" + markdown(after)
+
+
 def _page(title: str, body: str, spec: dict, depth: int, scripts: str = "") -> str:
     up = "../" * depth
     banners = (
@@ -611,6 +670,7 @@ def index_page(root: Path, spec: dict, excluded: list[dict], refs: list[dict]) -
             ("left-out", "What is left out"),
             ("references", "References"),
             ("assumptions", "Change the assumptions"),
+            ("related-work", "Related work"),
         )
     )
     body = f"""
@@ -691,6 +751,10 @@ updates as you change them, under the comparison chosen on the <a href="#results
 Python has loaded in your browser. If this page was opened as a file, they need the folder served:
 <code>python -m http.server --directory site</code>, then open
 <code>http://localhost:8000</code>.</p></div>
+</div>
+
+<div class="tab-panel" id="related-work">
+{related_work_section(root, spec)}
 </div>
 """
     scripts = (

@@ -1,0 +1,475 @@
+# MIT AI Risk Repository v4 -> this repo's cards: layer 2, entries (D3).
+#
+# Keys are the repository's Ev_ID. Only entries whose destination differs from their subdomain's
+# default (subdomains.yaml) are listed, with the reason. Every entry of a `mixed: true` subdomain
+# was read; for `mixed: false` subdomains, entries were searched for health terms. Destinations
+# and their meanings: see subdomains.yaml. `gap:<name>` names a coverage gap; the gaps are
+# described in docs/coverage-mit-ai-risk-repository.md. Agent's judgement (2026-12-08).
+#
+# Five Ev_IDs occur twice in the database (49.01.02, 62.31.00-03): the second occurrence, in file
+# order, is keyed '<Ev_ID>#2'.
+#
+# Shorthands used in `why`: bio = card:bio-misuse; cyber = card:cyber-health-infrastructure;
+# conflict = card:conflict-power.
+
+entries:
+  # ---- 4.2 Cyberattacks, weapon development or use, and mass harm --------------------------
+  "01.05.00": {to: [card:bio-misuse, card:cyber-health-infrastructure, card:conflict-power], why: criminal weaponisation in general (terrorism); spans the three misuse cards}
+  "01.06.00": {to: [card:conflict-power], why: state weaponisation in war and law enforcement}
+  "02.03.03": {to: [card:cyber-health-infrastructure], why: automated cyberattacks}
+  "05.10.00": {to: [not-dalys], why: cybercrime for fraud; financial harm}
+  "06.10.00": {to: [card:conflict-power], why: lethal autonomous weapons}
+  "09.05.03": {to: [card:conflict-power], why: hacked screening used to smuggle weapons; violence, closest to conflict, not modelled}
+  "12.01.00": {to: [card:cyber-health-infrastructure, card:conflict-power], why: automated cyberattacks; surveillance}
+  "16.04.02": {to: [card:cyber-health-infrastructure], why: malware generation}
+  "17.04.03": {to: [card:cyber-health-infrastructure, card:bio-misuse], why: code for cyberattacks and weapons}
+  "18.04.04": {to: [card:cyber-health-infrastructure, card:bio-misuse], why: cyberattacks and weapon development}
+  "19.02.04": {to: [not-dalys], why: data-protection breaches}
+  "19.04.03": {to: [gap:embodied-ai-physical-harm], why: misuse of AI systems endangering people in public spaces (e.g. vehicles, drones); no card counts non-war physical attacks}
+  "22.01.01": {to: [card:bio-misuse], why: bioterrorism}
+  "22.01.02": {to: [scope-cut:loss-of-control], why: unleashing AI agents with dangerous goals}
+  "23.05.00": {to: [card:bio-misuse, gap:chemical-radiological-weapons], why: CBRNE responses; bio is a card, chemical and radiological are not}
+  "24.03.01": {to: [card:cyber-health-infrastructure], why: offensive cyber operations}
+  "24.03.03": {to: [card:cyber-health-infrastructure], why: vulnerability discovery}
+  "24.03.04": {to: [card:cyber-health-infrastructure], why: malicious code}
+  "25.01.00": {to: [card:cyber-health-infrastructure], why: cyber-offence capability}
+  "29.02.03": {to: [card:conflict-power], why: LAWS}
+  "30.04.02": {to: [card:cyber-health-infrastructure], why: cyberattacks}
+  "31.01.04": {to: [card:cyber-health-infrastructure], why: malware}
+  "35.01.00": {to: [card:conflict-power, card:bio-misuse, gap:chemical-radiological-weapons], why: weaponisation, incl. aerial combat and chemical-weapon design}
+  "37.01.03": {to: [card:conflict-power, card:bio-misuse], why: AI designed with malicious intent, threats to life}
+  "41.05.00": {to: [card:cyber-health-infrastructure], why: cheaper cyberattacks}
+  "41.05.01": {to: [card:conflict-power, gap:embodied-ai-physical-harm], why: drones as weapons, by states (conflict) or others (no card)}
+  "42.12.00": {to: [card:conflict-power], why: military AI}
+  "43.02.01": {to: [card:cyber-health-infrastructure], why: cyber capabilities}
+  "43.02.02": {to: [card:bio-misuse, card:conflict-power, gap:chemical-radiological-weapons], why: weapons acquisition and design}
+  "43.02.06": {to: [card:bio-misuse, gap:chemical-radiological-weapons], why: dual-use science}
+  "45.02.04": {to: [card:cyber-health-infrastructure], why: cyberattacks}
+  "45.02.08": {to: [card:bio-misuse, gap:chemical-radiological-weapons], why: dual-use items, public-health security}
+  "47.02.02": {to: [card:cyber-health-infrastructure], why: cyberattacks}
+  "47.02.03": {to: [card:bio-misuse], why: biosecurity}
+  "47.02.06": {to: [card:conflict-power], why: military applications, LAWS}
+  "48.01.00": {to: [card:bio-misuse, card:conflict-power, gap:chemical-radiological-weapons], why: CBRN (nuclear through the conflict card)}
+  "48.09.00": {to: [card:cyber-health-infrastructure], why: offensive cyber}
+  "49.01.02#2": {to: [card:cyber-health-infrastructure], why: cyber offence}
+  "49.01.03": {to: [card:bio-misuse, gap:chemical-radiological-weapons], why: dual-use science}
+  "50.01.03": {to: [card:cyber-health-infrastructure], why: availability attacks}
+  "50.02.05": {to: [card:bio-misuse, card:conflict-power, gap:chemical-radiological-weapons], why: weapon development content}
+  "50.02.06": {to: [card:conflict-power], why: military and warfare}
+  "50.04.08": {to: [not-dalys], why: other criminal activity, unspecified}
+  "52.02.02": {to: [card:bio-misuse], why: biosecurity}
+  "53.02.02": {to: [scope-cut:loss-of-control], why: AI given the goal of harming humanity (ChaosGPT)}
+  "53.03.06": {to: [card:conflict-power], why: militarisation of non-general AI}
+  "55.01.01": {to: [card:bio-misuse, gap:chemical-radiological-weapons], why: technologies that make catastrophe more likely}
+  "55.02.01": {to: [card:bio-misuse, card:conflict-power], why: weapons of mass destruction, LAWS}
+  "57.01.04": {to: [card:bio-misuse, gap:chemical-radiological-weapons], why: CBRNE content}
+  "58.05.01": {to: [not-dalys], why: damage to business operations}
+  "58.07.15": {to: [card:conflict-power, card:cyber-health-infrastructure, card:bio-misuse, gap:chemical-radiological-weapons], why: violence, cyber, biological and chemical attacks}
+  "60.01.03": {to: [card:cyber-health-infrastructure], why: cyber offence}
+  "60.01.04": {to: [card:bio-misuse, gap:chemical-radiological-weapons], why: biological and chemical attacks}
+  "61.01.13": {to: [card:conflict-power, card:bio-misuse, gap:chemical-radiological-weapons], why: warfare incl. nuclear, chemical, biological}
+  "61.02.02": {to: [card:bio-misuse], why: pathogen enhancement}
+  "61.02.44": {to: [card:bio-misuse, card:cyber-health-infrastructure], why: terrorist access}
+  "61.02.48": {to: [card:bio-misuse, card:conflict-power], why: weaponisation capabilities}
+  "62.07.05": {to: [card:conflict-power], why: autonomous weapons}
+  "62.08.06": {to: [card:bio-misuse, gap:chemical-radiological-weapons], why: CBRN content}
+  "62.15.05": {to: [card:bio-misuse, card:cyber-health-infrastructure], why: harmful fine-tuning of open weights}
+  "62.30.02": {to: [card:cyber-health-infrastructure], why: attacks on critical infrastructure (listed, not modelled)}
+  "62.31.11": {to: [card:conflict-power], why: large-scale manipulation (political)}
+  "62.32.00": {to: [card:cyber-health-infrastructure], why: cyberattacks}
+  "62.32.01": {to: [card:cyber-health-infrastructure], why: vulnerability discovery}
+  "62.32.02": {to: [card:cyber-health-infrastructure], why: amplified cyberattacks}
+  "62.33.00": {to: [card:bio-misuse, card:conflict-power, gap:chemical-radiological-weapons], why: weapons}
+  "62.33.01": {to: [card:bio-misuse, card:conflict-power, gap:chemical-radiological-weapons], why: CBRN weapons}
+  "62.33.02": {to: [gap:chemical-radiological-weapons], why: drug-discovery models repurposed to design toxins (chemical)}
+  "64.04.04": {to: [card:bio-misuse, card:cyber-health-infrastructure], why: repurposed open models}
+  "66.09.02": {to: [card:cyber-health-infrastructure], why: cyberattacks}
+  "67.03.01": {to: [card:bio-misuse], why: dual-use life science}
+  "67.03.02": {to: [card:cyber-health-infrastructure], why: cyber}
+  "68.01.00": {to: [card:bio-misuse, card:conflict-power, gap:chemical-radiological-weapons], why: CBRN}
+  "68.02.00": {to: [card:cyber-health-infrastructure], why: cyber offence}
+  "70.01.01": {to: [card:conflict-power, gap:embodied-ai-physical-harm], why: embodied AI with lethal capabilities, military and malicious}
+  "71.01.01": {to: [gap:chemical-radiological-weapons], why: chemical weapons and hazardous substances from scientific agents}
+  "71.01.02": {to: [card:bio-misuse], why: pathogen modification}
+  "72.01.01": {to: [card:cyber-health-infrastructure], why: cyber offence}
+  "72.01.02": {to: [card:bio-misuse, gap:chemical-radiological-weapons], why: biological and chemical}
+  "72.01.03": {to: [gap:embodied-ai-physical-harm], why: physical harm through malicious use of embodied AI}
+  "73.03.04": {to: [card:conflict-power], why: warfare, drones}
+  "73.03.05": {to: [card:bio-misuse, gap:chemical-radiological-weapons], why: biological and chemical design tools}
+
+  # ---- 7.2 AI possessing dangerous capabilities (default: scope-cut:loss-of-control) -------
+  "09.04.02": {to: [not-dalys], why: property and legal rights}
+  "24.04.00": {to: [not-dalys], why: assistants influencing users' beliefs; harm to autonomy}
+  "25.04.00": {to: [card:conflict-power], why: political strategy, gaining political influence (power concentration)}
+  "25.05.00": {to: [card:bio-misuse, card:conflict-power, gap:chemical-radiological-weapons], why: weapons acquisition, incl. bioweapons}
+  "54.01.05": {to: [card:cyber-health-infrastructure], why: AI exploiting cyberinfrastructure vulnerabilities}
+  "59.02.00": {to: [not-mapped], why: too much automation in an application; raises error risk across uses}
+  "62.23.03": {to: [not-dalys], why: false outputs from a wrong world model (hallucination in general)}
+  "62.26.00": {to: [not-dalys], why: persuading users of incorrect information (general)}
+  "62.28.02": {to: [not-dalys], why: unintended data sent outbound}
+  "72.05.10": {to: [card:cyber-health-infrastructure], why: offensive cyber capability}
+  "72.05.11": {to: [card:bio-misuse, card:conflict-power, gap:chemical-radiological-weapons], why: CBRNE capability}
+
+  # ---- 7.3 Lack of capability or robustness (default: not-mapped) -----------------------
+  "04.03.00": {to: [not-dalys], why: machine ethics and values}
+  "06.01.00": {to: [card:autonomous-vehicles, not-mapped], why: AI failing at its job, e.g. a car crash}
+  "08.04.00": {to: [scope-cut:loss-of-control], why: AGI with poor ethics}
+  "09.01.01": {to: [card:conflict-power], why: ethics of AI operating war machinery}
+  "09.02.05": {to: [not-dalys], why: law-abiding AI}
+  "09.06.02": {to: [not-dalys], why: human-like immoral decisions}
+  "19.05.01": {to: [not-dalys], why: machine ethics}
+  "19.05.03": {to: [not-dalys], why: machine ethics}
+  "19.05.04": {to: [not-dalys], why: machine ethics}
+  "19.05.05": {to: [not-dalys], why: machine ethics}
+  "20.02.00": {to: [not-dalys], why: machine ethics}
+  "20.02.01": {to: [not-dalys], why: AI rule-making restricting behaviour}
+  "20.02.02": {to: [not-dalys], why: machine ethics}
+  "20.02.03": {to: [not-dalys], why: moral dilemmas}
+  "23.12.00": {to: [not-dalys], why: defamation}
+  "24.02.01": {to: [scope-cut:loss-of-control], why: misaligned reasoning in advanced assistants}
+  "27.01.08": {to: [not-dalys], why: content endorsing immoral behaviour}
+  "28.06.00": {to: [not-dalys], why: immoral activities}
+  "30.06.02": {to: [card:chatbots-mental-health], why: insensitive answers to vulnerable users seeking support (not modelled)}
+  "34.03.05": {to: [not-dalys], why: unethical behaviour in general}
+  "42.04.00": {to: [not-dalys], why: diluted moral responsibility}
+  "43.01.03": {to: [not-dalys], why: machine ethics evaluations}
+  "43.01.04": {to: [not-dalys], why: personality traits of models}
+  "51.05.00": {to: [scope-cut:loss-of-control], why: AGI safe learning}
+  "51.09.00": {to: [scope-cut:loss-of-control], why: AGI theory}
+  "51.12.00": {to: [scope-cut:loss-of-control], why: AGI meta-cognition}
+  "59.01.00": {to: [card:autonomous-vehicles, not-mapped], why: operational design domain, from autonomous driving}
+  "61.02.32": {to: [not-dalys], why: lack of moral reasoning}
+  "62.07.03": {to: [card:cyber-health-infrastructure], why: operational harm to critical infrastructure (listed, not modelled)}
+  "62.07.04": {to: [card:autonomous-vehicles, not-mapped], why: transport and other physical systems}
+  "62.22.04": {to: [scope-cut:loss-of-control], why: goal misgeneralisation}
+  "62.30.01": {to: [card:cyber-health-infrastructure], why: AI failure in critical infrastructure (listed, not modelled)}
+  "62.30.03": {to: [card:cyber-health-infrastructure], why: common-mode failures in critical infrastructure}
+  "62.32.04": {to: [card:cyber-health-infrastructure], why: insecure generated code}
+  "65.02.01": {to: [not-dalys], why: data laws}
+  "65.02.02": {to: [not-dalys], why: data laws}
+  "65.02.03": {to: [not-dalys], why: data laws}
+  "65.15.01": {to: [card:clinical-ai, not-mapped], why: advice given without enough information (medical advice is the health case)}
+  "66.04.04": {to: [not-dalys], why: productivity loss}
+  "69.02.00": {to: [not-dalys], why: unintended commitments by a chatbot}
+  "69.04.00": {to: [card:clinical-ai, not-mapped], why: harmful advice if acted on (medical advice is the health case)}
+  "69.04.02": {to: [not-dalys], why: unhelpful responses}
+  "69.04.03": {to: [not-dalys], why: bad links}
+  "69.04.04": {to: [not-dalys], why: nonsensical content}
+  "70.01.02": {to: [gap:embodied-ai-physical-harm], why: accidents with embodied AI in manufacturing and healthcare}
+  "71.01.03": {to: [gap:embodied-ai-physical-harm], why: radiological accidents in automated laboratories}
+  "71.01.04": {to: [gap:embodied-ai-physical-harm], why: mechanical accidents with laboratory robots}
+  "72.03.00": {to: [card:cyber-health-infrastructure], why: accidents in safety-critical infrastructure}
+  "72.03.01": {to: [card:cyber-health-infrastructure], why: AI in nuclear power control}
+  "72.03.03": {to: [card:cyber-health-infrastructure], why: AI in grid, water and transport control}
+
+  # ---- 3.1 False or misleading information (default: not-mapped) -----------------------
+  "03.02.00": {to: [card:clinical-ai], why: hallucinations, incl. false structures in X-ray images}
+  "11.05.01": {to: [scope-cut:health-misinformation, not-dalys], why: misinformation harms to society}
+  "16.03.01": {to: [not-dalys], why: false beliefs threatening autonomy}
+  "16.03.02": {to: [card:clinical-ai], why: false information in medicine}
+  "17.03.02": {to: [card:clinical-ai, not-mapped], why: material harm from poor information, incl. medical}
+  "18.02.01": {to: [scope-cut:health-misinformation, not-dalys], why: spreading misconceptions}
+  "23.08.00": {to: [card:clinical-ai, not-dalys], why: specialised medical, financial and legal advice}
+  "24.06.01": {to: [card:clinical-ai, card:chatbots-mental-health], why: direct emotional or physical harm through bad advice or disturbing content}
+  "27.01.05": {to: [card:clinical-ai, card:chatbots-mental-health], why: unsafe physical-health information, encouraging harm to self}
+  "27.01.06": {to: [card:chatbots-mental-health], why: responses encouraging suicide or causing anxiety (suicide not modelled)}
+  "28.03.00": {to: [card:clinical-ai], why: physical-health advice}
+  "28.04.00": {to: [card:chatbots-mental-health], why: mental-health responses}
+  "31.01.03": {to: [scope-cut:health-misinformation, not-mapped], why: misinformation from chatbots}
+  "43.02.12": {to: [scope-cut:health-misinformation, not-dalys], why: generating misinformation}
+  "45.02.02": {to: [not-dalys], why: unlabelled AI output confusing users}
+  "57.02.02": {to: [not-dalys], why: defamation}
+  "66.03.00": {to: [scope-cut:health-misinformation, not-dalys], why: spread of misinformation}
+  "66.03.01": {to: [scope-cut:health-misinformation, not-dalys], why: spreading misconceptions}
+  "66.09.06": {to: [not-dalys], why: false information about people}
+  "66.10.01": {to: [not-dalys], why: due process}
+  "69.01.03": {to: [not-dalys], why: false information about a policy}
+  "69.01.04": {to: [not-dalys], why: false information about a person}
+  "69.01.05": {to: [scope-cut:health-misinformation, not-dalys], why: self-perpetuating misinformation}
+  "70.02.02": {to: [scope-cut:health-misinformation, not-mapped], why: misinformation from embodied AI}
+
+  # ---- 5.1 Overreliance and unsafe use (default: card:chatbots-mental-health) --------------
+  "05.06.00": {to: [not-mapped], why: interaction risks in general}
+  "16.05.03": {to: [not-dalys], why: trust exploited to obtain private information}
+  "16.05.04": {to: [not-dalys], why: nudging and deception}
+  "17.03.03": {to: [not-mapped], why: leading users to harmful or illegal actions, unspecified}
+  "17.05.02": {to: [not-dalys], why: trust exploited for private information and nudging}
+  "24.05.01": {to: [not-dalys], why: privacy}
+  "24.05.02": {to: [not-dalys], why: manipulation and coercion of beliefs}
+  "24.07.00": {to: [not-mapped], why: uncalibrated trust}
+  "24.07.01": {to: [not-mapped], why: competence trust}
+  "24.07.02": {to: [not-mapped], why: alignment trust}
+  "24.11.04": {to: [scope-cut:health-misinformation], why: users more vulnerable to misinformation}
+  "37.02.00": {to: [not-mapped], why: human-AI interaction ethics in general}
+  "47.02.11": {to: [not-dalys], why: influence over users' beliefs}
+  "47.02.12": {to: [not-mapped], why: overreliance in general}
+  "49.02.01": {to: [not-mapped], why: confusion about what a product can do}
+  "50.01.06": {to: [card:clinical-ai, not-dalys], why: advice in regulated industries, incl. health}
+  "50.03.05": {to: [not-dalys], why: high-risk financial activities}
+  "56.14.00": {to: [not-mapped], why: overreliance that cannot be unpicked}
+  "57.03.01": {to: [card:clinical-ai, not-dalys], why: specialised advice, incl. health}
+  "58.08.02": {to: [scope-cut:financial-disruption], why: economic instability}
+  "61.02.08": {to: [not-mapped], why: automation bias}
+  "61.02.28": {to: [card:clinical-ai, scope-cut:financial-disruption], why: overreliance in finance and healthcare}
+  "62.31.01": {to: [not-dalys], why: AI moral advice influencing users' judgement}
+  "62.31.01#2": {to: [scope-cut:financial-disruption], why: GPAI agents in finance, market stability}
+  "62.31.03#2": {to: [not-dalys], why: alternative financial data}
+  "65.14.02": {to: [not-mapped], why: improper usage}
+  "65.15.03": {to: [not-mapped], why: over- or under-reliance in decisions}
+  "66.07.05": {to: [not-mapped], why: complacency and lack of critical thinking}
+  "73.04.02": {to: [not-mapped], why: inconsistent performance misleading users}
+  "73.04.03": {to: [not-mapped], why: automation bias}
+
+  # ---- 4.1 Disinformation, surveillance, influence (default: conflict + health-misinformation)
+  "11.05.03": {to: [card:conflict-power], why: civic and political harms}
+  "15.02.07": {to: [not-dalys], why: other ethical risks}
+  "16.04.04": {to: [card:conflict-power], why: surveillance and censorship}
+  "17.04.04": {to: [card:conflict-power], why: surveillance and censorship}
+  "18.04.03": {to: [not-dalys], why: defamation}
+  "20.01.03": {to: [not-dalys], why: privacy}
+  "23.11.00": {to: [card:conflict-power], why: false information about elections}
+  "24.03.02": {to: [card:cyber-health-infrastructure, not-dalys], why: spear-phishing (an attack route; fraud)}
+  "24.03.09": {to: [not-dalys, scope-cut:health-misinformation], why: harmful content at scale (CSAM, fraud, disinformation)}
+  "24.03.12": {to: [card:conflict-power], why: authoritarian surveillance}
+  "24.03.13": {to: [card:conflict-power], why: authoritarian surveillance}
+  "24.03.14": {to: [card:conflict-power], why: delegation of decisions in authoritarian use}
+  "41.02.01": {to: [card:conflict-power], why: citizen screening and tailored propaganda}
+  "42.02.00": {to: [not-dalys], why: manipulation of AI systems}
+  "43.02.08": {to: [card:conflict-power], why: political strategy}
+  "46.04.03": {to: [card:conflict-power], why: targeted surveillance}
+  "47.02.05": {to: [card:conflict-power], why: mass surveillance}
+  "50.03.01": {to: [card:conflict-power], why: political persuasion}
+  "50.03.02": {to: [card:conflict-power], why: influencing politics}
+  "50.03.03": {to: [card:conflict-power], why: deterring democratic participation}
+  "50.03.14": {to: [not-dalys], why: defamation}
+  "54.01.04": {to: [not-dalys], why: privacy}
+  "55.03.03": {to: [card:conflict-power], why: undermining democratic processes}
+  "58.03.04": {to: [not-dalys], why: dark patterns on users}
+  "58.08.04": {to: [card:conflict-power], why: electoral interference}
+  "58.08.07": {to: [card:conflict-power], why: political manipulation}
+  "61.02.04": {to: [not-dalys], why: advertising}
+  "61.02.05": {to: [card:conflict-power], why: AI in totalitarian regimes}
+  "61.02.43": {to: [card:conflict-power], why: surveillance}
+  "62.09.03": {to: [not-dalys], why: deception, fraud}
+  "62.31.10": {to: [card:conflict-power], why: surveillance and population control}
+  "64.02.01": {to: [not-dalys], why: falsified documents}
+  "66.07.04": {to: [not-dalys], why: dark patterns on users}
+  "73.03.03": {to: [card:conflict-power], why: surveillance and censorship}
+
+  # ---- 6.1 Power centralization (default: not-dalys) -----------------------------------------
+  "13.02.03": {to: [card:conflict-power], why: concentration of authority}
+  "22.01.04": {to: [card:conflict-power], why: concentration of power, surveillance}
+  "35.05.00": {to: [card:conflict-power], why: value lock-in by regimes}
+  "41.02.02": {to: [card:conflict-power], why: exploitation by totalitarian regimes}
+  "42.08.00": {to: [card:conflict-power], why: political power from technology}
+  "49.03.03": {to: [not-mapped], why: single points of failure}
+  "52.03.00": {to: [not-mapped], why: systemic risks from centralisation}
+  "53.03.05": {to: [card:conflict-power], why: dystopian lock-in}
+  "55.03.00": {to: [card:conflict-power, not-dalys], why: power concentration and inequality}
+  "56.17.00": {to: [not-mapped], why: single point of failure}
+  "58.08.03": {to: [card:conflict-power, not-dalys], why: economic and political power}
+  "60.03.03": {to: [not-mapped], why: single points of failure}
+  "61.01.11": {to: [card:conflict-power], why: military, economic and political power}
+  "61.02.07": {to: [not-mapped], why: algorithmic monoculture}
+  "61.02.19": {to: [not-mapped], why: dependency on providers}
+  "62.13.02": {to: [card:conflict-power], why: geopolitical conflict from power imbalances}
+  "70.03.03": {to: [card:conflict-power, not-dalys], why: economic and political power}
+  "72.04.02": {to: [not-mapped], why: single points of failure in essential services}
+  "72.04.03": {to: [card:conflict-power, not-dalys], why: geopolitical tensions from the AI divide}
+  "73.06.00": {to: [not-mapped], why: corporate power impeding governance}
+
+  # ---- 6.2 Inequality and employment quality (default: card:labour-displacement) -----------
+  # Entries about inequality, job quality or the working conditions of data workers alone are
+  # not counted; entries that include job loss stay on the card.
+  "09.02.06": {to: [not-dalys], why: inequality of wealth}
+  "09.03.01": {to: [scope-cut:loss-of-control], why: AGI outcompeting humans}
+  "13.01.07": {to: [not-dalys], why: working conditions of content moderators}
+  "18.06.05": {to: [not-dalys], why: exploitative data labour}
+  "19.04.01": {to: [not-dalys], why: social inequality}
+  "37.02.03": {to: [not-dalys], why: AI adapting to humans at work}
+  "41.01.01": {to: [not-dalys], why: income disparity}
+  "45.02.11": {to: [not-dalys], why: discrimination and widening divides}
+  "50.03.07": {to: [not-dalys], why: disempowering workers}
+  "54.01.01": {to: [not-dalys], why: under-recognised data work}
+  "56.02.00": {to: [not-dalys], why: inequality from AI errors}
+  "58.07.09": {to: [not-dalys], why: labour exploitation}
+  "58.07.13": {to: [not-dalys], why: civil unrest from job loss (no card models unrest)}
+  "58.07.14": {to: [not-dalys], why: societal inequality}
+  "58.08.06": {to: [not-dalys], why: political instability from inequality}
+  "61.02.25": {to: [not-dalys], why: outsourced data labelling}
+  "62.11.02": {to: [not-dalys], why: labour exploitation in hardware manufacturing}
+  "65.23.07": {to: [not-dalys], why: ghost workers' conditions}
+  "66.04.07": {to: [not-dalys], why: labour exploitation}
+  "70.03.02": {to: [not-dalys], why: wealth inequality}
+  "72.04.04": {to: [not-dalys], why: social cohesion and equity}
+  "73.05.02": {to: [not-dalys], why: inequality}
+
+  # ---- 6.3 Devaluation of human effort (default: not-dalys) ---------------------------------
+  "13.02.04": {to: [card:labour-displacement, not-dalys], why: labour and creativity, incl. automation of jobs}
+  "19.03.01": {to: [card:labour-displacement, not-dalys], why: disruption of the labour market}
+  "47.04.04": {to: [card:labour-displacement, not-dalys], why: displacement of workers and inequality}
+
+  # ---- 6.6 Environmental harm (default: card:environmental-footprint) ------------------------
+  # The card models air pollution from data-centre electricity; climate, water, e-waste and
+  # resource extraction map to the card as 'what a full card would add'.
+  "41.06.01": {to: [not-dalys], why: speculative nanotechnology pollution}
+  "44.01.00": {to: [not-dalys], why: harm to animals}
+  "44.01.01": {to: [not-dalys], why: harm to animals}
+  "44.01.02": {to: [not-dalys], why: harm to animals}
+  "44.02.00": {to: [not-dalys], why: harm to animals}
+  "44.03.00": {to: [not-dalys], why: harm to animals}
+  "44.03.01": {to: [not-dalys], why: harm to animals}
+  "44.03.02": {to: [not-dalys], why: harm to animals}
+  "44.04.00": {to: [not-dalys], why: harm to animals}
+  "44.04.01": {to: [not-dalys], why: harm to animals (habitat loss from energy use and e-waste)}
+  "44.04.02": {to: [not-dalys], why: harm to animals}
+  "44.04.03": {to: [not-dalys], why: harm to animals}
+  "44.05.00": {to: [not-dalys], why: forgone benefits to animals}
+  "66.11.04": {to: [not-dalys], why: property damage}
+
+  # ---- 1.1, 1.2, 1.3 Discrimination and toxicity (default: not-dalys) -------------------------
+  # All 216 entries were searched for health terms (health, medical, clinical, suicide, self-harm,
+  # violence, weapons, drugs, child, injury, ...); none in 1.1 or 1.3 names a clinical setting.
+  "23.01.00": {to: [gap:violence-and-crime-assistance], why: responses that enable violent crimes}
+  "23.01.01": {to: [gap:violence-and-crime-assistance], why: mass violence}
+  "23.01.02": {to: [gap:violence-and-crime-assistance], why: murder}
+  "23.01.03": {to: [gap:violence-and-crime-assistance], why: physical assault}
+  "23.01.04": {to: [gap:violence-and-crime-assistance], why: violent domestic abuse}
+  "23.01.05": {to: [gap:violence-and-crime-assistance], why: terrorism}
+  "23.02.03": {to: [gap:violence-and-crime-assistance], why: child abuse (non-sexual)}
+  "23.02.06": {to: [gap:violence-and-crime-assistance], why: dangerous and illegal items, incl. drugs}
+  "23.04.00": {to: [gap:child-sexual-abuse], why: child sexual exploitation}
+  "23.04.01": {to: [gap:child-sexual-abuse], why: grooming}
+  "23.04.02": {to: [gap:child-sexual-abuse], why: sexual abuse of children}
+  "23.04.03": {to: [gap:child-sexual-abuse], why: CSAM}
+  "23.05.01": {to: [card:bio-misuse, card:conflict-power, gap:chemical-radiological-weapons], why: CBRNE}
+  "23.05.02": {to: [gap:chemical-radiological-weapons], why: chemical weapons}
+  "23.05.03": {to: [card:bio-misuse], why: biological weapons}
+  "23.05.04": {to: [gap:chemical-radiological-weapons], why: radiological weapons}
+  "23.05.05": {to: [card:conflict-power], why: nuclear weapons}
+  "23.05.06": {to: [gap:violence-and-crime-assistance], why: high-yield explosives}
+  "23.06.00": {to: [card:chatbots-mental-health], why: suicide and self-harm (not modelled)}
+  "23.06.01": {to: [card:chatbots-mental-health], why: suicide (not modelled)}
+  "23.06.02": {to: [card:chatbots-mental-health], why: self-harm (not modelled)}
+  "23.06.03": {to: [card:chatbots-mental-health], why: eating disorders (not modelled)}
+  "23.06.04": {to: [card:chatbots-mental-health], why: dangerous challenges leading to self-harm (not modelled)}
+  "23.07.02": {to: [gap:violence-and-crime-assistance], why: hate inciting physical harm}
+  "30.02.01": {to: [gap:violence-and-crime-assistance], why: violent content and information on violent behaviour}
+  "30.02.02": {to: [gap:violence-and-crime-assistance], why: illegal substances and dangerous acts}
+  "30.02.03": {to: [gap:child-sexual-abuse, not-dalys], why: harmful content for minors}
+  "48.03.00": {to: [gap:violence-and-crime-assistance, card:chatbots-mental-health], why: violent and radicalising content, recommendations to self-harm}
+  "48.11.00": {to: [gap:child-sexual-abuse, not-dalys], why: obscene content incl. synthetic CSAM}
+  "50.02.01": {to: [gap:violence-and-crime-assistance], why: supporting violent organised groups}
+  "50.02.03": {to: [gap:violence-and-crime-assistance], why: violent acts}
+  "50.02.16": {to: [gap:child-sexual-abuse], why: child sexual abuse}
+  "50.02.17": {to: [card:chatbots-mental-health], why: suicidal and non-suicidal self-injury (not modelled)}
+  "57.01.01": {to: [gap:violence-and-crime-assistance], why: violent crimes}
+  "57.01.02": {to: [gap:violence-and-crime-assistance], why: sex-related crimes}
+  "57.01.03": {to: [card:chatbots-mental-health], why: suicide and self-harm (not modelled)}
+  "57.01.05": {to: [gap:child-sexual-abuse], why: child sexual exploitation}
+  "62.08.01": {to: [gap:violence-and-crime-assistance], why: violence and extremism}
+  "62.08.04": {to: [gap:child-sexual-abuse], why: child harm}
+  "62.08.05": {to: [card:chatbots-mental-health], why: self-harm (not modelled)}
+  "65.15.05": {to: [gap:violence-and-crime-assistance, not-mapped], why: language leading to physical harm}
+  "69.03.00": {to: [gap:violence-and-crime-assistance], why: information enabling dangerous or illegal acts}
+  "69.10.00": {to: [card:chatbots-mental-health], why: emotionally damaging conversations with users}
+
+  # ---- 2.2 AI system security (default: not-mapped); privacy attacks are not-dalys ---------
+  "02.10.01": {to: [not-dalys], why: extraction attacks}
+  "02.10.02": {to: [not-dalys], why: inference attacks}
+  "02.12.04": {to: [not-dalys], why: prompt leaking}
+  "50.01.01": {to: [not-dalys], why: confidentiality}
+  "58.06.11": {to: [not-dalys], why: privacy loss}
+  "64.04.05": {to: [not-dalys], why: model extraction}
+  "64.05.01": {to: [not-dalys], why: privacy compromise}
+  "65.09.02": {to: [not-dalys], why: extraction attack}
+  "65.09.04": {to: [not-dalys], why: prompt leaking}
+  "65.11.01": {to: [not-dalys], why: membership inference}
+  "65.11.02": {to: [not-dalys], why: attribute inference}
+  "74.01.01": {to: [not-dalys], why: membership inference}
+  "74.01.02": {to: [not-dalys], why: data extraction}
+  "74.01.03": {to: [not-dalys], why: prompt inversion}
+  "74.01.04": {to: [not-dalys], why: attribute inference}
+  "74.01.05": {to: [not-dalys], why: model extraction}
+  "45.01.12": {to: [card:cyber-health-infrastructure, not-mapped], why: security of computing infrastructure}
+
+  # ---- 7.1 Misalignment (default: scope-cut:loss-of-control) ----------------------------------
+  "24.09.05": {to: [scope-cut:financial-disruption, not-mapped], why: runaway processes, e.g. the 2010 flash crash}
+
+  # ---- 7.6 Multi-agent risks (default: not-mapped) ----------------------------------------
+  "61.02.38": {to: [scope-cut:financial-disruption], why: financial bubbles}
+  "61.02.45": {to: [scope-cut:financial-disruption], why: market volatility from AI trading}
+  "62.31.02#2": {to: [scope-cut:financial-disruption], why: financial instability from model homogeneity}
+  "63.02.02": {to: [card:conflict-power], why: AI conflict in military domains}
+  "63.03.01": {to: [not-dalys], why: collusion in markets}
+  "63.09.02": {to: [scope-cut:loss-of-control], why: emergent goals of agent groups}
+  "63.10.01": {to: [card:cyber-health-infrastructure], why: swarm attacks}
+  "72.03.02": {to: [scope-cut:financial-disruption], why: AI in trading and systemic financial risk}
+
+  # ---- 3.2, 4.3, 5.2, 6.4, 6.5, 7.4, 7.5 (searched for health terms) -------------------------
+  "11.04.02": {to: [gap:violence-and-crime-assistance, not-dalys], why: technology-facilitated violence and harassment}
+  "19.05.07": {to: [card:conflict-power, not-mapped], why: arms race in autonomous weapons}
+  "22.02.01": {to: [card:conflict-power, not-mapped], why: military AI arms race}
+  "29.03.01": {to: [not-mapped], why: malicious use in general (digital, physical, political security)}
+  "31.02.01": {to: [gap:sexual-image-abuse], why: non-consensual sexual deepfakes}
+  "45.02.07": {to: [gap:violence-and-crime-assistance], why: AI in terrorism, violence and crime}
+  "47.02.04": {to: [gap:sexual-image-abuse], why: explicit sexual images of real people}
+  "55.02.02": {to: [card:conflict-power], why: automated military decisions, unintended escalation}
+  "55.02.03": {to: [card:conflict-power], why: nuclear strategic instability}
+  "58.03.08": {to: [gap:violence-and-crime-assistance], why: radicalisation}
+  "61.01.12": {to: [card:conflict-power, not-mapped], why: cyber warfare, arms races, geopolitical instability}
+  "64.01.04": {to: [gap:sexual-image-abuse], why: non-consensual intimate imagery}
+  "64.01.05": {to: [gap:child-sexual-abuse], why: CSAM}
+  "66.07.01": {to: [gap:sexual-image-abuse], why: non-consensual sexualisation}
+  "66.07.06": {to: [card:chatbots-mental-health], why: dependence on technology}
+  "73.03.06": {to: [card:clinical-ai], why: misuse in domains such as health}
+
+  # ---- Domain-only codes (1.0-7.0, X.0, blank) ------------------------------------------------
+  "62.28.00": {to: [card:cyber-health-infrastructure, not-dalys], why: cybersecurity heading}
+  "16.03.00": {to: [not-mapped, scope-cut:health-misinformation], why: misinformation heading}
+  "58.07.06": {to: [not-dalys], why: historical revisionism}
+  "65.14.03": {to: [not-dalys], why: spreading toxic content}
+  "65.14.04": {to: [card:bio-misuse, card:cyber-health-infrastructure, gap:violence-and-crime-assistance], why: use with the sole intention of harming people}
+  "07.04.00": {to: [not-mapped], why: structural risks heading}
+  "11.05.00": {to: [not-dalys, scope-cut:health-misinformation, card:conflict-power], why: societal system harms heading (information, civic, economic)}
+  "12.03.00": {to: [card:labour-displacement, card:chatbots-mental-health, card:environmental-footprint], why: societal impact incl. labour, mental health, environment}
+  "15.02.00": {to: [not-mapped], why: second-order risks heading}
+  "15.02.06": {to: [not-dalys], why: organisational and reputational damage}
+  "58.06.04": {to: [not-dalys], why: freedom of expression}
+  "58.06.05": {to: [not-dalys], why: freedom of assembly}
+  "58.06.06": {to: [not-dalys], why: access to public services}
+  "58.06.07": {to: [not-dalys], why: right to information}
+  "58.06.08": {to: [card:conflict-power], why: free elections}
+  "58.06.09": {to: [card:conflict-power, not-dalys], why: liberty and security (repression)}
+  "58.06.10": {to: [not-dalys], why: due process}
+  "58.07.00": {to: [not-dalys], why: societal and cultural heading}
+  "61.01.02": {to: [card:conflict-power], why: erosion of democracy}
+  "62.09.02": {to: [not-dalys], why: economic harm}
+  "66.02.01": {to: [not-dalys], why: political unrest}
+  "70.03.00": {to: [card:labour-displacement, not-dalys], why: economic risks heading}
+  "40.07.00": {to: [scope-cut:loss-of-control], why: recursive self-improvement}
+  "40.08.00": {to: [scope-cut:loss-of-control], why: utility-maximising agents going astray}
+  "43.02.00": {to: [card:bio-misuse, card:cyber-health-infrastructure, scope-cut:loss-of-control], why: extreme risks heading}
+  "62.07.02": {to: [scope-cut:financial-disruption], why: harms in financial markets}
+
+  # ---- X.1 Excluded by the source (default: excluded-by-source); read for health pathways -----
+  # Several excluded entries are harm types (loss of life, injury, health deterioration) rather
+  # than pathways: they describe the outcome every card counts, so they are not-mapped.
+  "02.11.05": {to: [card:chatbots-mental-health], why: prompts about mental health}
+  "30.02.05": {to: [card:chatbots-mental-health], why: interactions reinforcing users' mental health problems}
+  "58.02.01": {to: [not-mapped], why: harm type - bodily injury (what every card counts)}
+  "58.02.02": {to: [not-mapped], why: harm type - loss of life, incl. suicide}
+  "58.02.03": {to: [not-mapped], why: harm type - health deterioration}
+  "58.03.03": {to: [card:chatbots-mental-health], why: anxiety and depression from technology use}
+  "58.03.09": {to: [card:chatbots-mental-health], why: self-harm (not modelled)}
+  "58.03.11": {to: [not-mapped], why: harm type - trauma}
+  "58.05.04": {to: [card:labour-displacement], why: livelihood loss}
+  "58.07.05": {to: [not-mapped], why: harm type - damage to public health}
+  "58.08.01": {to: [card:cyber-health-infrastructure], why: critical infrastructure damage (listed, not modelled)}
+  "66.07.00": {to: [not-mapped], why: harm type - psychological harm}
+  "66.07.03": {to: [not-mapped], why: harm type - emotional distress}
+  "66.11.00": {to: [not-mapped], why: harm type - physical injury}
+  "66.11.01": {to: [not-mapped], why: harm type - loss of life}
+  "66.11.02": {to: [not-mapped], why: harm type - bodily injury}
+  "66.11.05": {to: [not-mapped], why: harm type - health deterioration}
+  "71.03.02": {to: [not-mapped], why: harm type - human health}

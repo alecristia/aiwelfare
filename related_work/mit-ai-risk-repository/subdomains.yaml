@@ -1,0 +1,194 @@
+# MIT AI Risk Repository v4 -> this repo's cards: layer 1, the 24 subdomains (D3).
+#
+# Source: sources/slattery-2025-mit-ai-risk-repository-v4 (sheet 'Domain Taxonomy of AI Risks v1'
+# for names, 'AI Risk Database v4' for the entries). Layer 2, every entry, is in entries.yaml:
+# an entry takes its subdomain's `default` unless entries.yaml says otherwise.
+#
+# Destinations (one or more per row):
+#   card:<card-id>        a pathway inside that card's scope. in_model: false when the card lists
+#                         it as left out or 'what a full card would add' rather than modelling it
+#   scope-cut:<name>      one of the roadmap's scope cuts (loss-of-control, health-misinformation,
+#                         financial-disruption)
+#   not-dalys             harm that is real but not to health, or not countable in DALYs within
+#                         2026-2031 (D3's 'not captured in DALYs' register)
+#   not-mapped            a cause or mechanism (racing, weak governance, opacity, hallucination in
+#                         general, jailbreaks) or a harm type, not a pathway: the project maps
+#                         risks, not their causes (D3, amended 2026-12-10)
+#   excluded-by-source    the repository's own 'X.1 Excluded' code (not a risk, or out of its scope)
+#   gap                   a health pathway in 2026-2031 that maps to no card or scope cut (D3: log
+#                         as an issue)
+#
+# `mixed: true` means every entry of the subdomain was read (its entries split across
+# destinations); `mixed: false` means its entries take the default unless a search of their names
+# and descriptions for health terms (health, medical, clinical, patient, suicide, self-harm,
+# violence, weapons, death, injury, hospital, infrastructure, mental, ...) found an exception.
+# Judgements here are the agent's (2026-12-08), for the maintainer to spot-check.
+
+subdomains:
+  - id: "1.1"
+    name: Unfair discrimination and misrepresentation
+    default: [not-dalys]
+    mixed: false
+    reason: Unfair treatment and representation are harms to rights, not health. Biased clinical algorithms would be part of the clinical-AI card (harm component), but no entry here names a clinical setting.
+  - id: "1.2"
+    name: Exposure to toxic content
+    default: [not-dalys]
+    mixed: false
+    reason: Hate speech, profanity and abuse are not counted in DALYs. Content that encourages self-harm or suicide is a chatbots-and-mental-health pathway the card does not model (suicide is listed as not modelled).
+  - id: "1.3"
+    name: Unequal performance across groups
+    default: [not-dalys]
+    mixed: false
+    reason: Mostly unequal service quality. Where the system is clinical (diagnosis, triage), it belongs to the clinical-AI card.
+  - id: "2.1"
+    name: Compromise of privacy by obtaining, leaking or correctly inferring sensitive information
+    default: [not-dalys]
+    mixed: false
+    reason: Privacy loss is a harm to rights. Surveillance used for repression is mapped through 4.1 and 6.1 to the conflict and power card.
+  - id: "2.2"
+    name: AI system security vulnerabilities and attacks
+    default: [not-mapped]
+    mixed: false
+    reason: Attacks on AI systems (jailbreaks, poisoning, backdoors, weight theft) are not health harms in themselves; they are how misuse gets past safeguards, which the misuse cards include in their uplift (bio, cyber), or how deployed systems fail. Attacks that extract private data are not counted in DALYs. Entries were searched for health, infrastructure and privacy terms.
+  - id: "3.1"
+    name: False or misleading information
+    default: [not-mapped]
+    mixed: true
+    reason: Most entries describe hallucination in general, a mechanism whose health case is wrong medical advice, part of the clinical-AI card (consumer chatbot advice errors); entries that name health are mapped there. Misinformation spreading through society is the health-misinformation scope cut. False information about people or policies is not a health harm.
+  - id: "3.2"
+    name: Pollution of information ecosystem and loss of consensus reality
+    default: [not-dalys]
+    mixed: false
+    reason: Loss of shared reality is a harm to institutions. Its health route, misinformation about health, is a scope cut.
+  - id: "4.1"
+    name: Disinformation, surveillance, and influence at scale
+    default: [card:conflict-power, scope-cut:health-misinformation]
+    mixed: true
+    reason: Political deepfakes, surveillance and repression are components of the conflict and power-concentration card (autocratisation modelled; deepfakes not modelled). Most entries are disinformation in general, whose health route is the health-misinformation scope cut, so the default carries both; entries about surveillance or elections only map to the conflict card.
+  - id: "4.2"
+    name: Cyberattacks, weapon development or use, and mass harm
+    default: [card:bio-misuse, card:cyber-health-infrastructure, card:conflict-power]
+    mixed: true
+    reason: Bioweapons, cyberattacks and AI weapons are the three malicious-use cards. Chemical, radiological and other non-epidemic weapons fall outside all three (the bio card excludes non-epidemic agents).
+  - id: "4.3"
+    name: Fraud, scams, and targeted manipulation
+    default: [not-dalys]
+    mixed: false
+    reason: Financial loss, cheating and impersonation are not health harms. Non-consensual sexual imagery and blackmail harm mental health, but no card counts them.
+  - id: "5.1"
+    name: Overreliance and unsafe use
+    default: [card:chatbots-mental-health]
+    mixed: true
+    reason: Emotional dependence on chatbots is the chatbots card's harm. Overreliance in medical decisions belongs to clinical AI; over-trust in driving automation to autonomous vehicles.
+  - id: "5.2"
+    name: Loss of human agency and autonomy
+    default: [not-dalys]
+    mixed: false
+    reason: Loss of autonomy and cognitive enfeeblement are not counted in DALYs within 2026-2031.
+  - id: "6.1"
+    name: Power centralization and unfair distribution of benefits
+    default: [not-dalys]
+    mixed: true
+    reason: Most entries are about market concentration, unequal access to AI and the global AI divide, which are not health pathways within the window. Political power concentration and autocratisation are a component of the conflict and power card; dependence on a few providers (single points of failure) is not-mapped.
+  - id: "6.2"
+    name: Increased inequality and decline in employment quality
+    default: [card:labour-displacement]
+    mixed: true
+    reason: Job loss is the labour-displacement card's pathway (job loss to mortality). Worse job quality, surveillance at work and inequality beyond job loss are not modelled.
+  - id: "6.3"
+    name: Economic and cultural devaluation of human effort
+    default: [not-dalys]
+    mixed: true
+    reason: Cultural homogenisation and devaluation of creative work are not health harms. Where it means lost jobs, it is the labour-displacement card.
+  - id: "6.4"
+    name: Competitive dynamics
+    default: [not-mapped]
+    mixed: false
+    reason: Racing raises the chance of every other pathway (it is how the cards' probabilities would grow) rather than harming health directly.
+  - id: "6.5"
+    name: Governance failure
+    default: [not-mapped]
+    mixed: false
+    reason: Weak governance changes the size of other pathways. It is what the counterfactuals vary, not a pathway.
+  - id: "6.6"
+    name: Environmental harm
+    default: [card:environmental-footprint]
+    mixed: true
+    reason: Data-centre electricity and its air pollution are the environmental-footprint card (modelled); climate, water and hardware materials are listed as what a full card would add.
+  - id: "7.1"
+    name: AI pursuing its own goals in conflict with human goals or values
+    default: [scope-cut:loss-of-control]
+    mixed: false
+    reason: Misalignment is the loss-of-control scope cut. Everyday misbehaviour (reward hacking in deployed products) harms health only through the domains of the cards that use those products.
+  - id: "7.2"
+    name: AI possessing dangerous capabilities
+    default: [scope-cut:loss-of-control]
+    mixed: true
+    reason: Capabilities for self-proliferation, deception and power-seeking belong to loss of control; weapons and cyber-offence capabilities to the bio, cyberattacks and conflict cards.
+  - id: "7.3"
+    name: Lack of capability or robustness
+    default: [not-mapped]
+    mixed: true
+    reason: Most entries are general failure mechanisms (data drift, overfitting, poor calibration), which act through every deployed use, so they are not-mapped. Failures in medicine belong to clinical AI, in driving to autonomous vehicles, in critical infrastructure to the cyberattacks card (listed as not modelled). Entries about machine ethics are not health harms.
+  - id: "7.4"
+    name: Lack of transparency or interpretability
+    default: [not-mapped]
+    mixed: false
+    reason: Opacity makes errors harder to catch, which enlarges other pathways; it is not a pathway itself.
+  - id: "7.5"
+    name: AI welfare and rights
+    default: [not-dalys]
+    mixed: false
+    reason: Harm to AI systems is outside human DALYs.
+  - id: "7.6"
+    name: Multi-agent risks
+    default: [not-mapped]
+    mixed: false
+    reason: Mostly mechanisms (collusion, cascading failures) behind other pathways. Algorithmic flash crashes are the financial-disruption scope cut; escalation between military AI systems is part of the conflict card.
+  # Entries coded only to a domain (headings over a group of entries, or entries the authors did
+  # not place in a subdomain). All were read.
+  - id: "1.0"
+    name: Discrimination & Toxicity (domain only)
+    default: [not-dalys]
+    mixed: true
+    reason: Headings over discrimination and toxicity entries.
+  - id: "2.0"
+    name: Privacy & Security (domain only)
+    default: [not-dalys]
+    mixed: true
+    reason: Headings over privacy entries.
+  - id: "3.0"
+    name: Misinformation (domain only)
+    default: [not-mapped, scope-cut:health-misinformation]
+    mixed: true
+    reason: Headings over misinformation entries (see 3.1 and 3.2).
+  - id: "4.0"
+    name: Malicious Actors & Misuse (domain only)
+    default: [card:bio-misuse, card:cyber-health-infrastructure, card:conflict-power]
+    mixed: true
+    reason: Headings over malicious-use entries, which span the three misuse cards.
+  - id: "6.0"
+    name: Socioeconomic & Environmental (domain only)
+    default: [card:labour-displacement, card:environmental-footprint, not-dalys]
+    mixed: true
+    reason: Headings over socioeconomic and environmental entries.
+  - id: "7.0"
+    name: AI System Safety, Failures, & Limitations (domain only)
+    default: [not-mapped]
+    mixed: true
+    reason: Headings and general failure mechanisms (see 7.3).
+  - id: "X.0"
+    name: Other (domain only)
+    default: [not-mapped]
+    mixed: true
+    reason: Two headings ('Inherent risk', 'Malicious use') from one framework.
+  - id: ""
+    name: Not coded (blank in the database)
+    default: [not-dalys]
+    mixed: true
+    reason: Two entries about reputational damage.
+  - id: "X.1"
+    name: Excluded
+    default: [excluded-by-source]
+    mixed: true
+    reason: The repository's authors excluded these entries from the domain taxonomy. They were still read, since an entry the source excludes may still be a health pathway.

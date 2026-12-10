@@ -1,0 +1,28 @@
+id: slattery-2025-mit-ai-risk-repository-v4
+title: "The AI Risk Repository (database, version 4)"
+authors: ["Peter Slattery", "Alexander K. Saeri", "Emily A. C. Grundy", "Jess Graham", "Michael Noetel", "Risto Uuk", "James Dao", "Soroush Pour", "Stephen Casper", "Neil Thompson"]
+publisher: MIT AI Risk Initiative (MIT FutureTech), Google Sheets
+type: dataset
+evidence_date: "2025-12"
+published: "2025-12-03"
+version: "Database v4, sheet 'Updated: 03 December 2025' (Change Log: 'Version 4 update', 2025-12-03); xlsx export downloaded 2026-12-08"
+accessed: 2026-12-08
+url: https://docs.google.com/spreadsheets/d/15LeHcpeuZC9txkvcaMoh3sUhkMvdMMry69xxXL46DT0/export?format=xlsx
+landing_page: https://airisk.mit.edu/risks
+doi: 10.48550/arXiv.2408.12622
+license: CC BY 4.0
+redistribution: open
+sha256: 05f1570ad3794b40a96c457d246e308de4a55d30668bd0b49b3fac37ea4fd5bb
+evidence_basis: [expert-judgement]
+author_interests:
+  - kind: none-identified
+    note: Academic team (MIT FutureTech, University of Queensland and others). The database collects risks named in published frameworks; it does not estimate their size.
+notes: >
+  The repo's coverage index (D3). Sheet 'AI Risk Database v4' holds 74 frameworks and 1,835 risk
+  entries (570 risk categories and 1,265 subcategories; 665 further rows are additional evidence
+  for an entry), each coded by the authors to the Causal Taxonomy (entity, intent, timing) and to
+  the Domain Taxonomy (7 domains, 24 subdomains, plus 'X.1 Excluded'). The landing page and sheet
+  say 'over 1700 risks' from '74 frameworks'; the December 2025 blog post says 65 frameworks.
+  The sheet is live: a later export may differ, so the mapping in
+  related_work/mit-ai-risk-repository-mapping.yaml refers to this file by checksum. The Ev_ID
+  column is a spreadsheet formula; read the file with cached values (openpyxl data_only=True).
