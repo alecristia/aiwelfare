@@ -241,9 +241,11 @@ def stress_figure(r: dict, results: list[dict], path: str | None = None):
         ax.scatter([lo, hi], [i, i], color="#999", s=25, zorder=2)
         ax.scatter([x["published"]["p95"]], [i], color="#1f4e79", s=45, zorder=3)
     ax.axvline(thr, color="#b03a2e", ls="--", lw=1)
-    ax.text(thr, len(rows) - 0.4, f" line: {fmt(thr)}", color="#b03a2e", fontsize=8)
+    ax.text(thr, -0.6, f" line: {fmt(thr)}", color="#b03a2e", fontsize=8, va="center")
     ax.set_xscale("log")
-    ax.set_yticks(range(len(rows)), [r["by_id"][x["risk"]]["title"] for x in rows])
+    ax.set_ylim(-0.9, len(rows) - 0.5)
+    labels = [short(x["risk"]) for x in rows]
+    ax.set_yticks(range(len(rows)), [s[:1].upper() + s[1:] for s in labels])
     ax.set_xlabel("Upper end of the 90% interval (DALYs, absolute)")
     ax.set_title("Published (dark) and all speculation down / up (grey)", fontsize=9)
     for side in ("top", "right"):

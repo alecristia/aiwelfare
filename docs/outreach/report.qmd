@@ -4,6 +4,7 @@ author: "Lex Cristia"
 format:
   gfm:
     output-file: report.md
+    wrap: none
 execute:
   echo: false
   warning: false
@@ -331,7 +332,7 @@ Three results stand out.
 Figure 2 shows the same test for the cards with a fixed sign, plotting the quantity the verdict rule reads: the upper end of the 90% interval.
 
 ```{python}
-#| label: fig-stress
+#| label: stress-figure
 #| fig-cap: "Figure 2. Output of `aiwelfare stress all`: frozen-2026 comparison, the repository's seed and draws. The two net cards are omitted because their sign changes. Dashed line: 1/1,000 of the smallest baseline."
 R.stress_figure(r, stress);
 ```
