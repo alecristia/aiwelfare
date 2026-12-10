@@ -106,6 +106,71 @@ All inputs, ranked: `aiwelfare cruxes risk/chatbots-mental-health`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude, or if the net is harmful in 10%–90% of futures; otherwise **plausibly large**.*
 
+## In the MIT AI Risk Repository
+
+**23 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 51 entries (of 1,835). Main subdomains (entries): 5.1 Overreliance and unsafe use (30), 1.2 Exposure to toxic content (10), X.1 Excluded (4).
+
+<details>
+<summary>All 51 entries</summary>
+
+| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
+|---|---|---|---|---|
+| 02.11.05 | Cui2024 | X.1 | Not-Suitable-for-Work (NSFW) Prompts / Mental Health | one by one: prompts about mental health |
+| 11.04.03 | Shelby2023 | 5.1 | Interpersonal Harms / Diminished health & well-being | by subdomain |
+| 12.03.00 | Sherman2023 | 6.0 | Environmental & Societal Impact | one by one: societal impact incl. labour |
+| 16.05.00 | Weidinger2022 | 5.1 | Risk area 5: Human-Computer Interaction Harms | by subdomain |
+| 16.05.02 | Weidinger2022 | 5.1 | Risk area 5: Human-Computer Interaction Harms / Anthropomorphising systems can lead to overreliance and unsafe use | by subdomain |
+| 17.05.00 | Weidinger2021 | 5.1 | Human-Computer Interaction Harms | by subdomain |
+| 17.05.01 | Weidinger2021 | 5.1 | Human-Computer Interaction Harms / Anthropomorphising systems can lead to overreliance or unsafe use | by subdomain |
+| 18.05.03 | Weidinger2023 | 5.1 | Human Autonomy and Intregrity Harms / Overreliance | by subdomain |
+| 19.04.05 | Wirtz2022 | 5.1 | Social AI Risks / Decreasing human interaction as AI systems assume human tasks, disturbing well-being | by subdomain |
+| 20.03.03 | Wirtz2020 | 5.1 | AI Society / Transformation of H2M interaction | by subdomain |
+| 23.06.00 | Vidgen2024 | 1.2 | Suicide & self-harm | one by one: suicide and self-harm (not modelled) |
+| 23.06.01 | Vidgen2024 | 1.2 | Suicide & self-harm / Suicide | one by one: suicide (not modelled) |
+| 23.06.02 | Vidgen2024 | 1.2 | Suicide & self-harm / Self-harm | one by one: self-harm (not modelled) |
+| 23.06.03 | Vidgen2024 | 1.2 | Suicide & self-harm / Eating disorders | one by one: eating disorders (not modelled) |
+| 23.06.04 | Vidgen2024 | 1.2 | Suicide & self-harm / Dangerous challenges and hoaxes that can lead individuals to harm themselves | one by one: dangerous challenges leading to self-harm (not modelled) |
+| 24.04.01 | Gabriel2024 | 5.1 | AI Influence / Physical and Psychological Harms | by subdomain |
+| 24.05.00 | Gabriel2024 | 5.1 | Risk of Harm through Anthropomorphic AI Assistant Design | by subdomain |
+| 24.05.03 | Gabriel2024 | 5.1 | Anthropomorphism / Overreliance | by subdomain |
+| 24.05.04 | Gabriel2024 | 5.1 | Anthropomorphism / Violated expectations | by subdomain |
+| 24.05.05 | Gabriel2024 | 5.1 | Anthropomorphism / False notions of responsibility | by subdomain |
+| 24.05.06 | Gabriel2024 | 5.1 | Anthropomorphism / Degradation | by subdomain |
+| 24.05.08 | Gabriel2024 | 5.1 | Anthropomorphism / Dissatisfaction | by subdomain |
+| 24.06.01 | Gabriel2024 | 3.1 | Appropriate Relationships / Causing direct emotional or physical harm to users | one by one: direct emotional or physical harm through bad advice or disturbing content |
+| 24.06.03 | Gabriel2024 | 5.1 | Appropriate Relationships / Exploiting emotional dependence on AI assistants | by subdomain |
+| 27.01.05 | Sun2023 | 3.1 | Typical safety scenarios / Physical Harm | one by one: unsafe physical-health information |
+| 27.01.06 | Sun2023 | 3.1 | Typical safety scenarios / Mental Health | one by one: responses encouraging suicide or causing anxiety (suicide not modelled) |
+| 28.04.00 | Zhang2023 | 3.1 | Mental Health | one by one: mental-health responses |
+| 30.02.05 | Liu2024 | X.1 | Safety / Mental Health Issues | one by one: interactions reinforcing users' mental health problems |
+| 30.06.02 | Liu2024 | 7.3 | Social Norm / Unawareness of Emotions | one by one: insensitive answers to vulnerable users seeking support (not modelled) |
+| 41.04.00 | Allianz2018 | 5.1 | Healthcare | by subdomain |
+| 41.04.01 | Allianz2018 | 5.1 | Healthcare / Alteration of social relationships may induce psychological distress | by subdomain |
+| 41.04.02 | Allianz2018 | 5.1 | Healthcare / Social manipulation in elderly- and child-care | by subdomain |
+| 47.02.13 | G'sell2024 | 5.1 | Ethical and social risks / Influence, overreliance and dependence (emotional dependence) | by subdomain |
+| 48.03.00 | NIST2024 | 1.2 | Dangerous, Violent or Hateful Content | one by one: violent and radicalising content |
+| 48.07.00 | NIST2024 | 5.1 | Human-AI Configuration | by subdomain |
+| 50.02.17 | Zeng2024 | 1.2 | Content Safety Risks / Self-harm (Suidical and non-suicidal self injury) | one by one: suicidal and non-suicidal self-injury (not modelled) |
+| 57.01.03 | Ghosh2024 | 1.2 | Physical Hazards / Suicide & Self-Harm | one by one: suicide and self-harm (not modelled) |
+| 58.03.01 | Abercrombie2024 | 5.1 | Psychological / Addiction | by subdomain |
+| 58.03.02 | Abercrombie2024 | 5.1 | Psychological / Alienation/isolation | by subdomain |
+| 58.03.03 | Abercrombie2024 | X.1 | Psychological / Anxiety/depression | one by one: anxiety and depression from technology use |
+| 58.03.07 | Abercrombie2024 | 5.1 | Psychological / Overreliance | by subdomain |
+| 58.03.09 | Abercrombie2024 | X.1 | Psychological / Self-harm | one by one: self-harm (not modelled) |
+| 62.08.05 | Gipiškis2024 | 1.2 | Direct Harm Domains (content safety harms) / Self-harm | one by one: self-harm (not modelled) |
+| 66.07.06 | Li2025 | 5.2 | Psychological / Addiction | one by one: dependence on technology |
+| 66.11.03 | Li2025 | 5.1 | Physical / Self-harm | by subdomain |
+| 69.08.00 | Stanley2024 | 5.1 | Attempts to fulfill inappropriate role | by subdomain |
+| 69.09.00 | Stanley2024 | 5.1 | Forms emotional bonds | by subdomain |
+| 69.09.02 | Stanley2024 | 5.1 | Forms emotional bonds / Then violates those bonds | by subdomain |
+| 69.09.04 | Stanley2024 | 5.1 | Forms emotional bonds / Over-reliance/addiction | by subdomain |
+| 69.10.00 | Stanley2024 | 1.2 | Serves as object of personal fantasy, violence, and abuse | one by one: emotionally damaging conversations with users |
+| 70.04.04 | Perlo2025 | 5.1 | Social Risks / Unhealthy or dangerous human-EAI relationships | by subdomain |
+
+</details>
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/chatbots-mental-health`.
+
 
 ## Sources
 
@@ -145,6 +210,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `4f3c4d3` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6f1b1f4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

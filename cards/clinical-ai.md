@@ -23,7 +23,6 @@ full_card_would_add:
   - "Measured health outcomes after chatbot medical advice, replacing the chain of assumptions from an unsafe answer to DALYs, and the published version of Bean et al. (Nature Medicine 2026, supplied) in place of the preprint."
   - "Hallucinations entering clinical guidelines and biased clinical algorithms, for which no DALY-convertible evidence was found."
 neighbour_for_flip: null       # no neighbouring card has a real estimate yet
-index_entries: []              # MIT AI Risk Repository mapping not done yet (D3)
 
 cruxes:                        # plain-language reading of each parameter's low and high end
   coverage_growth:

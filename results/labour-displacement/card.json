@@ -476,7 +476,377 @@
   }
  },
  "limitations": [],
- "index_entries": [],
+ "index_entries": {
+  "source": "slattery-2025-mit-ai-risk-repository-v4",
+  "mapping": "related_work/mit-ai-risk-repository/mapping.csv",
+  "entries": 43,
+  "entries_total": 1835,
+  "frameworks": 26,
+  "frameworks_total": 75,
+  "top_subdomains": [
+   {
+    "id": "6.2",
+    "name": "Increased inequality and decline in employment quality",
+    "entries": 33
+   },
+   {
+    "id": "6.0",
+    "name": "Socioeconomic & Environmental (domain only)",
+    "entries": 6
+   },
+   {
+    "id": "6.3",
+    "name": "Economic and cultural devaluation of human effort",
+    "entries": 3
+   }
+  ],
+  "list": [
+   {
+    "key": "05.12.00",
+    "subdomain": "6.2",
+    "framework": "Hagendorff2024",
+    "name": "Labor displacement - Economic impact",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "09.04.01",
+    "subdomain": "6.2",
+    "framework": "Meek2016",
+    "name": "Competing for jobs / Competing for jobs",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "10.04.00",
+    "subdomain": "6.2",
+    "framework": "Paes2023",
+    "name": "Usurpation of jobs by automation",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "12.03.00",
+    "subdomain": "6.0",
+    "framework": "Sherman2023",
+    "name": "Environmental & Societal Impact",
+    "basis": "entry",
+    "why": "societal impact incl. labour"
+   },
+   {
+    "key": "13.02.04",
+    "subdomain": "6.3",
+    "framework": "Solaiman2023",
+    "name": "Impacts: People and Society / Labor and Creativity",
+    "basis": "entry",
+    "why": "labour and creativity"
+   },
+   {
+    "key": "16.06.00",
+    "subdomain": "6.0",
+    "framework": "Weidinger2022",
+    "name": "Risk area 6: Environmental and Socioeconomic harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "16.06.02",
+    "subdomain": "6.2",
+    "framework": "Weidinger2022",
+    "name": "Risk area 6: Environmental and Socioeconomic harms / Increasing inequality and negative effects on job quality",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "17.06.00",
+    "subdomain": "6.0",
+    "framework": "Weidinger2021",
+    "name": "Automation, Access and Environmental Harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "17.06.02",
+    "subdomain": "6.2",
+    "framework": "Weidinger2021",
+    "name": "Automation, Access and Environmental Harms / Increasing inequality and negative effects on job quality",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "18.06.00",
+    "subdomain": "6.0",
+    "framework": "Weidinger2023",
+    "name": "Socioeconomic and environmental harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "18.06.03",
+    "subdomain": "6.2",
+    "framework": "Weidinger2023",
+    "name": "Socioeconomic and environmental harms / Inequality and precarity",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "19.03.00",
+    "subdomain": "6.2",
+    "framework": "Wirtz2022",
+    "name": "Economic AI Risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "19.03.01",
+    "subdomain": "6.3",
+    "framework": "Wirtz2022",
+    "name": "Economic AI Risks / Disruption of economic systems (e.g., labour market, money value, tax system)",
+    "basis": "entry",
+    "why": "disruption of the labour market"
+   },
+   {
+    "key": "19.03.02",
+    "subdomain": "6.2",
+    "framework": "Wirtz2022",
+    "name": "Economic AI Risks / Replacement of humans and unemployment due to AI automation",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "19.04.00",
+    "subdomain": "6.2",
+    "framework": "Wirtz2022",
+    "name": "Social AI Risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "20.03.01",
+    "subdomain": "6.2",
+    "framework": "Wirtz2020",
+    "name": "AI Society / Workforce substitution and transformation",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "24.04.03",
+    "subdomain": "6.2",
+    "framework": "Gabriel2024",
+    "name": "AI Influence / Economic Harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "31.07.00",
+    "subdomain": "6.2",
+    "framework": "EPIC2023",
+    "name": "Labor Manipulation, Theft, and Displacement",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "31.07.02",
+    "subdomain": "6.2",
+    "framework": "EPIC2023",
+    "name": "Labor Manipulation, Theft, and Displacement / Job Automation Instead of Augmentation",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "31.07.03",
+    "subdomain": "6.2",
+    "framework": "EPIC2023",
+    "name": "Labor Manipulation, Theft, and Displacement / Devaluation of Labor & Heightened Economic Inequality",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "33.04.01",
+    "subdomain": "6.2",
+    "framework": "Nah2023",
+    "name": "Challenges associated with the economy: / Labor market",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "33.04.02",
+    "subdomain": "6.2",
+    "framework": "Nah2023",
+    "name": "Challenges associated with the economy: / Disruption of Industries",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "33.04.03",
+    "subdomain": "6.2",
+    "framework": "Nah2023",
+    "name": "Challenges associated with the economy: / Income inequality and monopolies",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "41.01.00",
+    "subdomain": "6.2",
+    "framework": "Allianz2018",
+    "name": "Economic",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "47.04.00",
+    "subdomain": "6.0",
+    "framework": "G'sell2024",
+    "name": "Environmental, economical, and societal challenges",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "47.04.03",
+    "subdomain": "6.2",
+    "framework": "G'sell2024",
+    "name": "Environmental, economical, and societal challenges / Impact on labor markets (job loss and displacement)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "47.04.04",
+    "subdomain": "6.3",
+    "framework": "G'sell2024",
+    "name": "Environmental, economical, and societal challenges / Impact on labor markets (rising inequalities)",
+    "basis": "entry",
+    "why": "displacement of workers and inequality"
+   },
+   {
+    "key": "49.03.01",
+    "subdomain": "6.2",
+    "framework": "Bengio2024",
+    "name": "Systemic Risks / Labour market risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "55.03.02",
+    "subdomain": "6.2",
+    "framework": "Clarke2023",
+    "name": "Increased power concentration and inequality / AI-based automation increases income inequality",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.05.04",
+    "subdomain": "X.1",
+    "framework": "Abercrombie2024",
+    "name": "Financial and business / Livelihood loss",
+    "basis": "entry",
+    "why": "livelihood loss"
+   },
+   {
+    "key": "58.07.08",
+    "subdomain": "6.2",
+    "framework": "Abercrombie2024",
+    "name": "Societal and Cultural / Job loss/losses",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "60.03.01",
+    "subdomain": "6.2",
+    "framework": "Bengio2025",
+    "name": "Systemic risks / Labour market risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "61.01.04",
+    "subdomain": "6.2",
+    "framework": "Uuk2025",
+    "name": "Types of systemic risks from general-purpose AI / Economy",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "61.02.01",
+    "subdomain": "6.2",
+    "framework": "Uuk2025",
+    "name": "Sources of systemic risks from general-purpose AI / Ability to automate jobs",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "61.02.10",
+    "subdomain": "6.2",
+    "framework": "Uuk2025",
+    "name": "Sources of systemic risks from general-purpose AI / Capabilities that enable substitution of humans",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "65.23.03",
+    "subdomain": "6.2",
+    "framework": "IBM2025",
+    "name": "Non-technical risks (Societal impact) / Impact on Jobs",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "66.04.06",
+    "subdomain": "6.2",
+    "framework": "Li2025",
+    "name": "Societal and Cultural / Job loss",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "67.01.02",
+    "subdomain": "6.2",
+    "framework": "DSIT2023",
+    "name": "Societal harms / Labour market disruption",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "70.03.00",
+    "subdomain": "6.0",
+    "framework": "Perlo2025",
+    "name": "Economic Risks",
+    "basis": "entry",
+    "why": "economic risks heading"
+   },
+   {
+    "key": "70.03.01",
+    "subdomain": "6.2",
+    "framework": "Perlo2025",
+    "name": "Economic Risks / Labour Displacement",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "72.04.01",
+    "subdomain": "6.2",
+    "framework": "Tse2025",
+    "name": "Systemic Risks / Labor Market Disruption and Economic Displacement:",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "73.05.01",
+    "subdomain": "6.2",
+    "framework": "Anwar2024",
+    "name": "Socioeconomic Impacts of LLM May Be Highly Disruptive / Effects on the Workforce",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "73.05.03",
+    "subdomain": "6.2",
+    "framework": "Anwar2024",
+    "name": "Socioeconomic Impacts of LLM May Be Highly Disruptive / Global Economic Development",
+    "basis": "subdomain default",
+    "why": ""
+   }
+  ]
+ },
  "sources": [
   "gathmann-2020-job-displacement-couples-iza",
   "gathmann-2025-job-displacement-couples",
@@ -518,12 +888,18 @@
  "provenance": {
   "model": "models/labour_displacement.py",
   "card_source": "cards/labour-displacement.md",
-  "commit": "a8304a9",
+  "commit": "6f1b1f4",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "a1a8245",
+   "date": "2026-12-10",
+   "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
+   "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
+  },
   {
    "commit": "36f101f",
    "date": "2026-12-04",

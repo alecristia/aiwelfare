@@ -718,7 +718,47 @@
   }
  },
  "limitations": [],
- "index_entries": [],
+ "index_entries": {
+  "source": "slattery-2025-mit-ai-risk-repository-v4",
+  "mapping": "related_work/mit-ai-risk-repository/mapping.csv",
+  "entries": 3,
+  "entries_total": 1835,
+  "frameworks": 3,
+  "frameworks_total": 75,
+  "top_subdomains": [
+   {
+    "id": "7.3",
+    "name": "Lack of capability or robustness",
+    "entries": 3
+   }
+  ],
+  "list": [
+   {
+    "key": "06.01.00",
+    "subdomain": "7.3",
+    "framework": "Hogenhout2021",
+    "name": "Incompetence",
+    "basis": "entry",
+    "why": "AI failing at its job"
+   },
+   {
+    "key": "59.01.00",
+    "subdomain": "7.3",
+    "framework": "Schnitzer2024",
+    "name": "Inadequate specification of ODD",
+    "basis": "entry",
+    "why": "operational design domain"
+   },
+   {
+    "key": "62.07.04",
+    "subdomain": "7.3",
+    "framework": "Gipiškis2024",
+    "name": "Direct Harm Domains (system and operational) / Operational harms (other physical systems e.g., transport)",
+    "basis": "entry",
+    "why": "transport and other physical systems"
+   }
+  ]
+ },
  "sources": [
   "baidu-2026-apollo-go-uber-dubai",
   "nhtsa-2025-traffic-crashes-2024-overview",
@@ -813,12 +853,18 @@
  "provenance": {
   "model": "models/autonomous_vehicles.py",
   "card_source": "cards/autonomous-vehicles.md",
-  "commit": "a8304a9",
+  "commit": "6f1b1f4",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "a1a8245",
+   "date": "2026-12-10",
+   "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
+   "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
+  },
   {
    "commit": "36f101f",
    "date": "2026-12-04",

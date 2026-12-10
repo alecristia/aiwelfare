@@ -18,7 +18,7 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from aiwelfare import card, check, data, dotplot, engine
+from aiwelfare import card, check, data, dotplot, engine, mit_index, site
 from aiwelfare.cli import TRIAGE_BANNER, app
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -149,6 +149,7 @@ JSON_COMMANDS = [
     ["work", "--kind", "workload-scheduling"],
     ["refs", REAL, "--work", "workload-scheduling"],
     ["not-captured", REAL, "--refs"],
+    ["index", REAL],
     ["log", REAL],
     ["check-quotes", TAIL],
     ["sample-check", "--seed", "1", "--size", "3"],
@@ -251,6 +252,40 @@ def test_card_has_d4_sections_in_order_with_commands(as_full_card):
     # every section ends with dig-deeper commands
     sections = text.split("\n## ")[1:]
     assert all("```\naiwelfare " in s for s in sections)
+
+
+@pytest.mark.parametrize("risk", TRIAGE_RISKS)
+def test_index_entries_match_the_mapping_summary(risk):
+    """D3: a card's counts are those of the mapping's summary (the Related work tab's table)."""
+    ix = mit_index.card_index(ROOT, risk)
+    summary = json.loads((ROOT / mit_index.SUMMARY).read_text())
+    d = summary["destination_detail"].get(
+        f"card:{risk}", {"entries": 0, "frameworks": 0, "top_subdomains": []}
+    )
+    assert ix["entries"] == d["entries"] == len(ix["list"])
+    assert ix["frameworks"] == d["frameworks"]
+    assert ix["frameworks_total"] == summary["frameworks"]
+    assert [s["entries"] for s in ix["top_subdomains"]] == [n for _, n in d["top_subdomains"]]
+
+
+def test_cards_show_index_summary_and_collapsed_list(as_full_card):
+    ds = data.load(ROOT)
+    risk = REAL.removeprefix("risk/")
+    a = card.analyse(ds, risk, with_changelog=False)
+    full = card.render(a, card.load_card_source(ds, risk))
+    triage = card.render(
+        card.analyse(ds, "clinical-ai", with_changelog=False),
+        card.load_card_source(ds, "clinical-ai"),
+    )
+    for text in (full, triage):
+        assert "frameworks** in the MIT AI Risk Repository" in text
+        assert "<details>\n<summary>All " in text
+        assert "`aiwelfare index risk/" in text
+    assert "### Index" in full and "## In the MIT AI Risk Repository" in triage
+    page = site.markdown(triage)  # the site shows the list collapsed, as a table
+    assert "<details>\n<summary>All 13 entries</summary>\n<table>" in page
+    r = runner.invoke(app, ["index", "risk/biomedical-research", "--json"])
+    assert json.loads(r.output)["entries"] == 0  # the repository lists only harms
 
 
 @pytest.mark.parametrize("risk", TRIAGE_RISKS)

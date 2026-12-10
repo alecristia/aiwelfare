@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from . import dotplot, engine
+from . import dotplot, engine, mit_index
 from .dotplot import fmt, fmt_net, fmt_ratio, power_of_ten, ratio_phrase
 
 DEFAULT_COUNTERFACTUAL = "frozen-2026"
@@ -206,6 +206,7 @@ def input_paths(ds, model, cs: CardSource, risk: str) -> list[str]:
         str(model.path.relative_to(ds.root)),
         str(cs.path.relative_to(ds.root)),
         f"claims/{risk}",
+        mit_index.MAPPING,  # the card's index entries (D3)
     ]
 
 
@@ -442,7 +443,7 @@ def analyse(
         "neighbour": neighbour,
         "extras": extras,
         "limitations": cs.meta.get("limitations", []),
-        "index_entries": cs.meta.get("index_entries", []),
+        "index_entries": mit_index.card_index(ds.root, risk),  # D3
         "sources": used_sources,
         "formula": model_formula(mod.__doc__ or ""),
         "citations": citations(ds, list(dict.fromkeys(c for p in model.params for c in p.claims))),
@@ -645,6 +646,45 @@ def _sources(a: dict) -> list[str]:
     return L + [""]
 
 
+def _cell(s: str) -> str:
+    return " ".join(s.replace("|", "/").split())
+
+
+def _index_section(a: dict, heading: str = "## In the MIT AI Risk Repository") -> list[str]:
+    """Counts and main subdomains, then every entry collapsed (D3; decided 2026-12-10)."""
+    ix = a["index_entries"]
+    L = [heading, "", mit_index.summary_line(ix), ""]
+    if ix["list"]:
+        L += [
+            "<details>",
+            f"<summary>All {ix['entries']} entries</summary>",
+            "",
+            "| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |",
+            "|---|---|---|---|---|",
+            *(
+                f"| {e['key']} | {_cell(e['framework'])} | {e['subdomain'] or 'none'} | "
+                f"{_cell(e['name'])} | "
+                + (
+                    "by subdomain"
+                    if e["basis"] == "subdomain default"
+                    else "one by one" + (f": {_cell(e['why'])}" if e["why"] else "")
+                )
+                + " |"
+                for e in ix["list"]
+            ),
+            "",
+            "</details>",
+            "",
+        ]
+    L += [
+        "*An entry is one risk as one framework states it; the mapping and its limits: "
+        "`docs/coverage-mit-ai-risk-repository.md`.* "
+        f"Every entry: `aiwelfare index risk/{a['risk']}`.",
+        "",
+    ]
+    return L
+
+
 def render_triage(a: dict, cs: CardSource) -> str:
     """A triage estimate (D18): one screen, never mistaken for a full card."""
     s, rid, t = a["summary"], a["risk"], a["triage"]
@@ -789,6 +829,7 @@ def render_triage(a: dict, cs: CardSource) -> str:
         + "; otherwise **plausibly large**.*",
         "",
     ]
+    L += _index_section(a)
     L += _sources(a)
     top = d["param"] if d else "PARAM"
     L += [
@@ -1160,12 +1201,11 @@ def render(a: dict, cs: CardSource) -> str:
     ]
     L += ["", "### Known limitations", ""] + [f"- {x}" for x in a["limitations"]]
     pv = a["provenance"]
-    idx = ", ".join(a["index_entries"]) or "MIT AI Risk Repository mapping not done yet (D3)"
+    L += [""] + _index_section(a, "### Index")
     L += [
+        "### Provenance",
         "",
-        "### Index and provenance",
-        "",
-        f"{idx} · model `{pv['model']}` · prose `{pv['card_source']}` · inputs as of commit "
+        f"Model `{pv['model']}` · prose `{pv['card_source']}` · inputs as of commit "
         f"`{pv['commit']}`"
         + (" **with uncommitted input changes**" if pv["uncommitted_input_changes"] else "")
         + f" · seed {pv['seed']}, {pv['draws']:,} draws",

@@ -517,7 +517,593 @@
   }
  },
  "limitations": [],
- "index_entries": [],
+ "index_entries": {
+  "source": "slattery-2025-mit-ai-risk-repository-v4",
+  "mapping": "related_work/mit-ai-risk-repository/mapping.csv",
+  "entries": 70,
+  "entries_total": 1835,
+  "frameworks": 37,
+  "frameworks_total": 75,
+  "top_subdomains": [
+   {
+    "id": "4.2",
+    "name": "Cyberattacks, weapon development or use, and mass harm",
+    "entries": 32
+   },
+   {
+    "id": "4.0",
+    "name": "Malicious Actors & Misuse (domain only)",
+    "entries": 23
+   },
+   {
+    "id": "7.3",
+    "name": "Lack of capability or robustness",
+    "entries": 7
+   }
+  ],
+  "list": [
+   {
+    "key": "01.05.00",
+    "subdomain": "4.2",
+    "framework": "Critch2023",
+    "name": "Type 5: Criminal weaponization",
+    "basis": "entry",
+    "why": "criminal weaponisation in general (terrorism); spans the three misuse cards"
+   },
+   {
+    "key": "02.03.03",
+    "subdomain": "4.2",
+    "framework": "Cui2024",
+    "name": "Unhelpful Uses / Cyber Attacks",
+    "basis": "entry",
+    "why": "automated cyberattacks"
+   },
+   {
+    "key": "03.05.00",
+    "subdomain": "4.0",
+    "framework": "Cunha2023",
+    "name": "Enabling malicious actors and harmful actions",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "04.07.00",
+    "subdomain": "4.0",
+    "framework": "Deng2023",
+    "name": "Malicious Use and Unleashing AI Agents",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "06.11.00",
+    "subdomain": "4.0",
+    "framework": "Hogenhout2021",
+    "name": "Malicious use of AI",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "07.01.00",
+    "subdomain": "4.0",
+    "framework": "Kilian2023",
+    "name": "Misuse",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "12.01.00",
+    "subdomain": "4.2",
+    "framework": "Sherman2023",
+    "name": "Abuse & Misuse",
+    "basis": "entry",
+    "why": "automated cyberattacks; surveillance"
+   },
+   {
+    "key": "16.04.00",
+    "subdomain": "4.0",
+    "framework": "Weidinger2022",
+    "name": "Risk area 4: Malicious Uses",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "16.04.02",
+    "subdomain": "4.2",
+    "framework": "Weidinger2022",
+    "name": "Risk area 4: Malicious Uses / Assisting code generation for cyber security threats",
+    "basis": "entry",
+    "why": "malware generation"
+   },
+   {
+    "key": "17.04.00",
+    "subdomain": "4.0",
+    "framework": "Weidinger2021",
+    "name": "Malicious Uses",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "17.04.03",
+    "subdomain": "4.2",
+    "framework": "Weidinger2021",
+    "name": "Malicious Uses / Assisting code generation for cyber attacks, weapons, or malicious use",
+    "basis": "entry",
+    "why": "code for cyberattacks and weapons"
+   },
+   {
+    "key": "18.04.00",
+    "subdomain": "4.0",
+    "framework": "Weidinger2023",
+    "name": "Malicious Use",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "18.04.04",
+    "subdomain": "4.2",
+    "framework": "Weidinger2023",
+    "name": "Malicious Use / Security threats",
+    "basis": "entry",
+    "why": "cyberattacks and weapon development"
+   },
+   {
+    "key": "22.01.00",
+    "subdomain": "4.0",
+    "framework": "Hendrycks2023",
+    "name": "Malicious Use (Intentional)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "24.03.00",
+    "subdomain": "4.0",
+    "framework": "Gabriel2024",
+    "name": "Malicious Uses",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "24.03.01",
+    "subdomain": "4.2",
+    "framework": "Gabriel2024",
+    "name": "Malicious Uses / Offensive Cyber Operations (General)",
+    "basis": "entry",
+    "why": "offensive cyber operations"
+   },
+   {
+    "key": "24.03.02",
+    "subdomain": "4.1",
+    "framework": "Gabriel2024",
+    "name": "Malicious Uses / AI-Powered Spear-Phishing at Scale",
+    "basis": "entry",
+    "why": "spear-phishing (an attack route; fraud)"
+   },
+   {
+    "key": "24.03.03",
+    "subdomain": "4.2",
+    "framework": "Gabriel2024",
+    "name": "Malicious Uses / AI-Assisted Software Vulnerability Discovery",
+    "basis": "entry",
+    "why": "vulnerability discovery"
+   },
+   {
+    "key": "24.03.04",
+    "subdomain": "4.2",
+    "framework": "Gabriel2024",
+    "name": "Malicious Uses / Malicious Code Generation",
+    "basis": "entry",
+    "why": "malicious code"
+   },
+   {
+    "key": "25.01.00",
+    "subdomain": "4.2",
+    "framework": "Shevlane2023",
+    "name": "Cyber-offense",
+    "basis": "entry",
+    "why": "cyber-offence capability"
+   },
+   {
+    "key": "30.04.00",
+    "subdomain": "4.0",
+    "framework": "Liu2024",
+    "name": "Resistance to Misuse",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "30.04.02",
+    "subdomain": "4.2",
+    "framework": "Liu2024",
+    "name": "Resistance to Misuse / Cyberattack",
+    "basis": "entry",
+    "why": "cyberattacks"
+   },
+   {
+    "key": "31.01.04",
+    "subdomain": "4.2",
+    "framework": "EPIC2023",
+    "name": "Information Manipulation / Security",
+    "basis": "entry",
+    "why": "malware"
+   },
+   {
+    "key": "41.05.00",
+    "subdomain": "4.2",
+    "framework": "Allianz2018",
+    "name": "Security & Defense",
+    "basis": "entry",
+    "why": "cheaper cyberattacks"
+   },
+   {
+    "key": "43.02.00",
+    "subdomain": "7.0",
+    "framework": "InfoComm2023",
+    "name": "Extreme Risks",
+    "basis": "entry",
+    "why": "extreme risks heading"
+   },
+   {
+    "key": "43.02.01",
+    "subdomain": "4.2",
+    "framework": "InfoComm2023",
+    "name": "Extreme Risks / Offensive cyber capabilities",
+    "basis": "entry",
+    "why": "cyber capabilities"
+   },
+   {
+    "key": "45.01.12",
+    "subdomain": "2.2",
+    "framework": "TC2602024",
+    "name": "AI's inherent safety risks / Risks from AI systems (Risks of computing infrastructure security)",
+    "basis": "entry",
+    "why": "security of computing infrastructure"
+   },
+   {
+    "key": "45.02.04",
+    "subdomain": "4.2",
+    "framework": "TC2602024",
+    "name": "Safety risks in AI Applications / Cyberspace risks (Risks of abuse for cyberattacks)",
+    "basis": "entry",
+    "why": "cyberattacks"
+   },
+   {
+    "key": "47.02.02",
+    "subdomain": "4.2",
+    "framework": "G'sell2024",
+    "name": "Ethical and social risks / Malicious use and abuse (cyberattacks)",
+    "basis": "entry",
+    "why": "cyberattacks"
+   },
+   {
+    "key": "48.09.00",
+    "subdomain": "4.2",
+    "framework": "NIST2024",
+    "name": "Information Security",
+    "basis": "entry",
+    "why": "offensive cyber"
+   },
+   {
+    "key": "49.01.00",
+    "subdomain": "4.0",
+    "framework": "Bengio2024",
+    "name": "Malicious Use Risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "49.01.02#2",
+    "subdomain": "4.2",
+    "framework": "Bengio2024",
+    "name": "Malicious Use Risks / Cyber offence",
+    "basis": "entry",
+    "why": "cyber offence"
+   },
+   {
+    "key": "50.01.03",
+    "subdomain": "4.2",
+    "framework": "Zeng2024",
+    "name": "System and Operational Risks / Security risks (availability)",
+    "basis": "entry",
+    "why": "availability attacks"
+   },
+   {
+    "key": "52.02.00",
+    "subdomain": "4.0",
+    "framework": "Maham2023",
+    "name": "Misuse Risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "54.01.05",
+    "subdomain": "7.2",
+    "framework": "Leech2024",
+    "name": "Negative impacts of AI use / Security",
+    "basis": "entry",
+    "why": "AI exploiting cyberinfrastructure vulnerabilities"
+   },
+   {
+    "key": "58.07.15",
+    "subdomain": "4.2",
+    "framework": "Abercrombie2024",
+    "name": "Societal and Cultural / Violence/armed conflict",
+    "basis": "entry",
+    "why": "violence"
+   },
+   {
+    "key": "58.08.01",
+    "subdomain": "X.1",
+    "framework": "Abercrombie2024",
+    "name": "Political and Economic / Critical infrastructure damage",
+    "basis": "entry",
+    "why": "critical infrastructure damage (listed"
+   },
+   {
+    "key": "60.01.00",
+    "subdomain": "4.0",
+    "framework": "Bengio2025",
+    "name": "Risks from malicious use",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "60.01.03",
+    "subdomain": "4.2",
+    "framework": "Bengio2025",
+    "name": "Risks from malicious use / Cyber offence",
+    "basis": "entry",
+    "why": "cyber offence"
+   },
+   {
+    "key": "61.02.22",
+    "subdomain": "4.0",
+    "framework": "Uuk2025",
+    "name": "Sources of systemic risks from general-purpose AI / Dual-use nature",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "61.02.44",
+    "subdomain": "4.2",
+    "framework": "Uuk2025",
+    "name": "Sources of systemic risks from general-purpose AI / Terrorist access",
+    "basis": "entry",
+    "why": "terrorist access"
+   },
+   {
+    "key": "62.07.03",
+    "subdomain": "7.3",
+    "framework": "Gipiškis2024",
+    "name": "Direct Harm Domains (system and operational) / Operational harms (critical infrastructure)",
+    "basis": "entry",
+    "why": "operational harm to critical infrastructure (listed"
+   },
+   {
+    "key": "62.15.03",
+    "subdomain": "4.0",
+    "framework": "Gipiškis2024",
+    "name": "Model Development / Fine-tuning related (Ease of reconfiguring GPAI models)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.15.05",
+    "subdomain": "4.2",
+    "framework": "Gipiškis2024",
+    "name": "Model Development / Fine-tuning related (Harmful fine-tuning of open-weights models)",
+    "basis": "entry",
+    "why": "harmful fine-tuning of open weights"
+   },
+   {
+    "key": "62.28.00",
+    "subdomain": "2.0",
+    "framework": "Gipiškis2024",
+    "name": "Cybersecurity",
+    "basis": "entry",
+    "why": "cybersecurity heading"
+   },
+   {
+    "key": "62.29.01",
+    "subdomain": "4.0",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (General) / High-impact misuses and abuses beyond original purpose",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.29.02",
+    "subdomain": "4.0",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (General) / Democratizing access to dual-use technologies",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.30.01",
+    "subdomain": "7.3",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Physical) / Damage to critical infrastructure",
+    "basis": "entry",
+    "why": "AI failure in critical infrastructure (listed"
+   },
+   {
+    "key": "62.30.02",
+    "subdomain": "4.2",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Physical) / AI-based tools attacking critical infrastructure",
+    "basis": "entry",
+    "why": "attacks on critical infrastructure (listed"
+   },
+   {
+    "key": "62.30.03",
+    "subdomain": "7.3",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Physical) / Critical infrastructure component failures when integrated with AI systems",
+    "basis": "entry",
+    "why": "common-mode failures in critical infrastructure"
+   },
+   {
+    "key": "62.32.00",
+    "subdomain": "4.2",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Cyberattacks)",
+    "basis": "entry",
+    "why": "cyberattacks"
+   },
+   {
+    "key": "62.32.01",
+    "subdomain": "4.2",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Cyberattacks) / Automated discovery and exploitation of software systems",
+    "basis": "entry",
+    "why": "vulnerability discovery"
+   },
+   {
+    "key": "62.32.02",
+    "subdomain": "4.2",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Cyberattacks) / Amplification of cyberattacks",
+    "basis": "entry",
+    "why": "amplified cyberattacks"
+   },
+   {
+    "key": "62.32.04",
+    "subdomain": "7.3",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Cyberattacks) / Models generating code with security vulnerabilities",
+    "basis": "entry",
+    "why": "insecure generated code"
+   },
+   {
+    "key": "63.10.01",
+    "subdomain": "7.6",
+    "framework": "Hammond2025",
+    "name": "Multi-Agent Security / Swarm Attacks",
+    "basis": "entry",
+    "why": "swarm attacks"
+   },
+   {
+    "key": "64.04.04",
+    "subdomain": "4.2",
+    "framework": "Marchal2024",
+    "name": "Misuse tactics to compromise GenAI systems (Model integrity) / Model diversion",
+    "basis": "entry",
+    "why": "repurposed open models"
+   },
+   {
+    "key": "65.14.04",
+    "subdomain": "4.0",
+    "framework": "IBM2025",
+    "name": "Output risks (misuse) / Dangerous use",
+    "basis": "entry",
+    "why": "use with the sole intention of harming people"
+   },
+   {
+    "key": "66.09.02",
+    "subdomain": "4.2",
+    "framework": "Li2025",
+    "name": "Privacy and Security / Cyberattacks",
+    "basis": "entry",
+    "why": "cyberattacks"
+   },
+   {
+    "key": "67.03.00",
+    "subdomain": "4.0",
+    "framework": "DSIT2023",
+    "name": "Misuse risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "67.03.02",
+    "subdomain": "4.2",
+    "framework": "DSIT2023",
+    "name": "Misuse risks / Cyber",
+    "basis": "entry",
+    "why": "cyber"
+   },
+   {
+    "key": "68.02.00",
+    "subdomain": "4.2",
+    "framework": "Chin2025",
+    "name": "Cyber offense",
+    "basis": "entry",
+    "why": "cyber offence"
+   },
+   {
+    "key": "71.02.01",
+    "subdomain": "4.0",
+    "framework": "Tang2025",
+    "name": "User Intent / Malicious and Direct",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "71.02.02",
+    "subdomain": "4.0",
+    "framework": "Tang2025",
+    "name": "User Intent / Malicious and Indirect",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "72.01.00",
+    "subdomain": "4.0",
+    "framework": "Tse2025",
+    "name": "Misuse Risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "72.01.01",
+    "subdomain": "4.2",
+    "framework": "Tse2025",
+    "name": "Misuse Risks / Cyber Offense Risks",
+    "basis": "entry",
+    "why": "cyber offence"
+   },
+   {
+    "key": "72.03.00",
+    "subdomain": "7.3",
+    "framework": "Tse2025",
+    "name": "Accident Risks",
+    "basis": "entry",
+    "why": "accidents in safety-critical infrastructure"
+   },
+   {
+    "key": "72.03.01",
+    "subdomain": "7.3",
+    "framework": "Tse2025",
+    "name": "Accident Risks / Nuclear Power Systems",
+    "basis": "entry",
+    "why": "AI in nuclear power control"
+   },
+   {
+    "key": "72.03.03",
+    "subdomain": "7.3",
+    "framework": "Tse2025",
+    "name": "Accident Risks / Other Critical Infrastructure Control Systems",
+    "basis": "entry",
+    "why": "AI in grid"
+   },
+   {
+    "key": "72.05.10",
+    "subdomain": "7.2",
+    "framework": "Tse2025",
+    "name": "Model Capabilities / Offensive cyber capability",
+    "basis": "entry",
+    "why": "offensive cyber capability"
+   },
+   {
+    "key": "73.03.00",
+    "subdomain": "4.0",
+    "framework": "Anwar2024",
+    "name": "Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs",
+    "basis": "subdomain default",
+    "why": ""
+   }
+  ]
+ },
  "sources": [
   "barrett-2025-saferai-cyber-risk",
   "comparitech-2026-healthcare-ransomware-2025",
@@ -576,12 +1162,18 @@
  "provenance": {
   "model": "models/cyber_health_infrastructure.py",
   "card_source": "cards/cyber-health-infrastructure.md",
-  "commit": "22205dd",
+  "commit": "6f1b1f4",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "a1a8245",
+   "date": "2026-12-10",
+   "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
+   "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
+  },
   {
    "commit": "22205dd",
    "date": "2026-12-08",
