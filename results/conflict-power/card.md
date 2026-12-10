@@ -95,7 +95,7 @@ All inputs, ranked: `aiwelfare cruxes risk/conflict-power`.
 
 ## In the MIT AI Risk Repository
 
-**46 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 125 entries (of 1,835). Main subdomains (entries): 4.1 Disinformation, surveillance, and influence at scale (48), 4.2 Cyberattacks, weapon development or use, and mass harm (27), 4.0 Malicious Actors & Misuse (domain only) (22).
+**46 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 125 entries (of 1,835). Main subdomains (entries): 4.1 Disinformation, surveillance, and influence at scale (48), 4.2 Cyberattacks, weapon development or use, and mass harm (27), 4.0 Malicious Actors & Misuse (domain only) (22).
 
 <details>
 <summary>All 125 entries</summary>
@@ -230,7 +230,7 @@ All inputs, ranked: `aiwelfare cruxes risk/conflict-power`.
 
 </details>
 
-*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/conflict-power`.
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/conflict-power`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
 
 
 ## Sources
@@ -261,6 +261,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `ad92641` · seed 20261125, 100,000 draws*
+*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
