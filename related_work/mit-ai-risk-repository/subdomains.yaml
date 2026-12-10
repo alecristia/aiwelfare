@@ -62,9 +62,9 @@ subdomains:
     reason: Loss of shared reality is a harm to institutions. Its health route, misinformation about health, is a scope cut.
   - id: "4.1"
     name: Disinformation, surveillance, and influence at scale
-    default: [card:conflict-power, scope-cut:health-misinformation]
+    default: [scope-cut:health-misinformation]
     mixed: true
-    reason: Political deepfakes, surveillance and repression are components of the conflict and power-concentration card (autocratisation modelled; deepfakes not modelled). Most entries are disinformation in general, whose health route is the health-misinformation scope cut, so the default carries both; entries about surveillance or elections only map to the conflict card.
+    reason: Most entries are disinformation, deepfakes or persuasion in general, whose health route is the health-misinformation scope cut. Entries about politics, elections or repression are components of the conflict and power-concentration card (autocratisation modelled; deepfakes not modelled) and are mapped there one by one (entries.yaml); those about disinformation with a political aim carry both. Re-read 2026-12-10 (maintainer's decision); before that the default carried both destinations.
   - id: "4.2"
     name: Cyberattacks, weapon development or use, and mass harm
     default: [card:bio-misuse, card:cyber-health-infrastructure, card:conflict-power]
