@@ -5,6 +5,7 @@ format:
   gfm:
     output-file: report.md
     wrap: none
+    fig-format: svg  # text, so it stays in git (binary files are annexed) and shows on GitHub
 execute:
   echo: false
   warning: false
