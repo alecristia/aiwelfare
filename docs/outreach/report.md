@@ -1,7 +1,7 @@
 # aiwelfare: a traceable, order-of-magnitude map of AI’s health effects
 Lex Cristia
 
-*Draft for the author. Rendered from commit a2740e0 of the repository; every number and table below is computed when the report is rendered, so it follows the cards.*
+*Draft for the author. Rendered from commit 7aac022 of the repository; every number and table below is computed when the report is rendered, so it follows the cards.*
 
 ## Abstract (bullets for the author)
 
@@ -117,15 +117,17 @@ The cards were defined from the top down, to avoid one card per pathway that the
 - entries the repository’s own authors exclude (218), each of which was read;
 - a **gap**: a health pathway with no card and no scope cut.
 
-The mapping found 5 gaps (41 entries map only to a gap): chemical and radiological weapons (26 entries), help with violence and crime (24), child sexual abuse (10), physical harm from embodied AI such as robots and drones (7), and non-consensual sexual images (4). None needs a new card. The maintainer assigned each to an existing card or a scope cut: chemical weapons to biological misuse; terrorism, including attacks with drones, to conflict; sexual image abuse to the chatbots card, widened to generative AI and mental health; robot accidents to autonomous vehicles, widened to robots; interpersonal crime and child sexual abuse become scope cuts, because no source links AI to their rates. The new components are not yet modelled. A disagreement found while mapping was also settled: general disinformation is not counted on the conflict card; only entries about politics, elections or repression are.
+The mapping found 5 gaps (41 entries map only to a gap): chemical and radiological weapons (26 entries), help with violence and crime (24), child sexual abuse (10), physical harm from embodied AI such as robots and drones (7), and non-consensual sexual images (4). None needs a new card. The maintainer assigned each to an existing card or a scope cut: chemical weapons to biological misuse; terrorism, including attacks with drones, to conflict; sexual image abuse to the chatbots card, widened to generative AI and mental health; robot accidents to autonomous vehicles, widened to robots; interpersonal crime and child sexual abuse become scope cuts, because no source links AI to their rates. The new components are not yet modelled. A disagreement found while mapping was also settled: general disinformation is not counted on the conflict card; only entries about politics, elections or repression are. Figure 1 shows the whole flow, from the ideas the cards came from to where each entry went.
+
+![Figure 1. Where the cards’ pathways came from, and where each entry of the MIT AI Risk Repository went. An entry can go to more than one destination, so the counts on the right add up to more than the total. The dashed arrow: each gap was assigned to an existing card or a scope cut (2026-12-10). One entry with its text in the source framework: `aiwelfare index entry/<key>`.](figures/mapping-flow.svg)
 
 These counts measure how often frameworks mention a pathway, not how large it is. The frameworks are mostly about general-purpose AI, so sector uses such as medicine and driving are rare in them while they are among the better-measured pathways here, and the benefit cards have no entries at all. The mapping is one agent’s reading; a spot-check by the maintainer is planned (Section 4).
 
 ### 2.4 Finding sources
 
-Sources were found in two stages, summarised in Figure 1 in the style of a PRISMA flow diagram (Page et al., 2021).
+Sources were found in two stages, summarised in Figure 2 in the style of a PRISMA flow diagram (Page et al., 2021).
 
-*\[Figure 1, to draw: search flow, from `related_work/search_log.md`. The\* Lancet \*Commission’s claims form a reference set, not used by any card.\]*
+![Figure 2. How sources and claims were found, in the style of a PRISMA flow diagram. Counts of queries and screened results are from `related_work/search_log.md`; the others are computed from the repository’s files. Registered sources include some no card cites, such as the *Lancet* Commission, whose 21 claims form a reference set.](figures/search-flow.svg)
 
 **Stage 1: a search for prior work (2026-11-25 and 27).** The aim was to find any work that had already estimated AI’s health effects, and the main evidence for each pathway. The agent followed a written brief that listed the pathways to cover, the kinds of source to admit and a stopping rule: stop after two consecutive rounds with no new item of the two most relevant kinds. It ran four rounds of web searches (57 queries, about 620 results screened). Rounds 1–3 covered the pathways in the brief, and round 4 followed forward citations from the closest items. It used Europe PMC for abstracts when publishers blocked automated access. The maintainer’s review found that the brief had not named two pathways, AI-enabled autocratisation and AI in armed conflict, so a fifth, targeted round of eight queries followed. Each item opened and read was catalogued in one of five tiers, from multi-risk syntheses (A) to methods (D) and adjacent evidence (E). Every query is logged with what it found, including queries that found nothing.
 
@@ -251,9 +253,9 @@ Three results stand out.
 2.  **All speculative inputs together change 6 of 9 verdicts.** Only biological misuse, autonomous vehicles and cyberattacks keep their verdict at both ends. Their verdicts are robust to speculation as the agent bounded it. Whether those bounds are wide enough is a separate question this test cannot answer.
 3.  **For both net cards, speculation decides the sign.** With every speculative input at one end, clinical AI’s median is 16M averted DALYs; at the other end it is 22M lost. Chatbots and mental health goes from 610k averted to 43M lost. Fixing inputs removes spread, so part of the move from “unknown” to a definite verdict is mechanical. The reversal of sign is not.
 
-Figure 2 shows the same test for the cards with a fixed sign, plotting the quantity the verdict rule reads: the upper end of the 90% interval.
+Figure 3 shows the same test for the cards with a fixed sign, plotting the quantity the verdict rule reads: the upper end of the 90% interval.
 
-![Figure 2. Output of `aiwelfare stress all`: frozen-2026 comparison, the repository’s seed and draws. The two net cards are omitted because their sign changes. Dashed line: 1/1,000 of the smallest baseline.](report_files/figure-commonmark/stress-figure-output-1.svg)
+![Figure 3. Output of `aiwelfare stress all`: frozen-2026 comparison, the repository’s seed and draws. The two net cards are omitted because their sign changes. Dashed line: 1/1,000 of the smallest baseline.](report_files/figure-commonmark/stress-figure-output-1.svg)
 
 For biological misuse, the upper end stays above the line even with all speculation low (460k). For autonomous vehicles and cyberattacks, it stays below the line even with all speculation high (46k and 130k). For the other 4 cards, the agent’s own range for its speculation straddles the line.
 
@@ -322,7 +324,7 @@ Table 3 shows what the cards say today. Given Section 3.3, the verdicts should b
 
 ## Code and data availability
 
-Code, claims, models and results are available at [github.com/alecristia/aiwelfare](https://github.com/alecristia/aiwelfare/). The website, a draft until the human check is done, is at [acristia.org/aiwelfare](https://acristia.org/aiwelfare/). All numbers in this report come from commit a2740e0, with seed 20261125 and 100,000 draws; the report’s source is `docs/outreach/report.qmd`.
+Code, claims, models and results are available at [github.com/alecristia/aiwelfare](https://github.com/alecristia/aiwelfare/). The website, a draft until the human check is done, is at [acristia.org/aiwelfare](https://acristia.org/aiwelfare/). All numbers in this report come from commit 7aac022, with seed 20261125 and 100,000 draws; the report’s source is `docs/outreach/report.qmd`.
 
 ## References
 
