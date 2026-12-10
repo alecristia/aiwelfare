@@ -150,6 +150,8 @@ JSON_COMMANDS = [
     ["refs", REAL, "--work", "workload-scheduling"],
     ["not-captured", REAL, "--refs"],
     ["index", REAL],
+    ["index", REAL, "--text"],
+    ["index", "entry/52.02.03"],
     ["log", REAL],
     ["check-quotes", TAIL],
     ["sample-check", "--seed", "1", "--size", "3"],
@@ -287,6 +289,37 @@ def test_cards_show_index_summary_and_collapsed_list(as_full_card):
     assert "<details>\n<summary>All 13 entries</summary>\n<table>" in page
     r = runner.invoke(app, ["index", "risk/biomedical-research", "--json"])
     assert json.loads(r.output)["entries"] == 0  # the repository lists only harms
+
+
+def test_index_entry_shows_its_text_page_and_reference():
+    """`aiwelfare index entry/<key>`: the database's text with pages, and the framework."""
+    e = mit_index.entry(ROOT, "52.02.03")  # Maham2023, politically motivated misuse
+    assert e["description"].startswith('"General purpose AI models could exacerbate')
+    assert e["page"] == "31" and len(e["additional"]) == 4
+    assert e["reference"]["title"].startswith("Governing General Purpose AI")
+    assert "CC BY 4.0" in e["source"]
+    out = runner.invoke(app, ["index", "entry/46.02.02"]).output  # description is "-"
+    assert "none in the database" in out
+    r = runner.invoke(app, ["index", "entry/99.99.99"])
+    assert r.exit_code != 0 and "no entry" in r.output
+
+
+def test_every_mapped_entry_has_text_and_a_reference():
+    rows = mit_index._rows(ROOT)
+    texts = mit_index.texts(ROOT)
+    refs = json.loads((ROOT / mit_index.FRAMEWORKS).read_text())["frameworks"]
+    papers = {f["paper_id"] for f in refs.values()}
+    assert {r["key"] for r in rows} == set(texts)
+    assert {r["paper_id"] for r in rows} <= papers
+    summary = json.loads((ROOT / mit_index.SUMMARY).read_text())
+    assert summary["frameworks"] == len({r["paper_id"] for r in rows})
+
+
+def test_entry_text_stays_off_the_cards():
+    """The database's text is for the CLI only (maintainer, 2026-12-10), not cards or site."""
+    for risk in TRIAGE_RISKS:
+        ix = mit_index.card_index(ROOT, risk)
+        assert all("description" not in e for e in ix["list"])
 
 
 @pytest.mark.parametrize("risk", TRIAGE_RISKS)

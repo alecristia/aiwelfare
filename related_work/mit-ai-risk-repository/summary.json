@@ -6,7 +6,7 @@
   "entry": 446
  },
  "entries_mapping_only_to_gaps": 41,
- "frameworks": 75,
+ "frameworks": 74,
  "framework_names": [
   "AIVerify2023",
   "Abercrombie2024",
@@ -189,7 +189,7 @@
   },
   "scope-cut:loss-of-control": {
    "entries": 178,
-   "frameworks": 38,
+   "frameworks": 37,
    "top_subdomains": [
     [
      "7.1",

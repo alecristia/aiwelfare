@@ -881,22 +881,85 @@ def not_captured(
     _emit({"risk": rid, "not_captured": rows}, as_json, "\n".join(lines))
 
 
+def _wrap(text: str, indent: int = 4) -> list[str]:
+    import textwrap
+
+    return textwrap.wrap(text, width=96, initial_indent=" " * indent, subsequent_indent=" " * indent)
+
+
+def _entry_text(e: dict) -> list[str]:
+    """An entry's text in the database: its description, or where to look when it has none."""
+    page = f", p. {e['page']}" if e["page"] else ""
+    if e["description"] not in ("", "-"):
+        quoted = e["description"][:1] in "\"“'‘"
+        label = (
+            f"  Description, quoted from the framework{page}:"
+            if quoted
+            else f"  Description in the database (not in quotation marks: may be a paraphrase){page}:"
+        )
+        lines = [label, *_wrap(e["description"])]
+    else:
+        lines = [f"  Description: none in the database; see the framework{page}"]
+    for i, a in enumerate(e["additional"], 1):
+        p = f", p. {a['page']}" if a["page"] else ""
+        lines += [f"  Additional evidence {i}{p}:", *_wrap(a["text"])]
+    return lines
+
+
 @app.command()
-def index(risk: RiskArg, as_json: JsonOpt = False) -> None:
-    """Entries of the MIT AI Risk Repository that map to a risk (D3), with counts."""
+def index(
+    ref: Annotated[
+        str, typer.Argument(help="risk/<id> for a card's entries, or entry/<key> for one entry")
+    ],
+    text: Annotated[
+        bool, typer.Option("--text", help="With risk/<id>: each entry's text from the database.")
+    ] = False,
+    as_json: JsonOpt = False,
+) -> None:
+    """Entries of the MIT AI Risk Repository that map to a risk (D3), or one entry in full:
+    its text in the source framework, its page, and the framework's reference."""
     ds = data.load()
-    rid = _risk_id(risk)
+    if ref.startswith("entry/"):
+        key = ref.removeprefix("entry/")
+        try:
+            e = mit_index.entry(ds.root, key)
+        except KeyError:
+            _fail(f"no entry {key} in the mapping (keys look like 24.11.03)", as_json)
+        how = "by its subdomain's default" if e["basis"] == "subdomain default" else "one by one"
+        lines = [
+            f"{e['key']}  {e['name']}",
+            f"  Framework: {mit_index.reference_line(e['reference'])}",
+            f"  Subdomain: {e['subdomain'] or 'none'} {e['subdomain_name']}",
+            f"  Mapped {how} to: {', '.join(e['to'])}" + (f" ({e['why']})" if e["why"] else ""),
+            "",
+            *_entry_text(e),
+            "",
+            f"Source: {e['source']}",
+        ]
+        _emit(e, as_json, "\n".join(lines))
+        return
+    rid = _risk_id(ref)
     try:
         cardmod.load_card_source(ds, rid)
     except FileNotFoundError as e:
         _fail(str(e), as_json)
     ix = mit_index.card_index(ds.root, rid)
+    all_texts = mit_index.texts(ds.root) if text else {}
+    if text:
+        ix["list"] = [{**e, **all_texts[e["key"]]} for e in ix["list"]]
     lines = [mit_index.summary_line(ix).replace("**", ""), ""]
     for e in ix["list"]:
         how = "by subdomain" if e["basis"] == "subdomain default" else "one by one"
         lines.append(f"{e['key']:<10} {e['subdomain'] or 'none':<5} {e['framework']}: {e['name']}")
         lines.append(f"{'':<16} mapped {how}" + (f": {e['why']}" if e["why"] else ""))
+        if text:
+            lines += [*_entry_text(e), ""]
     lines += ["", f"Mapping: {ix['mapping']} (source {ix['source']})."]
+    lines.append(
+        "One entry in full: aiwelfare index entry/<key>."
+        if not text
+        else f"Source: {mit_index.attribution(ds.root)}"
+    )
     _emit({"risk": rid, **ix}, as_json, "\n".join(lines))
 
 

@@ -31,16 +31,40 @@ SCOPE_CUTS = {"loss-of-control", "health-misinformation", "financial-disruption"
 PLAIN = {"not-dalys", "not-mapped", "excluded-by-source"}
 
 
-def read_entries() -> list[dict]:
-    """Risk categories and subcategories, in file order, with keys unique per entry."""
+def _clean(v) -> str:
+    return " ".join(str(v).split()) if v is not None else ""
+
+
+def _page(v) -> str:
+    """Pages are stored as floats ('163.0'); keep other values (ranges, 'n/a') as written."""
+    s = _clean(v)
+    try:
+        f = float(s)
+        return str(int(f)) if f.is_integer() else s
+    except ValueError:
+        return s
+
+
+def read_entries() -> tuple[list[dict], dict, dict]:
+    """Risk categories and subcategories, in file order, with keys unique per entry; each
+    entry's text (description, its page, additional evidence); the frameworks' references."""
     wb = openpyxl.load_workbook(XLSX, read_only=True, data_only=True)
     rows = list(wb["AI Risk Database v4"].iter_rows(values_only=True))
     header = rows[2]
     seen: collections.Counter = collections.Counter()
-    out = []
+    out, texts = [], {}
+    last_key = None
     for r in rows[3:]:
         d = dict(zip(header, r, strict=True))
-        if d["Category level"] not in ("Risk Category", "Risk Sub-Category"):
+        level = d["Category level"]
+        if level == "Additional evidence":
+            # Follows its entry in file order (Ev_ID '<entry>.a', '.b', ...).
+            if last_key and str(d["Ev_ID"]).startswith(last_key.split("#")[0] + "."):
+                texts[last_key]["additional"].append(
+                    {"text": _clean(d["Additional ev."]), "page": _page(d["p.AddEv"])}
+                )
+            continue
+        if level not in ("Risk Category", "Risk Sub-Category"):
             continue
         ev = str(d["Ev_ID"])
         seen[ev] += 1
@@ -49,8 +73,48 @@ def read_entries() -> list[dict]:
         name = " ".join(str(d["Risk category"] or "").split())
         if d["Risk subcategory"]:
             name += " / " + " ".join(str(d["Risk subcategory"]).split())
-        out.append({"key": key, "subdomain": sub, "framework": d["QuickRef"], "name": name})
-    return out
+        out.append(
+            {
+                "key": key,
+                "subdomain": sub,
+                "framework": d["QuickRef"],
+                "paper_id": _page(d["Paper_ID"]),
+                "name": name,
+            }
+        )
+        additional = []
+        if _clean(d["Additional ev."]):
+            additional.append({"text": _clean(d["Additional ev."]), "page": _page(d["p.AddEv"])})
+        texts[key] = {
+            "level": level,
+            "description": _clean(d["Description"]),
+            "page": _page(d["P.Def"]),
+            "additional": additional,
+            "entity": _clean(d["Entity"]),
+            "intent": _clean(d["Intent"]),
+            "timing": _clean(d["Timing"]),
+        }
+        last_key = key
+
+    res = list(wb["Included resources"].iter_rows(values_only=True))
+    i = next(n for n, r in enumerate(res) if r and "QuickRef" in r)
+    rhead = res[i]
+    frameworks = {}
+    for r in res[i + 1 :]:
+        d = dict(zip(rhead, r, strict=True))
+        if not d.get("QuickRef"):
+            continue
+        frameworks[_clean(d["QuickRef"])] = {
+            "paper_id": _page(d["Paper_ID"]),
+            "title": _clean(d["Title"]),
+            "authors": _clean(d["Authors (full)"]),
+            "authors_short": _clean(d["Authors (short)"]),
+            "year": _page(d["Year"]),
+            "doi": _clean(d["DOI"]),
+            "url": _clean(d["URL"]),
+            "type": _clean(d["Item type"]),
+        }
+    return out, texts, frameworks
 
 
 def check_destination(dest: str, cards: set[str]) -> str | None:
@@ -71,7 +135,7 @@ def main() -> int:
     subdomain_list = yaml.safe_load((HERE / "subdomains.yaml").read_text())["subdomains"]
     subdomains = {s["id"]: s for s in subdomain_list}
     overrides = yaml.safe_load((HERE / "entries.yaml").read_text())["entries"]
-    entries = read_entries()
+    entries, texts, framework_refs = read_entries()
 
     errors = []
     keys = {e["key"] for e in entries}
@@ -99,10 +163,28 @@ def main() -> int:
         rows.append({**e, "to": " ".join(to), "basis": basis, "why": why})
 
     with open(HERE / "mapping.csv", "w", newline="") as fh:
-        fields = ["key", "subdomain", "framework", "name", "to", "basis", "why"]
-        w = csv.DictWriter(fh, fieldnames=fields)
+        fields = ["key", "subdomain", "framework", "paper_id", "name", "to", "basis", "why"]
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
+
+    # The entries' own text and the frameworks' references, for `aiwelfare index entry/<key>`.
+    # Taken from the database, which is CC BY 4.0: redistributed with attribution.
+    attribution = (
+        "MIT AI Risk Repository, AI Risk Database v4 (3 December 2025), Slattery et al., "
+        "https://airisk.mit.edu, CC BY 4.0. Text copied from its 'AI Risk Database v4' and "
+        "'Included resources' sheets, whitespace normalised; generated by build_mapping.py."
+    )
+    (HERE / "entry_texts.json").write_text(
+        json.dumps({"_source": attribution, "entries": texts}, indent=1, ensure_ascii=False)
+        + "\n"
+    )
+    (HERE / "frameworks.json").write_text(
+        json.dumps(
+            {"_source": attribution, "frameworks": framework_refs}, indent=1, ensure_ascii=False
+        )
+        + "\n"
+    )
 
     by_dest: collections.Counter = collections.Counter()
     gaps: dict[str, list[str]] = collections.defaultdict(list)
@@ -112,7 +194,7 @@ def main() -> int:
     for r in rows:
         for d in r["to"].split():
             by_dest[d] += 1
-            frameworks[d].add(r["framework"].strip())
+            frameworks[d].add(r["paper_id"])  # one per paper: QuickRefs vary in spelling
             subs[d][r["subdomain"].strip() or "none"] += 1
             if d.startswith("gap:"):
                 gaps[d[4:]].append(f"{r['key']} {r['framework']}: {r['name']}")
@@ -125,7 +207,7 @@ def main() -> int:
         "entries_mapping_only_to_gaps": sum(
             all(d.startswith("gap:") for d in r["to"].split()) for r in rows
         ),
-        "frameworks": len({r["framework"].strip() for r in rows}),
+        "frameworks": len({r["paper_id"] for r in rows}),
         "framework_names": sorted({r["framework"].strip() for r in rows}),
         "subdomain_names": {s["id"]: s.get("name", "") for s in subdomain_list},
         "destinations": dict(sorted(by_dest.items(), key=lambda kv: -kv[1])),
