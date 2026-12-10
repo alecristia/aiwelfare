@@ -742,15 +742,15 @@
  "index_entries": {
   "source": "slattery-2025-mit-ai-risk-repository-v4",
   "mapping": "related_work/mit-ai-risk-repository/mapping.csv",
-  "entries": 148,
+  "entries": 125,
   "entries_total": 1835,
-  "frameworks": 48,
+  "frameworks": 46,
   "frameworks_total": 75,
   "top_subdomains": [
    {
     "id": "4.1",
     "name": "Disinformation, surveillance, and influence at scale",
-    "entries": 71
+    "entries": 48
    },
    {
     "id": "4.2",
@@ -801,8 +801,8 @@
     "subdomain": "4.1",
     "framework": "Hogenhout2021",
     "name": "Manipulation",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "manipulation for political purposes (Cambridge Analytica)"
    },
    {
     "key": "06.10.00",
@@ -885,14 +885,6 @@
     "why": ""
    },
    {
-    "key": "16.04.01",
-    "subdomain": "4.1",
-    "framework": "Weidinger2022",
-    "name": "Risk area 4: Malicious Uses / Making disinformation cheaper and more effective",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
     "key": "16.04.04",
     "subdomain": "4.1",
     "framework": "Weidinger2022",
@@ -905,14 +897,6 @@
     "subdomain": "4.0",
     "framework": "Weidinger2021",
     "name": "Malicious Uses",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "17.04.01",
-    "subdomain": "4.1",
-    "framework": "Weidinger2021",
-    "name": "Malicious Uses / Making disinformation cheaper and more effective",
     "basis": "subdomain default",
     "why": ""
    },
@@ -937,32 +921,24 @@
     "subdomain": "4.1",
     "framework": "Weidinger2023",
     "name": "Malicious Use / Influence operations",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "influence operations"
    },
    {
     "key": "19.02.00",
     "subdomain": "4.1",
     "framework": "Wirtz2022",
     "name": "Informational and Communicational AI Risks",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "19.02.01",
-    "subdomain": "4.1",
-    "framework": "Wirtz2022",
-    "name": "Informational and Communicational AI Risks / Manipulation and control of information provision (e.g., personalised adds, filtered news)",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "computational propaganda and censorship"
    },
    {
     "key": "19.02.02",
     "subdomain": "4.1",
     "framework": "Wirtz2022",
     "name": "Informational and Communicational AI Risks / Disinformation and computational propaganda",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "computational propaganda"
    },
    {
     "key": "19.05.07",
@@ -977,14 +953,6 @@
     "subdomain": "4.0",
     "framework": "Hendrycks2023",
     "name": "Malicious Use (Intentional)",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "22.01.03",
-    "subdomain": "4.1",
-    "framework": "Hendrycks2023",
-    "name": "Malicious Use (Intentional) / Persuasive AIs",
     "basis": "subdomain default",
     "why": ""
    },
@@ -1065,16 +1033,16 @@
     "subdomain": "4.1",
     "framework": "Gabriel2024",
     "name": "Misinformation risks / Weaponised misinformation agents",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "misinformation agents nudging voters"
    },
    {
     "key": "24.11.07",
     "subdomain": "4.1",
     "framework": "Gabriel2024",
     "name": "Misinformation risks / Driving opinion manipulation",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "opinion manipulation undermining democracy"
    },
    {
     "key": "25.04.00",
@@ -1091,22 +1059,6 @@
     "name": "Weapons acquisition",
     "basis": "entry",
     "why": "weapons acquisition"
-   },
-   {
-    "key": "29.02.01",
-    "subdomain": "4.1",
-    "framework": "Habbal2024",
-    "name": "AI Risk Management / Society Manipulation",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "29.02.02",
-    "subdomain": "4.1",
-    "framework": "Habbal2024",
-    "name": "AI Risk Management / Deepfake Technology",
-    "basis": "subdomain default",
-    "why": ""
    },
    {
     "key": "29.02.03",
@@ -1129,24 +1081,16 @@
     "subdomain": "4.1",
     "framework": "Liu2024",
     "name": "Resistance to Misuse / Propaganda",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "31.01.00",
-    "subdomain": "4.1",
-    "framework": "EPIC2023",
-    "name": "Information Manipulation",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "propaganda"
    },
    {
     "key": "31.01.02",
     "subdomain": "4.1",
     "framework": "EPIC2023",
     "name": "Information Manipulation / Disinformation",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "disinformation for campaigns and political agendas"
    },
    {
     "key": "35.01.00",
@@ -1177,8 +1121,8 @@
     "subdomain": "4.1",
     "framework": "Allianz2018",
     "name": "Political",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "computational propaganda in referendums; oppressive governments"
    },
    {
     "key": "41.02.01",
@@ -1229,14 +1173,6 @@
     "why": "weapons acquisition and design"
    },
    {
-    "key": "43.02.05",
-    "subdomain": "4.1",
-    "framework": "InfoComm2023",
-    "name": "Extreme Risks / Persuasion and manipulation",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
     "key": "43.02.08",
     "subdomain": "4.1",
     "framework": "InfoComm2023",
@@ -1245,76 +1181,44 @@
     "why": "political strategy"
    },
    {
-    "key": "43.02.13",
-    "subdomain": "4.1",
-    "framework": "InfoComm2023",
-    "name": "Undesirable Use Cases / Disinformation",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
     "key": "45.02.10",
     "subdomain": "4.1",
     "framework": "TC2602024",
     "name": "Safety risks in AI Applications / Cognitive risks (Risks of usage in launching cognitive warfare)",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "cognitive warfare"
    },
    {
     "key": "46.02.02",
     "subdomain": "4.1",
     "framework": "Ferrara2023",
     "name": "Financial and Economic Damage / Propaganda - Extremist schemes",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "46.03.00",
-    "subdomain": "4.1",
-    "framework": "Ferrara2023",
-    "name": "Information Manipulation",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "46.03.01",
-    "subdomain": "4.1",
-    "framework": "Ferrara2023",
-    "name": "Information Manipulation / Deception - Information control",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "extremist propaganda"
    },
    {
     "key": "46.03.02",
     "subdomain": "4.1",
     "framework": "Ferrara2023",
     "name": "Information Manipulation / Propaganda - Influence campaigns",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "46.03.03",
-    "subdomain": "4.1",
-    "framework": "Ferrara2023",
-    "name": "Information Manipulation / Dishonesty - Information disorder",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "propaganda"
    },
    {
     "key": "46.04.00",
     "subdomain": "4.1",
     "framework": "Ferrara2023",
     "name": "Socio-technical and Infrastructural",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "threats to democratic processes and social cohesion"
    },
    {
     "key": "46.04.02",
     "subdomain": "4.1",
     "framework": "Ferrara2023",
     "name": "Socio-technical and Infrastructural / Propaganda - Synthetic realities",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "propaganda"
    },
    {
     "key": "46.04.03",
@@ -1341,28 +1245,12 @@
     "why": "military applications"
    },
    {
-    "key": "47.02.07",
-    "subdomain": "4.1",
-    "framework": "G'sell2024",
-    "name": "Ethical and social risks / Misinformation and disinformation",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
     "key": "48.01.00",
     "subdomain": "4.2",
     "framework": "NIST2024",
     "name": "CBRN Information or Capabilities",
     "basis": "entry",
     "why": "CBRN (nuclear through the conflict card)"
-   },
-   {
-    "key": "48.08.00",
-    "subdomain": "4.1",
-    "framework": "NIST2024",
-    "name": "Information Integrity",
-    "basis": "subdomain default",
-    "why": ""
    },
    {
     "key": "49.01.00",
@@ -1377,8 +1265,8 @@
     "subdomain": "4.1",
     "framework": "Bengio2024",
     "name": "Malicious Use Risks / Disinformation and manipulation of public opinion",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "disinformation and manipulation of public opinion"
    },
    {
     "key": "50.02.05",
@@ -1425,16 +1313,16 @@
     "subdomain": "4.1",
     "framework": "Zeng2024",
     "name": "Societal Risks / Political usage (Disrupting Social Order)",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "political use to disrupt social order"
    },
    {
     "key": "50.03.12",
     "subdomain": "4.1",
     "framework": "Zeng2024",
     "name": "Societal Risks / Manipulation (Sowing Division)",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "sowing political division"
    },
    {
     "key": "52.02.00",
@@ -1449,8 +1337,8 @@
     "subdomain": "4.1",
     "framework": "Maham2023",
     "name": "Misuse Risks / Politically motivated misuse",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "political destabilisation"
    },
    {
     "key": "53.03.05",
@@ -1509,20 +1397,12 @@
     "why": "undermining democratic processes"
    },
    {
-    "key": "55.04.02",
-    "subdomain": "4.1",
-    "framework": "Clarke2023",
-    "name": "Worsened epistemic processes for society / AI is used to scale up production of false and misleading information",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
     "key": "55.04.03",
     "subdomain": "4.1",
     "framework": "Clarke2023",
     "name": "Worsened epistemic processes for society / AI's persuasive capabilities are misused to gain influence and promote harmful ideologies",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "persuasion to gain influence"
    },
    {
     "key": "58.06.08",
@@ -1553,8 +1433,8 @@
     "subdomain": "4.1",
     "framework": "Abercrombie2024",
     "name": "Political and Economic",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "manipulation of political beliefs"
    },
    {
     "key": "58.08.03",
@@ -1593,8 +1473,8 @@
     "subdomain": "4.1",
     "framework": "Bengio2025",
     "name": "Risks from malicious use / Manipulation of public opinion",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "manipulation of public opinion"
    },
    {
     "key": "61.01.02",
@@ -1603,14 +1483,6 @@
     "name": "Types of systemic risks from general-purpose AI / Democracy",
     "basis": "entry",
     "why": "erosion of democracy"
-   },
-   {
-    "key": "61.01.09",
-    "subdomain": "4.1",
-    "framework": "Uuk2025",
-    "name": "Types of systemic risks from general-purpose AI / Information",
-    "basis": "subdomain default",
-    "why": ""
    },
    {
     "key": "61.01.11",
@@ -1637,14 +1509,6 @@
     "why": "warfare incl. nuclear"
    },
    {
-    "key": "61.02.03",
-    "subdomain": "4.1",
-    "framework": "Uuk2025",
-    "name": "Sources of systemic risks from general-purpose AI / Ability to persuade",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
     "key": "61.02.05",
     "subdomain": "4.1",
     "framework": "Uuk2025",
@@ -1657,14 +1521,6 @@
     "subdomain": "4.0",
     "framework": "Uuk2025",
     "name": "Sources of systemic risks from general-purpose AI / Dual-use nature",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "61.02.34",
-    "subdomain": "4.1",
-    "framework": "Uuk2025",
-    "name": "Sources of systemic risks from general-purpose AI / Limitations in model generative accuracy",
     "basis": "subdomain default",
     "why": ""
    },
@@ -1685,28 +1541,12 @@
     "why": "weaponisation capabilities"
    },
    {
-    "key": "61.02.49",
-    "subdomain": "4.1",
-    "framework": "Uuk2025",
-    "name": "Sources of systemic risks from general-purpose AI / Widespread use of persuasion tools",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
     "key": "62.07.05",
     "subdomain": "4.2",
     "framework": "Gipiškis2024",
     "name": "Direct Harm Domains (system and operational) / Operational harms (autonomous weapons)",
     "basis": "entry",
     "why": "autonomous weapons"
-   },
-   {
-    "key": "62.09.04",
-    "subdomain": "4.1",
-    "framework": "Gipiškis2024",
-    "name": "Direct Harm Domains (societal harm) / Manipulation (e.g., deepfakes)",
-    "basis": "subdomain default",
-    "why": ""
    },
    {
     "key": "62.13.02",
@@ -1745,16 +1585,16 @@
     "subdomain": "4.1",
     "framework": "Gipiškis2024",
     "name": "Impacts of AI (Societal Impacts) / Automatically generating disinformation at scale",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "disinformation at scale"
    },
    {
     "key": "62.31.05",
     "subdomain": "4.1",
     "framework": "Gipiškis2024",
     "name": "Impacts of AI (Societal Impacts) / Generative AI use in political influence campaigns",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "political influence campaigns"
    },
    {
     "key": "62.31.10",
@@ -1777,16 +1617,8 @@
     "subdomain": "4.1",
     "framework": "Gipiškis2024",
     "name": "Impacts of AI (Societal Impacts) / Diminishing societal trust due to disinformation or manipulation",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "62.31.13",
-    "subdomain": "4.1",
-    "framework": "Gipiškis2024",
-    "name": "Impacts of AI (Societal Impacts) / Personalized disinformation",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "lost trust in democratic institutions"
    },
    {
     "key": "62.33.00",
@@ -1813,28 +1645,12 @@
     "why": "AI conflict in military domains"
    },
    {
-    "key": "64.01.03",
-    "subdomain": "4.1",
-    "framework": "Marchal2024",
-    "name": "Misuse tactics that exploit GenAI capabilities (Realistic depiction of human likeness) / Sockpuppeting",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
-    "key": "65.14.06",
-    "subdomain": "4.1",
-    "framework": "IBM2025",
-    "name": "Output risks (misuse) / Spreading disinformation",
-    "basis": "subdomain default",
-    "why": ""
-   },
-   {
     "key": "66.02.02",
     "subdomain": "4.1",
     "framework": "Li2025",
     "name": "Political and Economic / Institutional trust loss",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "lost trust in institutions"
    },
    {
     "key": "67.03.00",
@@ -1849,8 +1665,8 @@
     "subdomain": "4.1",
     "framework": "DSIT2023",
     "name": "Misuse risks / Disinformation and Influence Operations",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "influence operations on political issues"
    },
    {
     "key": "68.01.00",
@@ -1905,8 +1721,8 @@
     "subdomain": "4.1",
     "framework": "Tse2025",
     "name": "Misuse Risks / Large-Scale Persuasion and Harmful Manipulation Risks",
-    "basis": "subdomain default",
-    "why": ""
+    "basis": "entry",
+    "why": "manipulation compromising social stability"
    },
    {
     "key": "72.04.03",
@@ -2022,12 +1838,18 @@
  "provenance": {
   "model": "models/conflict_power.py",
   "card_source": "cards/conflict-power.md",
-  "commit": "6f1b1f4",
+  "commit": "ad92641",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "ad92641",
+   "date": "2026-12-10",
+   "change": "Conflict card keeps only political 4.1 entries of the MIT repository",
+   "why": "Why: subdomain 4.1 (disinformation, surveillance, influence) sent every entry to the conflict card by default, so general disinformation, deepfakes and persuasion counted as conflict and power concentration. The maintainer decided (2026-12-10) that the conflict card keeps only entries about politics, elections or repression."
+  },
   {
    "commit": "a1a8245",
    "date": "2026-12-10",
