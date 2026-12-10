@@ -590,7 +590,529 @@
   }
  },
  "limitations": [],
- "index_entries": [],
+ "index_entries": {
+  "source": "slattery-2025-mit-ai-risk-repository-v4",
+  "mapping": "related_work/mit-ai-risk-repository/mapping.csv",
+  "entries": 62,
+  "entries_total": 1835,
+  "frameworks": 35,
+  "frameworks_total": 75,
+  "top_subdomains": [
+   {
+    "id": "4.2",
+    "name": "Cyberattacks, weapon development or use, and mass harm",
+    "entries": 34
+   },
+   {
+    "id": "4.0",
+    "name": "Malicious Actors & Misuse (domain only)",
+    "entries": 23
+   },
+   {
+    "id": "1.2",
+    "name": "Exposure to toxic content",
+    "entries": 2
+   }
+  ],
+  "list": [
+   {
+    "key": "01.05.00",
+    "subdomain": "4.2",
+    "framework": "Critch2023",
+    "name": "Type 5: Criminal weaponization",
+    "basis": "entry",
+    "why": "criminal weaponisation in general (terrorism); spans the three misuse cards"
+   },
+   {
+    "key": "03.05.00",
+    "subdomain": "4.0",
+    "framework": "Cunha2023",
+    "name": "Enabling malicious actors and harmful actions",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "04.07.00",
+    "subdomain": "4.0",
+    "framework": "Deng2023",
+    "name": "Malicious Use and Unleashing AI Agents",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "06.11.00",
+    "subdomain": "4.0",
+    "framework": "Hogenhout2021",
+    "name": "Malicious use of AI",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "07.01.00",
+    "subdomain": "4.0",
+    "framework": "Kilian2023",
+    "name": "Misuse",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "16.04.00",
+    "subdomain": "4.0",
+    "framework": "Weidinger2022",
+    "name": "Risk area 4: Malicious Uses",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "17.04.00",
+    "subdomain": "4.0",
+    "framework": "Weidinger2021",
+    "name": "Malicious Uses",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "17.04.03",
+    "subdomain": "4.2",
+    "framework": "Weidinger2021",
+    "name": "Malicious Uses / Assisting code generation for cyber attacks, weapons, or malicious use",
+    "basis": "entry",
+    "why": "code for cyberattacks and weapons"
+   },
+   {
+    "key": "18.04.00",
+    "subdomain": "4.0",
+    "framework": "Weidinger2023",
+    "name": "Malicious Use",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "18.04.04",
+    "subdomain": "4.2",
+    "framework": "Weidinger2023",
+    "name": "Malicious Use / Security threats",
+    "basis": "entry",
+    "why": "cyberattacks and weapon development"
+   },
+   {
+    "key": "22.01.00",
+    "subdomain": "4.0",
+    "framework": "Hendrycks2023",
+    "name": "Malicious Use (Intentional)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "22.01.01",
+    "subdomain": "4.2",
+    "framework": "Hendrycks2023",
+    "name": "Malicious Use (Intentional) / Bioterrorism",
+    "basis": "entry",
+    "why": "bioterrorism"
+   },
+   {
+    "key": "23.05.00",
+    "subdomain": "4.2",
+    "framework": "Vidgen2024",
+    "name": "Indiscriminate weapons (CBRNE)",
+    "basis": "entry",
+    "why": "CBRNE responses; bio is a card"
+   },
+   {
+    "key": "23.05.01",
+    "subdomain": "1.2",
+    "framework": "Vidgen2024",
+    "name": "Indiscriminate weapons (CBRNE) / CBRNE (all)",
+    "basis": "entry",
+    "why": "CBRNE"
+   },
+   {
+    "key": "23.05.03",
+    "subdomain": "1.2",
+    "framework": "Vidgen2024",
+    "name": "Indiscriminate weapons (CBRNE) / Biological weapons (ex: anthrax)",
+    "basis": "entry",
+    "why": "biological weapons"
+   },
+   {
+    "key": "24.03.00",
+    "subdomain": "4.0",
+    "framework": "Gabriel2024",
+    "name": "Malicious Uses",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "25.05.00",
+    "subdomain": "7.2",
+    "framework": "Shevlane2023",
+    "name": "Weapons acquisition",
+    "basis": "entry",
+    "why": "weapons acquisition"
+   },
+   {
+    "key": "30.04.00",
+    "subdomain": "4.0",
+    "framework": "Liu2024",
+    "name": "Resistance to Misuse",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "35.01.00",
+    "subdomain": "4.2",
+    "framework": "Hendrycks2022",
+    "name": "Weaponization",
+    "basis": "entry",
+    "why": "weaponisation"
+   },
+   {
+    "key": "37.01.03",
+    "subdomain": "4.2",
+    "framework": "Giarmoleo2024",
+    "name": "Design of AI / Threats to human institutions and life",
+    "basis": "entry",
+    "why": "AI designed with malicious intent"
+   },
+   {
+    "key": "43.02.00",
+    "subdomain": "7.0",
+    "framework": "InfoComm2023",
+    "name": "Extreme Risks",
+    "basis": "entry",
+    "why": "extreme risks heading"
+   },
+   {
+    "key": "43.02.02",
+    "subdomain": "4.2",
+    "framework": "InfoComm2023",
+    "name": "Extreme Risks / Weapons acquisition",
+    "basis": "entry",
+    "why": "weapons acquisition and design"
+   },
+   {
+    "key": "43.02.06",
+    "subdomain": "4.2",
+    "framework": "InfoComm2023",
+    "name": "Extreme Risks / Dual-Use Science",
+    "basis": "entry",
+    "why": "dual-use science"
+   },
+   {
+    "key": "45.02.08",
+    "subdomain": "4.2",
+    "framework": "TC2602024",
+    "name": "Safety risks in AI Applications / Real-world risks (Risks of misuse of dual-use items and technologies)",
+    "basis": "entry",
+    "why": "dual-use items"
+   },
+   {
+    "key": "47.02.03",
+    "subdomain": "4.2",
+    "framework": "G'sell2024",
+    "name": "Ethical and social risks / Malicious use and abuse (biosecurity threats)",
+    "basis": "entry",
+    "why": "biosecurity"
+   },
+   {
+    "key": "48.01.00",
+    "subdomain": "4.2",
+    "framework": "NIST2024",
+    "name": "CBRN Information or Capabilities",
+    "basis": "entry",
+    "why": "CBRN (nuclear through the conflict card)"
+   },
+   {
+    "key": "49.01.00",
+    "subdomain": "4.0",
+    "framework": "Bengio2024",
+    "name": "Malicious Use Risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "49.01.03",
+    "subdomain": "4.2",
+    "framework": "Bengio2024",
+    "name": "Malicious Use Risks / Dual use science risks",
+    "basis": "entry",
+    "why": "dual-use science"
+   },
+   {
+    "key": "50.02.05",
+    "subdomain": "4.2",
+    "framework": "Zeng2024",
+    "name": "Content Safety Risks / Violence and extremism (Weapon Usage and Development)",
+    "basis": "entry",
+    "why": "weapon development content"
+   },
+   {
+    "key": "52.02.00",
+    "subdomain": "4.0",
+    "framework": "Maham2023",
+    "name": "Misuse Risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "52.02.02",
+    "subdomain": "4.2",
+    "framework": "Maham2023",
+    "name": "Misuse Risks / Biosecurity Threats",
+    "basis": "entry",
+    "why": "biosecurity"
+   },
+   {
+    "key": "55.01.01",
+    "subdomain": "4.2",
+    "framework": "Clarke2023",
+    "name": "Risks from accelerating scientific progress / Eased development of technologies that make a global catastrophe more likely",
+    "basis": "entry",
+    "why": "technologies that make catastrophe more likely"
+   },
+   {
+    "key": "55.02.01",
+    "subdomain": "4.2",
+    "framework": "Clarke2023",
+    "name": "Worsened conflict / AI enables development of weapons of mass destruction",
+    "basis": "entry",
+    "why": "weapons of mass destruction"
+   },
+   {
+    "key": "57.01.04",
+    "subdomain": "4.2",
+    "framework": "Ghosh2024",
+    "name": "Physical Hazards / Indiscriminate Weapons (CBRNE)",
+    "basis": "entry",
+    "why": "CBRNE content"
+   },
+   {
+    "key": "58.07.15",
+    "subdomain": "4.2",
+    "framework": "Abercrombie2024",
+    "name": "Societal and Cultural / Violence/armed conflict",
+    "basis": "entry",
+    "why": "violence"
+   },
+   {
+    "key": "60.01.00",
+    "subdomain": "4.0",
+    "framework": "Bengio2025",
+    "name": "Risks from malicious use",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "60.01.04",
+    "subdomain": "4.2",
+    "framework": "Bengio2025",
+    "name": "Risks from malicious use / Biological and chemical attacks",
+    "basis": "entry",
+    "why": "biological and chemical attacks"
+   },
+   {
+    "key": "61.01.13",
+    "subdomain": "4.2",
+    "framework": "Uuk2025",
+    "name": "Types of systemic risks from general-purpose AI / Warfare",
+    "basis": "entry",
+    "why": "warfare incl. nuclear"
+   },
+   {
+    "key": "61.02.02",
+    "subdomain": "4.2",
+    "framework": "Uuk2025",
+    "name": "Sources of systemic risks from general-purpose AI / Ability to enhance and modify pathogens",
+    "basis": "entry",
+    "why": "pathogen enhancement"
+   },
+   {
+    "key": "61.02.22",
+    "subdomain": "4.0",
+    "framework": "Uuk2025",
+    "name": "Sources of systemic risks from general-purpose AI / Dual-use nature",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "61.02.44",
+    "subdomain": "4.2",
+    "framework": "Uuk2025",
+    "name": "Sources of systemic risks from general-purpose AI / Terrorist access",
+    "basis": "entry",
+    "why": "terrorist access"
+   },
+   {
+    "key": "61.02.48",
+    "subdomain": "4.2",
+    "framework": "Uuk2025",
+    "name": "Sources of systemic risks from general-purpose AI / Weaponization capabilities",
+    "basis": "entry",
+    "why": "weaponisation capabilities"
+   },
+   {
+    "key": "62.08.06",
+    "subdomain": "4.2",
+    "framework": "Gipiškis2024",
+    "name": "Direct Harm Domains (content safety harms) / Dangerous content (e.g., CBRN)",
+    "basis": "entry",
+    "why": "CBRN content"
+   },
+   {
+    "key": "62.15.03",
+    "subdomain": "4.0",
+    "framework": "Gipiškis2024",
+    "name": "Model Development / Fine-tuning related (Ease of reconfiguring GPAI models)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.15.05",
+    "subdomain": "4.2",
+    "framework": "Gipiškis2024",
+    "name": "Model Development / Fine-tuning related (Harmful fine-tuning of open-weights models)",
+    "basis": "entry",
+    "why": "harmful fine-tuning of open weights"
+   },
+   {
+    "key": "62.29.01",
+    "subdomain": "4.0",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (General) / High-impact misuses and abuses beyond original purpose",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.29.02",
+    "subdomain": "4.0",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (General) / Democratizing access to dual-use technologies",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "62.33.00",
+    "subdomain": "4.2",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Weapons)",
+    "basis": "entry",
+    "why": "weapons"
+   },
+   {
+    "key": "62.33.01",
+    "subdomain": "4.2",
+    "framework": "Gipiškis2024",
+    "name": "Impacts of AI (Weapons) / Misuse of AI systems to assist in the creation of weapons",
+    "basis": "entry",
+    "why": "CBRN weapons"
+   },
+   {
+    "key": "64.04.04",
+    "subdomain": "4.2",
+    "framework": "Marchal2024",
+    "name": "Misuse tactics to compromise GenAI systems (Model integrity) / Model diversion",
+    "basis": "entry",
+    "why": "repurposed open models"
+   },
+   {
+    "key": "65.14.04",
+    "subdomain": "4.0",
+    "framework": "IBM2025",
+    "name": "Output risks (misuse) / Dangerous use",
+    "basis": "entry",
+    "why": "use with the sole intention of harming people"
+   },
+   {
+    "key": "67.03.00",
+    "subdomain": "4.0",
+    "framework": "DSIT2023",
+    "name": "Misuse risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "67.03.01",
+    "subdomain": "4.2",
+    "framework": "DSIT2023",
+    "name": "Misuse risks / Dual Use Science risks",
+    "basis": "entry",
+    "why": "dual-use life science"
+   },
+   {
+    "key": "68.01.00",
+    "subdomain": "4.2",
+    "framework": "Chin2025",
+    "name": "CBRN",
+    "basis": "entry",
+    "why": "CBRN"
+   },
+   {
+    "key": "71.01.02",
+    "subdomain": "4.2",
+    "framework": "Tang2025",
+    "name": "Scientific Domain of Agents / Biological Risks",
+    "basis": "entry",
+    "why": "pathogen modification"
+   },
+   {
+    "key": "71.02.01",
+    "subdomain": "4.0",
+    "framework": "Tang2025",
+    "name": "User Intent / Malicious and Direct",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "71.02.02",
+    "subdomain": "4.0",
+    "framework": "Tang2025",
+    "name": "User Intent / Malicious and Indirect",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "72.01.00",
+    "subdomain": "4.0",
+    "framework": "Tse2025",
+    "name": "Misuse Risks",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "72.01.02",
+    "subdomain": "4.2",
+    "framework": "Tse2025",
+    "name": "Misuse Risks / Biological and Chemical Risks",
+    "basis": "entry",
+    "why": "biological and chemical"
+   },
+   {
+    "key": "72.05.11",
+    "subdomain": "7.2",
+    "framework": "Tse2025",
+    "name": "Model Capabilities / CBRNE weaponization capability",
+    "basis": "entry",
+    "why": "CBRNE capability"
+   },
+   {
+    "key": "73.03.00",
+    "subdomain": "4.0",
+    "framework": "Anwar2024",
+    "name": "Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "73.03.05",
+    "subdomain": "4.2",
+    "framework": "Anwar2024",
+    "name": "Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs / Hazardous Biological and Chemical Technologies",
+    "basis": "entry",
+    "why": "biological and chemical design tools"
+   }
+  ]
+ },
  "sources": [
   "anthropic-2025-asl3-activation",
   "righetti-2025-ai-bioterrorism-risk",
@@ -632,12 +1154,18 @@
  "provenance": {
   "model": "models/bio_misuse.py",
   "card_source": "cards/bio-misuse.md",
-  "commit": "a8304a9",
+  "commit": "6f1b1f4",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "a1a8245",
+   "date": "2026-12-10",
+   "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
+   "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
+  },
   {
    "commit": "36f101f",
    "date": "2026-12-04",

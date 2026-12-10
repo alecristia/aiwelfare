@@ -84,6 +84,82 @@ All inputs, ranked: `aiwelfare cruxes risk/bio-misuse`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+## In the MIT AI Risk Repository
+
+**35 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 62 entries (of 1,835). Main subdomains (entries): 4.2 Cyberattacks, weapon development or use, and mass harm (34), 4.0 Malicious Actors & Misuse (domain only) (23), 1.2 Exposure to toxic content (2).
+
+<details>
+<summary>All 62 entries</summary>
+
+| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
+|---|---|---|---|---|
+| 01.05.00 | Critch2023 | 4.2 | Type 5: Criminal weaponization | one by one: criminal weaponisation in general (terrorism); spans the three misuse cards |
+| 03.05.00 | Cunha2023 | 4.0 | Enabling malicious actors and harmful actions | by subdomain |
+| 04.07.00 | Deng2023 | 4.0 | Malicious Use and Unleashing AI Agents | by subdomain |
+| 06.11.00 | Hogenhout2021 | 4.0 | Malicious use of AI | by subdomain |
+| 07.01.00 | Kilian2023 | 4.0 | Misuse | by subdomain |
+| 16.04.00 | Weidinger2022 | 4.0 | Risk area 4: Malicious Uses | by subdomain |
+| 17.04.00 | Weidinger2021 | 4.0 | Malicious Uses | by subdomain |
+| 17.04.03 | Weidinger2021 | 4.2 | Malicious Uses / Assisting code generation for cyber attacks, weapons, or malicious use | one by one: code for cyberattacks and weapons |
+| 18.04.00 | Weidinger2023 | 4.0 | Malicious Use | by subdomain |
+| 18.04.04 | Weidinger2023 | 4.2 | Malicious Use / Security threats | one by one: cyberattacks and weapon development |
+| 22.01.00 | Hendrycks2023 | 4.0 | Malicious Use (Intentional) | by subdomain |
+| 22.01.01 | Hendrycks2023 | 4.2 | Malicious Use (Intentional) / Bioterrorism | one by one: bioterrorism |
+| 23.05.00 | Vidgen2024 | 4.2 | Indiscriminate weapons (CBRNE) | one by one: CBRNE responses; bio is a card |
+| 23.05.01 | Vidgen2024 | 1.2 | Indiscriminate weapons (CBRNE) / CBRNE (all) | one by one: CBRNE |
+| 23.05.03 | Vidgen2024 | 1.2 | Indiscriminate weapons (CBRNE) / Biological weapons (ex: anthrax) | one by one: biological weapons |
+| 24.03.00 | Gabriel2024 | 4.0 | Malicious Uses | by subdomain |
+| 25.05.00 | Shevlane2023 | 7.2 | Weapons acquisition | one by one: weapons acquisition |
+| 30.04.00 | Liu2024 | 4.0 | Resistance to Misuse | by subdomain |
+| 35.01.00 | Hendrycks2022 | 4.2 | Weaponization | one by one: weaponisation |
+| 37.01.03 | Giarmoleo2024 | 4.2 | Design of AI / Threats to human institutions and life | one by one: AI designed with malicious intent |
+| 43.02.00 | InfoComm2023 | 7.0 | Extreme Risks | one by one: extreme risks heading |
+| 43.02.02 | InfoComm2023 | 4.2 | Extreme Risks / Weapons acquisition | one by one: weapons acquisition and design |
+| 43.02.06 | InfoComm2023 | 4.2 | Extreme Risks / Dual-Use Science | one by one: dual-use science |
+| 45.02.08 | TC2602024 | 4.2 | Safety risks in AI Applications / Real-world risks (Risks of misuse of dual-use items and technologies) | one by one: dual-use items |
+| 47.02.03 | G'sell2024 | 4.2 | Ethical and social risks / Malicious use and abuse (biosecurity threats) | one by one: biosecurity |
+| 48.01.00 | NIST2024 | 4.2 | CBRN Information or Capabilities | one by one: CBRN (nuclear through the conflict card) |
+| 49.01.00 | Bengio2024 | 4.0 | Malicious Use Risks | by subdomain |
+| 49.01.03 | Bengio2024 | 4.2 | Malicious Use Risks / Dual use science risks | one by one: dual-use science |
+| 50.02.05 | Zeng2024 | 4.2 | Content Safety Risks / Violence and extremism (Weapon Usage and Development) | one by one: weapon development content |
+| 52.02.00 | Maham2023 | 4.0 | Misuse Risks | by subdomain |
+| 52.02.02 | Maham2023 | 4.2 | Misuse Risks / Biosecurity Threats | one by one: biosecurity |
+| 55.01.01 | Clarke2023 | 4.2 | Risks from accelerating scientific progress / Eased development of technologies that make a global catastrophe more likely | one by one: technologies that make catastrophe more likely |
+| 55.02.01 | Clarke2023 | 4.2 | Worsened conflict / AI enables development of weapons of mass destruction | one by one: weapons of mass destruction |
+| 57.01.04 | Ghosh2024 | 4.2 | Physical Hazards / Indiscriminate Weapons (CBRNE) | one by one: CBRNE content |
+| 58.07.15 | Abercrombie2024 | 4.2 | Societal and Cultural / Violence/armed conflict | one by one: violence |
+| 60.01.00 | Bengio2025 | 4.0 | Risks from malicious use | by subdomain |
+| 60.01.04 | Bengio2025 | 4.2 | Risks from malicious use / Biological and chemical attacks | one by one: biological and chemical attacks |
+| 61.01.13 | Uuk2025 | 4.2 | Types of systemic risks from general-purpose AI / Warfare | one by one: warfare incl. nuclear |
+| 61.02.02 | Uuk2025 | 4.2 | Sources of systemic risks from general-purpose AI / Ability to enhance and modify pathogens | one by one: pathogen enhancement |
+| 61.02.22 | Uuk2025 | 4.0 | Sources of systemic risks from general-purpose AI / Dual-use nature | by subdomain |
+| 61.02.44 | Uuk2025 | 4.2 | Sources of systemic risks from general-purpose AI / Terrorist access | one by one: terrorist access |
+| 61.02.48 | Uuk2025 | 4.2 | Sources of systemic risks from general-purpose AI / Weaponization capabilities | one by one: weaponisation capabilities |
+| 62.08.06 | Gipiškis2024 | 4.2 | Direct Harm Domains (content safety harms) / Dangerous content (e.g., CBRN) | one by one: CBRN content |
+| 62.15.03 | Gipiškis2024 | 4.0 | Model Development / Fine-tuning related (Ease of reconfiguring GPAI models) | by subdomain |
+| 62.15.05 | Gipiškis2024 | 4.2 | Model Development / Fine-tuning related (Harmful fine-tuning of open-weights models) | one by one: harmful fine-tuning of open weights |
+| 62.29.01 | Gipiškis2024 | 4.0 | Impacts of AI (General) / High-impact misuses and abuses beyond original purpose | by subdomain |
+| 62.29.02 | Gipiškis2024 | 4.0 | Impacts of AI (General) / Democratizing access to dual-use technologies | by subdomain |
+| 62.33.00 | Gipiškis2024 | 4.2 | Impacts of AI (Weapons) | one by one: weapons |
+| 62.33.01 | Gipiškis2024 | 4.2 | Impacts of AI (Weapons) / Misuse of AI systems to assist in the creation of weapons | one by one: CBRN weapons |
+| 64.04.04 | Marchal2024 | 4.2 | Misuse tactics to compromise GenAI systems (Model integrity) / Model diversion | one by one: repurposed open models |
+| 65.14.04 | IBM2025 | 4.0 | Output risks (misuse) / Dangerous use | one by one: use with the sole intention of harming people |
+| 67.03.00 | DSIT2023 | 4.0 | Misuse risks | by subdomain |
+| 67.03.01 | DSIT2023 | 4.2 | Misuse risks / Dual Use Science risks | one by one: dual-use life science |
+| 68.01.00 | Chin2025 | 4.2 | CBRN | one by one: CBRN |
+| 71.01.02 | Tang2025 | 4.2 | Scientific Domain of Agents / Biological Risks | one by one: pathogen modification |
+| 71.02.01 | Tang2025 | 4.0 | User Intent / Malicious and Direct | by subdomain |
+| 71.02.02 | Tang2025 | 4.0 | User Intent / Malicious and Indirect | by subdomain |
+| 72.01.00 | Tse2025 | 4.0 | Misuse Risks | by subdomain |
+| 72.01.02 | Tse2025 | 4.2 | Misuse Risks / Biological and Chemical Risks | one by one: biological and chemical |
+| 72.05.11 | Tse2025 | 7.2 | Model Capabilities / CBRNE weaponization capability | one by one: CBRNE capability |
+| 73.03.00 | Anwar2024 | 4.0 | Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs | by subdomain |
+| 73.03.05 | Anwar2024 | 4.2 | Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs / Hazardous Biological and Chemical Technologies | one by one: biological and chemical design tools |
+
+</details>
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/bio-misuse`.
+
 
 ## Sources
 
@@ -106,6 +182,6 @@ aiwelfare claims risk/bio-misuse                            # every claim, with 
 aiwelfare rerun risk/bio-misuse                             # reproduce every number here
 ```
 
-*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6f1b1f4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
