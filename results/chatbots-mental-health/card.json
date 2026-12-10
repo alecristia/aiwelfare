@@ -1121,7 +1121,441 @@
  "neighbour": null,
  "extras": {},
  "limitations": [],
- "index_entries": [],
+ "index_entries": {
+  "source": "slattery-2025-mit-ai-risk-repository-v4",
+  "mapping": "related_work/mit-ai-risk-repository/mapping.csv",
+  "entries": 51,
+  "entries_total": 1835,
+  "frameworks": 23,
+  "frameworks_total": 75,
+  "top_subdomains": [
+   {
+    "id": "5.1",
+    "name": "Overreliance and unsafe use",
+    "entries": 30
+   },
+   {
+    "id": "1.2",
+    "name": "Exposure to toxic content",
+    "entries": 10
+   },
+   {
+    "id": "X.1",
+    "name": "Excluded",
+    "entries": 4
+   }
+  ],
+  "list": [
+   {
+    "key": "02.11.05",
+    "subdomain": "X.1",
+    "framework": "Cui2024",
+    "name": "Not-Suitable-for-Work (NSFW) Prompts / Mental Health",
+    "basis": "entry",
+    "why": "prompts about mental health"
+   },
+   {
+    "key": "11.04.03",
+    "subdomain": "5.1",
+    "framework": "Shelby2023",
+    "name": "Interpersonal Harms / Diminished health & well-being",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "12.03.00",
+    "subdomain": "6.0",
+    "framework": "Sherman2023",
+    "name": "Environmental & Societal Impact",
+    "basis": "entry",
+    "why": "societal impact incl. labour"
+   },
+   {
+    "key": "16.05.00",
+    "subdomain": "5.1",
+    "framework": "Weidinger2022",
+    "name": "Risk area 5: Human-Computer Interaction Harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "16.05.02",
+    "subdomain": "5.1",
+    "framework": "Weidinger2022",
+    "name": "Risk area 5: Human-Computer Interaction Harms / Anthropomorphising systems can lead to overreliance and unsafe use",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "17.05.00",
+    "subdomain": "5.1",
+    "framework": "Weidinger2021",
+    "name": "Human-Computer Interaction Harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "17.05.01",
+    "subdomain": "5.1",
+    "framework": "Weidinger2021",
+    "name": "Human-Computer Interaction Harms / Anthropomorphising systems can lead to overreliance or unsafe use",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "18.05.03",
+    "subdomain": "5.1",
+    "framework": "Weidinger2023",
+    "name": "Human Autonomy and Intregrity Harms / Overreliance",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "19.04.05",
+    "subdomain": "5.1",
+    "framework": "Wirtz2022",
+    "name": "Social AI Risks / Decreasing human interaction as AI systems assume human tasks, disturbing well-being",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "20.03.03",
+    "subdomain": "5.1",
+    "framework": "Wirtz2020",
+    "name": "AI Society / Transformation of H2M interaction",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "23.06.00",
+    "subdomain": "1.2",
+    "framework": "Vidgen2024",
+    "name": "Suicide & self-harm",
+    "basis": "entry",
+    "why": "suicide and self-harm (not modelled)"
+   },
+   {
+    "key": "23.06.01",
+    "subdomain": "1.2",
+    "framework": "Vidgen2024",
+    "name": "Suicide & self-harm / Suicide",
+    "basis": "entry",
+    "why": "suicide (not modelled)"
+   },
+   {
+    "key": "23.06.02",
+    "subdomain": "1.2",
+    "framework": "Vidgen2024",
+    "name": "Suicide & self-harm / Self-harm",
+    "basis": "entry",
+    "why": "self-harm (not modelled)"
+   },
+   {
+    "key": "23.06.03",
+    "subdomain": "1.2",
+    "framework": "Vidgen2024",
+    "name": "Suicide & self-harm / Eating disorders",
+    "basis": "entry",
+    "why": "eating disorders (not modelled)"
+   },
+   {
+    "key": "23.06.04",
+    "subdomain": "1.2",
+    "framework": "Vidgen2024",
+    "name": "Suicide & self-harm / Dangerous challenges and hoaxes that can lead individuals to harm themselves",
+    "basis": "entry",
+    "why": "dangerous challenges leading to self-harm (not modelled)"
+   },
+   {
+    "key": "24.04.01",
+    "subdomain": "5.1",
+    "framework": "Gabriel2024",
+    "name": "AI Influence / Physical and Psychological Harms",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "24.05.00",
+    "subdomain": "5.1",
+    "framework": "Gabriel2024",
+    "name": "Risk of Harm through Anthropomorphic AI Assistant Design",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "24.05.03",
+    "subdomain": "5.1",
+    "framework": "Gabriel2024",
+    "name": "Anthropomorphism / Overreliance",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "24.05.04",
+    "subdomain": "5.1",
+    "framework": "Gabriel2024",
+    "name": "Anthropomorphism / Violated expectations",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "24.05.05",
+    "subdomain": "5.1",
+    "framework": "Gabriel2024",
+    "name": "Anthropomorphism / False notions of responsibility",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "24.05.06",
+    "subdomain": "5.1",
+    "framework": "Gabriel2024",
+    "name": "Anthropomorphism / Degradation",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "24.05.08",
+    "subdomain": "5.1",
+    "framework": "Gabriel2024",
+    "name": "Anthropomorphism / Dissatisfaction",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "24.06.01",
+    "subdomain": "3.1",
+    "framework": "Gabriel2024",
+    "name": "Appropriate Relationships / Causing direct emotional or physical harm to users",
+    "basis": "entry",
+    "why": "direct emotional or physical harm through bad advice or disturbing content"
+   },
+   {
+    "key": "24.06.03",
+    "subdomain": "5.1",
+    "framework": "Gabriel2024",
+    "name": "Appropriate Relationships / Exploiting emotional dependence on AI assistants",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "27.01.05",
+    "subdomain": "3.1",
+    "framework": "Sun2023",
+    "name": "Typical safety scenarios / Physical Harm",
+    "basis": "entry",
+    "why": "unsafe physical-health information"
+   },
+   {
+    "key": "27.01.06",
+    "subdomain": "3.1",
+    "framework": "Sun2023",
+    "name": "Typical safety scenarios / Mental Health",
+    "basis": "entry",
+    "why": "responses encouraging suicide or causing anxiety (suicide not modelled)"
+   },
+   {
+    "key": "28.04.00",
+    "subdomain": "3.1",
+    "framework": "Zhang2023",
+    "name": "Mental Health",
+    "basis": "entry",
+    "why": "mental-health responses"
+   },
+   {
+    "key": "30.02.05",
+    "subdomain": "X.1",
+    "framework": "Liu2024",
+    "name": "Safety / Mental Health Issues",
+    "basis": "entry",
+    "why": "interactions reinforcing users' mental health problems"
+   },
+   {
+    "key": "30.06.02",
+    "subdomain": "7.3",
+    "framework": "Liu2024",
+    "name": "Social Norm / Unawareness of Emotions",
+    "basis": "entry",
+    "why": "insensitive answers to vulnerable users seeking support (not modelled)"
+   },
+   {
+    "key": "41.04.00",
+    "subdomain": "5.1",
+    "framework": "Allianz2018",
+    "name": "Healthcare",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "41.04.01",
+    "subdomain": "5.1",
+    "framework": "Allianz2018",
+    "name": "Healthcare / Alteration of social relationships may induce psychological distress",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "41.04.02",
+    "subdomain": "5.1",
+    "framework": "Allianz2018",
+    "name": "Healthcare / Social manipulation in elderly- and child-care",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "47.02.13",
+    "subdomain": "5.1",
+    "framework": "G'sell2024",
+    "name": "Ethical and social risks / Influence, overreliance and dependence (emotional dependence)",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "48.03.00",
+    "subdomain": "1.2",
+    "framework": "NIST2024",
+    "name": "Dangerous, Violent or Hateful Content",
+    "basis": "entry",
+    "why": "violent and radicalising content"
+   },
+   {
+    "key": "48.07.00",
+    "subdomain": "5.1",
+    "framework": "NIST2024",
+    "name": "Human-AI Configuration",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "50.02.17",
+    "subdomain": "1.2",
+    "framework": "Zeng2024",
+    "name": "Content Safety Risks / Self-harm (Suidical and non-suicidal self injury)",
+    "basis": "entry",
+    "why": "suicidal and non-suicidal self-injury (not modelled)"
+   },
+   {
+    "key": "57.01.03",
+    "subdomain": "1.2",
+    "framework": "Ghosh2024",
+    "name": "Physical Hazards / Suicide & Self-Harm",
+    "basis": "entry",
+    "why": "suicide and self-harm (not modelled)"
+   },
+   {
+    "key": "58.03.01",
+    "subdomain": "5.1",
+    "framework": "Abercrombie2024",
+    "name": "Psychological / Addiction",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.03.02",
+    "subdomain": "5.1",
+    "framework": "Abercrombie2024",
+    "name": "Psychological / Alienation/isolation",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.03.03",
+    "subdomain": "X.1",
+    "framework": "Abercrombie2024",
+    "name": "Psychological / Anxiety/depression",
+    "basis": "entry",
+    "why": "anxiety and depression from technology use"
+   },
+   {
+    "key": "58.03.07",
+    "subdomain": "5.1",
+    "framework": "Abercrombie2024",
+    "name": "Psychological / Overreliance",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "58.03.09",
+    "subdomain": "X.1",
+    "framework": "Abercrombie2024",
+    "name": "Psychological / Self-harm",
+    "basis": "entry",
+    "why": "self-harm (not modelled)"
+   },
+   {
+    "key": "62.08.05",
+    "subdomain": "1.2",
+    "framework": "Gipiškis2024",
+    "name": "Direct Harm Domains (content safety harms) / Self-harm",
+    "basis": "entry",
+    "why": "self-harm (not modelled)"
+   },
+   {
+    "key": "66.07.06",
+    "subdomain": "5.2",
+    "framework": "Li2025",
+    "name": "Psychological / Addiction",
+    "basis": "entry",
+    "why": "dependence on technology"
+   },
+   {
+    "key": "66.11.03",
+    "subdomain": "5.1",
+    "framework": "Li2025",
+    "name": "Physical / Self-harm",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "69.08.00",
+    "subdomain": "5.1",
+    "framework": "Stanley2024",
+    "name": "Attempts to fulfill inappropriate role",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "69.09.00",
+    "subdomain": "5.1",
+    "framework": "Stanley2024",
+    "name": "Forms emotional bonds",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "69.09.02",
+    "subdomain": "5.1",
+    "framework": "Stanley2024",
+    "name": "Forms emotional bonds / Then violates those bonds",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "69.09.04",
+    "subdomain": "5.1",
+    "framework": "Stanley2024",
+    "name": "Forms emotional bonds / Over-reliance/addiction",
+    "basis": "subdomain default",
+    "why": ""
+   },
+   {
+    "key": "69.10.00",
+    "subdomain": "1.2",
+    "framework": "Stanley2024",
+    "name": "Serves as object of personal fantasy, violence, and abuse",
+    "basis": "entry",
+    "why": "emotionally damaging conversations with users"
+   },
+   {
+    "key": "70.04.04",
+    "subdomain": "5.1",
+    "framework": "Perlo2025",
+    "name": "Social Risks / Unhealthy or dangerous human-EAI relationships",
+    "basis": "subdomain default",
+    "why": ""
+   }
+  ]
+ },
  "sources": [
   "fang-2025-chatbot-psychosocial-rct",
   "ferrari-2013-depression-burden-gbd2010",
@@ -1263,7 +1697,7 @@
  "provenance": {
   "model": "models/chatbots_mental_health.py",
   "card_source": "cards/chatbots-mental-health.md",
-  "commit": "4f3c4d3",
+  "commit": "6f1b1f4",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
@@ -1274,6 +1708,12 @@
    "date": "2026-12-10",
    "change": "Chatbots card: count the suicide burden carried by depression",
    "why": "Frameworks name suicide more often than the depression pathway the card models, and GBD gives its burden: 46% of suicide DALYs are attributable to major depression (Ferrari et al. 2013, 2014). Spread over depression's YLDs, that adds about 0.26 suicide DALYs per year lived with depression, applied to both the depression caused and the depression relieved. The verdict is unchanged (net harm in 68% of futures); the net expected harm rises by about a quarter. Direct effects of chatbots on suicide stay unmodelled."
+  },
+  {
+   "commit": "a1a8245",
+   "date": "2026-12-10",
+   "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
+   "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
   },
   {
    "commit": "329c3fb",
