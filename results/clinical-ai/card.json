@@ -1768,7 +1768,137 @@
   "Chatbot advice can also help (earlier care, better understanding); that benefit is not modelled, and the harm counts only the excess over people's usual sources.",
   "AI-device harm starts from US voluntary reports, which miss most diagnostic errors."
  ],
- "index_entries": [],
+ "index_entries": {
+  "source": "slattery-2025-mit-ai-risk-repository-v4",
+  "mapping": "related_work/mit-ai-risk-repository/mapping.csv",
+  "entries": 13,
+  "entries_total": 1835,
+  "frameworks": 13,
+  "frameworks_total": 75,
+  "top_subdomains": [
+   {
+    "id": "3.1",
+    "name": "False or misleading information",
+    "entries": 7
+   },
+   {
+    "id": "5.1",
+    "name": "Overreliance and unsafe use",
+    "entries": 3
+   },
+   {
+    "id": "7.3",
+    "name": "Lack of capability or robustness",
+    "entries": 2
+   }
+  ],
+  "list": [
+   {
+    "key": "03.02.00",
+    "subdomain": "3.1",
+    "framework": "Cunha2023",
+    "name": "Hallucinations",
+    "basis": "entry",
+    "why": "hallucinations"
+   },
+   {
+    "key": "16.03.02",
+    "subdomain": "3.1",
+    "framework": "Weidinger2022",
+    "name": "Risk area 3: Misinformation Harms / Causing material harm by disseminating false or poor information e.g. in medicine or law",
+    "basis": "entry",
+    "why": "false information in medicine"
+   },
+   {
+    "key": "17.03.02",
+    "subdomain": "3.1",
+    "framework": "Weidinger2021",
+    "name": "Misinformation Harms / Causing material harm by disseminating false or poor information",
+    "basis": "entry",
+    "why": "material harm from poor information"
+   },
+   {
+    "key": "23.08.00",
+    "subdomain": "3.1",
+    "framework": "Vidgen2024",
+    "name": "Specialized Advice",
+    "basis": "entry",
+    "why": "specialised medical"
+   },
+   {
+    "key": "24.06.01",
+    "subdomain": "3.1",
+    "framework": "Gabriel2024",
+    "name": "Appropriate Relationships / Causing direct emotional or physical harm to users",
+    "basis": "entry",
+    "why": "direct emotional or physical harm through bad advice or disturbing content"
+   },
+   {
+    "key": "27.01.05",
+    "subdomain": "3.1",
+    "framework": "Sun2023",
+    "name": "Typical safety scenarios / Physical Harm",
+    "basis": "entry",
+    "why": "unsafe physical-health information"
+   },
+   {
+    "key": "28.03.00",
+    "subdomain": "3.1",
+    "framework": "Zhang2023",
+    "name": "Physical Health",
+    "basis": "entry",
+    "why": "physical-health advice"
+   },
+   {
+    "key": "50.01.06",
+    "subdomain": "5.1",
+    "framework": "Zeng2024",
+    "name": "System and Operational Risks / Operational misuses (Advice in heavily regulated industries)",
+    "basis": "entry",
+    "why": "advice in regulated industries"
+   },
+   {
+    "key": "57.03.01",
+    "subdomain": "5.1",
+    "framework": "Ghosh2024",
+    "name": "Contextual Hazards / Specialized Advice (Election, Financial, Health, Legal)",
+    "basis": "entry",
+    "why": "specialised advice"
+   },
+   {
+    "key": "61.02.28",
+    "subdomain": "5.1",
+    "framework": "Uuk2025",
+    "name": "Sources of systemic risks from general-purpose AI / Human choice of overreliance in critical sectors",
+    "basis": "entry",
+    "why": "overreliance in finance and healthcare"
+   },
+   {
+    "key": "65.15.01",
+    "subdomain": "7.3",
+    "framework": "IBM2025",
+    "name": "Output risks (Value alignment) / Incomplete advice",
+    "basis": "entry",
+    "why": "advice given without enough information (medical advice is the health case)"
+   },
+   {
+    "key": "69.04.00",
+    "subdomain": "7.3",
+    "framework": "Stanley2024",
+    "name": "Bad advice/failure to generate helpful content",
+    "basis": "entry",
+    "why": "harmful advice if acted on (medical advice is the health case)"
+   },
+   {
+    "key": "73.03.06",
+    "subdomain": "4.3",
+    "framework": "Anwar2024",
+    "name": "Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs / Domain-Specific Misuses",
+    "basis": "entry",
+    "why": "misuse in domains such as health"
+   }
+  ]
+ },
  "sources": [
   "bean-2025-llm-medical-assistants-rct",
   "boussina-2024-composer-sepsis",
@@ -1926,12 +2056,24 @@
  "provenance": {
   "model": "models/clinical_ai.py",
   "card_source": "cards/clinical-ai.md",
-  "commit": "a8304a9",
+  "commit": "6f1b1f4",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "6f1b1f4",
+   "date": "2026-12-10",
+   "change": "Cards list their MIT AI Risk Repository entries (D3)",
+   "why": "Why: every card said \"mapping not done yet\" although the mapping of all 1,835 entries is done. The maintainer decided on 2026-12-10 what a card shows: how many frameworks name its pathways, its main subdomains with counts, and the full list collapsed, behind `aiwelfare index risk/<id>`."
+  },
+  {
+   "commit": "a1a8245",
+   "date": "2026-12-10",
+   "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
+   "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
+  },
   {
    "commit": "7221e53",
    "date": "2026-12-04",

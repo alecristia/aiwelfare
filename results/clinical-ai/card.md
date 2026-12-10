@@ -115,6 +115,33 @@ All inputs, ranked: `aiwelfare cruxes risk/clinical-ai`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude, or if the net is harmful in 10%–90% of futures; otherwise **plausibly large**.*
 
+## In the MIT AI Risk Repository
+
+**13 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 13 entries (of 1,835). Main subdomains (entries): 3.1 False or misleading information (7), 5.1 Overreliance and unsafe use (3), 7.3 Lack of capability or robustness (2).
+
+<details>
+<summary>All 13 entries</summary>
+
+| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
+|---|---|---|---|---|
+| 03.02.00 | Cunha2023 | 3.1 | Hallucinations | one by one: hallucinations |
+| 16.03.02 | Weidinger2022 | 3.1 | Risk area 3: Misinformation Harms / Causing material harm by disseminating false or poor information e.g. in medicine or law | one by one: false information in medicine |
+| 17.03.02 | Weidinger2021 | 3.1 | Misinformation Harms / Causing material harm by disseminating false or poor information | one by one: material harm from poor information |
+| 23.08.00 | Vidgen2024 | 3.1 | Specialized Advice | one by one: specialised medical |
+| 24.06.01 | Gabriel2024 | 3.1 | Appropriate Relationships / Causing direct emotional or physical harm to users | one by one: direct emotional or physical harm through bad advice or disturbing content |
+| 27.01.05 | Sun2023 | 3.1 | Typical safety scenarios / Physical Harm | one by one: unsafe physical-health information |
+| 28.03.00 | Zhang2023 | 3.1 | Physical Health | one by one: physical-health advice |
+| 50.01.06 | Zeng2024 | 5.1 | System and Operational Risks / Operational misuses (Advice in heavily regulated industries) | one by one: advice in regulated industries |
+| 57.03.01 | Ghosh2024 | 5.1 | Contextual Hazards / Specialized Advice (Election, Financial, Health, Legal) | one by one: specialised advice |
+| 61.02.28 | Uuk2025 | 5.1 | Sources of systemic risks from general-purpose AI / Human choice of overreliance in critical sectors | one by one: overreliance in finance and healthcare |
+| 65.15.01 | IBM2025 | 7.3 | Output risks (Value alignment) / Incomplete advice | one by one: advice given without enough information (medical advice is the health case) |
+| 69.04.00 | Stanley2024 | 7.3 | Bad advice/failure to generate helpful content | one by one: harmful advice if acted on (medical advice is the health case) |
+| 73.03.06 | Anwar2024 | 4.3 | Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs / Domain-Specific Misuses | one by one: misuse in domains such as health |
+
+</details>
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/clinical-ai`.
+
 
 ## Sources
 
@@ -166,6 +193,6 @@ aiwelfare claims risk/clinical-ai                            # every claim, with
 aiwelfare rerun risk/clinical-ai                             # reproduce every number here
 ```
 
-*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6f1b1f4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
