@@ -83,6 +83,63 @@ All inputs, ranked: `aiwelfare cruxes risk/labour-displacement`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
+## In the MIT AI Risk Repository
+
+**26 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 43 entries (of 1,835). Main subdomains (entries): 6.2 Increased inequality and decline in employment quality (33), 6.0 Socioeconomic & Environmental (domain only) (6), 6.3 Economic and cultural devaluation of human effort (3).
+
+<details>
+<summary>All 43 entries</summary>
+
+| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
+|---|---|---|---|---|
+| 05.12.00 | Hagendorff2024 | 6.2 | Labor displacement - Economic impact | by subdomain |
+| 09.04.01 | Meek2016 | 6.2 | Competing for jobs / Competing for jobs | by subdomain |
+| 10.04.00 | Paes2023 | 6.2 | Usurpation of jobs by automation | by subdomain |
+| 12.03.00 | Sherman2023 | 6.0 | Environmental & Societal Impact | one by one: societal impact incl. labour |
+| 13.02.04 | Solaiman2023 | 6.3 | Impacts: People and Society / Labor and Creativity | one by one: labour and creativity |
+| 16.06.00 | Weidinger2022 | 6.0 | Risk area 6: Environmental and Socioeconomic harms | by subdomain |
+| 16.06.02 | Weidinger2022 | 6.2 | Risk area 6: Environmental and Socioeconomic harms / Increasing inequality and negative effects on job quality | by subdomain |
+| 17.06.00 | Weidinger2021 | 6.0 | Automation, Access and Environmental Harms | by subdomain |
+| 17.06.02 | Weidinger2021 | 6.2 | Automation, Access and Environmental Harms / Increasing inequality and negative effects on job quality | by subdomain |
+| 18.06.00 | Weidinger2023 | 6.0 | Socioeconomic and environmental harms | by subdomain |
+| 18.06.03 | Weidinger2023 | 6.2 | Socioeconomic and environmental harms / Inequality and precarity | by subdomain |
+| 19.03.00 | Wirtz2022 | 6.2 | Economic AI Risks | by subdomain |
+| 19.03.01 | Wirtz2022 | 6.3 | Economic AI Risks / Disruption of economic systems (e.g., labour market, money value, tax system) | one by one: disruption of the labour market |
+| 19.03.02 | Wirtz2022 | 6.2 | Economic AI Risks / Replacement of humans and unemployment due to AI automation | by subdomain |
+| 19.04.00 | Wirtz2022 | 6.2 | Social AI Risks | by subdomain |
+| 20.03.01 | Wirtz2020 | 6.2 | AI Society / Workforce substitution and transformation | by subdomain |
+| 24.04.03 | Gabriel2024 | 6.2 | AI Influence / Economic Harms | by subdomain |
+| 31.07.00 | EPIC2023 | 6.2 | Labor Manipulation, Theft, and Displacement | by subdomain |
+| 31.07.02 | EPIC2023 | 6.2 | Labor Manipulation, Theft, and Displacement / Job Automation Instead of Augmentation | by subdomain |
+| 31.07.03 | EPIC2023 | 6.2 | Labor Manipulation, Theft, and Displacement / Devaluation of Labor & Heightened Economic Inequality | by subdomain |
+| 33.04.01 | Nah2023 | 6.2 | Challenges associated with the economy: / Labor market | by subdomain |
+| 33.04.02 | Nah2023 | 6.2 | Challenges associated with the economy: / Disruption of Industries | by subdomain |
+| 33.04.03 | Nah2023 | 6.2 | Challenges associated with the economy: / Income inequality and monopolies | by subdomain |
+| 41.01.00 | Allianz2018 | 6.2 | Economic | by subdomain |
+| 47.04.00 | G'sell2024 | 6.0 | Environmental, economical, and societal challenges | by subdomain |
+| 47.04.03 | G'sell2024 | 6.2 | Environmental, economical, and societal challenges / Impact on labor markets (job loss and displacement) | by subdomain |
+| 47.04.04 | G'sell2024 | 6.3 | Environmental, economical, and societal challenges / Impact on labor markets (rising inequalities) | one by one: displacement of workers and inequality |
+| 49.03.01 | Bengio2024 | 6.2 | Systemic Risks / Labour market risks | by subdomain |
+| 55.03.02 | Clarke2023 | 6.2 | Increased power concentration and inequality / AI-based automation increases income inequality | by subdomain |
+| 58.05.04 | Abercrombie2024 | X.1 | Financial and business / Livelihood loss | one by one: livelihood loss |
+| 58.07.08 | Abercrombie2024 | 6.2 | Societal and Cultural / Job loss/losses | by subdomain |
+| 60.03.01 | Bengio2025 | 6.2 | Systemic risks / Labour market risks | by subdomain |
+| 61.01.04 | Uuk2025 | 6.2 | Types of systemic risks from general-purpose AI / Economy | by subdomain |
+| 61.02.01 | Uuk2025 | 6.2 | Sources of systemic risks from general-purpose AI / Ability to automate jobs | by subdomain |
+| 61.02.10 | Uuk2025 | 6.2 | Sources of systemic risks from general-purpose AI / Capabilities that enable substitution of humans | by subdomain |
+| 65.23.03 | IBM2025 | 6.2 | Non-technical risks (Societal impact) / Impact on Jobs | by subdomain |
+| 66.04.06 | Li2025 | 6.2 | Societal and Cultural / Job loss | by subdomain |
+| 67.01.02 | DSIT2023 | 6.2 | Societal harms / Labour market disruption | by subdomain |
+| 70.03.00 | Perlo2025 | 6.0 | Economic Risks | one by one: economic risks heading |
+| 70.03.01 | Perlo2025 | 6.2 | Economic Risks / Labour Displacement | by subdomain |
+| 72.04.01 | Tse2025 | 6.2 | Systemic Risks / Labor Market Disruption and Economic Displacement: | by subdomain |
+| 73.05.01 | Anwar2024 | 6.2 | Socioeconomic Impacts of LLM May Be Highly Disruptive / Effects on the Workforce | by subdomain |
+| 73.05.03 | Anwar2024 | 6.2 | Socioeconomic Impacts of LLM May Be Highly Disruptive / Global Economic Development | by subdomain |
+
+</details>
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/labour-displacement`.
+
 
 ## Sources
 
@@ -106,6 +163,6 @@ aiwelfare claims risk/labour-displacement                       # every claim, w
 aiwelfare rerun risk/labour-displacement                        # reproduce every number here
 ```
 
-*Inputs as of commit `a8304a9` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6f1b1f4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
