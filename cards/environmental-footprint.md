@@ -23,7 +23,6 @@ full_card_would_add:
   - "Water use by data centres and their power plants, and pollution from manufacturing chips and servers."
   - "A projection of how much cleaner the world's grids get per TWh by 2031, replacing the grid-trend assumption."
 neighbour_for_flip: null       # no neighbouring card is set yet
-index_entries: []              # MIT AI Risk Repository mapping not done yet (D3)
 
 cruxes:                        # plain-language reading of each parameter's low and high end
   dc_case:

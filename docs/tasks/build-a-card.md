@@ -96,7 +96,7 @@ The first session that builds a net card must:
 - **Keep it small and readable** (VISION.md: "a small, readable model"). Components are the card's sub-pathways; don't add a component the evidence cannot support. Say so in the card's limitations instead.
 
 ### 5. Write the prose (`cards/<risk-id>.md`)
-Copy the frontmatter keys of `cards/environmental-footprint.md`: `one_line`, `group` (D7), `scope_note`, `neighbour_for_flip`, `index_entries`, `cruxes` (plain-language high/low readings of the main parameters), `kinds_of_work` (descriptive only: **no tractability or neglectedness ratings**), `not_captured`, `limitations`. Plain-language sections: "Is this big?" and "Which AI does it come from?".
+Copy the frontmatter keys of `cards/environmental-footprint.md`: `one_line`, `group` (D7), `scope_note`, `neighbour_for_flip`, `cruxes` (plain-language high/low readings of the main parameters), `kinds_of_work` (descriptive only: **no tractability or neglectedness ratings**), `not_captured`, `limitations`. Plain-language sections: "Is this big?" and "Which AI does it come from?".
 
 **Put no numbers in the prose:** every number on the card is generated. Quote `close_to_ml` values (`"yes"`, `"no"`): YAML reads bare yes/no as booleans.
 

@@ -18,7 +18,7 @@ import typer
 
 from . import card as cardmod
 from . import check as checkmod
-from . import data, dotplot, engine, quotes
+from . import data, dotplot, engine, mit_index, quotes
 from .dotplot import fmt, fmt_ratio
 
 app = typer.Typer(
@@ -826,6 +826,25 @@ def not_captured(
         if refs:
             lines += _ref_lines(nc["refs"]) or ["      (no source linked)"]
     _emit({"risk": rid, "not_captured": rows}, as_json, "\n".join(lines))
+
+
+@app.command()
+def index(risk: RiskArg, as_json: JsonOpt = False) -> None:
+    """Entries of the MIT AI Risk Repository that map to a risk (D3), with counts."""
+    ds = data.load()
+    rid = _risk_id(risk)
+    try:
+        cardmod.load_card_source(ds, rid)
+    except FileNotFoundError as e:
+        _fail(str(e), as_json)
+    ix = mit_index.card_index(ds.root, rid)
+    lines = [mit_index.summary_line(ix).replace("**", ""), ""]
+    for e in ix["list"]:
+        how = "by subdomain" if e["basis"] == "subdomain default" else "one by one"
+        lines.append(f"{e['key']:<10} {e['subdomain'] or 'none':<5} {e['framework']}: {e['name']}")
+        lines.append(f"{'':<16} mapped {how}" + (f": {e['why']}" if e["why"] else ""))
+    lines += ["", f"Mapping: {ix['mapping']} (source {ix['source']})."]
+    _emit({"risk": rid, **ix}, as_json, "\n".join(lines))
 
 
 @app.command()
