@@ -88,7 +88,7 @@ All inputs, ranked: `aiwelfare cruxes risk/cyber-health-infrastructure`.
 
 ## In the MIT AI Risk Repository
 
-**37 of the 75 frameworks** in the MIT AI Risk Repository name this card's pathways, in 70 entries (of 1,835). Main subdomains (entries): 4.2 Cyberattacks, weapon development or use, and mass harm (32), 4.0 Malicious Actors & Misuse (domain only) (23), 7.3 Lack of capability or robustness (7).
+**37 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 70 entries (of 1,835). Main subdomains (entries): 4.2 Cyberattacks, weapon development or use, and mass harm (32), 4.0 Malicious Actors & Misuse (domain only) (23), 7.3 Lack of capability or robustness (7).
 
 <details>
 <summary>All 70 entries</summary>
@@ -168,7 +168,7 @@ All inputs, ranked: `aiwelfare cruxes risk/cyber-health-infrastructure`.
 
 </details>
 
-*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/cyber-health-infrastructure`.
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/cyber-health-infrastructure`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
 
 
 ## Sources
@@ -195,6 +195,6 @@ aiwelfare claims risk/cyber-health-infrastructure                             # 
 aiwelfare rerun risk/cyber-health-infrastructure                              # reproduce every number here
 ```
 
-*Inputs as of commit `ad92641` · seed 20261125, 100,000 draws*
+*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
