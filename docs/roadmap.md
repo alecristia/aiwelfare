@@ -44,6 +44,7 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 |---|---|
 | `docs/tasks/build-a-card.md` | Build one card end to end. Launch once per card: "Read `docs/tasks/build-a-card.md` and build the card **<name>**." |
 | `docs/tasks/website-and-explorer.md` | Build the static site and parameter explorer |
+| `docs/tasks/card-literature-sections.md` | Reorder the card sections and add "Complementary perspectives in previous literature" (*Lancet*, MIT, Saeri et al.), with tabs on card pages (D18, amended 2026-12-14) |
 | `docs/tasks/prior-work-search.md` | The literature search (done; kept for reference and for follow-up rounds) |
 
 ---
@@ -62,7 +63,7 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
   - Site, after the maintainer's feedback (PRs #11–#13): tabs (Overview, Results, What is left out, References, Change the assumptions), filters removed (D7, amended), the card table in the chart's order, a References tab, a new opening text with credits. Cards: "How the number is made" first, with why inputs are ranges; claim numbers linked to sources; "speculation" as the reader-facing label (D6, D18, amended). README: how outside contributors fork and push with DataLad.
   - Two supplied papers used (PR #13): McGlave et al.'s revised manuscript updates the cyberattacks death count (claim 009 updated in place; new rule in `docs/human-check.md`); Jayatunga et al. 2024 turns the biomedical launch count from pure speculation into pipeline × success rate × a narrower speculation. Both cards stay small.
   - `docs/checking.md` (proposal): what could make the estimates wrong, layer by layer, and checks for each. Speculation decides 8 of the 9 verdicts. `VISION.md` gets a reading guide and a summary (PR #14).
-  - `aiwelfare stress` (for the write-up): pins each card's deciding input, then all its speculative inputs, at the ends of their own ranges and reapplies the D18 verdict rule. 6 of 9 verdicts change when all speculation moves together (`docs/checking.md`, section 3). Added as a command rather than a script, so the write-up's numbers can be reproduced without the maintainer.
+  - `aiwelfare stress` (for the write-up): pins each card's deciding input, then all its speculative inputs, at the ends of their own ranges and reapplies the D18 verdict rule. 6 of 9 verdicts change when all speculation moves together (`docs/checking.md`, section III). Added as a command rather than a script, so the write-up's numbers can be reproduced without the maintainer.
 
 ---
 
@@ -98,8 +99,15 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
      4. One issue per new component (the agreed homes of the five gaps); the components themselves wait for phase 2 or a triage update, maintainer to decide.
      5. **Saeri et al.:** extract the severity estimates (R step), compare with the cards, and fill in the Related work tab's section.
      6. The framework seed list (D3).
-7. **Settle how the check is done** (Now, 3): the maintainer answers the six questions at the end of `docs/checking.md` (formula checks, independent literature searches, a `flip-point` command, the size of the claim sample, expert review); then the procedure is revised to match.
-8. **Maintainer runs the human check** on the triage set, following the revised `docs/human-check.md`. Then remove the draft banner from the public site (`DRAFT_BANNER` in `src/aiwelfare/site.py` and its test).
+**Order changed (maintainer, 2026-12-14), twice.** In the morning the human check (items 7–8) was moved ahead of the rest of the coverage work. It started and stopped after about an hour (`docs/checks/2026-12-14.md`, "Outcome of this attempt"): a non-expert checker could not follow the conflict card's deciding links back to the source. **New order, before the outreach report circulates:**
+   1. ~~**Triangulation with Saeri et al.**~~ **Found 2026-12-14 not to work for magnitudes:** their severity scale mixes deaths, money and intangible harm, and gives every subdomain 8–22% "catastrophic" (`docs/outreach/notes-validation.md`). **Decided instead (maintainer, 2026-12-14):** Saeri et al., the *Lancet* Commission and the MIT repository appear on every card as "Complementary perspectives in previous literature", and card pages get the site's tabs (D18 amended; brief `docs/tasks/card-literature-sections.md`). **Next session starts here.** **Open:** a separate triangulation table (each card against any independent estimate in deaths; about three cards have one) was proposed; the maintainer is not yet convinced it would be used. One alternative: name such an estimate inside the card's new literature section.
+   2. **A redesigned claim check:** double extraction by a fresh agent session that is not shown the claims; the human keeps the judgement calls. Then the human check resumes (items 7–8), keeping the steps 1–2 already written.
+   3. Experts later, with targeted questions.
+   The traceability pass on the CLI and the site is future work ("Circle back to").
+   The other coverage items (the spot-check, the gap issues, the seed list) stay after the check.
+
+7. ~~**Settle how the check is done**~~ **Done 2026-12-14:** one check, one card audited in full with the formula checks and a reflection on the evidence base instead of a new search; 10 claims; no `flip-point` command (to be discussed in the outreach report); expert review later (`docs/checking.md`, section VI). `docs/human-check.md` and the record template revised to match.
+8. **Maintainer runs the human check** on the triage set, following the revised `docs/human-check.md`. **Started 2026-12-14 and paused** (see the order note above). Then remove the draft banner from the public site (`DRAFT_BANNER` in `src/aiwelfare/site.py` and its test).
 9. **Then stop for reader feedback** (Now, 4). In parallel (maintainer, 2026-12-08): a write-up for people the maintainer will share it with, explaining the method, where the project stands and the path forward, drafted with another Claude session. **2026-12-10, branch `outreach-report`:** the draft became a Quarto document, `docs/outreach/report.qmd` (maintainer's choice of format), whose numbers and tables are computed from the cards when it is rendered (`src/aiwelfare/report.py`), with the MIT mapping added and the other session's `aiwelfare stress` command applied. The rendered `report.md` is committed, rendered through `datalad run` (`docs/outreach/README.md`). Three figures, all computed: the flow from ideas and MIT entries to the cards and other destinations (new), the search flow (drawn by the other session, moved into `src/aiwelfare/flowcharts.py`), and the stress test. Also on this branch: `aiwelfare index entry/<key>` shows an MIT entry's text in its framework, its page and the reference (CLI only, not on cards or the site; maintainer), and frameworks are counted by paper ID (74). Still open: the author's bullet sections (abstract, introduction, discussion) are the author's to write.
 
 **Waiting on the maintainer:** contacts' feedback; later, running the human check. Questions that need a human or an expert are logged under "Open questions for human or expert review" below.
@@ -231,6 +239,24 @@ Points where an agent's reading of a source or a modelling choice needs a person
 ### Items for the maintainer to fetch (bot checks, paywalls)
 Agents cannot pass bot checks or paywalls, so these wait for the maintainer to download them. The maintainer drops them in `sources/new-pdfs-to-integrate/`; the agent files each into its own `sources/<id>/`, annexes it, records its URL or DOI with `git annex registerurl`, and **deletes its line here**.
 - *None waiting.* The two papers supplied on 2026-12-08 (McGlave et al.'s revised manuscript, Jayatunga et al. 2024) are filed and used by the cyberattacks and biomedical research cards.
+
+### Files only on the maintainer's other computer (added 2026-12-14)
+One annexed file has no working URL and no Dropbox copy: its only copy is in the clone on `Alex.local` (`~/gitrepos/aiwelfare`), and other clones cannot get it. It is the MIT AI Risk Repository export: its URL is a live Google Sheet, whose export no longer matches the recorded checksum. (The two Saeri et al. files were in the same state; their URLs still serve the recorded files, so they were registered with `git annex registerurl` on 2026-12-14 and any clone can now fetch them.) **Next time on that computer:**
+```
+git annex copy --to dropbox sources/slattery-2025-mit-ai-risk-repository-v4
+datalad push --to origin
+```
+Also export the Dropbox remote's GPG key and store it in the password manager beside its passphrase: only the passphrase is stored, and the remote (`encryption=hybrid`) needs the private key, so no other computer can decrypt the Dropbox copies (found 2026-12-14). Paste the output into the password manager, then clear the terminal:
+```
+gpg --export-secret-keys --armor 857BF805A74A96E0
+```
+Then delete this item. Checked with `git annex whereis --in=dropbox` on 2026-12-14; the other missing sources are all in Dropbox.
+
+### Traceability for non-expert readers (added 2026-12-14; future work)
+The human check's first attempt (`docs/checks/2026-12-14.md`) showed that a non-expert cannot follow a card's deciding links back to the source. Three changes to the CLI and the site, driven by what blocked it:
+- for each parameter, how it enters the formula, in words (e.g. "`survey_group` picks whose forecasts, experts' or superforecasters', the other parameters use");
+- the conversion from source to value, step by step (e.g. "relative risk 0.8 under the policy → AI's share 1 − 0.8 = 0.2"), visible from the card, not only in `aiwelfare model`;
+- the passage behind each value, not only a caption (claim `conflict-power-004` quotes only a table's title).
 
 ### Clinical AI: components not modelled in v1
 Agreed with the maintainer on 2026-11-27: diagnostics and screening (AI mammography, TB chest X-ray CAD), hallucinations entering clinical guidelines, and biased clinical algorithms are listed on the card as not modelled. Diagnostics is the one to add next: it needs global screening volumes and a detection-to-death chain.

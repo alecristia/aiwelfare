@@ -654,7 +654,7 @@ def stress(
     as_json: JsonOpt = False,
 ) -> None:
     """Does the verdict survive the card's own speculation? Pins speculative inputs at the
-    ends of their ranges and reapplies the D18 verdict rule (docs/checking.md, section 3)."""
+    ends of their ranges and reapplies the D18 verdict rule (docs/checking.md, section III)."""
     ds = data.load()
     risks = checkmod.risks(ds) if risk == "all" else [_risk_id(risk)]
     for r in risks:

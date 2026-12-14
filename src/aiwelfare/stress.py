@@ -1,4 +1,4 @@
-"""Stress test: does a triage verdict survive the card's own speculation? (docs/checking.md, §3)
+"""Stress test: does a triage verdict survive the card's own speculation? (docs/checking.md, III)
 
 Two tests, both with the D18 verdict rule (`card.triage_verdict`) and the card's own ranges:
 

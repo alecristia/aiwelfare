@@ -47,9 +47,17 @@ def test_repository_is_valid():
 
 @pytest.fixture
 def scratch(tmp_path):
-    """A copy of the repo's data tree, safe to break."""
+    """A copy of the repo's data tree, safe to break.
+
+    Annexed files missing from this clone are dangling symlinks; they are skipped.
+    """
     for d in ("sources", "claims"):
-        shutil.copytree(ROOT / d, tmp_path / d, ignore=shutil.ignore_patterns("*.pdf", "build"))
+        shutil.copytree(
+            ROOT / d,
+            tmp_path / d,
+            ignore=shutil.ignore_patterns("*.pdf", "build"),
+            ignore_dangling_symlinks=True,
+        )
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "decisions.md").write_text("")
     (tmp_path / "pyproject.toml").write_text("")
@@ -524,7 +532,7 @@ def _statuses(root, risk):
 
 def test_check_quotes_finds_missing_and_unchecked(scratch):
     page = scratch / "sources" / "baidu-2026-apollo-go-uber-dubai" / "release.html"
-    page.unlink()  # copytree copied the annex symlink; replace it with plain text
+    page.unlink(missing_ok=True)  # the annex symlink, if this clone has the file
     page.write_text("<p>including over 240 million fully driverless autonomous kilometers</p>")
     assert _statuses(scratch, "autonomous-vehicles")["autonomous-vehicles-005"] == "found"
     _edit(
@@ -537,7 +545,7 @@ def test_check_quotes_finds_missing_and_unchecked(scratch):
 
 
 def test_stress_test_pins_the_cards_own_ranges():
-    """`stress` (docs/checking.md, section 3): its unpinned run is the published verdict, the
+    """`stress` (docs/checking.md, section III): its unpinned run is the published verdict, the
     decider is pinned at the values `cruxes` uses, and only speculative inputs are pinned."""
     from aiwelfare import stress
 

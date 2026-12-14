@@ -1,6 +1,6 @@
 ---
-title: "aiwelfare: a traceable, order-of-magnitude map of AI's health effects"
-author: "Lex Cristia"
+title: "aiwelfare: A transparent and traceable estimate of AI's short-term effects on human health"
+author: "Alejandrina Cristia"
 format:
   gfm:
     output-file: report.md
@@ -89,18 +89,47 @@ gaps = mit["gaps"]
 
 *Draft for the author. Rendered from commit `{python} commit` of the repository; every number and table below is computed when the report is rendered, so it follows the cards.*
 
-## Abstract (bullets for the author)
+## Abstract
 
-- Problem: the AI-risk literature is flourishing but this same richness makes it indigestible
-- Solution: well known problem in scientific literature: metanalyses, CAMA, and with lim, create artifacts that synthesize literature in a traceable and transparent way, so that literature consumers can go from their questions up to sources
-- This paper tackles a specific use case: that of ai/ml researchers/engineers who are concerned by short term risks and benefits for human global health in the short term. Today, such a person choosing what to work on cannot tell which risks or benefits are likely to be large.
-- Contribution: an open repository and website (aiwelfare) that estimates AI's effect on global health in DALYs over `{python} window`, risk by risk and benefit by benefit, with every number traced to a quoted source passage or flagged as speculation.
-- Phase 1 delivers triage estimates for `{python} inv["cards"]` cards: `{python} n_large` plausibly large, `{python} n_small` small, `{python} n_unknown` of unknown sign (Table 3).
-- Coverage is checked against the MIT AI Risk Repository: all `{python} f"{mit['entries']:,}"` of its entries are mapped to a card, a deliberate scope cut, a harm not counted in DALYs, or one of `{python} len(gaps)` gaps, each now assigned to an existing card or a scope cut.
-- Main caveat, stated up front: speculation is the deciding input in `{python} n_spec_decides` of the `{python} inv["cards"]` cards and drives `{python} share_lo`–`{python} share_hi` of their sensitivity. When every speculative input is set to one end of its own range, the verdict changes in `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` cards.
-- Future work: going from triage to depth, integrating experts' views particularly for speculation, mapping out mitigation strategies, estimating neglectedness, using results as conversation starters and/or in career coaching, using them in hackathons as a way to help students integrate scale.
+The AI-risk literature is flourishing, going from a niche concern two decades ago to gaining central attention over the last two years.
+This richness makes it hard to manage for full-time, specialized researchers, and virtually indigestible for anyone else.
+This is a well known problem for which meta-scientists have created a number of solutions, starting with metanalyses, the more recent proposal of
+Community-Augmented Meta-Analyses (CAMAs), and the creation of systems or artifacts that synthesize previous literature in a traceable and transparent way.
+Such solutions meet two complementary goals: They provide literature consumers with an overarching view of the literature,
+a detailed view of sources that specialists can interrogate, and shed light on what gaps should be filled in future work.
+The present paper presents one such artifact that was created for a specific use case: 
+That of AI/ML researchers/engineers who are concerned by short term risks and benefits for human global health in the short term. 
+Today, a person choosing what to work on cannot tell which risks or benefits are likely to be large, 
+and is easily overwhelmed by the plethora of potential risks for AI: 
+At the time of writing, the most exhaustive resource for AI risks catalogued over 1600 entries.
+The present paper's contribution is through the creation of an open-sourced repository and website (aiwelfare) that estimates AI's short-term effect 
+on global health through a metric often used to measure the Global Burden of Disease, namely Disability-Adjusted Life Years (DALYs) over `{python} window`,
+grouped into `{python} inv["cards"]` topical cards.
+The estimation is produced through a formula, where each parameter of said formula is traced to a quoted source passage or flagged as speculation.
+The repository also provides an entry point to the relevant literature, by connecting such categories with previous related work.
+Specifically, all `{python} f"{mit['entries']:,}"` of the MIT AI Risk Repository entries are mapped to a card, a deliberate scope cut, a harm not counted in DALYs, or one of `{python} len(gaps)` gaps, each now assigned to an existing card or a scope cut.
+We also deliver estimates based on a quick triage (rather than deep research), finding that AI effects are plausibly large in `{python} n_large` out of the `{python} inv["cards"]` cards, small for `{python} n_small`, and `{python} n_unknown` of unknown sign.
+This overview reveals that previous literature does not provide clear, citable estimates for many parameters: 
+speculation is the deciding input in `{python} n_spec_decides` of the `{python} inv["cards"]` cards and drives `{python} share_lo`–`{python} share_hi` of their sensitivity. 
+When every speculative input is set to one end of its own range, the verdict changes in `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` cards.
+This paper closes with recommendations for future work, including 
+assessing the potential reduction of uncertainty through deep research; 
+integrating experts' views particularly when parameters arise from speculation; 
+whether this tool truly is helpful in discussions with AI/ML researchers/engineers; 
+its potential use in educational settings; and the similarities and differences between the present enterprise and traditional meta-scientific efforts.
 
-## 1. Introduction (bullets for the author)
+## Notes for the author (delete before posting)
+
+- **"Speculation decides most verdicts" needs careful wording.** In the repository, "decides" means "is the top crux". Moving that one input across its own range changes the verdict in only `{python} len(decider_spec)` of the `{python} n_spec_decides` cards it decides. The stronger finding is that, together, the speculative inputs change `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` verdicts and both net signs. The draft says both.
+- **Small inconsistencies to settle:**
+  - `VISION.md` gives the window as 2026–2031, but the cards compute `{python} window`.
+  - The roadmap calls labour displacement "borderline"; its card says "small".- **References to confirm.** Checked online by the earlier session: GBD 2023, FutureSearch (both papers), Gartlehner et al., Serghiou et al., Skarlinski et al., Kastner et al. and Spoor et al. Others are from memory or the repository's own source records. Worth a glance: the GiveWell page and year, the Claude Code documentation URL, the Diátaxis date, and page ranges generally. The MIT repository's database is version 4 (December 2025); the Slattery et al. reference is the 2024 preprint that describes it.
+- **Section 3.5 is not yet computed from the repository.** Its numbers (272 experts; "about one in thirteen to one in five"; about an hour) come from the check record and from Saeri et al.'s data read by hand on 2026-12-14 (`docs/outreach/notes-validation.md`). Once Saeri et al.'s ratings are claims (`docs/tasks/card-literature-sections.md`), compute the range from them.
+- **GBD version.** The repository uses the GBD 2023 round, the latest. Its publication year is 2025 (*The Lancet*, October 2025). The source record lists "IHME, 2024", the citation the GBD Results tool gives for its download.
+- **Open-weight counterfactual.** Removed from the write-up, as asked. The repository's `VISION.md` and CLI still mention it.
+
+
+## 1. Introduction
 
 - Problem: the AI-risk literature is flourishing but this same richness makes it indigestible
 - Solution: well known problem in scientific literature: ma, cama, and with lim, create artifacts that synthesize literature in a traceable and transparent way, so that literature consumers can go from their questions up to sources
@@ -309,11 +338,13 @@ The second test is a stress test, not a scenario. If the parameters are independ
 
 ### 2.9 Checks
 
-Machines check three things: that every quote appears in its source, that every number on a card traces to a claim, and that every card rebuilds identically. Nothing mechanical checks that the reasoning is right: that a claim was read correctly, that a formula is complete, or that a key source was not missed. A written procedure for a human check exists (`docs/human-check.md`). It has three parts: a full audit of one card, a sample of claims weighted by how much each moves its card, and a review of each card's deciding input. The check had not yet been run at the time of writing.
+Machines check three things: that every quote appears in its source, that every number on a card traces to a claim, and that every card rebuilds identically. Nothing mechanical checks that the reasoning is right: that a claim was read correctly, that a formula is complete, or that a key source was not missed. A written procedure for a human check exists (`docs/human-check.md`; its rationale is in `docs/checking.md`). As decided before the first attempt, it has four parts. The first is a full audit of one card (conflict and power concentration): the checker first writes down, without seeing the model, how they would compute the card's number and what evidence they would expect to exist; then checks each parameter against its source, the formula against the code, units, limiting cases and the card's prose. The second is a sample of ten claims across all cards, weighted by how much each moves its card. The third reviews each card's deciding input, and the fourth works through a log of open questions. A first attempt was made; Section 3.5 reports what happened.
+
+We also planned to triangulate: to set each card against independent estimates of the same quantity, starting with Saeri et al.'s (2026) expert severity ratings for the MIT subdomains each card covers.
 
 ## 3. Results
 
-The main result is the repository itself: a synthesis in which every number on a card can be traced, in a few steps, to a quoted passage or to a flagged speculation. This section describes what it contains (3.1), shows the trace on one card (3.2), and reports what the tool reveals about the evidence behind its own estimates (3.3). The estimates themselves come last (3.4). They are provisional, have not yet been checked by a person, and are shown to illustrate the tool, not as findings.
+The main result is the repository itself: a synthesis in which every number on a card can be traced, in a few steps, to a quoted passage or to a flagged speculation. This section describes what it contains (3.1), shows the trace on one card (3.2), and reports what the tool reveals about the evidence behind its own estimates (3.3). The estimates themselves follow (3.4). They are provisional, have not yet been checked by a person, and are shown to illustrate the tool, not as findings. Section 3.5 reports our attempts to check and triangulate them.
 
 ### 3.1 What the repository contains
 
@@ -388,7 +419,17 @@ print(R.estimates_table(r))
 
 **The comparison world matters for `{python} len(noai["changed"])` verdicts.** Compared with a world with no modern AI, `{python} " and ".join(f"{R.short(t)} (median {fmt(a['median'])}, upper end {fmt(a['p95'])})" for t, v, a in noai["changed"])` become `{python} " and ".join(sorted({v for _, v, _ in noai["changed"]}))`. The other verdicts are the same under both comparisons. Medians against no modern AI are `{python} f"{noai['ratio_min']:.1f}"` to `{python} f"{noai['ratio_max']:.0f}"` times those against AI frozen at 2026 (cards with a fixed sign).
 
-## 4. Discussion (bullets for the author)
+### 3.5 Attempts to check and triangulate the estimates
+
+**A first human check, paused.** The maintainer, a scientist with no background in the topics of the audited card, started the human check on the conflict card. Steps written before seeing the model went as planned. Checking the parameters did not. Values stated in a source's abstract could be checked quickly, but the links that decide the card could not be followed by a non-expert in the time the procedure assumed. One parameter (`survey_group`) does not appear in the formula as written: it picks whose forecasts, experts' or superforecasters', the other parameters use. Another, AI's share of nuclear risk, is one minus the relative risk that surveyed experts gave for a policy keeping risky AI out of nuclear command and control. Reading a policy's effect as AI's share of the risk is the model's choice, not the survey's, and only an expert can judge it. The check was stopped after about an hour, during its second parameter (`docs/checks/2026-12-14.md`). It still found two problems: a quantity labelled "per year" that is in fact per event (the arithmetic was right), and a quote that is only a table's caption and does not support the value taken from the table.
+
+The attempt says more about the tool than about the conflict card. Its intended readers are in the checker's position: little time and no domain expertise. If the maintainer could not follow the deciding number back to its sources within an hour, those readers cannot either. Traceability exists in the files, but not yet in a form a non-expert can follow. We therefore paused the check, to resume after two changes: making each step from source to value visible on the card (how each parameter enters the formula, and each conversion, in words), and checking extraction by double extraction, in which a fresh agent session, not shown the claims, re-extracts each sampled value from its source. The person checking then keeps the judgement calls.
+
+**Saeri et al. cannot check magnitudes.** Saeri et al. (2026) asked 272 experts, in a Delphi study, for a probability distribution over five severity levels for each of the MIT repository's 24 subdomains, from late 2025 to late 2030. Reading the paper and the data showed that the ratings cannot confirm or contradict a card's order of magnitude. Each level is defined across ten areas of harm at once: "catastrophic" means more than a million deaths, *or* more than USD 100 billion in losses, *or* civilisation-scale intangible harm such as "authoritarian lock-in", and the authors note that experts may have focused on any one of these. The ratings also barely separate the subdomains: under business as usual, the panel gave every subdomain between about a one-in-thirteen and a one-in-five chance of a catastrophic outcome. Environmental harm, for instance, received about the same probability as inequality and unemployment, and a fifth of its probability went to fewer than one casualty, whereas the corresponding card is almost certain of thousands of deaths from air pollution. The ratings remain a useful perspective on each risk, and each card will show them, with this caveat, alongside the *Lancet* Commission and the MIT repository.
+
+**Few independent estimates exist.** Independent estimates in deaths, from sources the cards do not already use, exist for about three cards: an expert survey on biorisk from language models (Williams et al., 2025, for biological misuse; only partly independent, since it shares an author with the model that card uses), a forecasting panel's probabilities of an AI catastrophe by 2030 (for the tails of biological misuse and conflict), and the *Lancet* Commission's figure for malicious use of AI, which runs to 2100 and has no breakdown by pathway. For the other cards our search found none: they are, as far as we know, the only estimates of their quantity.
+
+## 4. Discussion
 
 ### What the tool does well
 
@@ -407,7 +448,7 @@ print(R.estimates_table(r))
   - Readers should read the cards as *"what you would have to believe"*, not as measurements. The cruxes are the most useful output.
   - The planned claim sample checks the sourced inputs, which move the estimates least. A check of extraction alone would give false comfort.
   - The interval on a card is mostly a statement about the agent's uncertainty, not about the evidence.
-- **One agent built every card, and mapped the MIT repository.** That means anchoring on the first credible source and shared blind spots across cards. Nothing mechanical checks the reasoning, and the human check and the spot-check of the mapping have not yet run.
+- **One agent built every card, and mapped the MIT repository.** That means anchoring on the first credible source and shared blind spots across cards. Nothing mechanical checks the reasoning. The human check started and was paused (Section 3.5), and the spot-check of the mapping has not yet run.
 - **Coverage.** The search started from a list of pathways. The MIT mapping checks it against `{python} mit["frameworks"]` frameworks and found `{python} len(gaps)` gaps, now assigned to cards or scope cuts but not yet modelled. The frameworks list harms, not benefits, so missing benefits would not show up. The search was in English only, with one screener.
 - **DALYs and the five-year window** leave out non-health harms, loss of control and most long-run risk. Risks that are mostly non-health (power concentration, epistemic harm) look small by construction.
 - **Triage depth.** Only a few components per card; known missing components are listed on each card (e.g. AI diagnostics in clinical AI, infrastructure attacks beyond hospitals in cyberattacks, virus discovery in biological misuse, climate and water in environmental footprint), and the components the MIT gaps call for are not built yet.
@@ -421,8 +462,11 @@ print(R.estimates_table(r))
   - *Expert elicitation on the deciding inputs.* Ask domain experts for their own 90% range for each card's deciding input, and ask them "which paper would you be embarrassed to see missing?" This is the only check that brings in knowledge the project lacks.
   - *A flip-point command.* For the deciding input, compute the value at which the verdict changes. A checker can then judge whether the true value is likely to lie beyond it, which is a sharper question than "is this range right?". Table 2 shows that this matters for at least `{python} len(sc["decider_changes"])` cards.
   - *Independent searches for each deciding quantity,* by a person or a fresh agent session that has not seen the card. The overlap between two such searches gives a rough sense of how much is still missing.
-  - *Blind re-derivation of each formula* by someone who has seen only the card's title, scope and counterfactual: a direct test of anchoring.
-- **Triangulate.** Compare each card with Saeri et al.'s expert severity distributions for its MIT subdomains, and with the *Lancet* Commission where they overlap.
+  - *Blind re-derivation of each formula* by someone who has seen only the card's title, scope and counterfactual: a direct test of anchoring. The first attempt at the human check included it for one card.
+- **Make traceability work for non-experts** (Section 3.5): on each card, how every parameter enters the formula, and each conversion from source to value, in words; the passage behind each value, not only a table's caption.
+- **Check extraction by double extraction,** then resume the human check, with the person keeping the judgement calls.
+- **Point each card to the wider literature.** Each card will show the *Lancet* Commission, the MIT repository entries and Saeri et al.'s ratings for its subdomains, as complementary perspectives rather than as checks of its number.
+- **Triangulate where an independent estimate exists** (about three cards; Section 3.5).
 - **Finish the coverage check:** a spot-check of the MIT mapping by the maintainer, then the components that the gaps call for.
 - **Phase 2: full cards** where readers say they need them. Full cards would include the breakdown by access mode (open-weight, local and API models), which answers the question most relevant to ML engineers.
 - **Report results as conditional where speculation dominates.** For example: "if more than X% of the coaching uplift is realised by 2031, the card is plausibly large".
@@ -432,6 +476,10 @@ print(R.estimates_table(r))
 ## Code and data availability
 
 Code, claims, models and results are available at [github.com/alecristia/aiwelfare](https://github.com/alecristia/aiwelfare/). The website, a draft until the human check is done, is at [acristia.org/aiwelfare](https://acristia.org/aiwelfare/). All numbers in this report come from commit `{python} commit`, with seed `{python} engine.DEFAULT_SEED` and `{python} f"{engine.DEFAULT_DRAWS:,}"` draws; the report's source is `docs/outreach/report.qmd`.
+
+## Use of AI statement
+
+An AI agent (Claude) built the repository and drafted this report's Methods and Results.
 
 ## References
 
@@ -531,15 +579,8 @@ Wildman, J., et al. (FutureSearch). Bench to the Future: a pastcasting benchmark
 
 Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., et al. The FAIR Guiding Principles for scientific data management and stewardship. *Scientific Data*, 3:160018, 2016.
 
+Williams, B., Righetti, L., Rosenberg, J., et al. Forecasting LLM-enabled biorisk and the efficacy of safeguards. Forecasting Research Institute and Centre for the Governance of AI, 2025.
+
 Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., and Teal, T. K. Good enough practices in scientific computing. *PLoS Computational Biology*, 13(6):e1005510, 2017.
 
-## Notes for the author (delete before posting)
 
-- **"Speculation decides most verdicts" needs careful wording.** In the repository, "decides" means "is the top crux". Moving that one input across its own range changes the verdict in only `{python} len(decider_spec)` of the `{python} n_spec_decides` cards it decides. The stronger finding is that, together, the speculative inputs change `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` verdicts and both net signs. The draft says both.
-- **Small inconsistencies to settle:**
-  - `VISION.md` gives the window as 2026–2031, but the cards compute `{python} window`.
-  - The roadmap calls labour displacement "borderline"; its card says "small".- **References to confirm.** Checked online by the earlier session: GBD 2023, FutureSearch (both papers), Gartlehner et al., Serghiou et al., Skarlinski et al., Kastner et al. and Spoor et al. Others are from memory or the repository's own source records. Worth a glance: the GiveWell page and year, the Claude Code documentation URL, the Diátaxis date, and page ranges generally. The MIT repository's database is version 4 (December 2025); the Slattery et al. reference is the 2024 preprint that describes it.
-- **GBD version.** The repository uses the GBD 2023 round, the latest. Its publication year is 2025 (*The Lancet*, October 2025). The source record lists "IHME, 2024", the citation the GBD Results tool gives for its download.
-- **Open-weight counterfactual.** Removed from the write-up, as asked. The repository's `VISION.md` and CLI still mention it.
-- **Formats.** `quarto render docs/outreach/report.qmd --to docx` (or `pdf`) gives a file to share; only the Markdown render is committed.
-- **Possible acknowledgement:** say that an AI agent (Claude) built the repository and drafted this report's Methods and Results.
