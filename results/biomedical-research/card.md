@@ -78,23 +78,6 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/biomedical-research`.
 
-## What a full card would add
-
-- A current (2026) count of AI-discovered drugs in Phase III or under regulatory review, with phase durations, replacing the assumption about how many of the 2023 pipeline's approvals launch by 2031; and AI-discovered molecules from inside large pharma companies, which the 2023 count leaves out.
-- The diseases those drugs treat, each matched to its global burden, replacing the target-burden assumption.
-- Other routes: AI that shortens clinical trials, finds new uses for existing drugs, or speeds vaccine design, which could act within the window for drugs AI did not discover.
-- Years lived with illness or disability that new drugs avert, and deaths after age 85, which the measured effect leaves out.
-- The longer view: expert forecasts of AI's effect on deaths from disease (e.g. the Forecasting Research Institute's 2050 forecasts), which fall outside this window.
-
-*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
-
-## In the MIT AI Risk Repository
-
-No entry of the MIT AI Risk Repository (1,835 entries from 74 frameworks) maps to this card.
-
-*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/biomedical-research`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
-
-
 ## Sources
 
 Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
@@ -115,6 +98,50 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
   - <a id="claim-biomedical-research-011"></a>**011**: Share of AI's contribution to drugs launched in 2027-2031 that is due to AI progress after 2026. A drug launched by 2031 is in clinical trials by about 2028, and was discovered years before (claims 005, 006). AI progress after 2026 can only speed late trials, regulatory work and manufacturing for these drugs, not discover them. So the share is small. Read as a 90% range.
   - <a id="claim-biomedical-research-016"></a>**016**: AI-discovered drugs launched in 2027-2031, as a share of the eventual approvals from the molecules in clinical trials in 2023 (claim 012 × claim 015). Most of the 2023 cohort was in Phase I (claim 012). A drug typically needs several more years of Phase II and III and a year of regulatory review after Phase I, and the leading developer's first drug only entered Phase III in mid-2026 with a year of treatment per patient (claim 005), so many of the cohort's eventual approvals come after 2031. Three things push the other way, which this share also absorbs: molecules discovered with AI inside large pharma companies, which the count leaves out; molecules already past Phase I in 2023, whose chance of approval is higher than the end-to-end rate; and molecules entering trials after 2023, few of which can launch by 2031. Read as a 90% range.
 
+
+## What a full card would add
+
+- A current (2026) count of AI-discovered drugs in Phase III or under regulatory review, with phase durations, replacing the assumption about how many of the 2023 pipeline's approvals launch by 2031; and AI-discovered molecules from inside large pharma companies, which the 2023 count leaves out.
+- The diseases those drugs treat, each matched to its global burden, replacing the target-burden assumption.
+- Other routes: AI that shortens clinical trials, finds new uses for existing drugs, or speeds vaccine design, which could act within the window for drugs AI did not discover.
+- Years lived with illness or disability that new drugs avert, and deaths after age 85, which the measured effect leaves out.
+- The longer view: expert forecasts of AI's effect on deaths from disease (e.g. the Forecasting Research Institute's 2050 forecasts), which fall outside this window.
+
+*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
+
+## Complementary perspectives in previous literature
+
+Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
+
+### The *Lancet* Commission on 21st-century threats to health
+
+The Commission puts the health at stake from “malicious use of AI” at 10.4 billion DALYs, cumulative over 2025–2100 (claim `lancet-commission-ai-001`): the same unit as this card, over 75 years. It names three pathways (claim `lancet-commission-ai-007`); which of them touch this card has not yet been assessed, because that needs a close reading of its main text and appendix ([how it will be done](https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet)). It counts only global catastrophes, in which at least a tenth of humanity dies, and gives no split by pathway or year, so its figure cannot be set beside this card's.
+
+More: [the Commission on the Related work tab](https://acristia.org/aiwelfare/index.html#related-lancet).
+
+### Relevant entries in the MIT AI Risk Repository
+
+No entry of the MIT AI Risk Repository (1,835 entries from 74 frameworks) maps to this card.
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/biomedical-research`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
+
+More: [the repository on the Related work tab](https://acristia.org/aiwelfare/index.html#related-mit).
+
+### Related estimates within Saeri et al.
+
+In a Delphi study, Saeri et al. (2026) asked experts how likely the harm from each MIT subdomain is to reach each of five severity levels between late 2025 and late 2030, with and without stronger mitigations. **These ratings cannot be compared with this card's DALYs.** Each level is met by any one of several kinds of harm: “catastrophic” means more than a million deaths, more than USD 100 billion, or civilisation-scale intangible harm (claim `saeri-delphi-001`), and the authors note that experts may have rated one kind of harm only (claim `saeri-delphi-002`).
+
+*No MIT subdomain of this card was rated: the repository lists only harms.*
+
+More: [Saeri et al. on the Related work tab](https://acristia.org/aiwelfare/index.html#related-saeri).
+
+```
+aiwelfare literature risk/biomedical-research  # this section's data, with claim IDs
+aiwelfare claims risk/lancet-commission-ai     # the Commission's figures, quoted
+aiwelfare index risk/biomedical-research       # every MIT entry mapped to this card
+aiwelfare claims risk/saeri-delphi             # every Saeri et al. rating, with its CI
+```
+
 ```
 aiwelfare cruxes risk/biomedical-research                                  # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/biomedical-research --set target_burden_ratio=VALUE  # rerun with your own assumption
@@ -122,6 +149,6 @@ aiwelfare claims risk/biomedical-research                                  # eve
 aiwelfare rerun risk/biomedical-research                                   # reproduce every number here
 ```
 
-*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `4b4082a` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

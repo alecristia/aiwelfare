@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from . import card as cardmod
-from . import data, engine, explorer
+from . import data, engine, explorer, literature, mit_index
 
 PYODIDE_VERSION = "314.0.8"  # bundles NumPy 2.4.6
 PYODIDE_URL = f"https://cdn.jsdelivr.net/pyodide/v{PYODIDE_VERSION}/full/"
@@ -538,10 +538,57 @@ coverage page linked below. The faster-biomedical-research card has no entries b
 repository lists only harms.</p>"""
 
 
+def saeri_table(root: Path, spec: dict) -> str:
+    """Saeri et al.'s ratings for all 24 subdomains, business as usual, from the claims
+    (`aiwelfare claims risk/saeri-delphi`); each subdomain linked to the cards that point to it."""
+    table = literature.saeri_table(data.load(root))
+    names = json.loads((root / MIT_SUMMARY).read_text())["subdomain_names"]
+    pointing: dict[str, list[str]] = {}
+    for c in spec["cards"]:
+        for sub in mit_index.card_index(root, c["risk"])["top_subdomains"]:
+            pointing.setdefault(sub["id"], []).append(
+                f'<a href="{c["href"]}">{html.escape(c["title"])}</a>'
+            )
+    levels = literature.SAERI_LEVELS
+
+    def key(k: str) -> list[int]:
+        return [int(x) for x in k.split(".")]
+
+    rows = []
+    for k in sorted(table, key=key):
+        row = table[k]["bau"]
+        rows.append(
+            f"<tr><td>{html.escape(k)} {html.escape(names.get(k, ''))}</td>"
+            + "".join(f"<td>{literature.pct(row[x]['mid'])}</td>" for x in levels)
+            + f"<td>{', '.join(pointing.get(k, [])) or '—'}</td></tr>"
+        )
+    cat = [table[k]["bau"]["catastrophic"]["mid"] for k in table]
+    return f"""<table class="saeri">
+<thead><tr><th>Subdomain</th>{"".join(f"<th>{x.capitalize()}</th>" for x in levels)}
+<th>Cards</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table>
+<p class="small">Business as usual. Panel means; each row sums to about 100%. Across the
+{len(table)} subdomains, the probability of "catastrophic" runs from {literature.pct(min(cat))}
+to {literature.pct(max(cat))}.</p>"""
+
+
 def related_work_section(root: Path, spec: dict) -> str:
     text = (root / "docs/related-work-tab.md").read_text().replace("REPO/", f"{REPO_URL}/")
-    before, after = text.split("{{mit_table}}")
-    return markdown(before) + "\n" + mit_table(root, spec) + "\n" + markdown(after)
+    out = markdown(text)
+    for marker, fn in (("{{mit_table}}", mit_table), ("{{saeri_table}}", saeri_table)):
+        table = fn(root, spec)
+        out = out.replace(f"<p>{marker}</p>", table).replace(marker, table)
+    return out
+
+
+TABS = (  # the overview page's tabs; every other page links to them (D18, amended 2026-12-14)
+    ("overview", "Overview"),
+    ("results", "Results"),
+    ("left-out", "What is left out"),
+    ("references", "References"),
+    ("assumptions", "Change the assumptions"),
+    ("related-work", "Related work"),
+)
 
 
 def _page(title: str, body: str, spec: dict, depth: int, scripts: str = "") -> str:
@@ -555,10 +602,9 @@ def _page(title: str, body: str, spec: dict, depth: int, scripts: str = "") -> s
         alerts = f'<div class="banner alert">{html.escape(REGIONAL_BANNER)}</div>'
     banners += alerts
     nav = (
-        f'<nav><a href="{up}index.html">Overview</a> · '
-        f'<a href="{up}index.html#about">What this is</a> · '
-        f'<a href="{up}index.html#limitations">Limitations</a> · '
-        f'<a href="{up}index.html#results">Results</a> · <a href="{REPO_URL}">GitHub</a></nav>'
+        "<nav>"
+        + " · ".join(f'<a href="{up}index.html#{k}">{v}</a>' for k, v in TABS)
+        + f' · <a href="{REPO_URL}">GitHub</a></nav>'
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -662,17 +708,7 @@ def index_page(root: Path, spec: dict, excluded: list[dict], refs: list[dict]) -
             + "; ".join(f"{html.escape(e['risk'])} ({html.escape(e['reason'])})" for e in excluded)
             + ".</p>"
         )
-    tabs = "".join(
-        f'<a href="#{k}">{v}</a>'
-        for k, v in (
-            ("overview", "Overview"),
-            ("results", "Results"),
-            ("left-out", "What is left out"),
-            ("references", "References"),
-            ("assumptions", "Change the assumptions"),
-            ("related-work", "Related work"),
-        )
-    )
+    tabs = "".join(f'<a href="#{k}">{v}</a>' for k, v in TABS)
     body = f"""
 <h1>The health impact of AI, 2026–2031, card by card</h1>
 <p class="lede">{LEDE}</p>
@@ -770,7 +806,7 @@ def card_page(root: Path, c: dict, spec: dict, src_dir: Path) -> str:
     md = (src_dir / "card.md").read_text()
     md = md.replace(
         "![Quantile dotplot](dotplot.svg)", f"![Quantile dotplot]({c['risk']}-dotplot.svg)"
-    )
+    ).replace(literature.SITE_URL, "../")  # links to the published site stay on this copy
     body = markdown(md)
     w0, w1 = c["window"]
     body = (

@@ -21,7 +21,7 @@ It was planned as the main triangulation. Reading the paper and the data showed 
 - **The distributions barely separate the subdomains.** Under business as usual, the panel's mean probability of "catastrophic" ranges from about 8% to 22% across the 24 subdomains (about 5% to 12% under pragmatic mitigations). Environmental harm and inequality and unemployment both get about 17%; the corresponding cards are around 10⁵ DALYs, the conflict card around 10⁶.
 - **The lower levels do not match health either.** "Substantial" means 1–99 casualties (or USD 1M–100M). For environmental harm, the panel put about 21% on "negligible" or "minor", fewer than one casualty, where the card is almost certain of far more deaths from air pollution.
 
-So the study cannot confirm or contradict a card's order of magnitude. At most it supports a loose comparison of rankings, and the flat distributions make even that weak. (Panel means read from `severity_aggregate` in the OSF snapshot, 2026-12-14; not yet recorded as claims.)
+So the study cannot confirm or contradict a card's order of magnitude. At most it supports a loose comparison of rankings, and the flat distributions make even that weak. (Panel means from `severity_aggregate` in the OSF snapshot, recorded as claims `saeri-delphi-101`–`340` by `related_work/saeri-delphi/extract_claims.R`; every card shows them for its subdomains.)
 
 ## 3. Independent estimates that could check magnitudes
 

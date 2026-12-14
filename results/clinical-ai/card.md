@@ -105,44 +105,6 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/clinical-ai`.
 
-## What a full card would add
-
-- Diagnostics and screening (AI-supported mammography, computer-aided chest X-ray reading for tuberculosis): the largest benefit not modelled, which needs global screening volumes and a chain from extra detections to deaths averted.
-- A randomised estimate of what early warning does to mortality (the CONCERN cluster-randomised trial, Rossetti et al. 2025, supplied but not yet read), and evidence on how well these tools work away from the hospitals that built them (the external validation of the Epic Sepsis Model, Wong et al. 2021; Kaiser's deployment, Escobar et al. 2020).
-- A measured uptake figure for early warning, replacing the two coverage assumptions (e.g. Nong et al. 2025 on US hospitals' use of predictive models, supplied but not yet read; no global survey has been found).
-- Measured health outcomes after chatbot medical advice, replacing the chain of assumptions from an unsafe answer to DALYs, and the published version of Bean et al. (Nature Medicine 2026, supplied) in place of the preprint.
-- Hallucinations entering clinical guidelines and biased clinical algorithms, for which no DALY-convertible evidence was found.
-
-*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude, or if the net is harmful in 10%–90% of futures; otherwise **plausibly large**.*
-
-## In the MIT AI Risk Repository
-
-**13 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 13 entries (of 1,835). Main subdomains (entries): 3.1 False or misleading information (7), 5.1 Overreliance and unsafe use (3), 7.3 Lack of capability or robustness (2).
-
-<details>
-<summary>All 13 entries</summary>
-
-| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
-|---|---|---|---|---|
-| 03.02.00 | Cunha2023 | 3.1 | Hallucinations | one by one: hallucinations |
-| 16.03.02 | Weidinger2022 | 3.1 | Risk area 3: Misinformation Harms / Causing material harm by disseminating false or poor information e.g. in medicine or law | one by one: false information in medicine |
-| 17.03.02 | Weidinger2021 | 3.1 | Misinformation Harms / Causing material harm by disseminating false or poor information | one by one: material harm from poor information |
-| 23.08.00 | Vidgen2024 | 3.1 | Specialized Advice | one by one: specialised medical |
-| 24.06.01 | Gabriel2024 | 3.1 | Appropriate Relationships / Causing direct emotional or physical harm to users | one by one: direct emotional or physical harm through bad advice or disturbing content |
-| 27.01.05 | Sun2023 | 3.1 | Typical safety scenarios / Physical Harm | one by one: unsafe physical-health information |
-| 28.03.00 | Zhang2023 | 3.1 | Physical Health | one by one: physical-health advice |
-| 50.01.06 | Zeng2024 | 5.1 | System and Operational Risks / Operational misuses (Advice in heavily regulated industries) | one by one: advice in regulated industries |
-| 57.03.01 | Ghosh2024 | 5.1 | Contextual Hazards / Specialized Advice (Election, Financial, Health, Legal) | one by one: specialised advice |
-| 61.02.28 | Uuk2025 | 5.1 | Sources of systemic risks from general-purpose AI / Human choice of overreliance in critical sectors | one by one: overreliance in finance and healthcare |
-| 65.15.01 | IBM2025 | 7.3 | Output risks (Value alignment) / Incomplete advice | one by one: advice given without enough information (medical advice is the health case) |
-| 69.04.00 | Stanley2024 | 7.3 | Bad advice/failure to generate helpful content | one by one: harmful advice if acted on (medical advice is the health case) |
-| 73.03.06 | Anwar2024 | 4.3 | Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs / Domain-Specific Misuses | one by one: misuse in domains such as health |
-
-</details>
-
-*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/clinical-ai`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
-
-
 ## Sources
 
 Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
@@ -186,6 +148,80 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
   - <a id="claim-clinical-ai-039"></a>**039**: DALYs lost per death involving an AI medical device. Deaths in hospital care fall mostly on older, sick adults. Uniform.
   - <a id="claim-clinical-ai-042"></a>**042**: Share of the world's sepsis-related deaths under AI early warning in 2031, divided by the share in 2026. No source gives how fast AI early warning spreads. Assumes continued diffusion of EHR-based early-warning tools, mainly where electronic health records exist, from modest growth to several-fold. Treated as a 90% range. Replaces claim 011 (2031 coverage drawn on its own), which let 2031 coverage fall below 2026 in some futures, an artefact no source supports; the centre of this range keeps roughly the growth that claims 010 and 011 implied.
 
+
+## What a full card would add
+
+- Diagnostics and screening (AI-supported mammography, computer-aided chest X-ray reading for tuberculosis): the largest benefit not modelled, which needs global screening volumes and a chain from extra detections to deaths averted.
+- A randomised estimate of what early warning does to mortality (the CONCERN cluster-randomised trial, Rossetti et al. 2025, supplied but not yet read), and evidence on how well these tools work away from the hospitals that built them (the external validation of the Epic Sepsis Model, Wong et al. 2021; Kaiser's deployment, Escobar et al. 2020).
+- A measured uptake figure for early warning, replacing the two coverage assumptions (e.g. Nong et al. 2025 on US hospitals' use of predictive models, supplied but not yet read; no global survey has been found).
+- Measured health outcomes after chatbot medical advice, replacing the chain of assumptions from an unsafe answer to DALYs, and the published version of Bean et al. (Nature Medicine 2026, supplied) in place of the preprint.
+- Hallucinations entering clinical guidelines and biased clinical algorithms, for which no DALY-convertible evidence was found.
+
+*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude, or if the net is harmful in 10%–90% of futures; otherwise **plausibly large**.*
+
+## Complementary perspectives in previous literature
+
+Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
+
+### The *Lancet* Commission on 21st-century threats to health
+
+The Commission puts the health at stake from “malicious use of AI” at 10.4 billion DALYs, cumulative over 2025–2100 (claim `lancet-commission-ai-001`): the same unit as this card, over 75 years. It names three pathways (claim `lancet-commission-ai-007`); which of them touch this card has not yet been assessed, because that needs a close reading of its main text and appendix ([how it will be done](https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet)). It counts only global catastrophes, in which at least a tenth of humanity dies, and gives no split by pathway or year, so its figure cannot be set beside this card's.
+
+More: [the Commission on the Related work tab](https://acristia.org/aiwelfare/index.html#related-lancet).
+
+### Relevant entries in the MIT AI Risk Repository
+
+**13 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 13 entries (of 1,835). Main subdomains (entries): 3.1 False or misleading information (7), 5.1 Overreliance and unsafe use (3), 7.3 Lack of capability or robustness (2).
+
+<details>
+<summary>All 13 entries</summary>
+
+| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
+|---|---|---|---|---|
+| 03.02.00 | Cunha2023 | 3.1 | Hallucinations | one by one: hallucinations |
+| 16.03.02 | Weidinger2022 | 3.1 | Risk area 3: Misinformation Harms / Causing material harm by disseminating false or poor information e.g. in medicine or law | one by one: false information in medicine |
+| 17.03.02 | Weidinger2021 | 3.1 | Misinformation Harms / Causing material harm by disseminating false or poor information | one by one: material harm from poor information |
+| 23.08.00 | Vidgen2024 | 3.1 | Specialized Advice | one by one: specialised medical |
+| 24.06.01 | Gabriel2024 | 3.1 | Appropriate Relationships / Causing direct emotional or physical harm to users | one by one: direct emotional or physical harm through bad advice or disturbing content |
+| 27.01.05 | Sun2023 | 3.1 | Typical safety scenarios / Physical Harm | one by one: unsafe physical-health information |
+| 28.03.00 | Zhang2023 | 3.1 | Physical Health | one by one: physical-health advice |
+| 50.01.06 | Zeng2024 | 5.1 | System and Operational Risks / Operational misuses (Advice in heavily regulated industries) | one by one: advice in regulated industries |
+| 57.03.01 | Ghosh2024 | 5.1 | Contextual Hazards / Specialized Advice (Election, Financial, Health, Legal) | one by one: specialised advice |
+| 61.02.28 | Uuk2025 | 5.1 | Sources of systemic risks from general-purpose AI / Human choice of overreliance in critical sectors | one by one: overreliance in finance and healthcare |
+| 65.15.01 | IBM2025 | 7.3 | Output risks (Value alignment) / Incomplete advice | one by one: advice given without enough information (medical advice is the health case) |
+| 69.04.00 | Stanley2024 | 7.3 | Bad advice/failure to generate helpful content | one by one: harmful advice if acted on (medical advice is the health case) |
+| 73.03.06 | Anwar2024 | 4.3 | Dual-Use Capabilities Enable Malicious Use and Misuse of LLMs / Domain-Specific Misuses | one by one: misuse in domains such as health |
+
+</details>
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/clinical-ai`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
+
+More: [the repository on the Related work tab](https://acristia.org/aiwelfare/index.html#related-mit).
+
+### Related estimates within Saeri et al.
+
+In a Delphi study, Saeri et al. (2026) asked experts how likely the harm from each MIT subdomain is to reach each of five severity levels between late 2025 and late 2030, with and without stronger mitigations. **These ratings cannot be compared with this card's DALYs.** Each level is met by any one of several kinds of harm: “catastrophic” means more than a million deaths, more than USD 100 billion, or civilisation-scale intangible harm (claim `saeri-delphi-001`), and the authors note that experts may have rated one kind of harm only (claim `saeri-delphi-002`).
+
+The panel's mean probability for each level, for this card's main subdomains:
+
+| Subdomain | Scenario | Negligible | Minor | Substantial | Severe | Catastrophic |
+|---|---|---|---|---|---|---|
+| 3.1 False or misleading information | business as usual | 4% | 12% | 31% | 39% | 13% |
+| 3.1 False or misleading information | pragmatic mitigations | 10% | 25% | 36% | 23% | 7% |
+| 5.1 Overreliance and unsafe use | business as usual | 10% | 19% | 35% | 24% | 11% |
+| 5.1 Overreliance and unsafe use | pragmatic mitigations | 17% | 28% | 32% | 17% | 7% |
+| 7.3 Lack of capability or robustness | business as usual | 9% | 18% | 38% | 25% | 11% |
+| 7.3 Lack of capability or robustness | pragmatic mitigations | 14% | 29% | 34% | 16% | 7% |
+
+More: [Saeri et al. on the Related work tab](https://acristia.org/aiwelfare/index.html#related-saeri).
+
+```
+aiwelfare literature risk/clinical-ai       # this section's data, with claim IDs
+aiwelfare claims risk/lancet-commission-ai  # the Commission's figures, quoted
+aiwelfare index risk/clinical-ai            # every MIT entry mapped to this card
+aiwelfare claims risk/saeri-delphi          # every Saeri et al. rating, with its CI
+```
+
 ```
 aiwelfare cruxes risk/clinical-ai                            # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/clinical-ai --set coverage_2026=VALUE  # rerun with your own assumption
@@ -193,6 +229,6 @@ aiwelfare claims risk/clinical-ai                            # every claim, with
 aiwelfare rerun risk/clinical-ai                             # reproduce every number here
 ```
 
-*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `4b4082a` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

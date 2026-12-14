@@ -1556,6 +1556,182 @@
    }
   ]
  },
+ "literature": {
+  "lancet": {
+   "matching": "not yet assessed",
+   "matching_method": "https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet",
+   "figure": {
+    "claim": "lancet-commission-ai-001",
+    "value": 10.4,
+    "units": "billion DALYs, cumulative",
+    "window": [
+     2025,
+     2100
+    ]
+   },
+   "claims": [
+    "lancet-commission-ai-001",
+    "lancet-commission-ai-007"
+   ],
+   "related": "https://acristia.org/aiwelfare/index.html#related-lancet"
+  },
+  "mit": {
+   "related": "https://acristia.org/aiwelfare/index.html#related-mit"
+  },
+  "saeri": {
+   "subdomains": [
+    {
+     "id": "5.1",
+     "name": "Overreliance and unsafe use",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-201",
+        "mid": 10.37,
+        "low": 7.11,
+        "high": 14.28
+       },
+       "minor": {
+        "claim": "saeri-delphi-202",
+        "mid": 19.45,
+        "low": 15.95,
+        "high": 23.28
+       },
+       "substantial": {
+        "claim": "saeri-delphi-203",
+        "mid": 35.15,
+        "low": 31.51,
+        "high": 38.89
+       },
+       "severe": {
+        "claim": "saeri-delphi-204",
+        "mid": 24.33,
+        "low": 20.87,
+        "high": 28.04
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-205",
+        "mid": 10.7,
+        "low": 7.86,
+        "high": 13.99
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-206",
+        "mid": 16.57,
+        "low": 12.27,
+        "high": 21.43
+       },
+       "minor": {
+        "claim": "saeri-delphi-207",
+        "mid": 28.23,
+        "low": 24.41,
+        "high": 32.35
+       },
+       "substantial": {
+        "claim": "saeri-delphi-208",
+        "mid": 31.54,
+        "low": 27.51,
+        "high": 35.63
+       },
+       "severe": {
+        "claim": "saeri-delphi-209",
+        "mid": 16.72,
+        "low": 13.78,
+        "high": 19.98
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-210",
+        "mid": 6.95,
+        "low": 4.83,
+        "high": 9.34
+       }
+      }
+     }
+    },
+    {
+     "id": "1.2",
+     "name": "Exposure to toxic content",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-111",
+        "mid": 12.53,
+        "low": 7.19,
+        "high": 19.19
+       },
+       "minor": {
+        "claim": "saeri-delphi-112",
+        "mid": 24.72,
+        "low": 19.11,
+        "high": 31.22
+       },
+       "substantial": {
+        "claim": "saeri-delphi-113",
+        "mid": 33.41,
+        "low": 28.16,
+        "high": 38.75
+       },
+       "severe": {
+        "claim": "saeri-delphi-114",
+        "mid": 19.61,
+        "low": 15.64,
+        "high": 23.72
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-115",
+        "mid": 9.73,
+        "low": 6.19,
+        "high": 13.83
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-116",
+        "mid": 20.75,
+        "low": 14.25,
+        "high": 28.36
+       },
+       "minor": {
+        "claim": "saeri-delphi-117",
+        "mid": 35.9,
+        "low": 29.83,
+        "high": 42.54
+       },
+       "substantial": {
+        "claim": "saeri-delphi-118",
+        "mid": 23.39,
+        "low": 19.33,
+        "high": 27.5
+       },
+       "severe": {
+        "claim": "saeri-delphi-119",
+        "mid": 12.43,
+        "low": 9.25,
+        "high": 15.81
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-120",
+        "mid": 7.53,
+        "low": 4.04,
+        "high": 11.76
+       }
+      }
+     }
+    }
+   ],
+   "not_rated": [
+    "X.1"
+   ],
+   "caveat_claims": [
+    "saeri-delphi-001",
+    "saeri-delphi-002"
+   ],
+   "source": "saeri-2026-delphi-ai-risks",
+   "related": "https://acristia.org/aiwelfare/index.html#related-saeri"
+  }
+ },
  "sources": [
   "fang-2025-chatbot-psychosocial-rct",
   "ferrari-2013-depression-burden-gbd2010",
@@ -1697,12 +1873,42 @@
  "provenance": {
   "model": "models/chatbots_mental_health.py",
   "card_source": "cards/chatbots-mental-health.md",
-  "commit": "0f9074f",
+  "commit": "4b4082a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "4b4082a",
+   "date": "2026-12-14",
+   "change": "Literature section: its module counts as a card input, so its changes reach card changelogs",
+   "why": "Removing cards.yaml from the inputs dropped the commit that added the section from every card's changelog, and the withdrawal never appeared."
+  },
+  {
+   "commit": "9aaa619",
+   "date": "2026-12-14",
+   "change": "Withdraw the Lancet pathway-to-card matching: it was not done properly",
+   "why": "The matching rested only on the paraphrase in claim lancet-commission-ai-007, without rereading the main text or the appendix (neither was on this computer). Cards now say which pathways touch them is not yet assessed and link to the method, written up in docs/reference/lancet-commission-ai.md like the MIT mapping; the Related work tab summarises it. Roadmap: do it on Alex.local, where both PDFs are."
+  },
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
+  {
+   "commit": "e3e18e3",
+   "date": "2026-12-14",
+   "change": "[DATALAD RUNCMD] Extract Saeri et al.'s severity distributions as claims",
+   "why": "All 24 subdomains x 2 scenarios x 5 levels (maintainer, 2026-12-14), so cards can show the panel's ratings for their MIT subdomains."
+  },
+  {
+   "commit": "9893015",
+   "date": "2026-12-14",
+   "change": "Saeri et al.: extraction script and the two claims on what the severity levels mean",
+   "why": "The levels mix deaths, money and intangible harm (p. 8); every card that shows the panel's ratings cites these two claims as its caveat."
+  },
   {
    "commit": "0f9074f",
    "date": "2026-12-10",
@@ -1728,34 +1934,10 @@
    "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
   },
   {
-   "commit": "329c3fb",
+   "commit": "3353db9",
    "date": "2026-12-04",
-   "change": "Chatbots and mental health: GBD disability weights and the Therabot full text replace two assumptions",
-   "why": "The disability weight (assumption 015, 0.15-0.5) and the trial's baseline symptom score (assumption 020, 12-18) were both speculation. Salomon et al. 2015 gives GBD's weights for mild, moderate and severe depressive episodes (0.145, 0.396, 0.658); the model now spans mild to severe as a 90% range, since the severity mix among heavy users is unknown. The Therabot full text (supplied by the maintainer) names the scale (PHQ-9) and gives the baseline score (15.63), so the trial effect is now read against the trial's own baseline. Claims 016-017 now cite Table 1 of the full text; their values are unchanged. The abstract-only source is marked superseded."
-  },
-  {
-   "commit": "36f101f",
-   "date": "2026-12-04",
-   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
-   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
-  },
-  {
-   "commit": "9a6fa5a",
-   "date": "2026-12-03",
-   "change": "Remove the mock data (D13 retired); handover note for next session",
-   "why": "Real cards now cover what the invented bio-misuse card demonstrated, so the mock/ tree is deleted (it stays in git history) and the validator rejects invented data anywhere. Tests move onto real cards: air pollution as the full D4 card, bio misuse as the tail-dominated risk, and every triage card in the committed-cards and template checks (72 tests). The CLI's mock code paths are now inert and are removed next session. CLAUDE.md, D13, the task briefs and the roadmap record the change; the roadmap's \"Pick up here\" section lists where to resume. Formatting brought in line with ruff."
-  },
-  {
-   "commit": "12d046d",
-   "date": "2026-12-03",
-   "change": "Chatbots and mental health (triage): unknown, and the sign is unsettled",
-   "why": "The net is harmful in about two thirds of futures and its size runs from millions of DALYs averted to millions lost, so the verdict is unknown. Both components are around 1e6 DALYs against no modern AI. What decides it is how much of the cross-sectional link between heavy personal chatbot use and depression (Perlis et al., OR 1.29) chatbots cause; the one randomised trial (Fang et al.) found no effect of assigned use. The benefit side uses the Therabot trial's abstract (8-week symptom change vs waitlist), scaled down by an assumed share retained with general chatbots."
-  },
-  {
-   "commit": "8d8936e",
-   "date": "2026-12-03",
-   "change": "Chatbots and mental health: sources and harm-side claims; labour sources",
-   "why": "Triage (D18) for chatbots and mental health starts from the harm side: Perlis et al. (daily generative-AI use and moderate depression, OR 1.29, cross-sectional), Fang et al.'s randomised trial (no effect of assigned condition; heavier voluntary use worse), and OpenAI's shares of users showing crisis signals. Four flagged assumptions carry the estimate, chief among them how much of the association is causal. The benefit side waits for the Therabot trial; GBD disability weights are on the fetch list."
+   "change": "Lancet Commission reference page: what the 10.4 billion amenable DALYs for AI measure",
+   "why": "Readers will meet the Commission's AI figure and ask how it relates to the cards. Read the appendix method (section 3.11) and the main text (5.11) and extracted 21 claims as a reference set (not a card). Main findings: \"malicious use of AI\" is built from forecasts of AI-caused catastrophe in general, loss of control included; the figure is a pessimistic forecaster's expected burden (median + 3 MAD, about 1.8% extinction and 13% catastrophe by 2100) minus a no-AI scenario; the zero lower bound is assumed; and risk is spread evenly over 75 years, so it cannot be compared with or added to the 2026-2031 cards."
   }
  ]
 }

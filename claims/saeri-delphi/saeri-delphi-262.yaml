@@ -1,0 +1,32 @@
+id: saeri-delphi-262
+risk: saeri-delphi
+claim_type: estimate
+source: saeri-2026-delphi-ai-risks-data
+locator:
+  table: 'safe_for_osf/delphi_snapshot.rds, element severity_aggregate: risk_number 17 (subdomain 6.5), scenario bau, level minor; columns pct, pct_ci_lower, pct_ci_upper'
+quote: minor
+quantity: severity_level_probability
+description: 'The expert panel''s mean probability that harm from MIT subdomain 6.5 (Governance failure) reaches the ''minor'' severity level between late 2025 and late 2030, under business as usual (no additional AI-specific risk mitigations).'
+value:
+  interval:
+    low: 10.97
+    mid: 13.38
+    high: 15.99
+    kind: ci95
+units: percent (mean across experts of their probability for this level)
+geography: global
+time_window:
+  start: 2025
+  end: 2030
+  per: period
+counterfactual: unspecified
+conditions: 'Scenario: business as usual (no additional AI-specific risk mitigations). Interval: bootstrap 95% CI of the panel mean. Each severity level spans several areas of harm at once, so it is not a death toll (claims saeri-delphi-001, -002).'
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- subdomain/6-5
+- scenario/bau
+- level/minor
+notes: 'Level name quoted (a data file has no prose). Value read by related_work/saeri-delphi/extract_claims.R, not by hand.'
+extracted_by: Script related_work/saeri-delphi/extract_claims.R (written by Claude Code, Opus 5.5), for review
+extracted_on: '2026-12-14'

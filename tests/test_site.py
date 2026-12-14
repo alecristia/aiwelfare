@@ -326,7 +326,19 @@ def test_overview_explains_itself_to_a_cold_reader(built):
     text = re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", "", index, flags=re.S))
     assert not re.search(r"\(D\d+\)|docs/roadmap|Modelling decisions", text)
     card = (built / f"cards/{NET}.html").read_text()
-    assert "index.html#about" in card
+    assert "index.html#overview" in card  # the Overview tab holds "What this is"
+
+
+def test_card_pages_carry_the_tabs_and_link_to_related_work(built):
+    """D18, amended 2026-12-14: card pages reach every tab without the back button, and their
+    literature section links to the three works on the Related work tab of this copy."""
+    page = (built / f"cards/{NET}.html").read_text()
+    for k, _ in site.TABS:
+        assert f'href="../index.html#{k}"' in page, k
+    for anchor in ("related-lancet", "related-mit", "related-saeri"):
+        assert f'href="../index.html#{anchor}"' in page, anchor
+        assert f'id="{anchor}"' in (built / "index.html").read_text(), anchor
+    assert "acristia.org/aiwelfare/index.html" not in page
 
 
 def test_triage_card_page(built):

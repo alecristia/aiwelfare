@@ -1766,6 +1766,182 @@
    }
   ]
  },
+ "literature": {
+  "lancet": {
+   "matching": "not yet assessed",
+   "matching_method": "https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet",
+   "figure": {
+    "claim": "lancet-commission-ai-001",
+    "value": 10.4,
+    "units": "billion DALYs, cumulative",
+    "window": [
+     2025,
+     2100
+    ]
+   },
+   "claims": [
+    "lancet-commission-ai-001",
+    "lancet-commission-ai-007"
+   ],
+   "related": "https://acristia.org/aiwelfare/index.html#related-lancet"
+  },
+  "mit": {
+   "related": "https://acristia.org/aiwelfare/index.html#related-mit"
+  },
+  "saeri": {
+   "subdomains": [
+    {
+     "id": "4.1",
+     "name": "Disinformation, surveillance, and influence at scale",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-171",
+        "mid": 6.53,
+        "low": 4.34,
+        "high": 9.08
+       },
+       "minor": {
+        "claim": "saeri-delphi-172",
+        "mid": 14.1,
+        "low": 11.39,
+        "high": 16.92
+       },
+       "substantial": {
+        "claim": "saeri-delphi-173",
+        "mid": 31.48,
+        "low": 27.77,
+        "high": 35.22
+       },
+       "severe": {
+        "claim": "saeri-delphi-174",
+        "mid": 35.3,
+        "low": 30.6,
+        "high": 40.07
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-175",
+        "mid": 12.6,
+        "low": 9.26,
+        "high": 16.42
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-176",
+        "mid": 13.58,
+        "low": 9.33,
+        "high": 18.2
+       },
+       "minor": {
+        "claim": "saeri-delphi-177",
+        "mid": 23.37,
+        "low": 19.64,
+        "high": 27.08
+       },
+       "substantial": {
+        "claim": "saeri-delphi-178",
+        "mid": 31.75,
+        "low": 27.86,
+        "high": 35.72
+       },
+       "severe": {
+        "claim": "saeri-delphi-179",
+        "mid": 24.16,
+        "low": 19.61,
+        "high": 29.02
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-180",
+        "mid": 7.13,
+        "low": 4.82,
+        "high": 9.77
+       }
+      }
+     }
+    },
+    {
+     "id": "4.2",
+     "name": "Cyberattacks, weapon development or use, and mass harm",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-181",
+        "mid": 4.64,
+        "low": 2.81,
+        "high": 6.81
+       },
+       "minor": {
+        "claim": "saeri-delphi-182",
+        "mid": 12.8,
+        "low": 9.92,
+        "high": 15.9
+       },
+       "substantial": {
+        "claim": "saeri-delphi-183",
+        "mid": 32.55,
+        "low": 27.8,
+        "high": 37.34
+       },
+       "severe": {
+        "claim": "saeri-delphi-184",
+        "mid": 29,
+        "low": 24.39,
+        "high": 33.79
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-185",
+        "mid": 21,
+        "low": 15.26,
+        "high": 27.52
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-186",
+        "mid": 8.53,
+        "low": 5.79,
+        "high": 11.56
+       },
+       "minor": {
+        "claim": "saeri-delphi-187",
+        "mid": 22.4,
+        "low": 18.44,
+        "high": 26.41
+       },
+       "substantial": {
+        "claim": "saeri-delphi-188",
+        "mid": 34.49,
+        "low": 30.25,
+        "high": 38.8
+       },
+       "severe": {
+        "claim": "saeri-delphi-189",
+        "mid": 22.69,
+        "low": 18.31,
+        "high": 27.48
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-190",
+        "mid": 11.9,
+        "low": 7.97,
+        "high": 16.74
+       }
+      }
+     }
+    }
+   ],
+   "not_rated": [
+    "4.0"
+   ],
+   "caveat_claims": [
+    "saeri-delphi-001",
+    "saeri-delphi-002"
+   ],
+   "source": "saeri-2026-delphi-ai-risks",
+   "related": "https://acristia.org/aiwelfare/index.html#related-saeri"
+  }
+ },
  "sources": [
   "fri-2024-forecasting-nuclear-risk",
   "ucdp-2025-organised-violence-2024",
@@ -1838,12 +2014,42 @@
  "provenance": {
   "model": "models/conflict_power.py",
   "card_source": "cards/conflict-power.md",
-  "commit": "0f9074f",
+  "commit": "4b4082a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "4b4082a",
+   "date": "2026-12-14",
+   "change": "Literature section: its module counts as a card input, so its changes reach card changelogs",
+   "why": "Removing cards.yaml from the inputs dropped the commit that added the section from every card's changelog, and the withdrawal never appeared."
+  },
+  {
+   "commit": "9aaa619",
+   "date": "2026-12-14",
+   "change": "Withdraw the Lancet pathway-to-card matching: it was not done properly",
+   "why": "The matching rested only on the paraphrase in claim lancet-commission-ai-007, without rereading the main text or the appendix (neither was on this computer). Cards now say which pathways touch them is not yet assessed and link to the method, written up in docs/reference/lancet-commission-ai.md like the MIT mapping; the Related work tab summarises it. Roadmap: do it on Alex.local, where both PDFs are."
+  },
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
+  {
+   "commit": "e3e18e3",
+   "date": "2026-12-14",
+   "change": "[DATALAD RUNCMD] Extract Saeri et al.'s severity distributions as claims",
+   "why": "All 24 subdomains x 2 scenarios x 5 levels (maintainer, 2026-12-14), so cards can show the panel's ratings for their MIT subdomains."
+  },
+  {
+   "commit": "9893015",
+   "date": "2026-12-14",
+   "change": "Saeri et al.: extraction script and the two claims on what the severity levels mean",
+   "why": "The levels mix deaths, money and intangible harm (p. 8); every card that shows the panel's ratings cites these two claims as its caveat."
+  },
   {
    "commit": "0f9074f",
    "date": "2026-12-10",
@@ -1867,6 +2073,12 @@
    "date": "2026-12-04",
    "change": "Conflict and power concentration (triage): plausibly large, driven by AI's share of nuclear risk",
    "why": "Three pathways, agreed with the maintainer: nuclear escalation, AI targeting in wars, and AI-driven autocratisation. Nuclear dominates. FRI's 2024 survey gives the chance of a nuclear catastrophe (10M+ deaths) before 2045, 5% from experts and 1% from superforecasters, and how much a framework and moratorium on high-risk AI in nuclear command and control would cut it (to 0.8x and 0.93x at the medians): read as AI's share of the risk, one variant per group (D14). A small share of a small chance of tens to hundreds of millions of deaths gives about 10^6 DALYs over 2027-2031 against AI frozen at 2026. The top crux is deaths given a catastrophe (an assumption)."
+  },
+  {
+   "commit": "3353db9",
+   "date": "2026-12-04",
+   "change": "Lancet Commission reference page: what the 10.4 billion amenable DALYs for AI measure",
+   "why": "Readers will meet the Commission's AI figure and ask how it relates to the cards. Read the appendix method (section 3.11) and the main text (5.11) and extracted 21 claims as a reference set (not a card). Main findings: \"malicious use of AI\" is built from forecasts of AI-caused catastrophe in general, loss of control included; the figure is a pessimistic forecaster's expected burden (median + 3 MAD, about 1.8% extinction and 13% catastrophe by 2100) minus a no-AI scenario; the zero lower bound is assumed; and risk is spread evenly over 75 years, so it cannot be compared with or added to the 2026-2031 cards."
   }
  ]
 }

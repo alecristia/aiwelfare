@@ -1,0 +1,20 @@
+id: saeri-delphi-002
+risk: saeri-delphi
+claim_type: qualitative
+source: saeri-2026-delphi-ai-risks
+locator:
+  page: 8
+  section: Risk Severity, footnote b
+quote: experts may have focused on one of these harm domains at the expense of others
+quantity: severity_rating_caveat
+description: The authors caution that, because each severity level spans several areas of harm, an expert's rating may
+  reflect only one of them (for example financial loss, if it was easier to quantify).
+units: not applicable
+geography: global
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- severity-scale
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-14'

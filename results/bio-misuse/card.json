@@ -1113,6 +1113,182 @@
    }
   ]
  },
+ "literature": {
+  "lancet": {
+   "matching": "not yet assessed",
+   "matching_method": "https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet",
+   "figure": {
+    "claim": "lancet-commission-ai-001",
+    "value": 10.4,
+    "units": "billion DALYs, cumulative",
+    "window": [
+     2025,
+     2100
+    ]
+   },
+   "claims": [
+    "lancet-commission-ai-001",
+    "lancet-commission-ai-007"
+   ],
+   "related": "https://acristia.org/aiwelfare/index.html#related-lancet"
+  },
+  "mit": {
+   "related": "https://acristia.org/aiwelfare/index.html#related-mit"
+  },
+  "saeri": {
+   "subdomains": [
+    {
+     "id": "4.2",
+     "name": "Cyberattacks, weapon development or use, and mass harm",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-181",
+        "mid": 4.64,
+        "low": 2.81,
+        "high": 6.81
+       },
+       "minor": {
+        "claim": "saeri-delphi-182",
+        "mid": 12.8,
+        "low": 9.92,
+        "high": 15.9
+       },
+       "substantial": {
+        "claim": "saeri-delphi-183",
+        "mid": 32.55,
+        "low": 27.8,
+        "high": 37.34
+       },
+       "severe": {
+        "claim": "saeri-delphi-184",
+        "mid": 29,
+        "low": 24.39,
+        "high": 33.79
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-185",
+        "mid": 21,
+        "low": 15.26,
+        "high": 27.52
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-186",
+        "mid": 8.53,
+        "low": 5.79,
+        "high": 11.56
+       },
+       "minor": {
+        "claim": "saeri-delphi-187",
+        "mid": 22.4,
+        "low": 18.44,
+        "high": 26.41
+       },
+       "substantial": {
+        "claim": "saeri-delphi-188",
+        "mid": 34.49,
+        "low": 30.25,
+        "high": 38.8
+       },
+       "severe": {
+        "claim": "saeri-delphi-189",
+        "mid": 22.69,
+        "low": 18.31,
+        "high": 27.48
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-190",
+        "mid": 11.9,
+        "low": 7.97,
+        "high": 16.74
+       }
+      }
+     }
+    },
+    {
+     "id": "1.2",
+     "name": "Exposure to toxic content",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-111",
+        "mid": 12.53,
+        "low": 7.19,
+        "high": 19.19
+       },
+       "minor": {
+        "claim": "saeri-delphi-112",
+        "mid": 24.72,
+        "low": 19.11,
+        "high": 31.22
+       },
+       "substantial": {
+        "claim": "saeri-delphi-113",
+        "mid": 33.41,
+        "low": 28.16,
+        "high": 38.75
+       },
+       "severe": {
+        "claim": "saeri-delphi-114",
+        "mid": 19.61,
+        "low": 15.64,
+        "high": 23.72
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-115",
+        "mid": 9.73,
+        "low": 6.19,
+        "high": 13.83
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-116",
+        "mid": 20.75,
+        "low": 14.25,
+        "high": 28.36
+       },
+       "minor": {
+        "claim": "saeri-delphi-117",
+        "mid": 35.9,
+        "low": 29.83,
+        "high": 42.54
+       },
+       "substantial": {
+        "claim": "saeri-delphi-118",
+        "mid": 23.39,
+        "low": 19.33,
+        "high": 27.5
+       },
+       "severe": {
+        "claim": "saeri-delphi-119",
+        "mid": 12.43,
+        "low": 9.25,
+        "high": 15.81
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-120",
+        "mid": 7.53,
+        "low": 4.04,
+        "high": 11.76
+       }
+      }
+     }
+    }
+   ],
+   "not_rated": [
+    "4.0"
+   ],
+   "caveat_claims": [
+    "saeri-delphi-001",
+    "saeri-delphi-002"
+   ],
+   "source": "saeri-2026-delphi-ai-risks",
+   "related": "https://acristia.org/aiwelfare/index.html#related-saeri"
+  }
+ },
  "sources": [
   "anthropic-2025-asl3-activation",
   "righetti-2025-ai-bioterrorism-risk",
@@ -1154,12 +1330,42 @@
  "provenance": {
   "model": "models/bio_misuse.py",
   "card_source": "cards/bio-misuse.md",
-  "commit": "0f9074f",
+  "commit": "4b4082a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "4b4082a",
+   "date": "2026-12-14",
+   "change": "Literature section: its module counts as a card input, so its changes reach card changelogs",
+   "why": "Removing cards.yaml from the inputs dropped the commit that added the section from every card's changelog, and the withdrawal never appeared."
+  },
+  {
+   "commit": "9aaa619",
+   "date": "2026-12-14",
+   "change": "Withdraw the Lancet pathway-to-card matching: it was not done properly",
+   "why": "The matching rested only on the paraphrase in claim lancet-commission-ai-007, without rereading the main text or the appendix (neither was on this computer). Cards now say which pathways touch them is not yet assessed and link to the method, written up in docs/reference/lancet-commission-ai.md like the MIT mapping; the Related work tab summarises it. Roadmap: do it on Alex.local, where both PDFs are."
+  },
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
+  {
+   "commit": "e3e18e3",
+   "date": "2026-12-14",
+   "change": "[DATALAD RUNCMD] Extract Saeri et al.'s severity distributions as claims",
+   "why": "All 24 subdomains x 2 scenarios x 5 levels (maintainer, 2026-12-14), so cards can show the panel's ratings for their MIT subdomains."
+  },
+  {
+   "commit": "9893015",
+   "date": "2026-12-14",
+   "change": "Saeri et al.: extraction script and the two claims on what the severity levels mean",
+   "why": "The levels mix deaths, money and intangible harm (p. 8); every card that shows the panel's ratings cites these two claims as its caveat."
+  },
   {
    "commit": "0f9074f",
    "date": "2026-12-10",
@@ -1179,22 +1385,16 @@
    "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
   },
   {
+   "commit": "3353db9",
+   "date": "2026-12-04",
+   "change": "Lancet Commission reference page: what the 10.4 billion amenable DALYs for AI measure",
+   "why": "Readers will meet the Commission's AI figure and ask how it relates to the cards. Read the appendix method (section 3.11) and the main text (5.11) and extracted 21 claims as a reference set (not a card). Main findings: \"malicious use of AI\" is built from forecasts of AI-caused catastrophe in general, loss of control included; the figure is a pessimistic forecaster's expected burden (median + 3 MAD, about 1.8% extinction and 13% catastrophe by 2100) minus a no-AI scenario; the zero lower bound is assumed; and risk is spread evenly over 75 years, so it cannot be compared with or added to the 2026-2031 cards."
+  },
+  {
    "commit": "36f101f",
    "date": "2026-12-04",
    "change": "Remove the inert mock code paths and the mock field (D13, retired)",
    "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
-  },
-  {
-   "commit": "72c2c1f",
-   "date": "2026-12-03",
-   "change": "Bio misuse (triage): plausibly large and tail-dominated",
-   "why": "Righetti (GovAI 2025) and his expert and superforecaster reviewers put AI lab-and-operations coaching for lone actors at 8,000-14,000 expected epidemic deaths a year (90% ranges up to 250,000-305,000), against about 2,000 without it. Counting only the AI-added part, and only as far as the uplift is realised past safeguards (an assumed small share in 2026, growing by 2031), gives a median of about 1e5 DALYs over 2027-2031 with a 90% range up to 4.8M; the top 5% of futures give 62% of the expected value. The deciding assumption is how much of the uplift is realised by 2031. Virus discovery and state actors are not modelled."
-  },
-  {
-   "commit": "47459ff",
-   "date": "2026-12-03",
-   "change": "Bio misuse (real, triage): Righetti's model and a developer's uplift evidence",
-   "why": "Righetti (GovAI 2025) estimates that AI uplift for lone actors could raise the annual chance of an epidemic from 0.15% to 1.0%, about 12,000 extra expected deaths a year, conditional on a capability scenario. Anthropic's ASL-3 disclosure (a developer self-report) is recorded as context for how far that scenario is already reached. Claims start at bio-misuse-101 so as not to collide with the mock card's IDs. The report PDF, with the distributions the model needs, is annexed but not yet read."
   }
  ]
 }

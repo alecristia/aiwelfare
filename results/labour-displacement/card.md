@@ -73,6 +73,22 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/labour-displacement`.
 
+## Sources
+
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
+
+- **World Economic Forum (2026).** *Future of Jobs Report 2027*. World Economic Forum (Insight Report). <https://www.weforum.org/publications/>
+  - <a id="claim-labour-displacement-001"></a>**001** (Chapter 2, "Technological transformation" (with Figure 2.6)): “trend (19 million and 18 million, respectively), with a net effect close to zero”
+- **Christina Gathmann et al. (2020).** *In Sickness and in Health: Job Displacement and Health Spillovers in Couples (IZA Discussion Paper 13329)*. IZA Institute of Labor Economics. <https://www.iza.org/publications/dp/13329>
+  - <a id="claim-labour-displacement-002"></a>**002** (p. 2, Introduction): “For every 10,000 displaced men, there are 27 additional deaths in the first five years after job loss.”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-labour-displacement-004"></a>**004**: Share of jobs displaced by AI that end in a worker's involuntary job loss (rather than attrition, retirement, internal redeployment or roles not refilled). Employers' "displaced" jobs (claim 001) include roles that shrink through attrition or are not refilled; only some become layoffs like the plant closures behind the mortality estimate. Read as a 90% range.
+  - <a id="claim-labour-displacement-005"></a>**005**: Share of workers who lose their job to AI who are men. Men's job loss raised household mortality and women's did not (claim 003), so only men's displacement is counted. Roles most exposed to generative AI (clerical, administrative, customer service) employ many women, while others employ more men; no gender split of AI displacement was found. Read as a 90% range.
+  - <a id="claim-labour-displacement-006"></a>**006**: Excess mortality after job loss worldwide, as a multiple of the Finnish estimate (claim 002). Finland's welfare state cushions job loss, which argues for larger effects elsewhere (US estimates of the mortality effect of job loss are larger); but AI-displaced workers may be younger, better educated and re-employed faster than 1990s plant-closure workers, and the Finnish displacement happened in a deep recession. Read as a 90% range.
+  - <a id="claim-labour-displacement-007"></a>**007**: DALYs lost per excess death after job loss (displaced men and their partners). The deaths fall on working-age adults and their partners, mostly in middle age, so each costs a few decades of life expectancy; morbidity before death is not counted. Read as a 90% range.
+  - <a id="claim-labour-displacement-008"></a>**008**: Share of the AI-attributed job displacement in 2027-2032 that comes from AI capabilities beyond 2026 levels (rather than wider adoption of what already exists). Employers' expectations mix adopting today's tools with the agentic capabilities they expect next; agentic AI is named alongside generative AI in the trend (claim 001), which points to a large share from further progress. Read as a 90% range.
+
+
 ## What a full card would add
 
 - Mortality after job loss outside Finland and outside a recession, especially for the white-collar roles generative AI affects most (e.g. Sullivan and von Wachter's US estimates).
@@ -83,7 +99,17 @@ All inputs, ranked: `aiwelfare cruxes risk/labour-displacement`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
-## In the MIT AI Risk Repository
+## Complementary perspectives in previous literature
+
+Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
+
+### The *Lancet* Commission on 21st-century threats to health
+
+The Commission puts the health at stake from “malicious use of AI” at 10.4 billion DALYs, cumulative over 2025–2100 (claim `lancet-commission-ai-001`): the same unit as this card, over 75 years. It names three pathways (claim `lancet-commission-ai-007`); which of them touch this card has not yet been assessed, because that needs a close reading of its main text and appendix ([how it will be done](https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet)). It counts only global catastrophes, in which at least a tenth of humanity dies, and gives no split by pathway or year, so its figure cannot be set beside this card's.
+
+More: [the Commission on the Related work tab](https://acristia.org/aiwelfare/index.html#related-lancet).
+
+### Relevant entries in the MIT AI Risk Repository
 
 **26 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 43 entries (of 1,835). Main subdomains (entries): 6.2 Increased inequality and decline in employment quality (33), 6.0 Socioeconomic & Environmental (domain only) (6), 6.3 Economic and cultural devaluation of human effort (3).
 
@@ -140,21 +166,31 @@ All inputs, ranked: `aiwelfare cruxes risk/labour-displacement`.
 
 *An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/labour-displacement`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
 
+More: [the repository on the Related work tab](https://acristia.org/aiwelfare/index.html#related-mit).
 
-## Sources
+### Related estimates within Saeri et al.
 
-Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
+In a Delphi study, Saeri et al. (2026) asked experts how likely the harm from each MIT subdomain is to reach each of five severity levels between late 2025 and late 2030, with and without stronger mitigations. **These ratings cannot be compared with this card's DALYs.** Each level is met by any one of several kinds of harm: “catastrophic” means more than a million deaths, more than USD 100 billion, or civilisation-scale intangible harm (claim `saeri-delphi-001`), and the authors note that experts may have rated one kind of harm only (claim `saeri-delphi-002`).
 
-- **World Economic Forum (2026).** *Future of Jobs Report 2027*. World Economic Forum (Insight Report). <https://www.weforum.org/publications/>
-  - <a id="claim-labour-displacement-001"></a>**001** (Chapter 2, "Technological transformation" (with Figure 2.6)): “trend (19 million and 18 million, respectively), with a net effect close to zero”
-- **Christina Gathmann et al. (2020).** *In Sickness and in Health: Job Displacement and Health Spillovers in Couples (IZA Discussion Paper 13329)*. IZA Institute of Labor Economics. <https://www.iza.org/publications/dp/13329>
-  - <a id="claim-labour-displacement-002"></a>**002** (p. 2, Introduction): “For every 10,000 displaced men, there are 27 additional deaths in the first five years after job loss.”
-- **Speculation, with no source** (the value is the project's own judgement):
-  - <a id="claim-labour-displacement-004"></a>**004**: Share of jobs displaced by AI that end in a worker's involuntary job loss (rather than attrition, retirement, internal redeployment or roles not refilled). Employers' "displaced" jobs (claim 001) include roles that shrink through attrition or are not refilled; only some become layoffs like the plant closures behind the mortality estimate. Read as a 90% range.
-  - <a id="claim-labour-displacement-005"></a>**005**: Share of workers who lose their job to AI who are men. Men's job loss raised household mortality and women's did not (claim 003), so only men's displacement is counted. Roles most exposed to generative AI (clerical, administrative, customer service) employ many women, while others employ more men; no gender split of AI displacement was found. Read as a 90% range.
-  - <a id="claim-labour-displacement-006"></a>**006**: Excess mortality after job loss worldwide, as a multiple of the Finnish estimate (claim 002). Finland's welfare state cushions job loss, which argues for larger effects elsewhere (US estimates of the mortality effect of job loss are larger); but AI-displaced workers may be younger, better educated and re-employed faster than 1990s plant-closure workers, and the Finnish displacement happened in a deep recession. Read as a 90% range.
-  - <a id="claim-labour-displacement-007"></a>**007**: DALYs lost per excess death after job loss (displaced men and their partners). The deaths fall on working-age adults and their partners, mostly in middle age, so each costs a few decades of life expectancy; morbidity before death is not counted. Read as a 90% range.
-  - <a id="claim-labour-displacement-008"></a>**008**: Share of the AI-attributed job displacement in 2027-2032 that comes from AI capabilities beyond 2026 levels (rather than wider adoption of what already exists). Employers' expectations mix adopting today's tools with the agentic capabilities they expect next; agentic AI is named alongside generative AI in the trend (claim 001), which points to a large share from further progress. Read as a 90% range.
+The panel's mean probability for each level, for this card's main subdomains:
+
+| Subdomain | Scenario | Negligible | Minor | Substantial | Severe | Catastrophic |
+|---|---|---|---|---|---|---|
+| 6.2 Increased inequality and decline in employment quality | business as usual | 6% | 11% | 36% | 30% | 17% |
+| 6.2 Increased inequality and decline in employment quality | pragmatic mitigations | 11% | 23% | 34% | 22% | 11% |
+| 6.3 Economic and cultural devaluation of human effort | business as usual | 5% | 22% | 36% | 28% | 9% |
+| 6.3 Economic and cultural devaluation of human effort | pragmatic mitigations | 10% | 33% | 35% | 16% | 6% |
+
+*Not rated in the study: 6.0 (entries the repository placed in a domain but no subdomain).*
+
+More: [Saeri et al. on the Related work tab](https://acristia.org/aiwelfare/index.html#related-saeri).
+
+```
+aiwelfare literature risk/labour-displacement  # this section's data, with claim IDs
+aiwelfare claims risk/lancet-commission-ai     # the Commission's figures, quoted
+aiwelfare index risk/labour-displacement       # every MIT entry mapped to this card
+aiwelfare claims risk/saeri-delphi             # every Saeri et al. rating, with its CI
+```
 
 ```
 aiwelfare cruxes risk/labour-displacement                       # every parameter, by how much it moves the estimate
@@ -163,6 +199,6 @@ aiwelfare claims risk/labour-displacement                       # every claim, w
 aiwelfare rerun risk/labour-displacement                        # reproduce every number here
 ```
 
-*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `4b4082a` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

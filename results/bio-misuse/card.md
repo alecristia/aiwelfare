@@ -74,6 +74,21 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/bio-misuse`.
 
+## Sources
+
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
+
+- **Luca Righetti (2025).** *Dual-Use AI Capabilities and the Risk of Bioterrorism: Converting Capability Evaluations to Risk Assessments*. Centre for the Governance of AI (GovAI). <https://www.governance.ai/research-paper/dual-use-ai-capabilities-and-the-risk-of-bioterrorism-converting-capability-evaluations-to-risk-assessments>
+  - <a id="claim-bio-misuse-106"></a>**106** (p. 4, Executive summary): “This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].”
+  - <a id="claim-bio-misuse-107"></a>**107** (p. 4, Executive summary): “This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].”
+  - <a id="claim-bio-misuse-108"></a>**108** (p. 4, Executive summary): “or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]”
+  - <a id="claim-bio-misuse-109"></a>**109** (p. 4, Executive summary): “or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-bio-misuse-111"></a>**111**: Share of the 'AI Lab & Ops Coach' scenario's added risk that is realised in 2026, given the capabilities available to would-be attackers and the safeguards in place. In 2025 a developer could no longer rule out meaningful uplift and its trials found some uplift on acquisition tasks, with critical failures remaining (claims 104, 105); safeguards such as classifiers target exactly this misuse, and Righetti's scenario is 'absent further mitigations'. So part of the scenario may already be realised, most likely a small part. Read as a 90% range.
+  - <a id="claim-bio-misuse-112"></a>**112**: Share of the remaining (not yet realised) 'AI Lab & Ops Coach' added risk that becomes realised by 2031. Biological capabilities of frontier models have been rising fast, and open-weight models trail closed ones by about a year, which limits what safeguards can hold back; but wet-lab skills are hard to teach remotely and synthesis screening and law enforcement remain barriers. Wide range, read as a 90% range; linear between 2026 and 2031.
+  - <a id="claim-bio-misuse-113"></a>**113**: DALYs lost per death in an engineered epidemic, with illness among survivors. Epidemic deaths span all ages; influenza-like pathogens kill mostly older people (fewer years lost per death), while some past pandemics killed young adults; survivors' illness adds a little. Read as a 90% range.
+
+
 ## What a full card would add
 
 - AI-assisted virus discovery, which Righetti estimates would raise expected deaths several-fold above the coaching scenario.
@@ -84,7 +99,17 @@ All inputs, ranked: `aiwelfare cruxes risk/bio-misuse`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
-## In the MIT AI Risk Repository
+## Complementary perspectives in previous literature
+
+Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
+
+### The *Lancet* Commission on 21st-century threats to health
+
+The Commission puts the health at stake from “malicious use of AI” at 10.4 billion DALYs, cumulative over 2025–2100 (claim `lancet-commission-ai-001`): the same unit as this card, over 75 years. It names three pathways (claim `lancet-commission-ai-007`); which of them touch this card has not yet been assessed, because that needs a close reading of its main text and appendix ([how it will be done](https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet)). It counts only global catastrophes, in which at least a tenth of humanity dies, and gives no split by pathway or year, so its figure cannot be set beside this card's.
+
+More: [the Commission on the Related work tab](https://acristia.org/aiwelfare/index.html#related-lancet).
+
+### Relevant entries in the MIT AI Risk Repository
 
 **35 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 62 entries (of 1,835). Main subdomains (entries): 4.2 Cyberattacks, weapon development or use, and mass harm (34), 4.0 Malicious Actors & Misuse (domain only) (23), 1.2 Exposure to toxic content (2).
 
@@ -160,20 +185,31 @@ All inputs, ranked: `aiwelfare cruxes risk/bio-misuse`.
 
 *An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/bio-misuse`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
 
+More: [the repository on the Related work tab](https://acristia.org/aiwelfare/index.html#related-mit).
 
-## Sources
+### Related estimates within Saeri et al.
 
-Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
+In a Delphi study, Saeri et al. (2026) asked experts how likely the harm from each MIT subdomain is to reach each of five severity levels between late 2025 and late 2030, with and without stronger mitigations. **These ratings cannot be compared with this card's DALYs.** Each level is met by any one of several kinds of harm: “catastrophic” means more than a million deaths, more than USD 100 billion, or civilisation-scale intangible harm (claim `saeri-delphi-001`), and the authors note that experts may have rated one kind of harm only (claim `saeri-delphi-002`).
 
-- **Luca Righetti (2025).** *Dual-Use AI Capabilities and the Risk of Bioterrorism: Converting Capability Evaluations to Risk Assessments*. Centre for the Governance of AI (GovAI). <https://www.governance.ai/research-paper/dual-use-ai-capabilities-and-the-risk-of-bioterrorism-converting-capability-evaluations-to-risk-assessments>
-  - <a id="claim-bio-misuse-106"></a>**106** (p. 4, Executive summary): “This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].”
-  - <a id="claim-bio-misuse-107"></a>**107** (p. 4, Executive summary): “This corresponds to going from 2,000 expected deaths/yr [146– 35,000] to 14,000 [1,200 – 305,000].”
-  - <a id="claim-bio-misuse-108"></a>**108** (p. 4, Executive summary): “or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]”
-  - <a id="claim-bio-misuse-109"></a>**109** (p. 4, Executive summary): “or 2,000 expected deaths/yr [100 – 68,000] to 8,000 [550 – 250,000]”
-- **Speculation, with no source** (the value is the project's own judgement):
-  - <a id="claim-bio-misuse-111"></a>**111**: Share of the 'AI Lab & Ops Coach' scenario's added risk that is realised in 2026, given the capabilities available to would-be attackers and the safeguards in place. In 2025 a developer could no longer rule out meaningful uplift and its trials found some uplift on acquisition tasks, with critical failures remaining (claims 104, 105); safeguards such as classifiers target exactly this misuse, and Righetti's scenario is 'absent further mitigations'. So part of the scenario may already be realised, most likely a small part. Read as a 90% range.
-  - <a id="claim-bio-misuse-112"></a>**112**: Share of the remaining (not yet realised) 'AI Lab & Ops Coach' added risk that becomes realised by 2031. Biological capabilities of frontier models have been rising fast, and open-weight models trail closed ones by about a year, which limits what safeguards can hold back; but wet-lab skills are hard to teach remotely and synthesis screening and law enforcement remain barriers. Wide range, read as a 90% range; linear between 2026 and 2031.
-  - <a id="claim-bio-misuse-113"></a>**113**: DALYs lost per death in an engineered epidemic, with illness among survivors. Epidemic deaths span all ages; influenza-like pathogens kill mostly older people (fewer years lost per death), while some past pandemics killed young adults; survivors' illness adds a little. Read as a 90% range.
+The panel's mean probability for each level, for this card's main subdomains:
+
+| Subdomain | Scenario | Negligible | Minor | Substantial | Severe | Catastrophic |
+|---|---|---|---|---|---|---|
+| 4.2 Cyberattacks, weapon development or use, and mass harm | business as usual | 5% | 13% | 33% | 29% | 21% |
+| 4.2 Cyberattacks, weapon development or use, and mass harm | pragmatic mitigations | 9% | 22% | 34% | 23% | 12% |
+| 1.2 Exposure to toxic content | business as usual | 13% | 25% | 33% | 20% | 10% |
+| 1.2 Exposure to toxic content | pragmatic mitigations | 21% | 36% | 23% | 12% | 8% |
+
+*Not rated in the study: 4.0 (entries the repository placed in a domain but no subdomain).*
+
+More: [Saeri et al. on the Related work tab](https://acristia.org/aiwelfare/index.html#related-saeri).
+
+```
+aiwelfare literature risk/bio-misuse        # this section's data, with claim IDs
+aiwelfare claims risk/lancet-commission-ai  # the Commission's figures, quoted
+aiwelfare index risk/bio-misuse             # every MIT entry mapped to this card
+aiwelfare claims risk/saeri-delphi          # every Saeri et al. rating, with its CI
+```
 
 ```
 aiwelfare cruxes risk/bio-misuse                            # every parameter, by how much it moves the estimate
@@ -182,6 +218,6 @@ aiwelfare claims risk/bio-misuse                            # every claim, with 
 aiwelfare rerun risk/bio-misuse                             # reproduce every number here
 ```
 
-*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `4b4082a` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

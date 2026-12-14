@@ -1,0 +1,25 @@
+id: saeri-delphi-001
+risk: saeri-delphi
+claim_type: qualitative
+source: saeri-2026-delphi-ai-risks
+locator:
+  page: 8
+  section: Risk Severity, Business as Usual Scenario
+quote: more than 1 million human deaths (physical harm), more than USD $100B damage (financial loss), or civilization-scale intangible harms
+quantity: severity_level_definition_catastrophic
+description: The study's top severity level, 'catastrophic', is met by any one of more than a million deaths, more than
+  USD 100 billion in damage, or civilisation-scale intangible harm, so it is not a death toll.
+units: not applicable
+geography: global
+time_window:
+  start: 2025
+  end: 2030
+  per: period
+counterfactual: not-applicable
+conditions: The paper says 'for example'; the full rubric spans ten areas of harm (Supplementary File 4).
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- severity-scale
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-14'

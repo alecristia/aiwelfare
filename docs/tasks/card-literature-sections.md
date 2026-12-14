@@ -1,5 +1,7 @@
 # Task brief: "Complementary perspectives in previous literature" on every card
 
+**Done 2026-12-14** (branch `card-literature-sections`). Kept for reference. The maintainer chose to store all five levels for all 24 subdomains.
+
 Self-contained brief for a separate session. Decided by the maintainer on 2026-12-14 (`docs/decisions.md`, D18, amendment of 2026-12-14). Work on a fresh branch from `main`; one pull request.
 
 ## Why
@@ -14,7 +16,7 @@ After "Why it might be much bigger, or much smaller":
 1. **Sources** (moved up from the end).
 2. **What a full card would add.**
 3. **Complementary perspectives in previous literature** (new parent section, replacing "In the MIT AI Risk Repository"), with three subsections in this order:
-   1. **The *Lancet* Commission on 21st-century threats to health.** Same DALY focus, horizon to 2100. Say whether the Commission's "malicious use of AI" figure covers this card's pathway (it lumps AI-designed pathogens, AI in critical infrastructure and related pathways; see `docs/reference/lancet-commission-ai.md` and claims `lancet-commission-ai-*`), and that it gives no breakdown by year or pathway. For cards it does not cover, say so in one sentence.
+   1. **The *Lancet* Commission on 21st-century threats to health.** Same DALY focus, horizon to 2100. Say whether the Commission's "malicious use of AI" figure covers this card's pathway (it lumps AI-designed pathogens, AI in critical infrastructure and related pathways; see `docs/reference/lancet-commission-ai.md` and claims `lancet-commission-ai-*`), and that it gives no breakdown by year or pathway. For cards it does not cover, say so in one sentence. *(Changed 2026-12-14: the matching was withdrawn before merging because it rested on a paraphrase; the cards say it is not yet assessed. Method: `docs/reference/lancet-commission-ai.md`.)*
    2. **Relevant entries in the MIT AI Risk Repository.** The existing section's content (`src/aiwelfare/mit_index.py`, `aiwelfare index risk/<id>`), unchanged apart from its place and heading.
    3. **Related estimates within Saeri et al.** For each of the card's main MIT subdomains, the panel's mean probability over the five severity levels, under "business as usual" and "pragmatic mitigations". State the caveat on the card itself, in plain words: each level mixes deaths, money and intangible harm ("catastrophic" is more than 1 million deaths *or* more than USD 100B *or* civilisation-scale harm), so these ratings cannot be compared with the card's DALYs. Benefit cards (biomedical research) have no Saeri subdomain: say so.
 

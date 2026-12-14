@@ -1627,6 +1627,112 @@
    }
   ]
  },
+ "literature": {
+  "lancet": {
+   "matching": "not yet assessed",
+   "matching_method": "https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet",
+   "figure": {
+    "claim": "lancet-commission-ai-001",
+    "value": 10.4,
+    "units": "billion DALYs, cumulative",
+    "window": [
+     2025,
+     2100
+    ]
+   },
+   "claims": [
+    "lancet-commission-ai-001",
+    "lancet-commission-ai-007"
+   ],
+   "related": "https://acristia.org/aiwelfare/index.html#related-lancet"
+  },
+  "mit": {
+   "related": "https://acristia.org/aiwelfare/index.html#related-mit"
+  },
+  "saeri": {
+   "subdomains": [
+    {
+     "id": "6.6",
+     "name": "Environmental harm",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-271",
+        "mid": 4.26,
+        "low": 1.87,
+        "high": 7.13
+       },
+       "minor": {
+        "claim": "saeri-delphi-272",
+        "mid": 17,
+        "low": 9.65,
+        "high": 26.39
+       },
+       "substantial": {
+        "claim": "saeri-delphi-273",
+        "mid": 38.3,
+        "low": 29.61,
+        "high": 47.87
+       },
+       "severe": {
+        "claim": "saeri-delphi-274",
+        "mid": 23.35,
+        "low": 18,
+        "high": 28.48
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-275",
+        "mid": 17.09,
+        "low": 8.7,
+        "high": 27.61
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-276",
+        "mid": 13.83,
+        "low": 7.74,
+        "high": 21.09
+       },
+       "minor": {
+        "claim": "saeri-delphi-277",
+        "mid": 24.96,
+        "low": 17.78,
+        "high": 31.91
+       },
+       "substantial": {
+        "claim": "saeri-delphi-278",
+        "mid": 35.43,
+        "low": 27.22,
+        "high": 43.43
+       },
+       "severe": {
+        "claim": "saeri-delphi-279",
+        "mid": 14,
+        "low": 9.74,
+        "high": 18.35
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-280",
+        "mid": 11.78,
+        "low": 4.04,
+        "high": 22.48
+       }
+      }
+     }
+    }
+   ],
+   "not_rated": [
+    "6.0"
+   ],
+   "caveat_claims": [
+    "saeri-delphi-001",
+    "saeri-delphi-002"
+   ],
+   "source": "saeri-2026-delphi-ai-risks",
+   "related": "https://acristia.org/aiwelfare/index.html#related-saeri"
+  }
+ },
  "sources": [
   "chen-2026-data-center-air-quality",
   "ember-2026-yearly-electricity",
@@ -1863,12 +1969,42 @@
  "provenance": {
   "model": "models/environmental_footprint.py",
   "card_source": "cards/environmental-footprint.md",
-  "commit": "0f9074f",
+  "commit": "4b4082a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "4b4082a",
+   "date": "2026-12-14",
+   "change": "Literature section: its module counts as a card input, so its changes reach card changelogs",
+   "why": "Removing cards.yaml from the inputs dropped the commit that added the section from every card's changelog, and the withdrawal never appeared."
+  },
+  {
+   "commit": "9aaa619",
+   "date": "2026-12-14",
+   "change": "Withdraw the Lancet pathway-to-card matching: it was not done properly",
+   "why": "The matching rested only on the paraphrase in claim lancet-commission-ai-007, without rereading the main text or the appendix (neither was on this computer). Cards now say which pathways touch them is not yet assessed and link to the method, written up in docs/reference/lancet-commission-ai.md like the MIT mapping; the Related work tab summarises it. Roadmap: do it on Alex.local, where both PDFs are."
+  },
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
+  {
+   "commit": "e3e18e3",
+   "date": "2026-12-14",
+   "change": "[DATALAD RUNCMD] Extract Saeri et al.'s severity distributions as claims",
+   "why": "All 24 subdomains x 2 scenarios x 5 levels (maintainer, 2026-12-14), so cards can show the panel's ratings for their MIT subdomains."
+  },
+  {
+   "commit": "9893015",
+   "date": "2026-12-14",
+   "change": "Saeri et al.: extraction script and the two claims on what the severity levels mean",
+   "why": "The levels mix deaths, money and intangible harm (p. 8); every card that shows the panel's ratings cites these two claims as its caveat."
+  },
   {
    "commit": "0f9074f",
    "date": "2026-12-10",

@@ -94,6 +94,38 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/chatbots-mental-health`.
 
+## Sources
+
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
+
+- **OpenAI (2026).** *AI as a Healthcare Ally: How Americans are navigating the system with ChatGPT*. OpenAI. <https://cdn.openai.com/pdf/2cb29276-68cd-4ec6-a5f4-c01c5e7a36e9/OpenAI-AI-as-a-Healthcare-Ally-Jan-2026.pdf>
+  - <a id="claim-chatbots-mental-health-001"></a>**001** (p. 2, Introduction): “Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.”
+- **Roy H. Perlis, et al. (2026).** *Generative AI Use and Depressive Symptoms Among US Adults*. JAMA Network Open 9:e2554820. <https://doi.org/10.1001/jamanetworkopen.2025.54820>
+  - <a id="claim-chatbots-mental-health-004"></a>**004** (Table, row "PHQ-9 score ≥10", column for less-than-daily AI use): “4797 (25.9)”
+  - <a id="claim-chatbots-mental-health-005"></a>**005** (Table, row "PHQ-9 score ≥10", column for at-least-daily AI use): “688 (32.0)”
+  - <a id="claim-chatbots-mental-health-006"></a>**006** (Abstract, Results): “greater likelihood of reporting at least moderate depressive symptoms (odds ratio [OR], 1.29 [95% CI, 1.15-1.46])”
+- **Joshua A. Salomon et al. (2015).** *Disability weights for the Global Burden of Disease 2013 study*. The Lancet Global Health 3(11):e712-e723. <https://doi.org/10.1016/S2214-109X(15)00069-8>
+  - <a id="claim-chatbots-mental-health-023"></a>**023** (e717, Table 2): “Mild episode”
+  - <a id="claim-chatbots-mental-health-024"></a>**024** (e717, Table 2): “Moderate episode”
+  - <a id="claim-chatbots-mental-health-025"></a>**025** (e717, Table 2): “Severe episode”
+- **Michael V. Heinz et al. (2025).** *Randomized Trial of a Generative AI Chatbot for Mental Health Treatment*. NEJM AI 2(4). <https://doi.org/10.1056/AIoa2400802>
+  - <a id="claim-chatbots-mental-health-016"></a>**016** (p. 6, Results, Primary outcomes, Major depressive disorder symptoms, Table 1): “from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group”
+  - <a id="claim-chatbots-mental-health-017"></a>**017** (p. 6, Results, Primary outcomes, Major depressive disorder symptoms, Table 1): “from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group”
+  - <a id="claim-chatbots-mental-health-022"></a>**022** (p. 6, Table 1): “MDD symptoms (as measured by PHQ-9)”
+- **Alize J. Ferrari et al. (2014).** *The Burden Attributable to Mental and Substance Use Disorders as Risk Factors for Suicide: Findings from the Global Burden of Disease Study 2010*. PLOS ONE 9(4): e91936. <https://doi.org/10.1371/journal.pone.0091936>
+  - <a id="claim-chatbots-mental-health-026"></a>**026** (p. 1, Abstract, Results): “of the 36.2 million (26.5–44.3 million) DALYs allocated to suicide in 2010”
+- **Alize J. Ferrari et al. (2013).** *Burden of Depressive Disorders by Country, Sex, Age, and Year: Findings from the Global Burden of Disease Study 2010*. PLOS Medicine 10(11): e1001547. <https://doi.org/10.1371/journal.pmed.1001547>
+  - <a id="claim-chatbots-mental-health-027"></a>**027** (p. 6, Results, Attributable Burden): “close to half (46.1% [28.03%–60.8%]) of DALYs originally allocated to suicide”
+  - <a id="claim-chatbots-mental-health-028"></a>**028** (p. 6, Table 3): “Total YLDs in 2010”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-chatbots-mental-health-012"></a>**012**: Share of weekly chatbot users worldwide who use chatbots at least daily for personal (not only work or school) purposes. Perlis et al. find about a tenth of US adults use generative AI at least daily, most of them for personal applications (claims 002, 003); weekly users are a larger group than daily users, so the daily personal share of weekly users is a fraction well below one. No global figure was found. Read as a 90% range.
+  - <a id="claim-chatbots-mental-health-013"></a>**013**: Weekly users of any general-purpose or companion chatbot, as a multiple of ChatGPT's weekly users. Gemini, Meta AI, Claude, Chinese chatbots and companion apps add users beyond ChatGPT, with overlap. The same range as the clinical-AI card's assumption for health use (clinical-ai-022). Read as a 90% range.
+  - <a id="claim-chatbots-mental-health-014"></a>**014**: Share of the extra depression among heavy personal chatbot users that chatbot use causes (the rest being people with depression turning to chatbots, or shared causes). The association is cross-sectional (claims 005, 006); people with depression may seek out chatbots. The one randomised trial found no effect of how people were assigned to use a chatbot, while heavier voluntary use went with worse outcomes (claims 010, 011), which fits selection at least as well as harm. So a small causal share is likely and a large one possible. Read as a 90% range.
+  - <a id="claim-chatbots-mental-health-018"></a>**018**: Share of heavy personal chatbot users with at least moderate depression who use chatbots for mental health support in a way that could act like therapy. Emotional support and advice are common personal uses of chatbots, and people with depression are more likely to seek them out; but much heavy personal use is not about mental health at all. Read as a 90% range.
+  - <a id="claim-chatbots-mental-health-019"></a>**019**: Share of the Therabot trial's effect on depressive symptoms retained when people use general-purpose chatbots for support, unsupervised, in everyday life. Therabot was fine-tuned by clinicians, monitored by a study team and compared with a waitlist, which flatters any active treatment; general chatbots are not designed as therapy. Some benefit is plausible, most of the trial effect is unlikely to carry over. Read as a 90% range.
+  - <a id="claim-chatbots-mental-health-021"></a>**021**: Heavy personal chatbot users in 2031 as a multiple of 2026. Chatbot use is still spreading, especially outside high-income countries and among companion apps, but growth among already-heavy users may slow. A range similar to the clinical-AI card's growth of chatbot health users (clinical-ai-023). Read as a 90% range.
+
+
 ## What a full card would add
 
 - Causal evidence on depression: a randomised or quasi-experimental study of chatbot use with depression measured over months. Today's figure rests on a cross-sectional association.
@@ -106,7 +138,17 @@ All inputs, ranked: `aiwelfare cruxes risk/chatbots-mental-health`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude, or if the net is harmful in 10%–90% of futures; otherwise **plausibly large**.*
 
-## In the MIT AI Risk Repository
+## Complementary perspectives in previous literature
+
+Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
+
+### The *Lancet* Commission on 21st-century threats to health
+
+The Commission puts the health at stake from “malicious use of AI” at 10.4 billion DALYs, cumulative over 2025–2100 (claim `lancet-commission-ai-001`): the same unit as this card, over 75 years. It names three pathways (claim `lancet-commission-ai-007`); which of them touch this card has not yet been assessed, because that needs a close reading of its main text and appendix ([how it will be done](https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet)). It counts only global catastrophes, in which at least a tenth of humanity dies, and gives no split by pathway or year, so its figure cannot be set beside this card's.
+
+More: [the Commission on the Related work tab](https://acristia.org/aiwelfare/index.html#related-lancet).
+
+### Relevant entries in the MIT AI Risk Repository
 
 **23 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 51 entries (of 1,835). Main subdomains (entries): 5.1 Overreliance and unsafe use (30), 1.2 Exposure to toxic content (10), X.1 Excluded (4).
 
@@ -171,37 +213,31 @@ All inputs, ranked: `aiwelfare cruxes risk/chatbots-mental-health`.
 
 *An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/chatbots-mental-health`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
 
+More: [the repository on the Related work tab](https://acristia.org/aiwelfare/index.html#related-mit).
 
-## Sources
+### Related estimates within Saeri et al.
 
-Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
+In a Delphi study, Saeri et al. (2026) asked experts how likely the harm from each MIT subdomain is to reach each of five severity levels between late 2025 and late 2030, with and without stronger mitigations. **These ratings cannot be compared with this card's DALYs.** Each level is met by any one of several kinds of harm: “catastrophic” means more than a million deaths, more than USD 100 billion, or civilisation-scale intangible harm (claim `saeri-delphi-001`), and the authors note that experts may have rated one kind of harm only (claim `saeri-delphi-002`).
 
-- **OpenAI (2026).** *AI as a Healthcare Ally: How Americans are navigating the system with ChatGPT*. OpenAI. <https://cdn.openai.com/pdf/2cb29276-68cd-4ec6-a5f4-c01c5e7a36e9/OpenAI-AI-as-a-Healthcare-Ally-Jan-2026.pdf>
-  - <a id="claim-chatbots-mental-health-001"></a>**001** (p. 2, Introduction): “Of our more than 800 million regular users, one in four submits a prompt about healthcare every week.”
-- **Roy H. Perlis, et al. (2026).** *Generative AI Use and Depressive Symptoms Among US Adults*. JAMA Network Open 9:e2554820. <https://doi.org/10.1001/jamanetworkopen.2025.54820>
-  - <a id="claim-chatbots-mental-health-004"></a>**004** (Table, row "PHQ-9 score ≥10", column for less-than-daily AI use): “4797 (25.9)”
-  - <a id="claim-chatbots-mental-health-005"></a>**005** (Table, row "PHQ-9 score ≥10", column for at-least-daily AI use): “688 (32.0)”
-  - <a id="claim-chatbots-mental-health-006"></a>**006** (Abstract, Results): “greater likelihood of reporting at least moderate depressive symptoms (odds ratio [OR], 1.29 [95% CI, 1.15-1.46])”
-- **Joshua A. Salomon et al. (2015).** *Disability weights for the Global Burden of Disease 2013 study*. The Lancet Global Health 3(11):e712-e723. <https://doi.org/10.1016/S2214-109X(15)00069-8>
-  - <a id="claim-chatbots-mental-health-023"></a>**023** (e717, Table 2): “Mild episode”
-  - <a id="claim-chatbots-mental-health-024"></a>**024** (e717, Table 2): “Moderate episode”
-  - <a id="claim-chatbots-mental-health-025"></a>**025** (e717, Table 2): “Severe episode”
-- **Michael V. Heinz et al. (2025).** *Randomized Trial of a Generative AI Chatbot for Mental Health Treatment*. NEJM AI 2(4). <https://doi.org/10.1056/AIoa2400802>
-  - <a id="claim-chatbots-mental-health-016"></a>**016** (p. 6, Results, Primary outcomes, Major depressive disorder symptoms, Table 1): “from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group”
-  - <a id="claim-chatbots-mental-health-017"></a>**017** (p. 6, Results, Primary outcomes, Major depressive disorder symptoms, Table 1): “from baseline to follow-up was −7.93 (5.97) in the intervention group and −4.22 (5.94) in the control group”
-  - <a id="claim-chatbots-mental-health-022"></a>**022** (p. 6, Table 1): “MDD symptoms (as measured by PHQ-9)”
-- **Alize J. Ferrari et al. (2014).** *The Burden Attributable to Mental and Substance Use Disorders as Risk Factors for Suicide: Findings from the Global Burden of Disease Study 2010*. PLOS ONE 9(4): e91936. <https://doi.org/10.1371/journal.pone.0091936>
-  - <a id="claim-chatbots-mental-health-026"></a>**026** (p. 1, Abstract, Results): “of the 36.2 million (26.5–44.3 million) DALYs allocated to suicide in 2010”
-- **Alize J. Ferrari et al. (2013).** *Burden of Depressive Disorders by Country, Sex, Age, and Year: Findings from the Global Burden of Disease Study 2010*. PLOS Medicine 10(11): e1001547. <https://doi.org/10.1371/journal.pmed.1001547>
-  - <a id="claim-chatbots-mental-health-027"></a>**027** (p. 6, Results, Attributable Burden): “close to half (46.1% [28.03%–60.8%]) of DALYs originally allocated to suicide”
-  - <a id="claim-chatbots-mental-health-028"></a>**028** (p. 6, Table 3): “Total YLDs in 2010”
-- **Speculation, with no source** (the value is the project's own judgement):
-  - <a id="claim-chatbots-mental-health-012"></a>**012**: Share of weekly chatbot users worldwide who use chatbots at least daily for personal (not only work or school) purposes. Perlis et al. find about a tenth of US adults use generative AI at least daily, most of them for personal applications (claims 002, 003); weekly users are a larger group than daily users, so the daily personal share of weekly users is a fraction well below one. No global figure was found. Read as a 90% range.
-  - <a id="claim-chatbots-mental-health-013"></a>**013**: Weekly users of any general-purpose or companion chatbot, as a multiple of ChatGPT's weekly users. Gemini, Meta AI, Claude, Chinese chatbots and companion apps add users beyond ChatGPT, with overlap. The same range as the clinical-AI card's assumption for health use (clinical-ai-022). Read as a 90% range.
-  - <a id="claim-chatbots-mental-health-014"></a>**014**: Share of the extra depression among heavy personal chatbot users that chatbot use causes (the rest being people with depression turning to chatbots, or shared causes). The association is cross-sectional (claims 005, 006); people with depression may seek out chatbots. The one randomised trial found no effect of how people were assigned to use a chatbot, while heavier voluntary use went with worse outcomes (claims 010, 011), which fits selection at least as well as harm. So a small causal share is likely and a large one possible. Read as a 90% range.
-  - <a id="claim-chatbots-mental-health-018"></a>**018**: Share of heavy personal chatbot users with at least moderate depression who use chatbots for mental health support in a way that could act like therapy. Emotional support and advice are common personal uses of chatbots, and people with depression are more likely to seek them out; but much heavy personal use is not about mental health at all. Read as a 90% range.
-  - <a id="claim-chatbots-mental-health-019"></a>**019**: Share of the Therabot trial's effect on depressive symptoms retained when people use general-purpose chatbots for support, unsupervised, in everyday life. Therabot was fine-tuned by clinicians, monitored by a study team and compared with a waitlist, which flatters any active treatment; general chatbots are not designed as therapy. Some benefit is plausible, most of the trial effect is unlikely to carry over. Read as a 90% range.
-  - <a id="claim-chatbots-mental-health-021"></a>**021**: Heavy personal chatbot users in 2031 as a multiple of 2026. Chatbot use is still spreading, especially outside high-income countries and among companion apps, but growth among already-heavy users may slow. A range similar to the clinical-AI card's growth of chatbot health users (clinical-ai-023). Read as a 90% range.
+The panel's mean probability for each level, for this card's main subdomains:
+
+| Subdomain | Scenario | Negligible | Minor | Substantial | Severe | Catastrophic |
+|---|---|---|---|---|---|---|
+| 5.1 Overreliance and unsafe use | business as usual | 10% | 19% | 35% | 24% | 11% |
+| 5.1 Overreliance and unsafe use | pragmatic mitigations | 17% | 28% | 32% | 17% | 7% |
+| 1.2 Exposure to toxic content | business as usual | 13% | 25% | 33% | 20% | 10% |
+| 1.2 Exposure to toxic content | pragmatic mitigations | 21% | 36% | 23% | 12% | 8% |
+
+*Not rated in the study: X.1 (entries the repository judged out of its own scope).*
+
+More: [Saeri et al. on the Related work tab](https://acristia.org/aiwelfare/index.html#related-saeri).
+
+```
+aiwelfare literature risk/chatbots-mental-health  # this section's data, with claim IDs
+aiwelfare claims risk/lancet-commission-ai        # the Commission's figures, quoted
+aiwelfare index risk/chatbots-mental-health       # every MIT entry mapped to this card
+aiwelfare claims risk/saeri-delphi                # every Saeri et al. rating, with its CI
+```
 
 ```
 aiwelfare cruxes risk/chatbots-mental-health                           # every parameter, by how much it moves the estimate
@@ -210,6 +246,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `4b4082a` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

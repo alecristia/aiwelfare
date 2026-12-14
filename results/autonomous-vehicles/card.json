@@ -759,6 +759,110 @@
    }
   ]
  },
+ "literature": {
+  "lancet": {
+   "matching": "not yet assessed",
+   "matching_method": "https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet",
+   "figure": {
+    "claim": "lancet-commission-ai-001",
+    "value": 10.4,
+    "units": "billion DALYs, cumulative",
+    "window": [
+     2025,
+     2100
+    ]
+   },
+   "claims": [
+    "lancet-commission-ai-001",
+    "lancet-commission-ai-007"
+   ],
+   "related": "https://acristia.org/aiwelfare/index.html#related-lancet"
+  },
+  "mit": {
+   "related": "https://acristia.org/aiwelfare/index.html#related-mit"
+  },
+  "saeri": {
+   "subdomains": [
+    {
+     "id": "7.3",
+     "name": "Lack of capability or robustness",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-301",
+        "mid": 8.82,
+        "low": 5.35,
+        "high": 13.05
+       },
+       "minor": {
+        "claim": "saeri-delphi-302",
+        "mid": 17.61,
+        "low": 14.55,
+        "high": 20.66
+       },
+       "substantial": {
+        "claim": "saeri-delphi-303",
+        "mid": 37.82,
+        "low": 33.57,
+        "high": 42.21
+       },
+       "severe": {
+        "claim": "saeri-delphi-304",
+        "mid": 25.07,
+        "low": 21.59,
+        "high": 28.87
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-305",
+        "mid": 10.69,
+        "low": 7.5,
+        "high": 14.16
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-306",
+        "mid": 14.07,
+        "low": 10.13,
+        "high": 18.54
+       },
+       "minor": {
+        "claim": "saeri-delphi-307",
+        "mid": 29.37,
+        "low": 25.41,
+        "high": 33.33
+       },
+       "substantial": {
+        "claim": "saeri-delphi-308",
+        "mid": 33.63,
+        "low": 29.38,
+        "high": 38.04
+       },
+       "severe": {
+        "claim": "saeri-delphi-309",
+        "mid": 15.9,
+        "low": 13.03,
+        "high": 19
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-310",
+        "mid": 7.03,
+        "low": 4.43,
+        "high": 10.15
+       }
+      }
+     }
+    }
+   ],
+   "not_rated": [],
+   "caveat_claims": [
+    "saeri-delphi-001",
+    "saeri-delphi-002"
+   ],
+   "source": "saeri-2026-delphi-ai-risks",
+   "related": "https://acristia.org/aiwelfare/index.html#related-saeri"
+  }
+ },
  "sources": [
   "baidu-2026-apollo-go-uber-dubai",
   "nhtsa-2025-traffic-crashes-2024-overview",
@@ -853,12 +957,42 @@
  "provenance": {
   "model": "models/autonomous_vehicles.py",
   "card_source": "cards/autonomous-vehicles.md",
-  "commit": "0f9074f",
+  "commit": "4b4082a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "4b4082a",
+   "date": "2026-12-14",
+   "change": "Literature section: its module counts as a card input, so its changes reach card changelogs",
+   "why": "Removing cards.yaml from the inputs dropped the commit that added the section from every card's changelog, and the withdrawal never appeared."
+  },
+  {
+   "commit": "9aaa619",
+   "date": "2026-12-14",
+   "change": "Withdraw the Lancet pathway-to-card matching: it was not done properly",
+   "why": "The matching rested only on the paraphrase in claim lancet-commission-ai-007, without rereading the main text or the appendix (neither was on this computer). Cards now say which pathways touch them is not yet assessed and link to the method, written up in docs/reference/lancet-commission-ai.md like the MIT mapping; the Related work tab summarises it. Roadmap: do it on Alex.local, where both PDFs are."
+  },
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
+  {
+   "commit": "e3e18e3",
+   "date": "2026-12-14",
+   "change": "[DATALAD RUNCMD] Extract Saeri et al.'s severity distributions as claims",
+   "why": "All 24 subdomains x 2 scenarios x 5 levels (maintainer, 2026-12-14), so cards can show the panel's ratings for their MIT subdomains."
+  },
+  {
+   "commit": "9893015",
+   "date": "2026-12-14",
+   "change": "Saeri et al.: extraction script and the two claims on what the severity levels mean",
+   "why": "The levels mix deaths, money and intangible harm (p. 8); every card that shows the panel's ratings cites these two claims as its caveat."
+  },
   {
    "commit": "0f9074f",
    "date": "2026-12-10",
@@ -878,22 +1012,16 @@
    "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
   },
   {
+   "commit": "3353db9",
+   "date": "2026-12-04",
+   "change": "Lancet Commission reference page: what the 10.4 billion amenable DALYs for AI measure",
+   "why": "Readers will meet the Commission's AI figure and ask how it relates to the cards. Read the appendix method (section 3.11) and the main text (5.11) and extracted 21 claims as a reference set (not a card). Main findings: \"malicious use of AI\" is built from forecasts of AI-caused catastrophe in general, loss of control included; the figure is a pessimistic forecaster's expected burden (median + 3 MAD, about 1.8% extinction and 13% catastrophe by 2100) minus a no-AI scenario; the zero lower bound is assumed; and risk is spread evenly over 75 years, so it cannot be compared with or added to the 2026-2031 cards."
+  },
+  {
    "commit": "36f101f",
    "date": "2026-12-04",
    "change": "Remove the inert mock code paths and the mock field (D13, retired)",
    "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
-  },
-  {
-   "commit": "bf17866",
-   "date": "2026-12-03",
-   "change": "Autonomous vehicles (triage): small, because few miles are driverless",
-   "why": "Robotaxis have about a fifth of human drivers' injury-crash rate per mile (IIHS, independent: rate ratio 0.19; Waymo's own data: 0.18), but they drive a few hundred million miles a year worldwide against trillions. Even with up to thirtyfold growth by 2031, the benefit is about 1e3 DALYs (90%: 1e2 to 1e4), well below the triage line. The deciding assumption is growth in driverless miles. Driver-assistance systems in ordinary cars, which drive far more miles, are not modelled and lead the full card's list."
-  },
-  {
-   "commit": "9325d9c",
-   "date": "2026-12-03",
-   "change": "check-quotes command; autonomous-vehicles sources and first claims",
-   "why": "Quotes must be verbatim, and checking them was a throwaway script on the clinical-AI card. `aiwelfare check-quotes` now searches each claim's quote in its source file (HTML, XML, CSV, text; PDFs once pdftotext is present), ignoring only layout: whitespace, line-break hyphenation, typographic quotes."
   }
  ]
 }

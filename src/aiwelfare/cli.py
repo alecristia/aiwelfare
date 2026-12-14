@@ -18,7 +18,7 @@ import typer
 
 from . import card as cardmod
 from . import check as checkmod
-from . import data, dotplot, engine, mit_index, quotes
+from . import data, dotplot, engine, literature, mit_index, quotes
 from . import stress as stressmod
 from .dotplot import fmt, fmt_ratio
 
@@ -181,7 +181,7 @@ def sample_check(
             f"{i}. {r['claim']}  (weight {r['weight']:.3f}; risk/{r['risk']}, "
             f"parameter {', '.join(r['params'])})",
             f"   source {r['source']}: {loc}",
-            f"   quote: \"{r['quote']}\"",
+            f'   quote: "{r["quote"]}"',
             f"   value: {json.dumps(r['value'], ensure_ascii=False)} {r['units'] or ''}".rstrip(),
             f"   check: aiwelfare claims risk/{r['risk']} --param {r['params'][0]}",
             "",
@@ -884,7 +884,9 @@ def not_captured(
 def _wrap(text: str, indent: int = 4) -> list[str]:
     import textwrap
 
-    return textwrap.wrap(text, width=96, initial_indent=" " * indent, subsequent_indent=" " * indent)
+    return textwrap.wrap(
+        text, width=96, initial_indent=" " * indent, subsequent_indent=" " * indent
+    )
 
 
 def _entry_text(e: dict) -> list[str]:
@@ -961,6 +963,47 @@ def index(
         else f"Source: {mit_index.attribution(ds.root)}"
     )
     _emit({"risk": rid, **ix}, as_json, "\n".join(lines))
+
+
+@app.command(name="literature")
+def literature_cmd(ref: RiskArg, as_json: JsonOpt = False) -> None:
+    """Complementary perspectives in previous literature for a card (D18, amended 2026-12-14):
+    the Lancet Commission, the MIT AI Risk Repository and Saeri et al.'s severity ratings."""
+    ds = data.load()
+    rid = _risk_id(ref)
+    try:
+        cardmod.load_card_source(ds, rid)
+    except FileNotFoundError as e:
+        _fail(str(e), as_json)
+    lit = literature.for_card(ds, rid)
+    lan, sae, fig = lit["lancet"], lit["saeri"], lit["lancet"]["figure"]
+    lines = [
+        "Lancet Commission on 21st-century threats to health",
+        f"  Malicious use of AI: {fig['value']:g} {fig['units']}, {fig['window'][0]}-"
+        f"{fig['window'][1]} ({fig['claim']}); global catastrophes only, no split by pathway.",
+        f"  Which of its pathways ({lan['claims'][1]}) touch this card: {lan['matching']}"
+        f" ({lan['matching_method']}).",
+        "",
+        f"MIT AI Risk Repository: aiwelfare index risk/{rid}",
+        "",
+        "Saeri et al. (2026): the panel's mean probability of each severity level, %",
+        f"  Not comparable with DALYs: {', '.join(sae['caveat_claims'])}.",
+    ]
+    for sub in sae["subdomains"]:
+        lines.append(f"  {sub['id']} {sub['name']}")
+        for k, label in literature.SAERI_SCENARIOS.items():
+            row = sub["scenarios"][k]
+            vals = "  ".join(
+                f"{x} {literature.pct(row[x]['mid'])}" for x in literature.SAERI_LEVELS
+            )
+            first, last = row["negligible"]["claim"], row["catastrophic"]["claim"]
+            lines.append(f"    {label:<22} {vals}  ({first}..{last.rsplit('-', 1)[1]})")
+    if not sae["subdomains"]:
+        lines.append("  No MIT subdomain of this card was rated.")
+    if sae["not_rated"]:
+        lines.append(f"  Not rated in the study: {', '.join(sae['not_rated'])}.")
+    lines += ["", "Descriptions: the Related work tab, " + literature.SITE_URL]
+    _emit({"risk": rid, **lit}, as_json, "\n".join(lines))
 
 
 @app.command()

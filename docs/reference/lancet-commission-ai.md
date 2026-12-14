@@ -40,6 +40,21 @@ The name is narrower than the figure. The forecasting questions ask whether **ar
 - **The split by pathway.** The three pathways are described, but the probabilities cover AI as a whole, so the figure cannot be divided between bioweapons, systems failures and loss of control.
 - **Where and when.** Deaths are spread evenly across the world, and risk evenly across the years.
 
+## Matching its pathways to the cards (not done yet)
+
+Every card shows the Commission's figure under "Complementary perspectives in previous literature", and says that which of its pathways touch the card **has not yet been assessed**.
+
+**Why not yet.** A first matching, made by the agent on 2026-12-14, rested only on the one-line paraphrase of the pathways in claim [007] ("systems failures and exploitation (including clinical hallucinations, deepfakes, ransomware, autonomous weapons, financial disruption)"), not on how the Commission describes each one. Neither the main text nor the appendix was reread, because neither file was on the computer used that day. Several calls depended on what a single word means: does "deepfakes" cover the sexual image abuse now on the chatbots card, or only deception at a catastrophic scale? Does "financial disruption" cover the economic shock behind the labour-displacement card? The matching was withdrawn before publication (maintainer, 2026-12-14).
+
+**How it will be done**, with the same transparency as the MIT mapping (`docs/coverage-mit-ai-risk-repository.md`):
+
+1. Read the main text, section 5.11 (pp. 1635–37), and the appendix, section 3.11 (pp. 109–14), including the forecasting questions [009].
+2. Extract, as claims with quotes, how the Commission describes each pathway and each named example.
+3. For each of the nine cards, record one of: *covered* (a named pathway or example is this card's harm), *partly* (it overlaps part of the card, or a word could be read either way), or *not covered*, each with a one-line reason citing those claims. The file is `related_work/lancet-commission/cards.yaml`.
+4. Show the result on each card and as a table on the site's Related work tab, linked here.
+
+Even a *covered* card is not comparable with the figure: the Commission counts only catastrophes that kill at least 10% of humanity, and gives no split by pathway.
+
 ## How it relates to this repo
 
 | | *Lancet* Commission | This repo |
@@ -54,7 +69,7 @@ The name is narrower than the figure. The forecasting questions ask whether **ar
 So the two cannot be compared or added:
 
 - **The window.** Because the Commission spreads risk evenly over 75 years, the six years 2026–2031 carry roughly 6/75, about 8%, of each forecaster's probability. That share comes from the Commission's modelling choice, not from anything the forecasters said about timing.
-- **The overlap.** The Commission's pathways touch this repo's cards on biological misuse, cyberattacks, clinical AI, and conflict and power concentration [007], but its figure counts only the catastrophic tail of each, and it bundles in loss of control, which this repo does not estimate.
+- **The overlap.** Which of this repo's cards the Commission's pathways touch is not yet assessed (next section). Whatever the answer, its figure counts only the catastrophic tail of any card it touches, and it bundles in loss of control, which this repo does not estimate.
 - **No adding up.** This repo's estimates are never summed (VISION.md, Modelling decisions 7), and the Commission's figure would not fit into such a sum anyway.
 
 What the Commission's figure does tell a reader choosing where to work: a leading global-health body ranks AI among the two threats with extinction potential, on the strength of forecasters who disagree by an order of magnitude, and it says its own method may overstate what policy can avert.
