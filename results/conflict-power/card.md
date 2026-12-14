@@ -83,6 +83,28 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/conflict-power`.
 
+## Sources
+
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
+
+- **Bridget Williams et al. (2024).** *Forecasting Nuclear Risk: Expert Forecasts of Nuclear Risk*. Forecasting Research Institute with the European Leadership Network (hosted by the Open Nuclear Network). <https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf>
+  - <a id="claim-conflict-power-001"></a>**001** (p. 2, Abstract): “Experts assigned a median 5% probability of a nuclear catastrophe by 2045”
+  - <a id="claim-conflict-power-002"></a>**002** (p. 2, Abstract): “superforecasters put the probability at 1%”
+  - <a id="claim-conflict-power-004"></a>**004** (p. 49, Table 7, row 'AI risk assessment', Expert columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
+  - <a id="claim-conflict-power-005"></a>**005** (p. 49, Table 7, row 'AI risk assessment', Superforecaster columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
+- **V-Dem Institute (2026).** *Democracy Report 2026: Unraveling the Democratic Era?*. V-Dem Institute, University of Gothenburg. <https://www.v-dem.net/publications/democracy-reports/>
+  - <a id="claim-conflict-power-008"></a>**008** (p. 4, Key findings): “A record of 41% (3.4 billion) of the world population currently reside in autocratizing countries.”
+- **Uppsala Conflict Data Program, Uppsala University (2025).** *UCDP: Sharp increase in conflicts and wars*. Uppsala University. <https://www.uu.se/en/press/press-releases/2025/2025-06-11-ucdp-sharp-increase-in-conflicts-and-wars>
+  - <a id="claim-conflict-power-011"></a>**011** (Press release, third paragraph): “In total, it is estimated that nearly 160,000 people died in organised violence during the year.”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-conflict-power-013"></a>**013**: Share of the people living in autocratising countries whose country's autocratisation is caused by AI (it would not be autocratising without modern AI) by 2031. The current wave of autocratisation began long before modern AI (the V-Dem report behind claim 008 traces it over decades), so most of it is not caused by AI. AI can speed it up through surveillance, censorship and disinformation, and freedom of expression is the attribute declining most widely; but no study attributes any country's autocratisation to AI. Read as a 90% range.
+  - <a id="claim-conflict-power-014"></a>**014**: DALYs lost per person per year in a country whose autocratisation began in the last few years, averaged over 2027-2031. Wigley et al. measure a shortfall in life expectancy at age 5 that grows to 1.3%, about 10 months, ten years after onset (claims 009, 010); AI-driven autocratisation would be in its first years within the window, when the shortfall is smaller. Turning a life-expectancy gap into DALYs per person-year depends on the age pattern of the extra deaths; a gap of a few months implies mortality a few percent higher, which in low- and middle-income countries is of the order of a thousandth to a hundredth of a DALY per person per year. Illness and the effect of lost health coverage are included only through mortality. The measured countries are low- and middle-income; today's autocratisers include the USA and India. Read as a 90% range.
+  - <a id="claim-conflict-power-015"></a>**015**: Deaths in a nuclear catastrophe, given that one happens (at least 10 million deaths by the survey's definition). The survey counts only events with at least 10 million deaths (claim 003), so the range starts just above that. A regional exchange (e.g. India-Pakistan) would kill tens of millions; a war between Russia and NATO or the USA and China, which respondents thought as likely as regional wars, hundreds of millions, more with famine after a nuclear winter, which this range does not fully cover. Read as a 90% range.
+  - <a id="claim-conflict-power-016"></a>**016**: Share of AI's contribution to conflict and autocratisation in 2031 that comes from AI progress after 2026 (the rest is already possible with 2026 AI). AI-enabled surveillance, disinformation and drone targeting are already in use with 2026 systems, so part of AI's contribution exists without further progress; more capable models and wider military adoption raise it over the window. Used for all three pathways and taken to rise linearly from 2026. Read as a 90% range.
+  - <a id="claim-conflict-power-017"></a>**017**: Share of deaths in organised violence in 2031 that would not happen without modern AI (AI targeting, autonomous and AI-guided weapons). AI-assisted targeting and drones with autonomous functions are in use in the two deadliest recent wars (Ukraine, and Gaza and Lebanon; claims 011, 012), but no source estimates how many deaths they add. Faster targeting can raise the death toll; more precise targeting could lower civilian deaths, which this harm-only range does not allow. Most deaths in organised violence come from weapons and decisions that do not depend on AI. Read as a 90% range.
+  - <a id="claim-conflict-power-018"></a>**018**: DALYs lost per death in war or in a nuclear catastrophe, including illness among survivors. Combatants are mostly young men and civilian deaths span all ages, so years lost per death are high; nuclear deaths span the whole population, and survivors' injuries, radiation illness and mental illness add disability. Read as a 90% range.
+
+
 ## What a full card would add
 
 - Casualty estimates for nuclear-war scenarios by adversarial pair, including famine, replacing the deaths-given-catastrophe assumption.
@@ -93,7 +115,17 @@ All inputs, ranked: `aiwelfare cruxes risk/conflict-power`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
-## In the MIT AI Risk Repository
+## Complementary perspectives in previous literature
+
+Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
+
+### The *Lancet* Commission on 21st-century threats to health
+
+The Commission puts the health at stake from “malicious use of AI” at 10.4 billion DALYs, cumulative over 2025–2100 (claim `lancet-commission-ai-001`): the same unit as this card, over 75 years. Its pathways include this card's: systems failures and exploitation, which names autonomous weapons and deepfakes (claim `lancet-commission-ai-007`). It counts only global catastrophes, in which at least a tenth of humanity dies, and gives no split by pathway or year, so its figure cannot be set beside this card's.
+
+More: [the Commission on the Related work tab](https://acristia.org/aiwelfare/index.html#related-lancet).
+
+### Relevant entries in the MIT AI Risk Repository
 
 **46 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 125 entries (of 1,835). Main subdomains (entries): 4.1 Disinformation, surveillance, and influence at scale (48), 4.2 Cyberattacks, weapon development or use, and mass harm (27), 4.0 Malicious Actors & Misuse (domain only) (22).
 
@@ -232,27 +264,31 @@ All inputs, ranked: `aiwelfare cruxes risk/conflict-power`.
 
 *An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/conflict-power`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
 
+More: [the repository on the Related work tab](https://acristia.org/aiwelfare/index.html#related-mit).
 
-## Sources
+### Related estimates within Saeri et al.
 
-Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
+In a Delphi study, Saeri et al. (2026) asked experts how likely the harm from each MIT subdomain is to reach each of five severity levels between late 2025 and late 2030, with and without stronger mitigations. **These ratings cannot be compared with this card's DALYs.** Each level is met by any one of several kinds of harm: “catastrophic” means more than a million deaths, more than USD 100 billion, or civilisation-scale intangible harm (claim `saeri-delphi-001`), and the authors note that experts may have rated one kind of harm only (claim `saeri-delphi-002`).
 
-- **Bridget Williams et al. (2024).** *Forecasting Nuclear Risk: Expert Forecasts of Nuclear Risk*. Forecasting Research Institute with the European Leadership Network (hosted by the Open Nuclear Network). <https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf>
-  - <a id="claim-conflict-power-001"></a>**001** (p. 2, Abstract): “Experts assigned a median 5% probability of a nuclear catastrophe by 2045”
-  - <a id="claim-conflict-power-002"></a>**002** (p. 2, Abstract): “superforecasters put the probability at 1%”
-  - <a id="claim-conflict-power-004"></a>**004** (p. 49, Table 7, row 'AI risk assessment', Expert columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
-  - <a id="claim-conflict-power-005"></a>**005** (p. 49, Table 7, row 'AI risk assessment', Superforecaster columns): “Table 7: Views on effects of policies on probability of nuclear catastrophe.”
-- **V-Dem Institute (2026).** *Democracy Report 2026: Unraveling the Democratic Era?*. V-Dem Institute, University of Gothenburg. <https://www.v-dem.net/publications/democracy-reports/>
-  - <a id="claim-conflict-power-008"></a>**008** (p. 4, Key findings): “A record of 41% (3.4 billion) of the world population currently reside in autocratizing countries.”
-- **Uppsala Conflict Data Program, Uppsala University (2025).** *UCDP: Sharp increase in conflicts and wars*. Uppsala University. <https://www.uu.se/en/press/press-releases/2025/2025-06-11-ucdp-sharp-increase-in-conflicts-and-wars>
-  - <a id="claim-conflict-power-011"></a>**011** (Press release, third paragraph): “In total, it is estimated that nearly 160,000 people died in organised violence during the year.”
-- **Speculation, with no source** (the value is the project's own judgement):
-  - <a id="claim-conflict-power-013"></a>**013**: Share of the people living in autocratising countries whose country's autocratisation is caused by AI (it would not be autocratising without modern AI) by 2031. The current wave of autocratisation began long before modern AI (the V-Dem report behind claim 008 traces it over decades), so most of it is not caused by AI. AI can speed it up through surveillance, censorship and disinformation, and freedom of expression is the attribute declining most widely; but no study attributes any country's autocratisation to AI. Read as a 90% range.
-  - <a id="claim-conflict-power-014"></a>**014**: DALYs lost per person per year in a country whose autocratisation began in the last few years, averaged over 2027-2031. Wigley et al. measure a shortfall in life expectancy at age 5 that grows to 1.3%, about 10 months, ten years after onset (claims 009, 010); AI-driven autocratisation would be in its first years within the window, when the shortfall is smaller. Turning a life-expectancy gap into DALYs per person-year depends on the age pattern of the extra deaths; a gap of a few months implies mortality a few percent higher, which in low- and middle-income countries is of the order of a thousandth to a hundredth of a DALY per person per year. Illness and the effect of lost health coverage are included only through mortality. The measured countries are low- and middle-income; today's autocratisers include the USA and India. Read as a 90% range.
-  - <a id="claim-conflict-power-015"></a>**015**: Deaths in a nuclear catastrophe, given that one happens (at least 10 million deaths by the survey's definition). The survey counts only events with at least 10 million deaths (claim 003), so the range starts just above that. A regional exchange (e.g. India-Pakistan) would kill tens of millions; a war between Russia and NATO or the USA and China, which respondents thought as likely as regional wars, hundreds of millions, more with famine after a nuclear winter, which this range does not fully cover. Read as a 90% range.
-  - <a id="claim-conflict-power-016"></a>**016**: Share of AI's contribution to conflict and autocratisation in 2031 that comes from AI progress after 2026 (the rest is already possible with 2026 AI). AI-enabled surveillance, disinformation and drone targeting are already in use with 2026 systems, so part of AI's contribution exists without further progress; more capable models and wider military adoption raise it over the window. Used for all three pathways and taken to rise linearly from 2026. Read as a 90% range.
-  - <a id="claim-conflict-power-017"></a>**017**: Share of deaths in organised violence in 2031 that would not happen without modern AI (AI targeting, autonomous and AI-guided weapons). AI-assisted targeting and drones with autonomous functions are in use in the two deadliest recent wars (Ukraine, and Gaza and Lebanon; claims 011, 012), but no source estimates how many deaths they add. Faster targeting can raise the death toll; more precise targeting could lower civilian deaths, which this harm-only range does not allow. Most deaths in organised violence come from weapons and decisions that do not depend on AI. Read as a 90% range.
-  - <a id="claim-conflict-power-018"></a>**018**: DALYs lost per death in war or in a nuclear catastrophe, including illness among survivors. Combatants are mostly young men and civilian deaths span all ages, so years lost per death are high; nuclear deaths span the whole population, and survivors' injuries, radiation illness and mental illness add disability. Read as a 90% range.
+The panel's mean probability for each level, for this card's main subdomains:
+
+| Subdomain | Scenario | Negligible | Minor | Substantial | Severe | Catastrophic |
+|---|---|---|---|---|---|---|
+| 4.1 Disinformation, surveillance, and influence at scale | business as usual | 7% | 14% | 31% | 35% | 13% |
+| 4.1 Disinformation, surveillance, and influence at scale | pragmatic mitigations | 14% | 23% | 32% | 24% | 7% |
+| 4.2 Cyberattacks, weapon development or use, and mass harm | business as usual | 5% | 13% | 33% | 29% | 21% |
+| 4.2 Cyberattacks, weapon development or use, and mass harm | pragmatic mitigations | 9% | 22% | 34% | 23% | 12% |
+
+*Not rated in the study: 4.0 (entries the repository placed in a domain but no subdomain).*
+
+More: [Saeri et al. on the Related work tab](https://acristia.org/aiwelfare/index.html#related-saeri).
+
+```
+aiwelfare literature risk/conflict-power    # this section's data, with claim IDs
+aiwelfare claims risk/lancet-commission-ai  # the Commission's figures, quoted
+aiwelfare index risk/conflict-power         # every MIT entry mapped to this card
+aiwelfare claims risk/saeri-delphi          # every Saeri et al. rating, with its CI
+```
 
 ```
 aiwelfare cruxes risk/conflict-power                             # every parameter, by how much it moves the estimate
@@ -261,6 +297,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `9719a0d` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
