@@ -1,5 +1,7 @@
 # Task brief: "Complementary perspectives in previous literature" on every card
 
+**Done 2026-12-14** (branch `card-literature-sections`). Kept for reference. The maintainer chose to store all five levels for all 24 subdomains.
+
 Self-contained brief for a separate session. Decided by the maintainer on 2026-12-14 (`docs/decisions.md`, D18, amendment of 2026-12-14). Work on a fresh branch from `main`; one pull request.
 
 ## Why

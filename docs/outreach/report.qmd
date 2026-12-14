@@ -40,6 +40,15 @@ other_share = f"{other_conf.get('swing_share_expert_or_speculation', 0):.0%}"
 counts = R.verdict_counts(r)
 n_large, n_small, n_unknown = (counts.get(k, 0) for k in ("plausibly large", "small", "unknown"))
 
+# Saeri et al.'s ratings (claims saeri-delphi-*, Section 3.5): business as usual.
+from aiwelfare import literature
+
+sae = literature.saeri_table(r["ds"])
+sae_cat = sorted(sae[k]["bau"]["catastrophic"]["mid"] for k in sae)
+sae_lo, sae_hi = f"{sae_cat[0]:.0f}%", f"{sae_cat[-1]:.0f}%"
+sae_env = sae["6.6"]["bau"]
+sae_env_low = f"{sae_env['negligible']['mid'] + sae_env['minor']['mid']:.0f}%"
+
 TYPE_LABEL = {
     "preprint": "preprints",
     "lab-disclosure": "disclosures by AI developers",
@@ -124,7 +133,7 @@ its potential use in educational settings; and the similarities and differences 
 - **Small inconsistencies to settle:**
   - `VISION.md` gives the window as 2026–2031, but the cards compute `{python} window`.
   - The roadmap calls labour displacement "borderline"; its card says "small".- **References to confirm.** Checked online by the earlier session: GBD 2023, FutureSearch (both papers), Gartlehner et al., Serghiou et al., Skarlinski et al., Kastner et al. and Spoor et al. Others are from memory or the repository's own source records. Worth a glance: the GiveWell page and year, the Claude Code documentation URL, the Diátaxis date, and page ranges generally. The MIT repository's database is version 4 (December 2025); the Slattery et al. reference is the 2024 preprint that describes it.
-- **Section 3.5 is not yet computed from the repository.** Its numbers (272 experts; "about one in thirteen to one in five"; about an hour) come from the check record and from Saeri et al.'s data read by hand on 2026-12-14 (`docs/outreach/notes-validation.md`). Once Saeri et al.'s ratings are claims (`docs/tasks/card-literature-sections.md`), compute the range from them.
+- **Section 3.5.** Saeri et al.'s ratings are computed from their claims (`claims/saeri-delphi/`). The rest comes from the check record (`docs/checks/2026-12-14.md`): "about an hour" and the two findings; "272 experts" is from the study's title.
 - **GBD version.** The repository uses the GBD 2023 round, the latest. Its publication year is 2025 (*The Lancet*, October 2025). The source record lists "IHME, 2024", the citation the GBD Results tool gives for its download.
 - **Open-weight counterfactual.** Removed from the write-up, as asked. The repository's `VISION.md` and CLI still mention it.
 
@@ -425,7 +434,7 @@ print(R.estimates_table(r))
 
 The attempt says more about the tool than about the conflict card. Its intended readers are in the checker's position: little time and no domain expertise. If the maintainer could not follow the deciding number back to its sources within an hour, those readers cannot either. Traceability exists in the files, but not yet in a form a non-expert can follow. We therefore paused the check, to resume after two changes: making each step from source to value visible on the card (how each parameter enters the formula, and each conversion, in words), and checking extraction by double extraction, in which a fresh agent session, not shown the claims, re-extracts each sampled value from its source. The person checking then keeps the judgement calls.
 
-**Saeri et al. cannot check magnitudes.** Saeri et al. (2026) asked 272 experts, in a Delphi study, for a probability distribution over five severity levels for each of the MIT repository's 24 subdomains, from late 2025 to late 2030. Reading the paper and the data showed that the ratings cannot confirm or contradict a card's order of magnitude. Each level is defined across ten areas of harm at once: "catastrophic" means more than a million deaths, *or* more than USD 100 billion in losses, *or* civilisation-scale intangible harm such as "authoritarian lock-in", and the authors note that experts may have focused on any one of these. The ratings also barely separate the subdomains: under business as usual, the panel gave every subdomain between about a one-in-thirteen and a one-in-five chance of a catastrophic outcome. Environmental harm, for instance, received about the same probability as inequality and unemployment, and a fifth of its probability went to fewer than one casualty, whereas the corresponding card is almost certain of thousands of deaths from air pollution. The ratings remain a useful perspective on each risk, and each card will show them, with this caveat, alongside the *Lancet* Commission and the MIT repository.
+**Saeri et al. cannot check magnitudes.** Saeri et al. (2026) asked 272 experts, in a Delphi study, for a probability distribution over five severity levels for each of the MIT repository's 24 subdomains, from late 2025 to late 2030. Reading the paper and the data showed that the ratings cannot confirm or contradict a card's order of magnitude. Each level is defined across ten areas of harm at once: "catastrophic" means more than a million deaths, *or* more than USD 100 billion in losses, *or* civilisation-scale intangible harm such as "authoritarian lock-in", and the authors note that experts may have focused on any one of these. The ratings also barely separate the subdomains: under business as usual, the panel gave each of the `{python} len(sae)` subdomains between `{python} sae_lo` and `{python} sae_hi` chance of a catastrophic outcome. Environmental harm, for instance, received about the same probability as inequality and unemployment, and `{python} sae_env_low` of its probability went to the two lowest levels, fewer than one casualty, whereas the corresponding card is almost certain of thousands of deaths from air pollution. The ratings remain a useful perspective on each risk, so each card shows them for its own subdomains, with this caveat, alongside the *Lancet* Commission and the MIT repository entries, under "Complementary perspectives in previous literature".
 
 **Few independent estimates exist.** Independent estimates in deaths, from sources the cards do not already use, exist for about three cards: an expert survey on biorisk from language models (Williams et al., 2025, for biological misuse; only partly independent, since it shares an author with the model that card uses), a forecasting panel's probabilities of an AI catastrophe by 2030 (for the tails of biological misuse and conflict), and the *Lancet* Commission's figure for malicious use of AI, which runs to 2100 and has no breakdown by pathway. For the other cards our search found none: they are, as far as we know, the only estimates of their quantity.
 
@@ -465,7 +474,6 @@ The attempt says more about the tool than about the conflict card. Its intended 
   - *Blind re-derivation of each formula* by someone who has seen only the card's title, scope and counterfactual: a direct test of anchoring. The first attempt at the human check included it for one card.
 - **Make traceability work for non-experts** (Section 3.5): on each card, how every parameter enters the formula, and each conversion from source to value, in words; the passage behind each value, not only a table's caption.
 - **Check extraction by double extraction,** then resume the human check, with the person keeping the judgement calls.
-- **Point each card to the wider literature.** Each card will show the *Lancet* Commission, the MIT repository entries and Saeri et al.'s ratings for its subdomains, as complementary perspectives rather than as checks of its number.
 - **Triangulate where an independent estimate exists** (about three cards; Section 3.5).
 - **Finish the coverage check:** a spot-check of the MIT mapping by the maintainer, then the components that the gaps call for.
 - **Phase 2: full cards** where readers say they need them. Full cards would include the breakdown by access mode (open-weight, local and API models), which answers the question most relevant to ML engineers.
