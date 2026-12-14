@@ -76,6 +76,24 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/cyber-health-infrastructure`.
 
+## Sources
+
+Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
+
+- **Rebecca Moody (2026).** *Healthcare Ransomware Roundup: 2025 stats on attacks, ransoms, and data breaches*. Comparitech. <https://www.comparitech.com/news/healthcare-ransomware-roundup-2025-stats-on-attacks-ransoms-and-data-breaches>
+  - <a id="claim-cyber-health-infrastructure-001"></a>**001** (Opening paragraph; "Key findings for 2025 ransomware attacks on the healthcare sector", Healthcare providers): “Throughout 2025, we recorded 445 ransomware attacks on hospitals, clinics, and other direct care providers.”
+- **Claire C. McGlave, Hannah T. Neprash, Sayeh S. Nikpay (2023).** *Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients*. University of Minnesota (working paper, hosted by DePaul University's Midwest Health Economics Conference). <https://papers.ssrn.com/abstract=4579292>
+  - <a id="claim-cyber-health-infrastructure-005"></a>**005** (p. 7, III. Data and Empirical Approach, THREAT Database): “The THREAT database identifies 374 distinct ransomware attacks on health care providers occurring from 2016 to 2021.”
+- **Claire McGlave, Hannah Neprash, Sayeh Nikpay (2024).** *Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients*. University of Minnesota (revised manuscript, distributed through SSRN). <https://papers.ssrn.com/abstract=4579292>
+  - <a id="claim-cyber-health-infrastructure-009"></a>**009** (p. 27, V. Discussion (also stated in the introduction, p. 4)): “our estimates imply that ransomware attacks killed between 68 and 75 Medicare patients during our study period.”
+- **Speculation, with no source** (the value is the project's own judgement):
+  - <a id="claim-cyber-health-infrastructure-015"></a>**015**: Deaths among all patients, per ransomware attack on a hospital anywhere in the world, as a multiple of the Medicare fee-for-service deaths per attack measured on US hospitals. The measured deaths (claim 009) count only Medicare fee-for-service patients, a minority of US inpatients but the oldest and most likely to die in hospital; the authors say the true toll is larger (claim 010). So the factor is above 1, plausibly 2-3 for the US. Outside the US, hospitals that rely less on electronic systems may lose less in an attack, while hospitals with thinner staffing and fewer neighbours to divert patients to may lose more. Read as a 90% range.
+  - <a id="claim-cyber-health-infrastructure-016"></a>**016**: All ransomware attacks on healthcare providers worldwide, as a multiple of those publicly known and recorded by Comparitech's tracker. The tracker counts only attacks that a victim discloses or a ransomware group claims (claims 001, 002). Attacks that shut down a hospital are hard to hide, so the undercount is smaller for the attacks that matter here than for ransomware in general. But two thirds of recorded attacks are in the US (claim 003), where health data breaches must be reported, which suggests attacks elsewhere are under-recorded. Read as a 90% range.
+  - <a id="claim-cyber-health-infrastructure-017"></a>**017**: Share of 2026's successful ransomware attacks on hospitals that would not have happened without modern AI. SaferAI's models find uplift from 2025 AI in most cyberattack scenarios (claim 011), strongly for ransomware against small targets and only modestly against large ones (claims 012, 013); hospitals are mostly large organisations. Recorded attacks on providers were flat from 2024 to 2025 (claims 001, 004), which does not suggest a large AI effect yet. The authors warn against using their exact numbers (claim 014), so none is used here. Read as a 90% range.
+  - <a id="claim-cyber-health-infrastructure-018"></a>**018**: Extra successful ransomware attacks on hospitals in 2031 caused by AI progress after 2026, as a share of 2026's attacks (rising linearly from 2026). SaferAI's models give more risk at benchmark-'saturated' capability than at 2025's state of the art in most scenarios, with large rises in successful attacks on small targets and modest ones on large targets (claims 011-013), and frontier models are expected to saturate those benchmarks within the window. Defenders also use AI, which this range treats as offsetting part of the rise; it does not allow a net fall. Read as a 90% range, from a 5% rise to a tripling of attacks.
+  - <a id="claim-cyber-health-infrastructure-019"></a>**019**: DALYs lost per in-hospital death caused by a ransomware attack. The measured deaths are of inpatients who are old (Medicare inpatients at attacked hospitals average about 74, claim 020) and already ill enough to be admitted, so each death loses fewer years of life than an average death at that age; younger patients outside Medicare lose more. Illness among survivors is not counted. Read as a 90% range.
+
+
 ## What a full card would add
 
 - Attacks on power grids, water and other critical infrastructure, and AI malfunctions in them: the tail of this card, for which no source yet gives deaths, only economic losses.
@@ -86,7 +104,17 @@ All inputs, ranked: `aiwelfare cruxes risk/cyber-health-infrastructure`.
 
 *How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
 
-## In the MIT AI Risk Repository
+## Complementary perspectives in previous literature
+
+Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
+
+### The *Lancet* Commission on 21st-century threats to health
+
+The Commission puts the health at stake from “malicious use of AI” at 10.4 billion DALYs, cumulative over 2025–2100 (claim `lancet-commission-ai-001`): the same unit as this card, over 75 years. Its pathways include this card's: systems failures and exploitation, which names ransomware (claim `lancet-commission-ai-007`). It counts only global catastrophes, in which at least a tenth of humanity dies, and gives no split by pathway or year, so its figure cannot be set beside this card's.
+
+More: [the Commission on the Related work tab](https://acristia.org/aiwelfare/index.html#related-lancet).
+
+### Relevant entries in the MIT AI Risk Repository
 
 **37 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 70 entries (of 1,835). Main subdomains (entries): 4.2 Cyberattacks, weapon development or use, and mass harm (32), 4.0 Malicious Actors & Misuse (domain only) (23), 7.3 Lack of capability or robustness (7).
 
@@ -170,23 +198,31 @@ All inputs, ranked: `aiwelfare cruxes risk/cyber-health-infrastructure`.
 
 *An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/cyber-health-infrastructure`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
 
+More: [the repository on the Related work tab](https://acristia.org/aiwelfare/index.html#related-mit).
 
-## Sources
+### Related estimates within Saeri et al.
 
-Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
+In a Delphi study, Saeri et al. (2026) asked experts how likely the harm from each MIT subdomain is to reach each of five severity levels between late 2025 and late 2030, with and without stronger mitigations. **These ratings cannot be compared with this card's DALYs.** Each level is met by any one of several kinds of harm: “catastrophic” means more than a million deaths, more than USD 100 billion, or civilisation-scale intangible harm (claim `saeri-delphi-001`), and the authors note that experts may have rated one kind of harm only (claim `saeri-delphi-002`).
 
-- **Rebecca Moody (2026).** *Healthcare Ransomware Roundup: 2025 stats on attacks, ransoms, and data breaches*. Comparitech. <https://www.comparitech.com/news/healthcare-ransomware-roundup-2025-stats-on-attacks-ransoms-and-data-breaches>
-  - <a id="claim-cyber-health-infrastructure-001"></a>**001** (Opening paragraph; "Key findings for 2025 ransomware attacks on the healthcare sector", Healthcare providers): “Throughout 2025, we recorded 445 ransomware attacks on hospitals, clinics, and other direct care providers.”
-- **Claire C. McGlave, Hannah T. Neprash, Sayeh S. Nikpay (2023).** *Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients*. University of Minnesota (working paper, hosted by DePaul University's Midwest Health Economics Conference). <https://papers.ssrn.com/abstract=4579292>
-  - <a id="claim-cyber-health-infrastructure-005"></a>**005** (p. 7, III. Data and Empirical Approach, THREAT Database): “The THREAT database identifies 374 distinct ransomware attacks on health care providers occurring from 2016 to 2021.”
-- **Claire McGlave, Hannah Neprash, Sayeh Nikpay (2024).** *Hacked to Pieces? The Effects of Ransomware Attacks on Hospitals and Patients*. University of Minnesota (revised manuscript, distributed through SSRN). <https://papers.ssrn.com/abstract=4579292>
-  - <a id="claim-cyber-health-infrastructure-009"></a>**009** (p. 27, V. Discussion (also stated in the introduction, p. 4)): “our estimates imply that ransomware attacks killed between 68 and 75 Medicare patients during our study period.”
-- **Speculation, with no source** (the value is the project's own judgement):
-  - <a id="claim-cyber-health-infrastructure-015"></a>**015**: Deaths among all patients, per ransomware attack on a hospital anywhere in the world, as a multiple of the Medicare fee-for-service deaths per attack measured on US hospitals. The measured deaths (claim 009) count only Medicare fee-for-service patients, a minority of US inpatients but the oldest and most likely to die in hospital; the authors say the true toll is larger (claim 010). So the factor is above 1, plausibly 2-3 for the US. Outside the US, hospitals that rely less on electronic systems may lose less in an attack, while hospitals with thinner staffing and fewer neighbours to divert patients to may lose more. Read as a 90% range.
-  - <a id="claim-cyber-health-infrastructure-016"></a>**016**: All ransomware attacks on healthcare providers worldwide, as a multiple of those publicly known and recorded by Comparitech's tracker. The tracker counts only attacks that a victim discloses or a ransomware group claims (claims 001, 002). Attacks that shut down a hospital are hard to hide, so the undercount is smaller for the attacks that matter here than for ransomware in general. But two thirds of recorded attacks are in the US (claim 003), where health data breaches must be reported, which suggests attacks elsewhere are under-recorded. Read as a 90% range.
-  - <a id="claim-cyber-health-infrastructure-017"></a>**017**: Share of 2026's successful ransomware attacks on hospitals that would not have happened without modern AI. SaferAI's models find uplift from 2025 AI in most cyberattack scenarios (claim 011), strongly for ransomware against small targets and only modestly against large ones (claims 012, 013); hospitals are mostly large organisations. Recorded attacks on providers were flat from 2024 to 2025 (claims 001, 004), which does not suggest a large AI effect yet. The authors warn against using their exact numbers (claim 014), so none is used here. Read as a 90% range.
-  - <a id="claim-cyber-health-infrastructure-018"></a>**018**: Extra successful ransomware attacks on hospitals in 2031 caused by AI progress after 2026, as a share of 2026's attacks (rising linearly from 2026). SaferAI's models give more risk at benchmark-'saturated' capability than at 2025's state of the art in most scenarios, with large rises in successful attacks on small targets and modest ones on large targets (claims 011-013), and frontier models are expected to saturate those benchmarks within the window. Defenders also use AI, which this range treats as offsetting part of the rise; it does not allow a net fall. Read as a 90% range, from a 5% rise to a tripling of attacks.
-  - <a id="claim-cyber-health-infrastructure-019"></a>**019**: DALYs lost per in-hospital death caused by a ransomware attack. The measured deaths are of inpatients who are old (Medicare inpatients at attacked hospitals average about 74, claim 020) and already ill enough to be admitted, so each death loses fewer years of life than an average death at that age; younger patients outside Medicare lose more. Illness among survivors is not counted. Read as a 90% range.
+The panel's mean probability for each level, for this card's main subdomains:
+
+| Subdomain | Scenario | Negligible | Minor | Substantial | Severe | Catastrophic |
+|---|---|---|---|---|---|---|
+| 4.2 Cyberattacks, weapon development or use, and mass harm | business as usual | 5% | 13% | 33% | 29% | 21% |
+| 4.2 Cyberattacks, weapon development or use, and mass harm | pragmatic mitigations | 9% | 22% | 34% | 23% | 12% |
+| 7.3 Lack of capability or robustness | business as usual | 9% | 18% | 38% | 25% | 11% |
+| 7.3 Lack of capability or robustness | pragmatic mitigations | 14% | 29% | 34% | 16% | 7% |
+
+*Not rated in the study: 4.0 (entries the repository placed in a domain but no subdomain).*
+
+More: [Saeri et al. on the Related work tab](https://acristia.org/aiwelfare/index.html#related-saeri).
+
+```
+aiwelfare literature risk/cyber-health-infrastructure  # this section's data, with claim IDs
+aiwelfare claims risk/lancet-commission-ai             # the Commission's figures, quoted
+aiwelfare index risk/cyber-health-infrastructure       # every MIT entry mapped to this card
+aiwelfare claims risk/saeri-delphi                     # every Saeri et al. rating, with its CI
+```
 
 ```
 aiwelfare cruxes risk/cyber-health-infrastructure                             # every parameter, by how much it moves the estimate
@@ -195,6 +231,6 @@ aiwelfare claims risk/cyber-health-infrastructure                             # 
 aiwelfare rerun risk/cyber-health-infrastructure                              # reproduce every number here
 ```
 
-*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `9719a0d` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
