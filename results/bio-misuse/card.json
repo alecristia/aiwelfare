@@ -1330,12 +1330,30 @@
  "provenance": {
   "model": "models/bio_misuse.py",
   "card_source": "cards/bio-misuse.md",
-  "commit": "9aaa619",
+  "commit": "4b4082a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "4b4082a",
+   "date": "2026-12-14",
+   "change": "Literature section: its module counts as a card input, so its changes reach card changelogs",
+   "why": "Removing cards.yaml from the inputs dropped the commit that added the section from every card's changelog, and the withdrawal never appeared."
+  },
+  {
+   "commit": "9aaa619",
+   "date": "2026-12-14",
+   "change": "Withdraw the Lancet pathway-to-card matching: it was not done properly",
+   "why": "The matching rested only on the paraphrase in claim lancet-commission-ai-007, without rereading the main text or the appendix (neither was on this computer). Cards now say which pathways touch them is not yet assessed and link to the method, written up in docs/reference/lancet-commission-ai.md like the MIT mapping; the Related work tab summarises it. Roadmap: do it on Alex.local, where both PDFs are."
+  },
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
   {
    "commit": "e3e18e3",
    "date": "2026-12-14",
@@ -1377,18 +1395,6 @@
    "date": "2026-12-04",
    "change": "Remove the inert mock code paths and the mock field (D13, retired)",
    "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
-  },
-  {
-   "commit": "72c2c1f",
-   "date": "2026-12-03",
-   "change": "Bio misuse (triage): plausibly large and tail-dominated",
-   "why": "Righetti (GovAI 2025) and his expert and superforecaster reviewers put AI lab-and-operations coaching for lone actors at 8,000-14,000 expected epidemic deaths a year (90% ranges up to 250,000-305,000), against about 2,000 without it. Counting only the AI-added part, and only as far as the uplift is realised past safeguards (an assumed small share in 2026, growing by 2031), gives a median of about 1e5 DALYs over 2027-2031 with a 90% range up to 4.8M; the top 5% of futures give 62% of the expected value. The deciding assumption is how much of the uplift is realised by 2031. Virus discovery and state actors are not modelled."
-  },
-  {
-   "commit": "47459ff",
-   "date": "2026-12-03",
-   "change": "Bio misuse (real, triage): Righetti's model and a developer's uplift evidence",
-   "why": "Righetti (GovAI 2025) estimates that AI uplift for lone actors could raise the annual chance of an epidemic from 0.15% to 1.0%, about 12,000 extra expected deaths a year, conditional on a capability scenario. Anthropic's ASL-3 disclosure (a developer self-report) is recorded as context for how far that scenario is already reached. Claims start at bio-misuse-101 so as not to collide with the mock card's IDs. The report PDF, with the distributions the model needs, is annexed but not yet read."
   }
  ]
 }
