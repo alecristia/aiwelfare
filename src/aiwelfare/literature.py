@@ -34,7 +34,8 @@ LANCET_MATCHING = (  # how the Commission's pathways will be matched to the card
     "https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md"
     "#matching-its-pathways-to-the-cards-not-done-yet"
 )
-INPUTS = ["claims/lancet-commission-ai", f"claims/{SAERI_RISK}"]
+# The section's inputs; this module is one, since it defines what the section says (changelog).
+INPUTS = ["src/aiwelfare/literature.py", "claims/lancet-commission-ai", f"claims/{SAERI_RISK}"]
 
 
 def _tag(c: dict, prefix: str) -> str | None:
