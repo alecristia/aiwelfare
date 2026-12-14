@@ -20,7 +20,7 @@ uv run aiwelfare validate
 uv run aiwelfare check-quotes
 ```
 
-On a new machine, install the tools first (README, "Get the code"). All three should pass. You need the source files of the claims you check. Papers that may not be redistributed live only in your local annex (`datalad get sources/<id>` fetches the open ones). A source missing from your clone can be read at its URL in a browser; note in the record which claims you checked that way, and which claims `check-quotes` reported as unchecked. Copy `docs/checks/TEMPLATE.md` to `docs/checks/<YYYY-MM-DD>.md` and fill it in as you go.
+On a new machine, install the tools first (README, "Get the code"). All three should pass. You need the source files of the claims you check. Papers that may not be redistributed live only in your local annex (`datalad get sources/<id>` fetches the open ones). A source missing from your clone can be read at its URL in a browser; note in the record which claims you checked that way, and which claims `check-quotes` reported as unchecked. Copy `docs/checks/TEMPLATE.md` to `docs/checks/<YYYY-MM-DD>.md` and fill it in as you go. Fill in its "Checker's background" first: your expertise, your role in the project, and what you already knew about the audited card (decisions you took on it; whether you had seen its formula, sources, numbers or verdict). Steps 1 and 2 of part 1 test the agent's anchoring only if the checker has not seen the card's reasoning; a checker who has should say so, so that readers can judge how independent those steps were.
 
 ## Part 1. Full audit of one card (about 4 h)
 

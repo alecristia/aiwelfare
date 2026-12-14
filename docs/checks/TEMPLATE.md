@@ -8,6 +8,16 @@ Procedure: `docs/human-check.md`. Copy this file to `docs/checks/<YYYY-MM-DD>.md
 - **Sources read in a browser, not from the annex:** · **claims `check-quotes` left unchecked:**
 - **Time spent:** part 1 … · part 2 … · part 3 … · part 4 …
 
+## Checker's background
+
+Steps 1 and 2 of part 1, and every judgement in the check, are only as independent as the checker. Readers need this to weigh the findings.
+
+- **Expertise:** (fields, training, and experience relevant to the audited card and to the sampled claims)
+- **Role in the project:** (e.g. maintainer, outside reader)
+- **Familiarity with the audited card before the check:** (decisions you took on it; whether you had seen its formula, pathways, sources, numbers or verdict, and roughly when)
+- **Familiarity with the other cards:**
+- **How independent you think steps 1 and 2 were:**
+
 ## Part 1. Full audit: risk/<id>
 
 ### Before opening the model or the sources
