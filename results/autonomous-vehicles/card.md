@@ -72,34 +72,6 @@ The inputs that move the estimate most, each moved alone from the low end (5th p
 
 All inputs, ranked: `aiwelfare cruxes risk/autonomous-vehicles`.
 
-## What a full card would add
-
-- Driver-assistance systems with a human driver (e.g. SAE level 2, such as Tesla's FSD): far more miles than robotaxis, but no independent evidence on whether they reduce or add crashes at scale.
-- Crashes caused by driverless vehicles as a separate harm component (D17), instead of inside one net rate ratio.
-- Road-death rates where the vehicles actually drive (Chinese and Gulf cities, not only US rates), and global road-injury DALYs per death from GBD.
-- A sourced forecast of driverless miles to 2031, replacing the growth assumption.
-- Effects on deaths specifically: so far the fatal crashes are too few to measure, so injury crashes stand in.
-
-*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
-
-## In the MIT AI Risk Repository
-
-**3 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 3 entries (of 1,835). Main subdomains (entries): 7.3 Lack of capability or robustness (3).
-
-<details>
-<summary>All 3 entries</summary>
-
-| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
-|---|---|---|---|---|
-| 06.01.00 | Hogenhout2021 | 7.3 | Incompetence | one by one: AI failing at its job |
-| 59.01.00 | Schnitzer2024 | 7.3 | Inadequate specification of ODD | one by one: operational design domain |
-| 62.07.04 | Gipiškis2024 | 7.3 | Direct Harm Domains (system and operational) / Operational harms (other physical systems e.g., transport) | one by one: transport and other physical systems |
-
-</details>
-
-*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/autonomous-vehicles`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
-
-
 ## Sources
 
 Claim numbers match the table under “What it rests on”. Each quote is checked against its source.
@@ -120,6 +92,66 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
   - <a id="claim-autonomous-vehicles-007"></a>**007**: Global driverless miles in 2031 as a multiple of 2026. Driverless mileage has grown several-fold a year recently, as robotaxi services expand to new cities and new operators enter; growth may slow with regulation, vehicle supply and incidents, or speed up if personal vehicles start driving without a driver. A wide range, read as a 90% range; growth is at least twofold.
   - <a id="claim-autonomous-vehicles-008"></a>**008**: Road-injury DALYs per road death, counting both years of life lost and the non-fatal injuries that accompany each death in the same crashes and others. Road deaths fall disproportionately on young adults, so each costs several decades of life, and non-fatal injuries add years lived with disability on top. Multiplying deaths by this ratio turns a death rate into all road-injury DALYs, assuming AVs cut non-fatal harm in proportion. Read as a 90% range.
 
+
+## What a full card would add
+
+- Driver-assistance systems with a human driver (e.g. SAE level 2, such as Tesla's FSD): far more miles than robotaxis, but no independent evidence on whether they reduce or add crashes at scale.
+- Crashes caused by driverless vehicles as a separate harm component (D17), instead of inside one net rate ratio.
+- Road-death rates where the vehicles actually drive (Chinese and Gulf cities, not only US rates), and global road-injury DALYs per death from GBD.
+- A sourced forecast of driverless miles to 2031, replacing the growth assumption.
+- Effects on deaths specifically: so far the fatal crashes are too few to measure, so injury crashes stand in.
+
+*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
+
+## Complementary perspectives in previous literature
+
+Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
+
+### The *Lancet* Commission on 21st-century threats to health
+
+The Commission puts the health at stake from “malicious use of AI” at 10.4 billion DALYs, cumulative over 2025–2100 (claim `lancet-commission-ai-001`): the same unit as this card, over 75 years. Its three pathways (AI-designed pathogens; systems failures and exploitation; loss of control; claim `lancet-commission-ai-007`) do not include this card's. It counts only global catastrophes, in which at least a tenth of humanity dies, and gives no split by pathway or year, so its figure cannot be set beside this card's.
+
+More: [the Commission on the Related work tab](https://acristia.org/aiwelfare/index.html#related-lancet).
+
+### Relevant entries in the MIT AI Risk Repository
+
+**3 of the 74 frameworks** in the MIT AI Risk Repository name this card's pathways, in 3 entries (of 1,835). Main subdomains (entries): 7.3 Lack of capability or robustness (3).
+
+<details>
+<summary>All 3 entries</summary>
+
+| Entry | Framework | Subdomain | Risk as the framework states it | Mapped |
+|---|---|---|---|---|
+| 06.01.00 | Hogenhout2021 | 7.3 | Incompetence | one by one: AI failing at its job |
+| 59.01.00 | Schnitzer2024 | 7.3 | Inadequate specification of ODD | one by one: operational design domain |
+| 62.07.04 | Gipiškis2024 | 7.3 | Direct Harm Domains (system and operational) / Operational harms (other physical systems e.g., transport) | one by one: transport and other physical systems |
+
+</details>
+
+*An entry is one risk as one framework states it; the mapping and its limits: `docs/coverage-mit-ai-risk-repository.md`.* Every entry: `aiwelfare index risk/autonomous-vehicles`; one entry with its text in the framework and the page: `aiwelfare index entry/<key>`.
+
+More: [the repository on the Related work tab](https://acristia.org/aiwelfare/index.html#related-mit).
+
+### Related estimates within Saeri et al.
+
+In a Delphi study, Saeri et al. (2026) asked experts how likely the harm from each MIT subdomain is to reach each of five severity levels between late 2025 and late 2030, with and without stronger mitigations. **These ratings cannot be compared with this card's DALYs.** Each level is met by any one of several kinds of harm: “catastrophic” means more than a million deaths, more than USD 100 billion, or civilisation-scale intangible harm (claim `saeri-delphi-001`), and the authors note that experts may have rated one kind of harm only (claim `saeri-delphi-002`).
+
+The panel's mean probability for each level, for this card's main subdomains:
+
+| Subdomain | Scenario | Negligible | Minor | Substantial | Severe | Catastrophic |
+|---|---|---|---|---|---|---|
+| 7.3 Lack of capability or robustness | business as usual | 9% | 18% | 38% | 25% | 11% |
+| 7.3 Lack of capability or robustness | pragmatic mitigations | 14% | 29% | 34% | 16% | 7% |
+
+More: [Saeri et al. on the Related work tab](https://acristia.org/aiwelfare/index.html#related-saeri).
+
+```
+aiwelfare literature risk/autonomous-vehicles  # this section's data, with claim IDs
+aiwelfare claims risk/lancet-commission-ai     # the Commission's figures, quoted
+aiwelfare index risk/autonomous-vehicles       # every MIT entry mapped to this card
+aiwelfare claims risk/saeri-delphi             # every Saeri et al. rating, with its CI
+```
+
 ```
 aiwelfare cruxes risk/autonomous-vehicles                          # every parameter, by how much it moves the estimate
 aiwelfare whatif risk/autonomous-vehicles --set growth_2031=VALUE  # rerun with your own assumption
@@ -127,6 +159,6 @@ aiwelfare claims risk/autonomous-vehicles                          # every claim
 aiwelfare rerun risk/autonomous-vehicles                           # reproduce every number here
 ```
 
-*Inputs as of commit `0f9074f` · seed 20261125, 100,000 draws*
+*Inputs as of commit `9719a0d` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
