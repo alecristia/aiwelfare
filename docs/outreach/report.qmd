@@ -1,6 +1,6 @@
 ---
-title: "aiwelfare: a traceable, order-of-magnitude map of AI's health effects"
-author: "Lex Cristia"
+title: "aiwelfare: A transparent and traceable estimate of AI's short-term effects on human health"
+author: "Alejandrina Cristia"
 format:
   gfm:
     output-file: report.md
@@ -89,18 +89,46 @@ gaps = mit["gaps"]
 
 *Draft for the author. Rendered from commit `{python} commit` of the repository; every number and table below is computed when the report is rendered, so it follows the cards.*
 
-## Abstract (bullets for the author)
+## Abstract
 
-- Problem: the AI-risk literature is flourishing but this same richness makes it indigestible
-- Solution: well known problem in scientific literature: metanalyses, CAMA, and with lim, create artifacts that synthesize literature in a traceable and transparent way, so that literature consumers can go from their questions up to sources
-- This paper tackles a specific use case: that of ai/ml researchers/engineers who are concerned by short term risks and benefits for human global health in the short term. Today, such a person choosing what to work on cannot tell which risks or benefits are likely to be large.
-- Contribution: an open repository and website (aiwelfare) that estimates AI's effect on global health in DALYs over `{python} window`, risk by risk and benefit by benefit, with every number traced to a quoted source passage or flagged as speculation.
-- Phase 1 delivers triage estimates for `{python} inv["cards"]` cards: `{python} n_large` plausibly large, `{python} n_small` small, `{python} n_unknown` of unknown sign (Table 3).
-- Coverage is checked against the MIT AI Risk Repository: all `{python} f"{mit['entries']:,}"` of its entries are mapped to a card, a deliberate scope cut, a harm not counted in DALYs, or one of `{python} len(gaps)` gaps, each now assigned to an existing card or a scope cut.
-- Main caveat, stated up front: speculation is the deciding input in `{python} n_spec_decides` of the `{python} inv["cards"]` cards and drives `{python} share_lo`–`{python} share_hi` of their sensitivity. When every speculative input is set to one end of its own range, the verdict changes in `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` cards.
-- Future work: going from triage to depth, integrating experts' views particularly for speculation, mapping out mitigation strategies, estimating neglectedness, using results as conversation starters and/or in career coaching, using them in hackathons as a way to help students integrate scale.
+The AI-risk literature is flourishing, going from a niche concern two decades ago to gaining central attention over the last two years.
+This richness makes it hard to manage for full-time, specialized researchers, and virtually indigestible for anyone else.
+This is a well known problem for which meta-scientists have created a number of solutions, starting with metanalyses, the more recent proposal of
+Community-Augmented Meta-Analyses (CAMAs), and the creation of systems or artifacts that synthesize previous literature in a traceable and transparent way.
+Such solutions meet two complementary goals: They provide literature consumers with an overarching view of the literature,
+a detailed view of sources that specialists can interrogate, and shed light on what gaps should be filled in future work.
+The present paper presents one such artifact that was created for a specific use case: 
+That of AI/ML researchers/engineers who are concerned by short term risks and benefits for human global health in the short term. 
+Today, a person choosing what to work on cannot tell which risks or benefits are likely to be large, 
+and is easily overwhelmed by the plethora of potential risks for AI: 
+At the time of writing, the most exhaustive resource for AI risks catalogued over 1600 entries.
+The present paper's contribution is through the creation of an open-sourced repository and website (aiwelfare) that estimates AI's short-term effect 
+on global health through a metric often used to measure the Global Burden of Disease, namely Disability-Adjusted Life Years (DALYs) over `{python} window`,
+grouped into `{python} inv["cards"]` topical cards.
+The estimation is produced through a formula, where each parameter of said formula is traced to a quoted source passage or flagged as speculation.
+The repository also provides an entry point to the relevant literature, by connecting such categories with previous related work.
+Specifically, all `{python} f"{mit['entries']:,}"` of the MIT AI Risk Repository entries are mapped to a card, a deliberate scope cut, a harm not counted in DALYs, or one of `{python} len(gaps)` gaps, each now assigned to an existing card or a scope cut.
+We also deliver estimates based on a quick triage (rather than deep research), finding that AI effects are plausibly large in `{python} n_large` out of the `{python} inv["cards"]` cards, small for `{python} n_small`, and `{python} n_unknown` of unknown sign.
+This overview reveals that previous literature does not provide clear, citable estimates for many parameters: 
+speculation is the deciding input in `{python} n_spec_decides` of the `{python} inv["cards"]` cards and drives `{python} share_lo`–`{python} share_hi` of their sensitivity. 
+When every speculative input is set to one end of its own range, the verdict changes in `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` cards.
+This paper closes with recommendations for future work, including 
+assessing the potential reduction of uncertainty through deep research; 
+integrating experts' views particularly when parameters arise from speculation; 
+whether this tool truly is helpful in discussions with AI/ML researchers/engineers; 
+its potential use in educational settings; and the similarities and differences between the present enterprise and traditional meta-scientific efforts.
 
-## 1. Introduction (bullets for the author)
+## Notes for the author (delete before posting)
+
+- **"Speculation decides most verdicts" needs careful wording.** In the repository, "decides" means "is the top crux". Moving that one input across its own range changes the verdict in only `{python} len(decider_spec)` of the `{python} n_spec_decides` cards it decides. The stronger finding is that, together, the speculative inputs change `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` verdicts and both net signs. The draft says both.
+- **Small inconsistencies to settle:**
+  - `VISION.md` gives the window as 2026–2031, but the cards compute `{python} window`.
+  - The roadmap calls labour displacement "borderline"; its card says "small".- **References to confirm.** Checked online by the earlier session: GBD 2023, FutureSearch (both papers), Gartlehner et al., Serghiou et al., Skarlinski et al., Kastner et al. and Spoor et al. Others are from memory or the repository's own source records. Worth a glance: the GiveWell page and year, the Claude Code documentation URL, the Diátaxis date, and page ranges generally. The MIT repository's database is version 4 (December 2025); the Slattery et al. reference is the 2024 preprint that describes it.
+- **GBD version.** The repository uses the GBD 2023 round, the latest. Its publication year is 2025 (*The Lancet*, October 2025). The source record lists "IHME, 2024", the citation the GBD Results tool gives for its download.
+- **Open-weight counterfactual.** Removed from the write-up, as asked. The repository's `VISION.md` and CLI still mention it.
+
+
+## 1. Introduction
 
 - Problem: the AI-risk literature is flourishing but this same richness makes it indigestible
 - Solution: well known problem in scientific literature: ma, cama, and with lim, create artifacts that synthesize literature in a traceable and transparent way, so that literature consumers can go from their questions up to sources
@@ -388,7 +416,7 @@ print(R.estimates_table(r))
 
 **The comparison world matters for `{python} len(noai["changed"])` verdicts.** Compared with a world with no modern AI, `{python} " and ".join(f"{R.short(t)} (median {fmt(a['median'])}, upper end {fmt(a['p95'])})" for t, v, a in noai["changed"])` become `{python} " and ".join(sorted({v for _, v, _ in noai["changed"]}))`. The other verdicts are the same under both comparisons. Medians against no modern AI are `{python} f"{noai['ratio_min']:.1f}"` to `{python} f"{noai['ratio_max']:.0f}"` times those against AI frozen at 2026 (cards with a fixed sign).
 
-## 4. Discussion (bullets for the author)
+## 4. Discussion
 
 ### What the tool does well
 
@@ -432,6 +460,10 @@ print(R.estimates_table(r))
 ## Code and data availability
 
 Code, claims, models and results are available at [github.com/alecristia/aiwelfare](https://github.com/alecristia/aiwelfare/). The website, a draft until the human check is done, is at [acristia.org/aiwelfare](https://acristia.org/aiwelfare/). All numbers in this report come from commit `{python} commit`, with seed `{python} engine.DEFAULT_SEED` and `{python} f"{engine.DEFAULT_DRAWS:,}"` draws; the report's source is `docs/outreach/report.qmd`.
+
+## Use of AI statement
+
+An AI agent (Claude) built the repository and drafted this report's Methods and Results.
 
 ## References
 
@@ -533,13 +565,4 @@ Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., et al. The FAIR Guiding Pri
 
 Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., and Teal, T. K. Good enough practices in scientific computing. *PLoS Computational Biology*, 13(6):e1005510, 2017.
 
-## Notes for the author (delete before posting)
 
-- **"Speculation decides most verdicts" needs careful wording.** In the repository, "decides" means "is the top crux". Moving that one input across its own range changes the verdict in only `{python} len(decider_spec)` of the `{python} n_spec_decides` cards it decides. The stronger finding is that, together, the speculative inputs change `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` verdicts and both net signs. The draft says both.
-- **Small inconsistencies to settle:**
-  - `VISION.md` gives the window as 2026–2031, but the cards compute `{python} window`.
-  - The roadmap calls labour displacement "borderline"; its card says "small".- **References to confirm.** Checked online by the earlier session: GBD 2023, FutureSearch (both papers), Gartlehner et al., Serghiou et al., Skarlinski et al., Kastner et al. and Spoor et al. Others are from memory or the repository's own source records. Worth a glance: the GiveWell page and year, the Claude Code documentation URL, the Diátaxis date, and page ranges generally. The MIT repository's database is version 4 (December 2025); the Slattery et al. reference is the 2024 preprint that describes it.
-- **GBD version.** The repository uses the GBD 2023 round, the latest. Its publication year is 2025 (*The Lancet*, October 2025). The source record lists "IHME, 2024", the citation the GBD Results tool gives for its download.
-- **Open-weight counterfactual.** Removed from the write-up, as asked. The repository's `VISION.md` and CLI still mention it.
-- **Formats.** `quarto render docs/outreach/report.qmd --to docx` (or `pdf`) gives a file to share; only the Markdown render is committed.
-- **Possible acknowledgement:** say that an AI agent (Claude) built the repository and drafted this report's Methods and Results.
