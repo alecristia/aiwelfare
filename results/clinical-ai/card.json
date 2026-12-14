@@ -1901,8 +1901,8 @@
  },
  "literature": {
   "lancet": {
-   "covers": true,
-   "pathway": "systems failures and exploitation, which names clinical hallucinations",
+   "matching": "not yet assessed",
+   "matching_method": "https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet",
    "figure": {
     "claim": "lancet-commission-ai-001",
     "value": 10.4,
@@ -2300,18 +2300,12 @@
  "provenance": {
   "model": "models/clinical_ai.py",
   "card_source": "cards/clinical-ai.md",
-  "commit": "9719a0d",
+  "commit": "9aaa619",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
-  {
-   "commit": "9719a0d",
-   "date": "2026-12-14",
-   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
-   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
-  },
   {
    "commit": "e3e18e3",
    "date": "2026-12-14",
@@ -2365,6 +2359,12 @@
    "date": "2026-12-04",
    "change": "Remove the inert mock code paths and the mock field (D13, retired)",
    "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
+  },
+  {
+   "commit": "9ee5360",
+   "date": "2026-12-03",
+   "change": "check-quotes reads PDFs both ways; every quote now confirmed",
+   "why": "With pdftotext installed, the audit covers PDF sources. Two-column pages break either reading order or layout, so both are tried; a looser match (letters and digits only) is reported separately as found-loose. Result: 74 quotes found, 5 found-loose (spacing or punctuation only), 0 missing, 2 unchecked (GBD data files). clinical-ai-032's quote now reads normally instead of copying the PDF's missing spaces. Roadmap: removing the mock data is scheduled after the real bio-misuse card."
   }
  ]
 }
