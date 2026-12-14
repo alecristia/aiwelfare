@@ -2300,12 +2300,30 @@
  "provenance": {
   "model": "models/clinical_ai.py",
   "card_source": "cards/clinical-ai.md",
-  "commit": "9aaa619",
+  "commit": "4b4082a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "4b4082a",
+   "date": "2026-12-14",
+   "change": "Literature section: its module counts as a card input, so its changes reach card changelogs",
+   "why": "Removing cards.yaml from the inputs dropped the commit that added the section from every card's changelog, and the withdrawal never appeared."
+  },
+  {
+   "commit": "9aaa619",
+   "date": "2026-12-14",
+   "change": "Withdraw the Lancet pathway-to-card matching: it was not done properly",
+   "why": "The matching rested only on the paraphrase in claim lancet-commission-ai-007, without rereading the main text or the appendix (neither was on this computer). Cards now say which pathways touch them is not yet assessed and link to the method, written up in docs/reference/lancet-commission-ai.md like the MIT mapping; the Related work tab summarises it. Roadmap: do it on Alex.local, where both PDFs are."
+  },
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
   {
    "commit": "e3e18e3",
    "date": "2026-12-14",
@@ -2347,24 +2365,6 @@
    "date": "2026-12-04",
    "change": "Clinical AI (triage): unknown, because the net is harmful in some futures and early-warning coverage decides it",
    "why": "Finished as a triage card (maintainer, 2026-12-04). The early-warning benefit usually outweighs unsafe chatbot advice and device errors, but no source gives how much of the world's sepsis deaths these tools reach, and that decides the estimate. Fixes an artefact (agreed with the maintainer): 2031 coverage was drawn independently of 2026 and could fall, giving zero benefit in about 16% of futures; it is now 2026 coverage times a growth assumption (claim 042, replacing 011). Net harm drops from 27% to 15% of futures. The five supplied papers are listed under what a full card would add."
-  },
-  {
-   "commit": "3353db9",
-   "date": "2026-12-04",
-   "change": "Lancet Commission reference page: what the 10.4 billion amenable DALYs for AI measure",
-   "why": "Readers will meet the Commission's AI figure and ask how it relates to the cards. Read the appendix method (section 3.11) and the main text (5.11) and extracted 21 claims as a reference set (not a card). Main findings: \"malicious use of AI\" is built from forecasts of AI-caused catastrophe in general, loss of control included; the figure is a pessimistic forecaster's expected burden (median + 3 MAD, about 1.8% extinction and 13% catastrophe by 2100) minus a no-AI scenario; the zero lower bound is assumed; and risk is spread evenly over 75 years, so it cannot be compared with or added to the 2026-2031 cards."
-  },
-  {
-   "commit": "36f101f",
-   "date": "2026-12-04",
-   "change": "Remove the inert mock code paths and the mock field (D13, retired)",
-   "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
-  },
-  {
-   "commit": "9ee5360",
-   "date": "2026-12-03",
-   "change": "check-quotes reads PDFs both ways; every quote now confirmed",
-   "why": "With pdftotext installed, the audit covers PDF sources. Two-column pages break either reading order or layout, so both are tried; a looser match (letters and digits only) is reported separately as found-loose. Result: 74 quotes found, 5 found-loose (spacing or punctuation only), 0 missing, 2 unchecked (GBD data files). clinical-ai-032's quote now reads normally instead of copying the PDF's missing spaces. Roadmap: removing the mock data is scheduled after the real bio-misuse card."
   }
  ]
 }
