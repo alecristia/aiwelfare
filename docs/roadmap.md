@@ -98,6 +98,8 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
      4. One issue per new component (the agreed homes of the five gaps); the components themselves wait for phase 2 or a triage update, maintainer to decide.
      5. **Saeri et al.:** extract the severity estimates (R step), compare with the cards, and fill in the Related work tab's section.
      6. The framework seed list (D3).
+**Order changed (maintainer, 2026-12-14):** the human check (items 7–8) runs now, before the rest of the coverage work in item 6 (the spot-check, the gap issues, Saeri et al., the seed list), so that the outreach report can circulate after a human check.
+
 7. **Settle how the check is done** (Now, 3): the maintainer answers the six questions at the end of `docs/checking.md` (formula checks, independent literature searches, a `flip-point` command, the size of the claim sample, expert review); then the procedure is revised to match.
 8. **Maintainer runs the human check** on the triage set, following the revised `docs/human-check.md`. Then remove the draft banner from the public site (`DRAFT_BANNER` in `src/aiwelfare/site.py` and its test).
 9. **Then stop for reader feedback** (Now, 4). In parallel (maintainer, 2026-12-08): a write-up for people the maintainer will share it with, explaining the method, where the project stands and the path forward, drafted with another Claude session. **2026-12-10, branch `outreach-report`:** the draft became a Quarto document, `docs/outreach/report.qmd` (maintainer's choice of format), whose numbers and tables are computed from the cards when it is rendered (`src/aiwelfare/report.py`), with the MIT mapping added and the other session's `aiwelfare stress` command applied. The rendered `report.md` is committed, rendered through `datalad run` (`docs/outreach/README.md`). Three figures, all computed: the flow from ideas and MIT entries to the cards and other destinations (new), the search flow (drawn by the other session, moved into `src/aiwelfare/flowcharts.py`), and the stress test. Also on this branch: `aiwelfare index entry/<key>` shows an MIT entry's text in its framework, its page and the reference (CLI only, not on cards or the site; maintainer), and frameworks are counted by paper ID (74). Still open: the author's bullet sections (abstract, introduction, discussion) are the author's to write.
@@ -231,6 +233,18 @@ Points where an agent's reading of a source or a modelling choice needs a person
 ### Items for the maintainer to fetch (bot checks, paywalls)
 Agents cannot pass bot checks or paywalls, so these wait for the maintainer to download them. The maintainer drops them in `sources/new-pdfs-to-integrate/`; the agent files each into its own `sources/<id>/`, annexes it, records its URL or DOI with `git annex registerurl`, and **deletes its line here**.
 - *None waiting.* The two papers supplied on 2026-12-08 (McGlave et al.'s revised manuscript, Jayatunga et al. 2024) are filed and used by the cyberattacks and biomedical research cards.
+
+### Files only on the maintainer's other computer (added 2026-12-14)
+Three annexed files have no URL and no Dropbox copy: their only copy is in the clone on `Alex.local` (`~/gitrepos/aiwelfare`). Other clones cannot get them. **Next time on that computer:**
+```
+git annex copy --to dropbox sources/saeri-2026-delphi-ai-risks sources/saeri-2026-delphi-ai-risks-data sources/slattery-2025-mit-ai-risk-repository-v4
+datalad push --to origin
+```
+Also export the Dropbox remote's GPG key and store it in the password manager beside its passphrase: only the passphrase is stored, and the remote (`encryption=hybrid`) needs the private key, so no other computer can decrypt the Dropbox copies (found 2026-12-14). Paste the output into the password manager, then clear the terminal:
+```
+gpg --export-secret-keys --armor 857BF805A74A96E0
+```
+Then delete this item. Checked with `git annex whereis --in=dropbox` on 2026-12-14; the other missing sources are all in Dropbox.
 
 ### Clinical AI: components not modelled in v1
 Agreed with the maintainer on 2026-11-27: diagnostics and screening (AI mammography, TB chest X-ray CAD), hallucinations entering clinical guidelines, and biased clinical algorithms are listed on the card as not modelled. Diagnostics is the one to add next: it needs global screening volumes and a detection-to-death chain.
