@@ -671,12 +671,30 @@
  "provenance": {
   "model": "models/biomedical_research.py",
   "card_source": "cards/biomedical-research.md",
-  "commit": "9aaa619",
+  "commit": "4b4082a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "4b4082a",
+   "date": "2026-12-14",
+   "change": "Literature section: its module counts as a card input, so its changes reach card changelogs",
+   "why": "Removing cards.yaml from the inputs dropped the commit that added the section from every card's changelog, and the withdrawal never appeared."
+  },
+  {
+   "commit": "9aaa619",
+   "date": "2026-12-14",
+   "change": "Withdraw the Lancet pathway-to-card matching: it was not done properly",
+   "why": "The matching rested only on the paraphrase in claim lancet-commission-ai-007, without rereading the main text or the appendix (neither was on this computer). Cards now say which pathways touch them is not yet assessed and link to the method, written up in docs/reference/lancet-commission-ai.md like the MIT mapping; the Related work tab summarises it. Roadmap: do it on Alex.local, where both PDFs are."
+  },
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
   {
    "commit": "e3e18e3",
    "date": "2026-12-14",
@@ -718,12 +736,6 @@
    "date": "2026-12-04",
    "change": "Faster biomedical research (triage): small, because AI-discovered drugs barely reach patients by 2031",
    "why": "One benefit component: years of life saved by drugs discovered with AI that launch in 2027-2031. Lichtenberg (NBER 2019) measures how much each new drug launch lowers premature deaths from its disease across 66 diseases; that average effect is applied to the few AI-discovered drugs that could launch by 2031. No AI-discovered drug was approved by late 2026, and the leading one only entered Phase III in July 2026 (Insilico)."
-  },
-  {
-   "commit": "3353db9",
-   "date": "2026-12-04",
-   "change": "Lancet Commission reference page: what the 10.4 billion amenable DALYs for AI measure",
-   "why": "Readers will meet the Commission's AI figure and ask how it relates to the cards. Read the appendix method (section 3.11) and the main text (5.11) and extracted 21 claims as a reference set (not a card). Main findings: \"malicious use of AI\" is built from forecasts of AI-caused catastrophe in general, loss of control included; the figure is a pessimistic forecaster's expected burden (median + 3 MAD, about 1.8% extinction and 13% catastrophe by 2100) minus a no-AI scenario; the zero lower bound is assumed; and risk is spread evenly over 75 years, so it cannot be compared with or added to the 2026-2031 cards."
   }
  ]
 }
