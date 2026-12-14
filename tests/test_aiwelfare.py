@@ -18,7 +18,7 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from aiwelfare import card, check, data, dotplot, engine, mit_index, site
+from aiwelfare import card, check, data, dotplot, engine, literature, mit_index, site
 from aiwelfare.cli import TRIAGE_BANNER, app
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -292,7 +292,8 @@ def test_cards_show_index_summary_and_collapsed_list(as_full_card):
         assert "frameworks** in the MIT AI Risk Repository" in text
         assert "<details>\n<summary>All " in text
         assert "`aiwelfare index risk/" in text
-    assert "### Index" in full and "## In the MIT AI Risk Repository" in triage
+    assert "### Index" in full
+    assert "### Relevant entries in the MIT AI Risk Repository" in triage
     page = site.markdown(triage)  # the site shows the list collapsed, as a table
     assert "<details>\n<summary>All 13 entries</summary>\n<table>" in page
     r = runner.invoke(app, ["index", "risk/biomedical-research", "--json"])
@@ -648,3 +649,55 @@ def test_report_states_direction(v, kind, expected):
     from aiwelfare import report
 
     assert report.dalys(v, kind) == expected
+
+
+def _triage_md(ds, risk):
+    a = card.analyse(ds, risk, n=2_000, with_changelog=False)
+    return a, card.render(a, card.load_card_source(ds, risk))
+
+
+def test_triage_card_section_order_and_literature():
+    """D18, amended 2026-12-14: sources before what a full card would add, then the three works
+    of previous literature in the maintainer's order, each linked to the Related work tab."""
+    ds = data.load(ROOT)
+    a, md = _triage_md(ds, "conflict-power")
+    order = [
+        "## Why it might be much bigger, or much smaller",
+        "## Sources",
+        "## What a full card would add",
+        "## Complementary perspectives in previous literature",
+        "### The *Lancet* Commission on 21st-century threats to health",
+        "### Relevant entries in the MIT AI Risk Repository",
+        "### Related estimates within Saeri et al.",
+    ]
+    at = [md.index(h) for h in order]
+    assert at == sorted(at)
+    assert "## In the MIT AI Risk Repository" not in md
+    for k in ("lancet", "mit", "saeri"):
+        assert f"({literature.RELATED[k]})" in md
+    assert "Its pathways include this card's" in md  # cards.yaml lists conflict-power
+    # Saeri's numbers come from claims, with the caveat claims cited next to them.
+    sub = a["literature"]["saeri"]["subdomains"][0]
+    cat = sub["scenarios"]["bau"]["catastrophic"]
+    assert ds.claims[cat["claim"]]["value"]["interval"]["mid"] == cat["mid"]
+    assert literature.pct(cat["mid"]) in md
+    assert all(f"`{c}`" in md for c in literature.SAERI_CAVEATS)
+    assert "cannot be compared with this card's DALYs" in md
+
+
+def test_literature_for_a_benefit_card_with_no_rated_subdomain():
+    ds = data.load(ROOT)
+    a, md = _triage_md(ds, "biomedical-research")
+    assert a["literature"]["saeri"]["subdomains"] == []
+    assert "No MIT subdomain of this card was rated" in md
+    assert "do not include this card's" in md  # not in the Commission's pathways
+
+
+def test_literature_command_matches_the_card():
+    res = runner.invoke(app, ["literature", "risk/chatbots-mental-health", "--json"])
+    assert res.exit_code == 0, res.output
+    out = json.loads(res.output)
+    ds = data.load(ROOT)
+    assert out["saeri"] == literature.saeri(ds, "chatbots-mental-health")
+    assert out["saeri"]["not_rated"] == ["X.1"]
+    assert not out["lancet"]["covers"]

@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from . import dotplot, engine, mit_index
+from . import dotplot, engine, literature, mit_index
 from .dotplot import fmt, fmt_net, fmt_ratio, power_of_ten, ratio_phrase
 
 DEFAULT_COUNTERFACTUAL = "frozen-2026"
@@ -207,6 +207,7 @@ def input_paths(ds, model, cs: CardSource, risk: str) -> list[str]:
         str(cs.path.relative_to(ds.root)),
         f"claims/{risk}",
         mit_index.MAPPING,  # the card's index entries (D3)
+        *literature.INPUTS,  # complementary perspectives (D18, amended 2026-12-14)
     ]
 
 
@@ -443,7 +444,8 @@ def analyse(
         "neighbour": neighbour,
         "extras": extras,
         "limitations": cs.meta.get("limitations", []),
-        "index_entries": mit_index.card_index(ds.root, risk),  # D3
+        "index_entries": (ix := mit_index.card_index(ds.root, risk)),  # D3
+        "literature": literature.for_card(ds, risk, ix),  # D18, amended 2026-12-14
         "sources": used_sources,
         "formula": model_formula(mod.__doc__ or ""),
         "citations": citations(ds, list(dict.fromkeys(c for p in model.params for c in p.claims))),
@@ -686,6 +688,99 @@ def _index_section(a: dict, heading: str = "## In the MIT AI Risk Repository") -
     return L
 
 
+def _literature_section(a: dict) -> list[str]:
+    """Complementary perspectives in previous literature (D18, amended 2026-12-14): the *Lancet*
+    Commission, the MIT AI Risk Repository and Saeri et al., each linked to its description on
+    the site's Related work tab. None of them checks the card's number."""
+    lit, rid = a["literature"], a["risk"]
+    lan, sae = lit["lancet"], lit["saeri"]
+    fig = lan["figure"]
+    L = [
+        "## Complementary perspectives in previous literature",
+        "",
+        "Three bodies of work look at this card's risk from other angles. None of them can check "
+        "its number; each is described in full on the site's Related work tab.",
+        "",
+        "### The *Lancet* Commission on 21st-century threats to health",
+        "",
+        f"The Commission puts the health at stake from “malicious use of AI” at "
+        f"{fig['value']:g} {fig['units']} over {fig['window'][0]}–{fig['window'][1]} "
+        f"(claim `{fig['claim']}`): the same unit as this card, over "
+        f"{fig['window'][1] - fig['window'][0]} years. "
+        + (
+            f"Its pathways include this card's: {lan['pathway']} (claim `{lan['claims'][1]}`). "
+            if lan["covers"]
+            else "Its three pathways (AI-designed pathogens; systems failures and exploitation; "
+            f"loss of control; claim `{lan['claims'][1]}`) do not include this card's. "
+        )
+        + "It counts only global catastrophes, in which at least a tenth of humanity dies, and "
+        "gives no split by pathway or year, so its figure cannot be set beside this card's.",
+        "",
+        f"More: [the Commission on the Related work tab]({lan['related']}).",
+        "",
+    ]
+    L += _index_section(a, "### Relevant entries in the MIT AI Risk Repository")
+    L += [f"More: [the repository on the Related work tab]({lit['mit']['related']}).", ""]
+    c1, c2 = sae["caveat_claims"]
+    L += [
+        "### Related estimates within Saeri et al.",
+        "",
+        "In a Delphi study, Saeri et al. (2026) asked experts how likely the harm from each MIT "
+        "subdomain is to reach each of five severity levels between late 2025 and late 2030, "
+        "with and without stronger mitigations. **These ratings cannot be compared with this "
+        "card's DALYs.** Each level is met by any one of several kinds of harm: “catastrophic” "
+        f"means more than a million deaths, more than USD 100 billion, or civilisation-scale "
+        f"intangible harm (claim `{c1}`), and the authors note that experts may have rated one "
+        f"kind of harm only (claim `{c2}`).",
+        "",
+    ]
+    if sae["subdomains"]:
+        L += [
+            "The panel's mean probability for each level, for this card's main subdomains:",
+            "",
+            "| Subdomain | Scenario | "
+            + " | ".join(x.capitalize() for x in literature.SAERI_LEVELS)
+            + " |",
+            "|---|---|" + "---|" * len(literature.SAERI_LEVELS),
+        ]
+        for sub in sae["subdomains"]:
+            for k, label in literature.SAERI_SCENARIOS.items():
+                row = sub["scenarios"][k]
+                L.append(
+                    f"| {sub['id']} {_cell(sub['name'])} | {label} | "
+                    + " | ".join(literature.pct(row[x]["mid"]) for x in literature.SAERI_LEVELS)
+                    + " |"
+                )
+        L.append("")
+    else:
+        L += ["*No MIT subdomain of this card was rated: the repository lists only harms.*", ""]
+    if sae["not_rated"]:
+        why = {
+            True: "entries the repository judged out of its own scope",
+            False: "entries the repository placed in a domain but no subdomain",
+        }
+        L += [
+            "*Not rated in the study: "
+            + "; ".join(f"{x} ({why[x.startswith('X')]})" for x in sae["not_rated"])
+            + ".*",
+            "",
+        ]
+    L += [
+        f"More: [Saeri et al. on the Related work tab]({sae['related']}).",
+        "",
+        _commands(
+            [
+                (f"aiwelfare literature risk/{rid}", "this section's data, with claim IDs"),
+                ("aiwelfare claims risk/lancet-commission-ai", "the Commission's figures, quoted"),
+                (f"aiwelfare index risk/{rid}", "every MIT entry mapped to this card"),
+                ("aiwelfare claims risk/saeri-delphi", "every Saeri et al. rating, with its CI"),
+            ]
+        ),
+        "",
+    ]
+    return L
+
+
 def render_triage(a: dict, cs: CardSource) -> str:
     """A triage estimate (D18): one screen, never mistaken for a full card."""
     s, rid, t = a["summary"], a["risk"], a["triage"]
@@ -812,6 +907,7 @@ def render_triage(a: dict, cs: CardSource) -> str:
             "",
             f"All inputs, ranked: `aiwelfare cruxes {ref}`.",
         ]
+    L += _sources(a)
     L += ["", "## What a full card would add", ""]
     L += [f"- {x}" for x in t["full_card_would_add"]] or ["- *not stated yet*"]
     rule = t["rule"]
@@ -830,8 +926,7 @@ def render_triage(a: dict, cs: CardSource) -> str:
         + "; otherwise **plausibly large**.*",
         "",
     ]
-    L += _index_section(a)
-    L += _sources(a)
+    L += _literature_section(a)
     top = d["param"] if d else "PARAM"
     L += [
         _commands(

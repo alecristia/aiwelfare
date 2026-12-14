@@ -1,0 +1,18 @@
+# Which cards the Lancet Commission's "malicious use of AI" pathways touch (D18, amended 2026-12-14).
+#
+# The Commission names three pathways (claim lancet-commission-ai-007): AI-designed pathogens;
+# systems failures and exploitation (clinical hallucinations, deepfakes, ransomware, autonomous
+# weapons, financial disruption); and loss of control. Its figure counts only the catastrophic tail
+# of each (at least 10% of humanity dies) and gives no split by pathway
+# (docs/reference/lancet-commission-ai.md). A card not listed here is not touched by any pathway.
+# Judgements are the agent's (2026-12-14), from claim 007's list, for the maintainer to check.
+
+cards:
+  bio-misuse:
+    pathway: AI-designed pathogens
+  cyber-health-infrastructure:
+    pathway: systems failures and exploitation, which names ransomware
+  clinical-ai:
+    pathway: systems failures and exploitation, which names clinical hallucinations
+  conflict-power:
+    pathway: systems failures and exploitation, which names autonomous weapons and deepfakes
