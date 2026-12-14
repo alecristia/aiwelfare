@@ -1115,8 +1115,8 @@
  },
  "literature": {
   "lancet": {
-   "covers": true,
-   "pathway": "AI-designed pathogens",
+   "matching": "not yet assessed",
+   "matching_method": "https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet",
    "figure": {
     "claim": "lancet-commission-ai-001",
     "value": 10.4,
@@ -1330,18 +1330,12 @@
  "provenance": {
   "model": "models/bio_misuse.py",
   "card_source": "cards/bio-misuse.md",
-  "commit": "9719a0d",
+  "commit": "9aaa619",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
-  {
-   "commit": "9719a0d",
-   "date": "2026-12-14",
-   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
-   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
-  },
   {
    "commit": "e3e18e3",
    "date": "2026-12-14",
