@@ -1,6 +1,8 @@
 # The human check
 
-Every number in this repo traces to a claim, and every quote is checked against its source by machine (`aiwelfare check-quotes`). Nothing mechanical checks that a claim says what its source *means*, or that a model does what its card says. This procedure is that check. A person follows it in about five to six hours and leaves a record in `docs/checks/`.
+Every number in this repo traces to a claim, and every quote is checked against its source by machine (`aiwelfare check-quotes`). Nothing mechanical checks that a claim says what its source *means*, or that a model does what its card says. **Status (2026-12-14): paused and to be redesigned.** The first attempt stopped in part 1 (`docs/checks/2026-12-14.md`, "Outcome of this attempt"): a non-expert could not follow the deciding links back to the source in the time this procedure assumes. Part 2 is to become double extraction by a fresh agent session, with the human keeping the judgement calls (`docs/roadmap.md`, "Pick up here").
+
+This procedure is that check. A person follows it in about five to six hours and leaves a record in `docs/checks/`.
 
 Why the check looks at what it does, and what it cannot catch: `docs/checking.md`. The maintainer's decisions on it (2026-12-14) are in its section VI.
 

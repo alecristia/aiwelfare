@@ -98,10 +98,15 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
      4. One issue per new component (the agreed homes of the five gaps); the components themselves wait for phase 2 or a triage update, maintainer to decide.
      5. **Saeri et al.:** extract the severity estimates (R step), compare with the cards, and fill in the Related work tab's section.
      6. The framework seed list (D3).
-**Order changed (maintainer, 2026-12-14):** the human check (items 7–8) runs now, before the rest of the coverage work in item 6 (the spot-check, the gap issues, Saeri et al., the seed list), so that the outreach report can circulate after a human check.
+**Order changed (maintainer, 2026-12-14), twice.** In the morning the human check (items 7–8) was moved ahead of the rest of the coverage work. It started and stopped after about an hour (`docs/checks/2026-12-14.md`, "Outcome of this attempt"): a non-expert checker could not follow the conflict card's deciding links back to the source. **New order, before the outreach report circulates:**
+   1. **Triangulation:** Saeri et al. (item 6, step 5), comparing each card's order of magnitude with expert judgement.
+   2. **A traceability pass on the CLI and the site:** how each parameter enters the formula, in words; the conversion from source to value, step by step; the passage behind each value, not only a caption.
+   3. **A redesigned claim check:** double extraction by a fresh agent session that is not shown the claims; the human keeps the judgement calls, through the improved interface. Then the human check resumes (items 7–8), keeping the steps 1–2 already written.
+   4. Experts later, with targeted questions.
+   The other coverage items (the spot-check, the gap issues, the seed list) stay after the check.
 
 7. ~~**Settle how the check is done**~~ **Done 2026-12-14:** one check, one card audited in full with the formula checks and a reflection on the evidence base instead of a new search; 10 claims; no `flip-point` command (to be discussed in the outreach report); expert review later (`docs/checking.md`, section VI). `docs/human-check.md` and the record template revised to match.
-8. **Maintainer runs the human check** on the triage set, following the revised `docs/human-check.md`. Then remove the draft banner from the public site (`DRAFT_BANNER` in `src/aiwelfare/site.py` and its test).
+8. **Maintainer runs the human check** on the triage set, following the revised `docs/human-check.md`. **Started 2026-12-14 and paused** (see the order note above). Then remove the draft banner from the public site (`DRAFT_BANNER` in `src/aiwelfare/site.py` and its test).
 9. **Then stop for reader feedback** (Now, 4). In parallel (maintainer, 2026-12-08): a write-up for people the maintainer will share it with, explaining the method, where the project stands and the path forward, drafted with another Claude session. **2026-12-10, branch `outreach-report`:** the draft became a Quarto document, `docs/outreach/report.qmd` (maintainer's choice of format), whose numbers and tables are computed from the cards when it is rendered (`src/aiwelfare/report.py`), with the MIT mapping added and the other session's `aiwelfare stress` command applied. The rendered `report.md` is committed, rendered through `datalad run` (`docs/outreach/README.md`). Three figures, all computed: the flow from ideas and MIT entries to the cards and other destinations (new), the search flow (drawn by the other session, moved into `src/aiwelfare/flowcharts.py`), and the stress test. Also on this branch: `aiwelfare index entry/<key>` shows an MIT entry's text in its framework, its page and the reference (CLI only, not on cards or the site; maintainer), and frameworks are counted by paper ID (74). Still open: the author's bullet sections (abstract, introduction, discussion) are the author's to write.
 
 **Waiting on the maintainer:** contacts' feedback; later, running the human check. Questions that need a human or an expert are logged under "Open questions for human or expert review" below.
@@ -235,9 +240,9 @@ Agents cannot pass bot checks or paywalls, so these wait for the maintainer to d
 - *None waiting.* The two papers supplied on 2026-12-08 (McGlave et al.'s revised manuscript, Jayatunga et al. 2024) are filed and used by the cyberattacks and biomedical research cards.
 
 ### Files only on the maintainer's other computer (added 2026-12-14)
-Three annexed files have no URL and no Dropbox copy: their only copy is in the clone on `Alex.local` (`~/gitrepos/aiwelfare`). Other clones cannot get them. **Next time on that computer:**
+One annexed file has no working URL and no Dropbox copy: its only copy is in the clone on `Alex.local` (`~/gitrepos/aiwelfare`), and other clones cannot get it. It is the MIT AI Risk Repository export: its URL is a live Google Sheet, whose export no longer matches the recorded checksum. (The two Saeri et al. files were in the same state; their URLs still serve the recorded files, so they were registered with `git annex registerurl` on 2026-12-14 and any clone can now fetch them.) **Next time on that computer:**
 ```
-git annex copy --to dropbox sources/saeri-2026-delphi-ai-risks sources/saeri-2026-delphi-ai-risks-data sources/slattery-2025-mit-ai-risk-repository-v4
+git annex copy --to dropbox sources/slattery-2025-mit-ai-risk-repository-v4
 datalad push --to origin
 ```
 Also export the Dropbox remote's GPG key and store it in the password manager beside its passphrase: only the passphrase is stored, and the remote (`encryption=hybrid`) needs the private key, so no other computer can decrypt the Dropbox copies (found 2026-12-14). Paste the output into the password manager, then clear the terminal:
