@@ -545,7 +545,7 @@ def test_check_quotes_finds_missing_and_unchecked(scratch):
 
 
 def test_stress_test_pins_the_cards_own_ranges():
-    """`stress` (docs/checking.md, section 3): its unpinned run is the published verdict, the
+    """`stress` (docs/checking.md, section III): its unpinned run is the published verdict, the
     decider is pinned at the values `cruxes` uses, and only speculative inputs are pinned."""
     from aiwelfare import stress
 
