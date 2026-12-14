@@ -981,12 +981,8 @@ def literature_cmd(ref: RiskArg, as_json: JsonOpt = False) -> None:
         "Lancet Commission on 21st-century threats to health",
         f"  Malicious use of AI: {fig['value']:g} {fig['units']}, {fig['window'][0]}-"
         f"{fig['window'][1]} ({fig['claim']}); global catastrophes only, no split by pathway.",
-        "  "
-        + (
-            f"Its pathways include this card's: {lan['pathway']} ({lan['claims'][1]})."
-            if lan["covers"]
-            else f"Its pathways do not include this card's ({lan['claims'][1]})."
-        ),
+        f"  Which of its pathways ({lan['claims'][1]}) touch this card: {lan['matching']}"
+        f" ({lan['matching_method']}).",
         "",
         f"MIT AI Risk Repository: aiwelfare index risk/{rid}",
         "",

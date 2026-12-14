@@ -675,7 +675,9 @@ def test_triage_card_section_order_and_literature():
     assert "## In the MIT AI Risk Repository" not in md
     for k in ("lancet", "mit", "saeri"):
         assert f"({literature.RELATED[k]})" in md
-    assert "Its pathways include this card's" in md  # cards.yaml lists conflict-power
+    # Matching the Commission's pathways to cards is not done yet, and the card says so.
+    assert "has not yet been assessed" in md
+    assert literature.LANCET_MATCHING in md
     # Saeri's numbers come from claims, with the caveat claims cited next to them.
     sub = a["literature"]["saeri"]["subdomains"][0]
     cat = sub["scenarios"]["bau"]["catastrophic"]
@@ -690,7 +692,6 @@ def test_literature_for_a_benefit_card_with_no_rated_subdomain():
     a, md = _triage_md(ds, "biomedical-research")
     assert a["literature"]["saeri"]["subdomains"] == []
     assert "No MIT subdomain of this card was rated" in md
-    assert "do not include this card's" in md  # not in the Commission's pathways
 
 
 def test_literature_command_matches_the_card():
@@ -700,4 +701,4 @@ def test_literature_command_matches_the_card():
     ds = data.load(ROOT)
     assert out["saeri"] == literature.saeri(ds, "chatbots-mental-health")
     assert out["saeri"]["not_rated"] == ["X.1"]
-    assert not out["lancet"]["covers"]
+    assert out["lancet"]["matching"] == "not yet assessed"

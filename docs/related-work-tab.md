@@ -15,6 +15,8 @@ The *Lancet* Commission (October 2026) estimated the health at stake from 17 thr
 
 **What its appendix publishes.** The method in full (appendix section 3.11), the total split by world region and by kind of death (Table S2, Figures S19–S20), and a list of published estimates of AI extinction risk (Table S4). It gives no figure by year and no split between pathways (bioweapons, systems failures, loss of control), so no card can be checked against it directly. What it does show is the range of opinion this project's cards sit inside.
 
+**Which cards its pathways touch: not yet assessed.** The Commission names three pathways: AI-designed pathogens; systems failures and exploitation, with examples such as clinical hallucinations, deepfakes, ransomware and autonomous weapons; and loss of control. Matching them to this project's cards needs a close reading of its main text and appendix, which has not been done yet, so the cards say so. Why, and how it will be done: [the matching method](REPO/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet).
+
 Every number above is a claim with a page and a quote: [the reference page](REPO/blob/main/docs/reference/lancet-commission-ai.md).
 
 <a id="related-mit"></a>

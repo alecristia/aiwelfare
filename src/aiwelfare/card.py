@@ -707,12 +707,9 @@ def _literature_section(a: dict) -> list[str]:
         f"{fig['value']:g} {fig['units']} over {fig['window'][0]}–{fig['window'][1]} "
         f"(claim `{fig['claim']}`): the same unit as this card, over "
         f"{fig['window'][1] - fig['window'][0]} years. "
-        + (
-            f"Its pathways include this card's: {lan['pathway']} (claim `{lan['claims'][1]}`). "
-            if lan["covers"]
-            else "Its three pathways (AI-designed pathogens; systems failures and exploitation; "
-            f"loss of control; claim `{lan['claims'][1]}`) do not include this card's. "
-        )
+        + f"It names three pathways (claim `{lan['claims'][1]}`); which of them touch this "
+        "card has not yet been assessed, because that needs a close reading of its main text "
+        f"and appendix ([how it will be done]({lan['matching_method']})). "
         + "It counts only global catastrophes, in which at least a tenth of humanity dies, and "
         "gives no split by pathway or year, so its figure cannot be set beside this card's.",
         "",
