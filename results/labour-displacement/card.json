@@ -847,6 +847,182 @@
    }
   ]
  },
+ "literature": {
+  "lancet": {
+   "covers": false,
+   "pathway": null,
+   "figure": {
+    "claim": "lancet-commission-ai-001",
+    "value": 10.4,
+    "units": "billion DALYs, cumulative",
+    "window": [
+     2025,
+     2100
+    ]
+   },
+   "claims": [
+    "lancet-commission-ai-001",
+    "lancet-commission-ai-007"
+   ],
+   "related": "https://acristia.org/aiwelfare/index.html#related-lancet"
+  },
+  "mit": {
+   "related": "https://acristia.org/aiwelfare/index.html#related-mit"
+  },
+  "saeri": {
+   "subdomains": [
+    {
+     "id": "6.2",
+     "name": "Increased inequality and decline in employment quality",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-231",
+        "mid": 5.53,
+        "low": 2.58,
+        "high": 9.26
+       },
+       "minor": {
+        "claim": "saeri-delphi-232",
+        "mid": 11.42,
+        "low": 8.4,
+        "high": 14.47
+       },
+       "substantial": {
+        "claim": "saeri-delphi-233",
+        "mid": 36.14,
+        "low": 29.93,
+        "high": 42.44
+       },
+       "severe": {
+        "claim": "saeri-delphi-234",
+        "mid": 29.81,
+        "low": 24.09,
+        "high": 36.02
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-235",
+        "mid": 17.09,
+        "low": 10.68,
+        "high": 24.7
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-236",
+        "mid": 10.63,
+        "low": 6.56,
+        "high": 15.51
+       },
+       "minor": {
+        "claim": "saeri-delphi-237",
+        "mid": 22.53,
+        "low": 17.88,
+        "high": 27.28
+       },
+       "substantial": {
+        "claim": "saeri-delphi-238",
+        "mid": 33.91,
+        "low": 28.07,
+        "high": 39.88
+       },
+       "severe": {
+        "claim": "saeri-delphi-239",
+        "mid": 22,
+        "low": 17.07,
+        "high": 27.21
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-240",
+        "mid": 10.93,
+        "low": 6.37,
+        "high": 16.26
+       }
+      }
+     }
+    },
+    {
+     "id": "6.3",
+     "name": "Economic and cultural devaluation of human effort",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-241",
+        "mid": 5.1,
+        "low": 2.36,
+        "high": 8.47
+       },
+       "minor": {
+        "claim": "saeri-delphi-242",
+        "mid": 21.67,
+        "low": 13.97,
+        "high": 30.9
+       },
+       "substantial": {
+        "claim": "saeri-delphi-243",
+        "mid": 35.97,
+        "low": 28.3,
+        "high": 44
+       },
+       "severe": {
+        "claim": "saeri-delphi-244",
+        "mid": 27.8,
+        "low": 20.73,
+        "high": 35.7
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-245",
+        "mid": 9.47,
+        "low": 5.54,
+        "high": 13.93
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-246",
+        "mid": 9.83,
+        "low": 5.5,
+        "high": 15.17
+       },
+       "minor": {
+        "claim": "saeri-delphi-247",
+        "mid": 33.43,
+        "low": 25.53,
+        "high": 42.07
+       },
+       "substantial": {
+        "claim": "saeri-delphi-248",
+        "mid": 34.57,
+        "low": 27.97,
+        "high": 41.83
+       },
+       "severe": {
+        "claim": "saeri-delphi-249",
+        "mid": 16.17,
+        "low": 11.8,
+        "high": 21.03
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-250",
+        "mid": 6,
+        "low": 3.17,
+        "high": 9.34
+       }
+      }
+     }
+    }
+   ],
+   "not_rated": [
+    "6.0"
+   ],
+   "caveat_claims": [
+    "saeri-delphi-001",
+    "saeri-delphi-002"
+   ],
+   "source": "saeri-2026-delphi-ai-risks",
+   "related": "https://acristia.org/aiwelfare/index.html#related-saeri"
+  }
+ },
  "sources": [
   "gathmann-2020-job-displacement-couples-iza",
   "gathmann-2025-job-displacement-couples",
@@ -888,12 +1064,30 @@
  "provenance": {
   "model": "models/labour_displacement.py",
   "card_source": "cards/labour-displacement.md",
-  "commit": "0f9074f",
+  "commit": "9719a0d",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
+  {
+   "commit": "e3e18e3",
+   "date": "2026-12-14",
+   "change": "[DATALAD RUNCMD] Extract Saeri et al.'s severity distributions as claims",
+   "why": "All 24 subdomains x 2 scenarios x 5 levels (maintainer, 2026-12-14), so cards can show the panel's ratings for their MIT subdomains."
+  },
+  {
+   "commit": "9893015",
+   "date": "2026-12-14",
+   "change": "Saeri et al.: extraction script and the two claims on what the severity levels mean",
+   "why": "The levels mix deaths, money and intangible harm (p. 8); every card that shows the panel's ratings cites these two claims as its caveat."
+  },
   {
    "commit": "0f9074f",
    "date": "2026-12-10",
@@ -911,6 +1105,12 @@
    "date": "2026-12-10",
    "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
    "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
+  },
+  {
+   "commit": "3353db9",
+   "date": "2026-12-04",
+   "change": "Lancet Commission reference page: what the 10.4 billion amenable DALYs for AI measure",
+   "why": "Readers will meet the Commission's AI figure and ask how it relates to the cards. Read the appendix method (section 3.11) and the main text (5.11) and extracted 21 claims as a reference set (not a card). Main findings: \"malicious use of AI\" is built from forecasts of AI-caused catastrophe in general, loss of control included; the figure is a pessimistic forecaster's expected burden (median + 3 MAD, about 1.8% extinction and 13% catastrophe by 2100) minus a no-AI scenario; the zero lower bound is assumed; and risk is spread evenly over 75 years, so it cannot be compared with or added to the 2026-2031 cards."
   },
   {
    "commit": "36f101f",
