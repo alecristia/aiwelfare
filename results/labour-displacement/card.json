@@ -1064,12 +1064,30 @@
  "provenance": {
   "model": "models/labour_displacement.py",
   "card_source": "cards/labour-displacement.md",
-  "commit": "9aaa619",
+  "commit": "4b4082a",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "4b4082a",
+   "date": "2026-12-14",
+   "change": "Literature section: its module counts as a card input, so its changes reach card changelogs",
+   "why": "Removing cards.yaml from the inputs dropped the commit that added the section from every card's changelog, and the withdrawal never appeared."
+  },
+  {
+   "commit": "9aaa619",
+   "date": "2026-12-14",
+   "change": "Withdraw the Lancet pathway-to-card matching: it was not done properly",
+   "why": "The matching rested only on the paraphrase in claim lancet-commission-ai-007, without rereading the main text or the appendix (neither was on this computer). Cards now say which pathways touch them is not yet assessed and link to the method, written up in docs/reference/lancet-commission-ai.md like the MIT mapping; the Related work tab summarises it. Roadmap: do it on Alex.local, where both PDFs are."
+  },
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
   {
    "commit": "e3e18e3",
    "date": "2026-12-14",
@@ -1111,12 +1129,6 @@
    "date": "2026-12-04",
    "change": "Remove the inert mock code paths and the mock field (D13, retired)",
    "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
-  },
-  {
-   "commit": "c34ea63",
-   "date": "2026-12-03",
-   "change": "Labour displacement (triage): borderline, small vs frozen-2026, large vs no AI",
-   "why": "WEF's 2027 report expects generative and agentic AI to displace 18 million jobs worldwide in 2027-2032. In Finnish register data, 10,000 displaced men mean 27 extra deaths within five years among them and their partners (Gathmann et al.); women's job loss showed no such effect. With assumed shares for involuntary job loss and for men, and an assumed transfer of the Finnish effect to the world, deaths inside the window give about 1e5 DALYs: the upper end of the 90% interval is 300k against AI frozen at 2026 (just under the 307k triage line) and 480k against no modern AI. Most of the excess deaths from these job losses fall after 2031 and are excluded."
   }
  ]
 }
