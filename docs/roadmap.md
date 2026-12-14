@@ -44,6 +44,7 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 |---|---|
 | `docs/tasks/build-a-card.md` | Build one card end to end. Launch once per card: "Read `docs/tasks/build-a-card.md` and build the card **<name>**." |
 | `docs/tasks/website-and-explorer.md` | Build the static site and parameter explorer |
+| `docs/tasks/card-literature-sections.md` | Reorder the card sections and add "Complementary perspectives in previous literature" (*Lancet*, MIT, Saeri et al.), with tabs on card pages (D18, amended 2026-12-14) |
 | `docs/tasks/prior-work-search.md` | The literature search (done; kept for reference and for follow-up rounds) |
 
 ---
@@ -99,10 +100,10 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
      5. **Saeri et al.:** extract the severity estimates (R step), compare with the cards, and fill in the Related work tab's section.
      6. The framework seed list (D3).
 **Order changed (maintainer, 2026-12-14), twice.** In the morning the human check (items 7–8) was moved ahead of the rest of the coverage work. It started and stopped after about an hour (`docs/checks/2026-12-14.md`, "Outcome of this attempt"): a non-expert checker could not follow the conflict card's deciding links back to the source. **New order, before the outreach report circulates:**
-   1. **Triangulation:** Saeri et al. (item 6, step 5), comparing each card's order of magnitude with expert judgement.
-   2. **A traceability pass on the CLI and the site:** how each parameter enters the formula, in words; the conversion from source to value, step by step; the passage behind each value, not only a caption.
-   3. **A redesigned claim check:** double extraction by a fresh agent session that is not shown the claims; the human keeps the judgement calls, through the improved interface. Then the human check resumes (items 7–8), keeping the steps 1–2 already written.
-   4. Experts later, with targeted questions.
+   1. ~~**Triangulation with Saeri et al.**~~ **Found 2026-12-14 not to work for magnitudes:** their severity scale mixes deaths, money and intangible harm, and gives every subdomain 8–22% "catastrophic" (`docs/outreach/notes-validation.md`). **Decided instead (maintainer, 2026-12-14):** Saeri et al., the *Lancet* Commission and the MIT repository appear on every card as "Complementary perspectives in previous literature", and card pages get the site's tabs (D18 amended; brief `docs/tasks/card-literature-sections.md`). **Next session starts here.** A separate triangulation table was proposed and not adopted (the maintainer was not convinced it would be used); where an independent estimate in deaths exists (about three cards), it can be named in that section instead.
+   2. **A redesigned claim check:** double extraction by a fresh agent session that is not shown the claims; the human keeps the judgement calls. Then the human check resumes (items 7–8), keeping the steps 1–2 already written.
+   3. Experts later, with targeted questions.
+   The traceability pass on the CLI and the site is future work ("Circle back to").
    The other coverage items (the spot-check, the gap issues, the seed list) stay after the check.
 
 7. ~~**Settle how the check is done**~~ **Done 2026-12-14:** one check, one card audited in full with the formula checks and a reflection on the evidence base instead of a new search; 10 claims; no `flip-point` command (to be discussed in the outreach report); expert review later (`docs/checking.md`, section VI). `docs/human-check.md` and the record template revised to match.
@@ -250,6 +251,12 @@ Also export the Dropbox remote's GPG key and store it in the password manager be
 gpg --export-secret-keys --armor 857BF805A74A96E0
 ```
 Then delete this item. Checked with `git annex whereis --in=dropbox` on 2026-12-14; the other missing sources are all in Dropbox.
+
+### Traceability for non-expert readers (added 2026-12-14; future work)
+The human check's first attempt (`docs/checks/2026-12-14.md`) showed that a non-expert cannot follow a card's deciding links back to the source. Three changes to the CLI and the site, driven by what blocked it:
+- for each parameter, how it enters the formula, in words (e.g. "`survey_group` picks whose forecasts, experts' or superforecasters', the other parameters use");
+- the conversion from source to value, step by step (e.g. "relative risk 0.8 under the policy → AI's share 1 − 0.8 = 0.2"), visible from the card, not only in `aiwelfare model`;
+- the passage behind each value, not only a caption (claim `conflict-power-004` quotes only a table's title).
 
 ### Clinical AI: components not modelled in v1
 Agreed with the maintainer on 2026-11-27: diagnostics and screening (AI mammography, TB chest X-ray CAD), hallucinations entering clinical guidelines, and biased clinical algorithms are listed on the card as not modelled. Diagnostics is the one to add next: it needs global screening volumes and a detection-to-death chain.
