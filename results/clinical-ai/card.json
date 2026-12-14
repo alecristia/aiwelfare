@@ -1899,6 +1899,250 @@
    }
   ]
  },
+ "literature": {
+  "lancet": {
+   "covers": true,
+   "pathway": "systems failures and exploitation, which names clinical hallucinations",
+   "figure": {
+    "claim": "lancet-commission-ai-001",
+    "value": 10.4,
+    "units": "billion DALYs, cumulative",
+    "window": [
+     2025,
+     2100
+    ]
+   },
+   "claims": [
+    "lancet-commission-ai-001",
+    "lancet-commission-ai-007"
+   ],
+   "related": "https://acristia.org/aiwelfare/index.html#related-lancet"
+  },
+  "mit": {
+   "related": "https://acristia.org/aiwelfare/index.html#related-mit"
+  },
+  "saeri": {
+   "subdomains": [
+    {
+     "id": "3.1",
+     "name": "False or misleading information",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-151",
+        "mid": 4.37,
+        "low": 2.58,
+        "high": 6.47
+       },
+       "minor": {
+        "claim": "saeri-delphi-152",
+        "mid": 12.26,
+        "low": 8.7,
+        "high": 16.12
+       },
+       "substantial": {
+        "claim": "saeri-delphi-153",
+        "mid": 31.44,
+        "low": 26.77,
+        "high": 36.4
+       },
+       "severe": {
+        "claim": "saeri-delphi-154",
+        "mid": 39.09,
+        "low": 32.37,
+        "high": 45.72
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-155",
+        "mid": 12.84,
+        "low": 8.98,
+        "high": 18.26
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-156",
+        "mid": 9.67,
+        "low": 5.93,
+        "high": 13.86
+       },
+       "minor": {
+        "claim": "saeri-delphi-157",
+        "mid": 25.28,
+        "low": 19.81,
+        "high": 30.84
+       },
+       "substantial": {
+        "claim": "saeri-delphi-158",
+        "mid": 35.53,
+        "low": 29.65,
+        "high": 41.81
+       },
+       "severe": {
+        "claim": "saeri-delphi-159",
+        "mid": 22.7,
+        "low": 17.49,
+        "high": 28.49
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-160",
+        "mid": 6.81,
+        "low": 3.42,
+        "high": 11.74
+       }
+      }
+     }
+    },
+    {
+     "id": "5.1",
+     "name": "Overreliance and unsafe use",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-201",
+        "mid": 10.37,
+        "low": 7.11,
+        "high": 14.28
+       },
+       "minor": {
+        "claim": "saeri-delphi-202",
+        "mid": 19.45,
+        "low": 15.95,
+        "high": 23.28
+       },
+       "substantial": {
+        "claim": "saeri-delphi-203",
+        "mid": 35.15,
+        "low": 31.51,
+        "high": 38.89
+       },
+       "severe": {
+        "claim": "saeri-delphi-204",
+        "mid": 24.33,
+        "low": 20.87,
+        "high": 28.04
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-205",
+        "mid": 10.7,
+        "low": 7.86,
+        "high": 13.99
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-206",
+        "mid": 16.57,
+        "low": 12.27,
+        "high": 21.43
+       },
+       "minor": {
+        "claim": "saeri-delphi-207",
+        "mid": 28.23,
+        "low": 24.41,
+        "high": 32.35
+       },
+       "substantial": {
+        "claim": "saeri-delphi-208",
+        "mid": 31.54,
+        "low": 27.51,
+        "high": 35.63
+       },
+       "severe": {
+        "claim": "saeri-delphi-209",
+        "mid": 16.72,
+        "low": 13.78,
+        "high": 19.98
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-210",
+        "mid": 6.95,
+        "low": 4.83,
+        "high": 9.34
+       }
+      }
+     }
+    },
+    {
+     "id": "7.3",
+     "name": "Lack of capability or robustness",
+     "scenarios": {
+      "bau": {
+       "negligible": {
+        "claim": "saeri-delphi-301",
+        "mid": 8.82,
+        "low": 5.35,
+        "high": 13.05
+       },
+       "minor": {
+        "claim": "saeri-delphi-302",
+        "mid": 17.61,
+        "low": 14.55,
+        "high": 20.66
+       },
+       "substantial": {
+        "claim": "saeri-delphi-303",
+        "mid": 37.82,
+        "low": 33.57,
+        "high": 42.21
+       },
+       "severe": {
+        "claim": "saeri-delphi-304",
+        "mid": 25.07,
+        "low": 21.59,
+        "high": 28.87
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-305",
+        "mid": 10.69,
+        "low": 7.5,
+        "high": 14.16
+       }
+      },
+      "pm": {
+       "negligible": {
+        "claim": "saeri-delphi-306",
+        "mid": 14.07,
+        "low": 10.13,
+        "high": 18.54
+       },
+       "minor": {
+        "claim": "saeri-delphi-307",
+        "mid": 29.37,
+        "low": 25.41,
+        "high": 33.33
+       },
+       "substantial": {
+        "claim": "saeri-delphi-308",
+        "mid": 33.63,
+        "low": 29.38,
+        "high": 38.04
+       },
+       "severe": {
+        "claim": "saeri-delphi-309",
+        "mid": 15.9,
+        "low": 13.03,
+        "high": 19
+       },
+       "catastrophic": {
+        "claim": "saeri-delphi-310",
+        "mid": 7.03,
+        "low": 4.43,
+        "high": 10.15
+       }
+      }
+     }
+    }
+   ],
+   "not_rated": [],
+   "caveat_claims": [
+    "saeri-delphi-001",
+    "saeri-delphi-002"
+   ],
+   "source": "saeri-2026-delphi-ai-risks",
+   "related": "https://acristia.org/aiwelfare/index.html#related-saeri"
+  }
+ },
  "sources": [
   "bean-2025-llm-medical-assistants-rct",
   "boussina-2024-composer-sepsis",
@@ -2056,12 +2300,30 @@
  "provenance": {
   "model": "models/clinical_ai.py",
   "card_source": "cards/clinical-ai.md",
-  "commit": "0f9074f",
+  "commit": "9719a0d",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "9719a0d",
+   "date": "2026-12-14",
+   "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
+   "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
+  },
+  {
+   "commit": "e3e18e3",
+   "date": "2026-12-14",
+   "change": "[DATALAD RUNCMD] Extract Saeri et al.'s severity distributions as claims",
+   "why": "All 24 subdomains x 2 scenarios x 5 levels (maintainer, 2026-12-14), so cards can show the panel's ratings for their MIT subdomains."
+  },
+  {
+   "commit": "9893015",
+   "date": "2026-12-14",
+   "change": "Saeri et al.: extraction script and the two claims on what the severity levels mean",
+   "why": "The levels mix deaths, money and intangible harm (p. 8); every card that shows the panel's ratings cites these two claims as its caveat."
+  },
   {
    "commit": "0f9074f",
    "date": "2026-12-10",
@@ -2093,22 +2355,16 @@
    "why": "Finished as a triage card (maintainer, 2026-12-04). The early-warning benefit usually outweighs unsafe chatbot advice and device errors, but no source gives how much of the world's sepsis deaths these tools reach, and that decides the estimate. Fixes an artefact (agreed with the maintainer): 2031 coverage was drawn independently of 2026 and could fall, giving zero benefit in about 16% of futures; it is now 2026 coverage times a growth assumption (claim 042, replacing 011). Net harm drops from 27% to 15% of futures. The five supplied papers are listed under what a full card would add."
   },
   {
+   "commit": "3353db9",
+   "date": "2026-12-04",
+   "change": "Lancet Commission reference page: what the 10.4 billion amenable DALYs for AI measure",
+   "why": "Readers will meet the Commission's AI figure and ask how it relates to the cards. Read the appendix method (section 3.11) and the main text (5.11) and extracted 21 claims as a reference set (not a card). Main findings: \"malicious use of AI\" is built from forecasts of AI-caused catastrophe in general, loss of control included; the figure is a pessimistic forecaster's expected burden (median + 3 MAD, about 1.8% extinction and 13% catastrophe by 2100) minus a no-AI scenario; the zero lower bound is assumed; and risk is spread evenly over 75 years, so it cannot be compared with or added to the 2026-2031 cards."
+  },
+  {
    "commit": "36f101f",
    "date": "2026-12-04",
    "change": "Remove the inert mock code paths and the mock field (D13, retired)",
    "why": "The invented data went on 2026-12-03, but the code that handled it (--include-mock, the mock banners, mock/ lookups, the mock key in JSON outputs) and the `mock: false` field in every source, claim and baseline were still there. They did nothing and invited confusion about whether invented data could still enter. No estimate changes."
-  },
-  {
-   "commit": "9ee5360",
-   "date": "2026-12-03",
-   "change": "check-quotes reads PDFs both ways; every quote now confirmed",
-   "why": "With pdftotext installed, the audit covers PDF sources. Two-column pages break either reading order or layout, so both are tried; a looser match (letters and digits only) is reported separately as found-loose. Result: 74 quotes found, 5 found-loose (spacing or punctuation only), 0 missing, 2 unchecked (GBD data files). clinical-ai-032's quote now reads normally instead of copying the PDF's missing spaces. Roadmap: removing the mock data is scheduled after the real bio-misuse card."
-  },
-  {
-   "commit": "4865d98",
-   "date": "2026-11-27",
-   "change": "Clinical AI: claims, model and prose (card not yet generated); pause",
-   "why": "The card is a net estimate (D17) of three components the maintainer agreed: hospital AI early warning (benefit), unsafe chatbot medical advice counted only beyond people's usual sources (harm), and AI medical-device errors (harm). Mortality effects come from COMPOSER, CHARTwatch and a meta-analysis, mixed with equal weight (D14); everything that scales them to the world (coverage, effect transfer outside developer sites, chatbot harm per unsafe answer) has no source and is a flagged assumption, which is why confidence is low. Diagnostics, guideline hallucinations and biased algorithms are listed as not modelled."
   }
  ]
 }
