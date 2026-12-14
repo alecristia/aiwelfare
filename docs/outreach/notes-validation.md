@@ -26,7 +26,7 @@ So the study cannot confirm or contradict a card's order of magnitude. At most i
 ## 3. Independent estimates that could check magnitudes
 
 Estimates in deaths, from sources the cards do not use, in the prior-work catalogue (`related_work/catalog.yaml`):
-- **Bio misuse:** Forecasting Research Institute, *Forecasting LLM-Enabled Biorisk and the Efficacy of Safeguards* (2025): the median expert's annual probability of a human-caused epidemic killing 100,000 or more, with and without certain LLM capabilities (catalogue `williams-fri-llm-biorisk-2025`; full text not yet read).
+- **Bio misuse:** Forecasting Research Institute, *Forecasting LLM-Enabled Biorisk and the Efficacy of Safeguards* (2025): the median expert's annual probability of a human-caused epidemic killing 100,000 or more, with and without certain LLM capabilities (catalogue `williams-fri-llm-biorisk-2025`; full text not yet read). Only partly independent: Righetti, whose model the bio-misuse card uses, is a co-author.
 - **Catastrophic tails (bio, conflict):** LEAP wave 9 (2026): experts' probability of an AI-related catastrophe killing more than 10% of humans by 2030, under slow and rapid progress (`fri-leap-wave9-risks-2026`; summary only read).
 - **Malicious use, lumped:** the *Lancet* Commission (2026), 10.4 billion amenable DALYs for 2025–2100, with no breakdown by year or pathway (`docs/reference/lancet-commission-ai.md`).
 - **No independent estimate found** for environmental footprint, labour displacement, chatbots and mental health, autonomous vehicles, cyberattacks, clinical AI or biomedical research. Those cards are, as far as the search went, the only estimates of their quantity.
