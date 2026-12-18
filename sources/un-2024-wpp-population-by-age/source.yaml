@@ -1,0 +1,24 @@
+id: un-2024-wpp-population-by-age
+title: "World Population Prospects 2024: population by five-year age group and sex, medium variant (CSV)"
+authors: [United Nations, Department of Economic and Social Affairs, Population Division]
+publisher: United Nations
+type: dataset
+evidence_date: "2024"
+published: "2024-07-11"
+version: "WPP2024_PopulationByAge5GroupSex_Medium.csv.gz, accessed 2026-12-18"
+accessed: 2026-12-18
+url: "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz"
+landing_page: https://population.un.org/wpp/downloads
+redistribution: url-only
+sha256: a04d7d1486a5eb2832cc812d599448f0a71e8ac9e1e7e6fa4066673d6a2487cd
+evidence_basis: [measured, modelled]
+author_interests:
+  - kind: none-identified
+    note: Intergovernmental statistical office (UN Population Division).
+notes: >
+  Population on 1 July by five-year age group (0-4 ... 95-99, 100+) and sex, in thousands, for
+  every country and region, 1950-2023 estimated and 2024-2100 projected (medium variant). This
+  repo reads the rows for the World (LocID 900), 2027-2031, through
+  related_work/demography/extract_claims.py. The Lancet Commission's appendix cites the WPP 2024
+  Summary of Results, but its calculation uses IHME's reference population forecast; WPP's medium
+  variant stands in for it here. Recorded as url-only because its licence was not checked.
