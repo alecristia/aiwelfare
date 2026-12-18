@@ -38,12 +38,11 @@ DEFAULT_WINDOW = (2027, 2031)  # used only when no card exists yet; models sum l
 REGIONAL_BANNER = (
     "⚠️ DEVELOPMENT BUILD: includes cards that are not global. Not for citing or sharing."
 )
-# On every page until the maintainer's human check (docs/human-check.md) is done; then remove it.
-DRAFT_BANNER = (
-    "DRAFT: work in progress. No estimate has yet been checked by a person against its "
-    "sources. Please do not cite these numbers. Corrections and comments are welcome."
-)
+# On every page, permanently (maintainer, 2026-12-18: the human check was discarded).
+DRAFT_BANNER = "Research by a non-expert and AI"
+DRAFT_BANNER_TAIL = "Please do not cite these numbers. Corrections and comments are welcome."
 REPO_URL = "https://github.com/alecristia/aiwelfare"
+REPORT_URL = f"{REPO_URL}/blob/main/docs/outreach/report.pdf"
 ISSUES_URL = f"{REPO_URL}/issues"
 VISION_URL = f"{REPO_URL}/blob/main/VISION.md"
 
@@ -657,6 +656,7 @@ def _page(title: str, body: str, spec: dict, depth: int, scripts: str = "") -> s
     up = "../" * depth
     banners = (
         f'<div class="banner draft">{html.escape(DRAFT_BANNER)} '
+        f'(<a href="{REPORT_URL}">read more</a>). {html.escape(DRAFT_BANNER_TAIL)} '
         f'<a href="{ISSUES_URL}">Open an issue</a>.</div>'
     )
     alerts = ""
