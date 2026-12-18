@@ -1901,8 +1901,9 @@
  },
  "literature": {
   "lancet": {
-   "matching": "not yet assessed",
-   "matching_method": "https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet",
+   "threats": [],
+   "requested_on": "December 2026",
+   "mapping": "https://github.com/alecristia/aiwelfare/blob/main/related_work/lancet-commission/threats.yaml",
    "figure": {
     "claim": "lancet-commission-ai-001",
     "value": 10.4,
@@ -2300,12 +2301,24 @@
  "provenance": {
   "model": "models/clinical_ai.py",
   "card_source": "cards/clinical-ai.md",
-  "commit": "4b4082a",
+  "commit": "76d2550",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "76d2550",
+   "date": "2026-12-18",
+   "change": "Set the Lancet Commission's threats beside the cards and baselines",
+   "why": "The Commission estimates 17 threats in amenable DALYs (worst minus best future, 2025-2100); the cards estimate what AI changes over 2027-2031. The two answer different questions, so instead of checking a card against it, the Related work tab and each card now juxtapose them, starting from the Commission's threats (maintainer, 2026-12-18): the ten with a counterpart here (a card, one pathway of a card, or a GBD baseline), each with a scope caveat; the seven without one are listed, including its three largest (obesity, low education, income inequality)."
+  },
+  {
+   "commit": "8b58efd",
+   "date": "2026-12-18",
+   "change": "[DATALAD RUNCMD] Extract GBD reference life table and UN world population as claims",
+   "why": "The Lancet comparison needs the mean remaining reference life expectancy and the population by age for 2027-2031; recorded so the claims can be regenerated from the sources."
+  },
   {
    "commit": "4b4082a",
    "date": "2026-12-14",
@@ -2353,18 +2366,6 @@
    "date": "2026-12-10",
    "change": "Cards list their MIT AI Risk Repository entries (D3)",
    "why": "Why: every card said \"mapping not done yet\" although the mapping of all 1,835 entries is done. The maintainer decided on 2026-12-10 what a card shows: how many frameworks name its pathways, its main subdomains with counts, and the full list collapsed, behind `aiwelfare index risk/<id>`."
-  },
-  {
-   "commit": "a1a8245",
-   "date": "2026-12-10",
-   "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
-   "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
-  },
-  {
-   "commit": "7221e53",
-   "date": "2026-12-04",
-   "change": "Clinical AI (triage): unknown, because the net is harmful in some futures and early-warning coverage decides it",
-   "why": "Finished as a triage card (maintainer, 2026-12-04). The early-warning benefit usually outweighs unsafe chatbot advice and device errors, but no source gives how much of the world's sepsis deaths these tools reach, and that decides the estimate. Fixes an artefact (agreed with the maintainer): 2031 coverage was drawn independently of 2026 and could fall, giving zero benefit in about 16% of futures; it is now 2026 coverage times a growth assumption (claim 042, replacing 011). Net harm drops from 27% to 15% of futures. The five supplied papers are listed under what a full card would add."
   }
  ]
 }
