@@ -1,0 +1,27 @@
+id: demography-305
+risk: demography
+claim_type: estimate
+source: un-2024-wpp-population-by-age
+locator:
+  table: 'WPP2024_PopulationByAge5GroupSex_Medium.csv.gz, row Location = World, Variant = Medium, Time = 2031, AgeGrp = 100+; column PopTotal'
+quote: '1,900,a,,,1,1,World,0,World,2,Medium,2031,2031.5,100+,100,-1,188.72,723.558,912.277'
+quantity: world_population_by_age
+description: 'World population aged 100+ on 1 July 2031, both sexes (UN projection, medium variant).'
+value:
+  point: 912.277
+units: thousands of people
+geography: global
+time_window:
+  start: 2031
+  end: 2031
+  per: year
+counterfactual: not-applicable
+conditions: Medium variant of the projections.
+evidence_type: measured-data
+evidence_basis: modelled
+tags:
+- year/2031
+- age/100
+notes: 'Row of the CSV quoted (a data file has no prose). Value read by script, not by hand. The value is the last column, PopTotal.'
+extracted_by: Script related_work/demography/extract_claims.py (written by Claude Code, Opus 5.5), for review
+extracted_on: '2026-12-18'
