@@ -1,0 +1,32 @@
+id: lancet-commission-ai-035
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health
+locator:
+  page: 1646 (PDF p. 44)
+  table: 'Table 2, row Low education attainment, Cumulative amenable count (in millions), column Global'
+quote: 'Low education attainment'
+quantity: amenable_dalys_by_threat_2025_2100
+description: 'The Commission''s cumulative expected amenable DALYs for low education attainment, worldwide, 2025-2100: the plausible worst scenario minus the plausible best.'
+value:
+  interval:
+    low: 12200
+    mid: 16100
+    high: 22800
+    kind: ci95
+units: million DALYs, cumulative
+geography: global
+time_window:
+  start: 2025
+  end: 2100
+  per: period
+counterfactual: unspecified
+conditions: Amenable = plausible worst minus plausible best scenario; 95% uncertainty interval.
+evidence_type: consensus-synthesis
+evidence_basis: modelled
+tags:
+- table-2
+- threat/low-education-attainment
+notes: 'Row label quoted (a table cell has no prose); value transcribed by hand from the Global column.'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-18'

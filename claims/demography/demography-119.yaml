@@ -1,0 +1,26 @@
+id: demography-119
+risk: demography
+claim_type: estimate
+source: ihme-gbd-2023-tmrlt
+locator:
+  table: 'IHME_GBD_2023_DEMOGRAPHICS_1950_2023_TMRLT_Y2025M06D09.csv, row Age = 85, column Life Expectancy'
+quote: '85,10.999142354981545'
+quantity: reference_life_expectancy
+description: 'Remaining life expectancy at exact age 85 in the GBD 2023 theoretical minimum risk (reference) life table, the life expectancy GBD counts as lost for a death at that age.'
+value:
+  point: 10.999142354981545
+units: years
+geography: global
+time_window:
+  start: 2023
+  end: 2023
+  per: year
+counterfactual: not-applicable
+conditions: The same table for every location, sex and year.
+evidence_type: measured-data
+evidence_basis: modelled
+tags:
+- age/85
+notes: 'Row of the CSV quoted (a data file has no prose). Value read by script, not by hand.'
+extracted_by: Script related_work/demography/extract_claims.py (written by Claude Code, Opus 5.5), for review
+extracted_on: '2026-12-18'

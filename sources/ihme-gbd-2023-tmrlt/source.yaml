@@ -1,0 +1,27 @@
+id: ihme-gbd-2023-tmrlt
+title: "Global Burden of Disease Study 2023 (GBD 2023) Demographics 1950-2023: Theoretical Minimum Risk Life Table"
+authors: [Global Burden of Disease Collaborative Network]
+publisher: Institute for Health Metrics and Evaluation (IHME), Seattle
+type: dataset
+evidence_date: "2023"
+published: "2025-06-09"
+version: "IHME_GBD_2023_DEMOGRAPHICS_1950_2023_TMRLT_Y2025M06D09.csv, downloaded by the maintainer from GHDx (login required) 2026-12-18"
+accessed: 2026-12-18
+url: https://ghdx.healthdata.org/record/ihme-data/gbd-2023-demographics-1950-2023
+landing_page: https://ghdx.healthdata.org/record/ihme-data/gbd-2023-demographics-1950-2023
+license: IHME Free-of-Charge Non-Commercial User Agreement
+redistribution: url-only
+sha256: 9ef33b6ecfb2827323441e4e47eaa5d7a5b377eb98967395260b7dc69777e2b6
+evidence_basis: [modelled]
+author_interests:
+  - kind: funder
+    note: IHME (University of Washington); GBD is funded mainly by the Gates Foundation.
+notes: >
+  Remaining life expectancy at exact ages 0, 1, 5, 10, ..., 110 in GBD's theoretical minimum
+  risk ("reference") life table, the one GBD uses to compute years of life lost. The Lancet
+  Commission on 21st century global threats to health multiplies deaths from AI catastrophe by
+  "the reference life table" of the IHME forecasting pipeline (appendix p. 113); this is the
+  GBD 2023 version of that table. Kept in this folder (not the GBD subdataset) so that
+  check-quotes can read its rows; annexed, never pushed to a public remote (IHME terms).
+  Outputs must carry "Source: Institute for Health Metrics and Evaluation". The GHDx file is
+  behind a login, so the URL is the record page; a copy is in the maintainer's Dropbox remote.

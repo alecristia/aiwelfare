@@ -1,23 +1,18 @@
 # Related work
 
-Three bodies of work look at the same risks from other angles, and every card points to them under "Complementary perspectives in previous literature". None of them can check a card's number. The *Lancet* Commission estimates AI's toll in the same unit, DALYs, but to 2100 and for global catastrophes only; the MIT AI Risk Repository collects every risk named in published frameworks, which this project uses to check that its cards miss no pathway; and Saeri et al. asked experts how severe each kind of risk is likely to be.
+Three bodies of work look at the same risks from other angles, and every card points to them under "Complementary perspectives in previous literature". None of them can check a card's number. The *Lancet* Commission estimates the health at stake from 17 threats, AI among them, in the same unit, DALYs, but over 2025–2100 and as the gap between a best and a worst future; the MIT AI Risk Repository collects every risk named in published frameworks, which this project uses to check that its cards miss no pathway; and Saeri et al. asked experts how severe each kind of risk is likely to be.
 
 <a id="related-lancet"></a>
 
 ## The *Lancet* Commission on 21st-century threats to health
 
-The *Lancet* Commission (October 2026) estimated the health at stake from 17 threats to 2100. For "malicious use of AI" it gives 10.4 billion "amenable" DALYs for 2025–2100, the gap between a pessimistic scenario and one with no AI harm. It is not comparable with the cards here:
+The *Lancet* Commission (October 2026) estimated the health at stake from 17 threats, from air pollution to malicious use of AI, in "amenable" DALYs: the gap between a plausible worst and a plausible best future, summed over 2025–2100. Its question is different from this project's. It measures the whole of each threat and how much policy could change it over 75 years; a card here measures only what AI adds or removes over five years, against a world where AI stays at its 2026 level.
 
-- **Window:** 75 years, not 5. Its risk is spread evenly over the years, so 2026–2031 would carry about 8% of it, by assumption rather than from evidence.
-- **Events:** only catastrophes that kill at least 10% of humanity, and extinction. Everything on this project's cards falls below that line.
-- **Scope:** it includes loss of control, which this project does not estimate, and no benefits.
-- **Basis:** the probabilities of a pessimistic forecaster in a forecasting tournament, not the median one.
+So the table below does not compare or check: it sets the Commission's numbers beside this project's, threat by threat, and says how each differs in scope. It starts from the Commission's threats and keeps only those with a counterpart here: a card, one pathway of a card, or a baseline (GBD's burden attributable to a risk factor in 2023, held for five years).
 
-**What its appendix publishes.** The method in full (appendix section 3.11), the total split by world region and by kind of death (Table S2, Figures S19–S20), and a list of published estimates of AI extinction risk (Table S4). It gives no figure by year and no split between pathways (bioweapons, systems failures, loss of control), so no card can be checked against it directly. What it does show is the range of opinion this project's cards sit inside.
+{{lancet_table}}
 
-**Which cards its pathways touch: not yet assessed.** The Commission names three pathways: AI-designed pathogens; systems failures and exploitation, with examples such as clinical hallucinations, deepfakes, ransomware and autonomous weapons; and loss of control. Matching them to this project's cards needs a close reading of its main text and appendix, which has not been done yet, so the cards say so. Why, and how it will be done: [the matching method](REPO/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet).
-
-Every number above is a claim with a page and a quote: [the reference page](REPO/blob/main/docs/reference/lancet-commission-ai.md).
+Every number is a claim with a page and a quote, or comes from a card; how the five-year figures for AI and nuclear conflict were computed, and why each threat sits beside what it does: [the reference page](REPO/blob/main/docs/reference/lancet-commission-ai.md) and [the mapping](REPO/blob/main/related_work/lancet-commission/threats.yaml).
 
 <a id="related-mit"></a>
 

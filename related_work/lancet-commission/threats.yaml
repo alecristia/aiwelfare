@@ -1,0 +1,116 @@
+# The Lancet Commission's 17 threats beside this repo's cards and baselines (decided 2026-12-18).
+#
+# The table starts from the Commission's threats, not from the cards, so that each of its numbers
+# stays in its own frame; only the threats with a counterpart here are shown (maintainer,
+# 2026-12-18). This is a juxtaposition, not a comparison: the Commission counts the whole threat
+# (plausible worst minus plausible best future, 2025-2100); a card counts AI's change against
+# AI frozen at 2026, 2027-2031; a baseline is GBD's attributable burden in 2023, held for five
+# years. Read by src/aiwelfare/lancet.py (`aiwelfare lancet`, the site's Related work tab).
+#
+# Each threat: its Table 2 claim; `five_year` says whether the Commission's figure can be put on
+# 2027-2031 ("computed": a constant yearly risk, src/aiwelfare/lancet.py; "requested": only the
+# 2025-2100 total is published, the rest was requested from IHME on 2026-12-18); `ours` lists
+# what sits beside it (a card, one pathway of a card, or a baseline); `scope` says how they differ.
+
+threats:
+  - threat: air-pollution
+    claim: lancet-commission-ai-026
+    five_year: requested
+    ours:
+      - card: environmental-footprint
+      - baseline: air-pollution
+    scope: >-
+      Theirs is all air pollution. Our card counts only the extra air pollution from AI's
+      electricity use; our baseline is the GBD burden attributable to air pollution.
+
+  - threat: child-malnutrition
+    claim: lancet-commission-ai-028
+    five_year: requested
+    ours:
+      - baseline: child-maternal-malnutrition
+    scope: >-
+      We have no card. Our baseline, GBD's child and maternal malnutrition, also counts mothers.
+
+  - threat: climate-change
+    claim: lancet-commission-ai-029
+    five_year: requested
+    ours:
+      - card: environmental-footprint
+        not_modelled: true
+    scope: >-
+      Our environmental-footprint card models only air pollution from AI's electricity; AI's
+      share of climate change is listed under what a full card would add.
+
+  - threat: conventional-conflict
+    claim: lancet-commission-ai-031
+    five_year: requested
+    ours:
+      - card: conflict-power
+        pathway: war
+    scope: >-
+      Theirs is all war. Ours is only the deaths AI adds to organised violence (one pathway of
+      the conflict card).
+
+  - threat: high-blood-pressure
+    claim: lancet-commission-ai-033
+    five_year: requested
+    ours:
+      - baseline: high-systolic-blood-pressure
+    scope: >-
+      We have no card; our baseline is the GBD burden attributable to high systolic blood pressure.
+
+  - threat: malicious-use-of-ai
+    claim: lancet-commission-ai-036
+    five_year: computed
+    ours:
+      - card: bio-misuse
+    scope: >-
+      Theirs counts only AI catastrophes that kill at least 10% of humanity, and extinction,
+      whatever the pathway, including loss of control, which none of our cards covers. Our bio-misuse card
+      counts AI-assisted bioterrorism of every size.
+
+  - threat: nuclear-conflict
+    claim: lancet-commission-ai-037
+    five_year: computed
+    ours:
+      - card: conflict-power
+        pathway: nuclear
+    scope: >-
+      Theirs is all nuclear risk, counted only as catastrophes that kill at least 10% of humanity,
+      and extinction. Ours is AI's share of nuclear risk (one pathway of the conflict card).
+
+  - threat: pandemics
+    claim: lancet-commission-ai-039
+    five_year: requested
+    ours:
+      - card: bio-misuse
+    scope: >-
+      Theirs projects pandemics from past outbreaks of any origin (claim 048). Ours is only
+      AI-assisted bioterrorism.
+
+  - threat: poor-mental-health
+    claim: lancet-commission-ai-040
+    five_year: requested
+    ours:
+      - card: chatbots-mental-health
+    scope: >-
+      Theirs is all poor mental health. Ours is the net effect of chatbots on depression,
+      including the suicides that depression accounts for.
+
+  - threat: smoking
+    claim: lancet-commission-ai-041
+    five_year: requested
+    ours:
+      - baseline: tobacco
+    scope: >-
+      We have no card; our baseline is the GBD burden attributable to tobacco.
+
+# Threats left out, with the reason (maintainer, 2026-12-18).
+left_out:
+  - {threat: antimicrobial-resistance, claim: lancet-commission-ai-027, reason: no counterpart among the cards or baselines}
+  - {threat: collapse-of-dah, claim: lancet-commission-ai-030, reason: no counterpart among the cards or baselines}
+  - {threat: high-alcohol-use, claim: lancet-commission-ai-032, reason: no counterpart among the cards or baselines}
+  - {threat: income-inequality, claim: lancet-commission-ai-034, reason: only a loose link to the labour-displacement card}
+  - {threat: low-education-attainment, claim: lancet-commission-ai-035, reason: no counterpart among the cards or baselines}
+  - {threat: obesity, claim: lancet-commission-ai-038, reason: no counterpart among the cards or baselines}
+  - {threat: unhealthy-ageing, claim: lancet-commission-ai-042, reason: no counterpart among the cards or baselines}

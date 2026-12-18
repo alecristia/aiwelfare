@@ -579,8 +579,9 @@
  },
  "literature": {
   "lancet": {
-   "matching": "not yet assessed",
-   "matching_method": "https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet",
+   "threats": [],
+   "requested_on": "December 2026",
+   "mapping": "https://github.com/alecristia/aiwelfare/blob/main/related_work/lancet-commission/threats.yaml",
    "figure": {
     "claim": "lancet-commission-ai-001",
     "value": 10.4,
@@ -671,12 +672,24 @@
  "provenance": {
   "model": "models/biomedical_research.py",
   "card_source": "cards/biomedical-research.md",
-  "commit": "4b4082a",
+  "commit": "76d2550",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "76d2550",
+   "date": "2026-12-18",
+   "change": "Set the Lancet Commission's threats beside the cards and baselines",
+   "why": "The Commission estimates 17 threats in amenable DALYs (worst minus best future, 2025-2100); the cards estimate what AI changes over 2027-2031. The two answer different questions, so instead of checking a card against it, the Related work tab and each card now juxtapose them, starting from the Commission's threats (maintainer, 2026-12-18): the ten with a counterpart here (a card, one pathway of a card, or a GBD baseline), each with a scope caveat; the seven without one are listed, including its three largest (obesity, low education, income inequality)."
+  },
+  {
+   "commit": "8b58efd",
+   "date": "2026-12-18",
+   "change": "[DATALAD RUNCMD] Extract GBD reference life table and UN world population as claims",
+   "why": "The Lancet comparison needs the mean remaining reference life expectancy and the population by age for 2027-2031; recorded so the claims can be regenerated from the sources."
+  },
   {
    "commit": "4b4082a",
    "date": "2026-12-14",
@@ -724,18 +737,6 @@
    "date": "2026-12-10",
    "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
    "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
-  },
-  {
-   "commit": "22205dd",
-   "date": "2026-12-08",
-   "change": "Use the two supplied papers: revised ransomware death count; launches from the AI drug pipeline",
-   "why": "Cyberattacks card: claim cyber-health-infrastructure-009 is updated in place (maintainer's decision for a newer version of the same estimate): Medicare deaths from hospital ransomware attacks, 2016-2021, go from 42-67 (the authors' 2023 STAT essay) to 68-75 (their revised manuscript of 19 August 2024, p. 27), the latest version read. The typeset AEJ: Economic Policy version was not read. This closes the roadmap's open question on the count."
-  },
-  {
-   "commit": "b3aef7b",
-   "date": "2026-12-04",
-   "change": "Faster biomedical research (triage): small, because AI-discovered drugs barely reach patients by 2031",
-   "why": "One benefit component: years of life saved by drugs discovered with AI that launch in 2027-2031. Lichtenberg (NBER 2019) measures how much each new drug launch lowers premature deaths from its disease across 66 diseases; that average effect is applied to the few AI-discovered drugs that could launch by 2031. No AI-discovered drug was approved by late 2026, and the leading one only entered Phase III in July 2026 (Insilico)."
   }
  ]
 }

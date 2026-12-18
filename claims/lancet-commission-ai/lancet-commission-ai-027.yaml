@@ -1,0 +1,32 @@
+id: lancet-commission-ai-027
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health
+locator:
+  page: 1646 (PDF p. 44)
+  table: 'Table 2, row Antimicrobial resistance, Cumulative amenable count (in millions), column Global'
+quote: 'Antimicrobial resistance'
+quantity: amenable_dalys_by_threat_2025_2100
+description: 'The Commission''s cumulative expected amenable DALYs for antimicrobial resistance, worldwide, 2025-2100: the plausible worst scenario minus the plausible best.'
+value:
+  interval:
+    low: 2840
+    mid: 3440
+    high: 4060
+    kind: ci95
+units: million DALYs, cumulative
+geography: global
+time_window:
+  start: 2025
+  end: 2100
+  per: period
+counterfactual: unspecified
+conditions: Amenable = plausible worst minus plausible best scenario; 95% uncertainty interval.
+evidence_type: consensus-synthesis
+evidence_basis: modelled
+tags:
+- table-2
+- threat/antimicrobial-resistance
+notes: 'Row label quoted (a table cell has no prose); value transcribed by hand from the Global column.'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-18'

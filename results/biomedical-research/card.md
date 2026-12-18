@@ -115,7 +115,9 @@ Three bodies of work look at this card's risk from other angles. None of them ca
 
 ### The *Lancet* Commission on 21st-century threats to health
 
-The Commission puts the health at stake from “malicious use of AI” at 10.4 billion DALYs, cumulative over 2025–2100 (claim `lancet-commission-ai-001`): the same unit as this card, over 75 years. It names three pathways (claim `lancet-commission-ai-007`); which of them touch this card has not yet been assessed, because that needs a close reading of its main text and appendix ([how it will be done](https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet)). It counts only global catastrophes, in which at least a tenth of humanity dies, and gives no split by pathway or year, so its figure cannot be set beside this card's.
+The Commission estimates the health at stake from 17 threats in “amenable” DALYs: the gap between a plausible worst and a plausible best future, summed over 2025–2100. It counts the whole of each threat; this card counts only what AI changes over five years. Its figures are set beside this card, not compared with it.
+
+None of the Commission's threats corresponds to this card ([why each threat sits where it does](https://github.com/alecristia/aiwelfare/blob/main/related_work/lancet-commission/threats.yaml)).
 
 More: [the Commission on the Related work tab](https://acristia.org/aiwelfare/index.html#related-lancet).
 
@@ -149,6 +151,6 @@ aiwelfare claims risk/biomedical-research                                  # eve
 aiwelfare rerun risk/biomedical-research                                   # reproduce every number here
 ```
 
-*Inputs as of commit `4b4082a` · seed 20261125, 100,000 draws*
+*Inputs as of commit `76d2550` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

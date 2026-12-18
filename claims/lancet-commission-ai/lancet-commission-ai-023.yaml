@@ -1,0 +1,28 @@
+id: lancet-commission-ai-023
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 112 (PDF p. 113)
+  section: '3.11'
+quote: Each catastrophe reduces the global population to 90% of its starting value
+quantity: catastrophe_death_share
+description: Each AI catastrophe that is not an extinction kills exactly 10% of the global population in the year it
+  occurs.
+value:
+  point: 10
+units: percent of the population
+geography: global
+time_window:
+  start: 2026
+  end: 2100
+  per: period
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: modelled
+tags:
+- method
+notes: Chosen because the forecasting question defines a catastrophe as the death of at least 10% of humans within
+  five years; so the Commission counts the smallest catastrophe the question allows.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-18'

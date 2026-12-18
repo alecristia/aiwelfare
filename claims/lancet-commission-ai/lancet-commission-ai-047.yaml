@@ -1,0 +1,21 @@
+id: lancet-commission-ai-047
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 116 (PDF p. 117)
+  section: '3.12'
+quote: 'For the nuclear threat, the 95th percentile of the draws for reach burden measure was used as the point estimate'
+quantity: nuclear_point_estimate_method
+description: 'For nuclear conflict the Commission''s figure is the 95th percentile of the forecasters'' burden draws (for AI it is the median plus three median absolute deviations, claim 018).'
+units: not applicable
+geography: global
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- method
+- threat/nuclear-conflict
+notes: '"reach" is the source''s typo for "each".'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-18'

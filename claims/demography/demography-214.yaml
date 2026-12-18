@@ -1,0 +1,27 @@
+id: demography-214
+risk: demography
+claim_type: estimate
+source: un-2024-wpp-population-by-age
+locator:
+  table: 'WPP2024_PopulationByAge5GroupSex_Medium.csv.gz, row Location = World, Variant = Medium, Time = 2027, AgeGrp = 65-69; column PopTotal'
+quote: '1,900,a,,,1,1,World,0,World,2,Medium,2027,2027.5,65-69,65,5,142277.66,158102.413,300380.073'
+quantity: world_population_by_age
+description: 'World population aged 65-69 on 1 July 2027, both sexes (UN projection, medium variant).'
+value:
+  point: 300380.073
+units: thousands of people
+geography: global
+time_window:
+  start: 2027
+  end: 2027
+  per: year
+counterfactual: not-applicable
+conditions: Medium variant of the projections.
+evidence_type: measured-data
+evidence_basis: modelled
+tags:
+- year/2027
+- age/65
+notes: 'Row of the CSV quoted (a data file has no prose). Value read by script, not by hand. The value is the last column, PopTotal.'
+extracted_by: Script related_work/demography/extract_claims.py (written by Claude Code, Opus 5.5), for review
+extracted_on: '2026-12-18'

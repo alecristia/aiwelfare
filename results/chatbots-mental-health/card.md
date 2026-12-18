@@ -144,7 +144,13 @@ Three bodies of work look at this card's risk from other angles. None of them ca
 
 ### The *Lancet* Commission on 21st-century threats to health
 
-The Commission puts the health at stake from “malicious use of AI” at 10.4 billion DALYs, cumulative over 2025–2100 (claim `lancet-commission-ai-001`): the same unit as this card, over 75 years. It names three pathways (claim `lancet-commission-ai-007`); which of them touch this card has not yet been assessed, because that needs a close reading of its main text and appendix ([how it will be done](https://github.com/alecristia/aiwelfare/blob/main/docs/reference/lancet-commission-ai.md#matching-its-pathways-to-the-cards-not-done-yet)). It counts only global catastrophes, in which at least a tenth of humanity dies, and gives no split by pathway or year, so its figure cannot be set beside this card's.
+The Commission estimates the health at stake from 17 threats in “amenable” DALYs: the gap between a plausible worst and a plausible best future, summed over 2025–2100. It counts the whole of each threat; this card counts only what AI changes over five years. Its figures are set beside this card, not compared with it.
+
+| Their threat | Theirs, 2025–2100 | Theirs, 2027–2031 | How they differ |
+|---|---|---|---|
+| Poor mental health (claim `lancet-commission-ai-040`) | 9.35B (6.34B to 13B) | * | Theirs is all poor mental health. Ours is the net effect of chatbots on depression, including the suicides that depression accounts for. |
+
+*\* The Commission publishes only the total; its results by year were requested from IHME (December 2026).*
 
 More: [the Commission on the Related work tab](https://acristia.org/aiwelfare/index.html#related-lancet).
 
@@ -246,6 +252,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `4b4082a` · seed 20261125, 100,000 draws*
+*Inputs as of commit `76d2550` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
