@@ -1,0 +1,2 @@
+# The rendered PDF goes into git, not the annex, so GitHub serves it (the site banner links to it).
+report.pdf annex.largefiles=nothing

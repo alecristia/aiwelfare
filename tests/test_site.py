@@ -297,11 +297,13 @@ def test_static_chart_is_the_explorer_at_default(built):
 
 
 def test_every_page_carries_the_draft_banner(built):
-    # Until the human check is done (docs/human-check.md), no page may look citable.
+    # Permanently (maintainer, 2026-12-18): no page may look citable, and each says who made it.
     pages = list(built.glob("*.html")) + list(built.glob("cards/*.html"))
     assert len(pages) > 1
     for page in pages:
-        assert "Please do not cite these numbers" in page.read_text(), page.name
+        text = page.read_text()
+        assert "Please do not cite these numbers" in text, page.name
+        assert "Research by a non-expert and AI" in text and site.REPORT_URL in text, page.name
 
 
 def test_overview_explains_itself_to_a_cold_reader(built):

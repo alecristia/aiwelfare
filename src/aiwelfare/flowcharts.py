@@ -1,9 +1,9 @@
 """Flowcharts for the outreach report (`docs/outreach/report.qmd`), as SVG text.
 
-- `search_flow`: Figure 1, a PRISMA-style flow of how sources and claims were found.
 - `mapping_flow`: Figure 2, where the cards' pathways came from, and where each entry of the
   MIT AI Risk Repository went (a card, a scope cut, not counted in DALYs, not mapped, excluded
   by the repository, or a gap).
+- `search_flow`: Figure 3, a PRISMA-style flow of how sources and claims were found.
 
 Counts the repository holds are computed from its files. Counts that exist only in the search
 log are typed in SEARCH_LOG below, each with where it comes from; update them by hand when the
@@ -77,7 +77,7 @@ def _svg(width: int, height: int, title: str, arrows: list[str], parts: list[str
     )
 
 
-# ---- Figure 1: the search ---------------------------------------------------------------
+# ---- Figure 3: the search ---------------------------------------------------------------
 
 
 def search_counts(root: Path) -> dict:
