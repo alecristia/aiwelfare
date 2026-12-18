@@ -1,0 +1,19 @@
+id: lancet-commission-ai-024
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 113 (PDF p. 114)
+  section: '3.11'
+quote: Deaths due to extinction or catastrophe were assumed to be evenly distributed across the population
+quantity: catastrophe_death_age_distribution
+description: Deaths from an AI extinction or catastrophe fall on the same share of every age group, sex and location.
+units: not applicable
+geography: global
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: modelled
+tags:
+- method
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-18'

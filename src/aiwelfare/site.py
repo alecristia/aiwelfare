@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from . import card as cardmod
-from . import data, engine, explorer, literature, mit_index
+from . import data, engine, explorer, lancet, literature, mit_index
 
 PYODIDE_VERSION = "314.0.8"  # bundles NumPy 2.4.6
 PYODIDE_URL = f"https://cdn.jsdelivr.net/pyodide/v{PYODIDE_VERSION}/full/"
@@ -572,10 +572,72 @@ def saeri_table(root: Path, spec: dict) -> str:
 to {literature.pct(max(cat))}.</p>"""
 
 
+def lancet_table(root: Path, spec: dict) -> str:
+    """The Lancet Commission's threats beside the cards and baselines (`aiwelfare lancet`)."""
+    from .dotplot import fmt
+
+    t = lancet.table(data.load(root))
+    w0, w1 = t["window"]
+    href = {c["risk"]: c["href"] for c in spec["cards"]}
+    ft = lancet.fmt_theirs
+
+    def ours(o: dict) -> str:
+        name = html.escape(lancet.ours_name(o))
+        if o["kind"] == "card" and o["risk"] in href:
+            name = f'<a href="{href[o["risk"]]}">{name}</a>'
+        return f"{name}: {html.escape(lancet.ours_value(o))}"
+
+    rows = []
+    for r in t["rows"]:
+        f, fy = r["full"], r["five_year"]
+        five = (
+            f'{fmt(fy["dalys"])}&nbsp;† <span class="small">(median forecaster: '
+            f"{fmt(fy['median_forecaster'])})</span>"
+            if fy["status"] == "computed"
+            else "*"
+        )
+        rows.append(
+            f"<tr><td>{html.escape(r['label'])}</td>"
+            f'<td>{ft(f["dalys"])}<br><span class="small">({ft(f["low"])} to '
+            f"{ft(f['high'])})</span></td>"
+            f"<td>{five}</td>"
+            f"<td>{'<br>'.join(ours(o) for o in r['ours'])}</td>"
+            f'<td class="small">{html.escape(" ".join(r["scope"].split()))}</td></tr>'
+        )
+    names = [x["label"].lower() for x in t["largest"]]
+    big = f"{', '.join(names[:-1])} and {names[-1]}"
+    left = ", ".join(
+        f"{x['label'].lower()} ({ft(x['dalys'])}"
+        + ("; only a loose link to the labour-displacement card" if "loose" in x["reason"] else "")
+        + ")"
+        for x in sorted(t["left_out"], key=lambda x: -x["dalys"])
+    )
+    return f"""<table class="lancet">
+<thead><tr><th>Their threat</th><th>Theirs, 2025–2100</th><th>Theirs, {w0}–{w1}</th>
+<th>This project, {w0}–{w1}</th><th>How they differ</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table>
+<p class="small"><strong>Reading the table.</strong> The Commission's figures are amenable DALYs
+for the whole threat, with 95% uncertainty intervals. This project's are DALYs lost (or averted)
+over {w0}–{w1}: a card's median and 90% range against AI frozen at 2026 levels, or a baseline.
+The columns are set side by side, not compared, and never added.
+<strong>†</strong> For malicious use of AI and nuclear conflict the Commission models a constant
+yearly risk from forecasters' probabilities, so its own equations give {w0}–{w1}: the figure is for
+the pessimistic forecaster behind its headline, with the median forecaster in brackets.
+<strong>*</strong> For the other threats the Commission publishes only the 2025–2100 total; its
+plausible best and worst futures drift apart over time, so the total cannot be divided by years.
+We have requested its results by year from IHME ({t["requested_on"]}).
+<strong>Left out</strong>, because nothing here corresponds to them: {left}. They include the
+Commission's three largest threats, {big}.</p>"""
+
+
 def related_work_section(root: Path, spec: dict) -> str:
     text = (root / "docs/related-work-tab.md").read_text().replace("REPO/", f"{REPO_URL}/")
     out = markdown(text)
-    for marker, fn in (("{{mit_table}}", mit_table), ("{{saeri_table}}", saeri_table)):
+    for marker, fn in (
+        ("{{lancet_table}}", lancet_table),
+        ("{{mit_table}}", mit_table),
+        ("{{saeri_table}}", saeri_table),
+    ):
         table = fn(root, spec)
         out = out.replace(f"<p>{marker}</p>", table).replace(marker, table)
     return out

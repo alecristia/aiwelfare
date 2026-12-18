@@ -1,0 +1,26 @@
+id: lancet-commission-ai-045
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 116 (PDF p. 117)
+  section: '3.12'
+quote: 'Our point estimate corresponds to approximately 1.4% probability of extinction and 12% probability of at least one catastrophe'
+quantity: nuclear_extinction_probability_2100_point
+description: 'The nuclear-extinction probability by 2100 that the Commission''s nuclear point estimate corresponds to (with 12% for catastrophe).'
+value:
+  point: 1.4
+units: percent probability by 2100
+geography: global
+time_window:
+  start: 2022
+  end: 2100
+  per: period
+counterfactual: unspecified
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- threat/nuclear-conflict
+notes: 'The same forecasting tournament and the same method as for malicious use of AI (section 3.11).'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-18'

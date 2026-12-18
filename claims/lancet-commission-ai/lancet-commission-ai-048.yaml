@@ -1,0 +1,25 @@
+id: lancet-commission-ai-048
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 24 (PDF p. 25)
+  section: 1.2.4.9 Forecasting Pandemics
+quote: We assembled a catalogue of discrete, etiologically unique infectious disease emergence events from 1600 through
+  2025.
+quantity: pandemics_basis
+description: The Commission forecasts pandemics from the frequency and size of past emergence events (1600-2025),
+  whatever their origin; it does not separate natural outbreaks from deliberate or AI-enabled release.
+units: not applicable
+geography: global
+counterfactual: not-applicable
+evidence_type: epidemiological-model
+evidence_basis: modelled
+tags:
+- method
+- threat/pandemics
+notes: The model is fitted to 67 events above 100,000 population-scaled deaths, in two severity tiers (pp. 24-25).
+  The second clause of the description is this repo's reading; the appendix does not discuss deliberate release in
+  this section.
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-18'

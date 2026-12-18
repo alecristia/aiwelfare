@@ -1,0 +1,22 @@
+id: lancet-commission-ai-025
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 113 (PDF p. 114)
+  section: 3.11, equations 125-126
+quote: The reference life table represents the ideal remaining life expectancy for a given age group
+quantity: catastrophe_daly_per_death
+description: Each death from an AI extinction or catastrophe costs the remaining life expectancy of the dead person's
+  age group in the reference life table (years of life lost; the same table as for every other threat).
+units: not applicable
+geography: global
+counterfactual: not-applicable
+evidence_type: expert-forecast
+evidence_basis: modelled
+tags:
+- method
+notes: The reference life table is GBD's theoretical minimum risk life table, used across the IHME forecasting
+  pipeline; this repo uses its GBD 2023 version (source ihme-gbd-2023-tmrlt).
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-18'

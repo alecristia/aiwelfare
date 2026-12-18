@@ -7,10 +7,14 @@ hyphenation, typographic quotes and dashes, and letter case; nothing else. A quo
     found      it appears in the source text
     missing    the source text was read and the quote is not in it
     unchecked  no readable local file (content not present, or a PDF without `pdftotext`)
+
+A compressed data file (`.csv.gz`, `.tsv.gz`, `.txt.gz`) is too large to search as text, so its
+quotes must be whole rows: a quote is found when it is exactly one line of the file.
 """
 
 from __future__ import annotations
 
+import gzip
 import html
 import re
 import shutil
@@ -87,22 +91,51 @@ def source_files(ds, source_id: str) -> list[Path]:
     return sorted(p for p in d.iterdir() if p.name != "source.yaml" and not p.is_dir())
 
 
+def is_compressed_text(path: Path) -> bool:
+    return path.suffix.lower() == ".gz" and Path(path.stem).suffix.lower() in TEXT_SUFFIXES
+
+
+def rows_found(paths: list[Path], wanted: set[str]) -> set[str] | None:
+    """Which of `wanted` are whole lines of the compressed files, or None if none is present."""
+    present = [p for p in paths if p.exists()]
+    if not present:
+        return None
+    found: set[str] = set()
+    for p in present:
+        with gzip.open(p, "rt", encoding="utf-8-sig", errors="replace", newline="") as f:
+            for line in f:
+                s = line.rstrip("\r\n")
+                if s in wanted:
+                    found.add(s)
+    return found
+
+
 def check(ds, risk: str | None = None) -> list[dict]:
     texts: dict[str, list[str] | None] = {}
     skeletons: dict[str, list[str]] = {}
+    claims = [
+        c
+        for c in sorted(ds.claims.values(), key=lambda c: c["id"])
+        if (not risk or c["risk"] == risk) and c.get("quote") and c.get("source")
+    ]
+    gz_rows: dict[str, set[str] | None] = {}  # source -> quotes found as rows of its .gz files
+    for sid in {c["source"] for c in claims}:
+        gz = [p for p in source_files(ds, sid) if is_compressed_text(p)]
+        if gz:
+            gz_rows[sid] = rows_found(gz, {c["quote"] for c in claims if c["source"] == sid})
     rows = []
-    for c in sorted(ds.claims.values(), key=lambda c: c["id"]):
-        if risk and c["risk"] != risk:
-            continue
-        if not c.get("quote") or not c.get("source"):
-            continue
+    for c in claims:
         sid = c["source"]
         if sid not in texts:
             got = [t for t in (file_text(p) for p in source_files(ds, sid)) if t is not None]
             texts[sid] = [normalise(t) for t in got] or None
             skeletons[sid] = [skeleton(t) for t in got]
-        if texts[sid] is None:
+        if gz_rows.get(sid) and c["quote"] in gz_rows[sid]:
+            status = "found"
+        elif texts[sid] is None and gz_rows.get(sid) is None:
             status = "unchecked"
+        elif texts[sid] is None:
+            status = "missing"
         elif any(normalise(c["quote"]) in t for t in texts[sid]):
             status = "found"
         elif any(skeleton(c["quote"]) in t for t in skeletons[sid]):

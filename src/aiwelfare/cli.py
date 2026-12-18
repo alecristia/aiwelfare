@@ -18,7 +18,7 @@ import typer
 
 from . import card as cardmod
 from . import check as checkmod
-from . import data, dotplot, engine, literature, mit_index, quotes
+from . import data, dotplot, engine, lancet, literature, mit_index, quotes
 from . import stress as stressmod
 from .dotplot import fmt, fmt_ratio
 
@@ -978,11 +978,20 @@ def literature_cmd(ref: RiskArg, as_json: JsonOpt = False) -> None:
     lit = literature.for_card(ds, rid)
     lan, sae, fig = lit["lancet"], lit["saeri"], lit["lancet"]["figure"]
     lines = [
-        "Lancet Commission on 21st-century threats to health",
-        f"  Malicious use of AI: {fig['value']:g} {fig['units']}, {fig['window'][0]}-"
-        f"{fig['window'][1]} ({fig['claim']}); global catastrophes only, no split by pathway.",
-        f"  Which of its pathways ({lan['claims'][1]}) touch this card: {lan['matching']}"
-        f" ({lan['matching_method']}).",
+        "Lancet Commission on 21st-century threats to health (amenable DALYs, "
+        f"{fig['window'][0]}-{fig['window'][1]}; juxtaposed, not compared)",
+        *(
+            f"  {t['label']} ({t['claim']}): {lancet.fmt_theirs(t['full']['dalys'])}; 2027-2031: "
+            + (
+                f"{fmt(t['five_year']['dalys'])} (median forecaster "
+                f"{fmt(t['five_year']['median_forecaster'])})"
+                if t["five_year"]["status"] == "computed"
+                else f"* requested from IHME, {lan['requested_on']}"
+            )
+            for t in lan["threats"]
+        ),
+        *([] if lan["threats"] else ["  None of its threats corresponds to this card."]),
+        f"  Pairings and scope: {lan['mapping']}; all threats: aiwelfare lancet",
         "",
         f"MIT AI Risk Repository: aiwelfare index risk/{rid}",
         "",
@@ -1004,6 +1013,98 @@ def literature_cmd(ref: RiskArg, as_json: JsonOpt = False) -> None:
         lines.append(f"  Not rated in the study: {', '.join(sae['not_rated'])}.")
     lines += ["", "Descriptions: the Related work tab, " + literature.SITE_URL]
     _emit({"risk": rid, **lit}, as_json, "\n".join(lines))
+
+
+@app.command(name="lancet")
+def lancet_cmd(
+    threat: Annotated[
+        str | None,
+        typer.Option(
+            help="malicious-use-of-ai | nuclear-conflict: how its figure is put on 2027-2031."
+        ),
+    ] = None,
+    as_json: JsonOpt = False,
+) -> None:
+    """The Lancet Commission's threats beside the cards and baselines (related_work/
+    lancet-commission/threats.yaml), with its figures for 2025-2100 and, where its method allows,
+    for 2027-2031 (docs/reference/lancet-commission-ai.md)."""
+    ds = data.load()
+    if threat is None:
+        t = lancet.table(ds)
+        w0, w1 = t["window"]
+        lines = [
+            "The Lancet Commission's threats, amenable DALYs (plausible worst minus plausible best), "
+            f"beside this repo's estimates for {w0}-{w1}. Juxtaposed, not compared.",
+            "",
+        ]
+        for r in t["rows"]:
+            f, fy = r["full"], r["five_year"]
+            ft = lancet.fmt_theirs
+            five = (
+                f"{fmt(fy['dalys'])} (median forecaster {fmt(fy['median_forecaster'])}), "
+                "computed with the Commission's method"
+                if fy["status"] == "computed"
+                else f"* not published; requested from IHME, {t['requested_on']}"
+            )
+            lines += [
+                f"{r['label']}  ({r['claim']})",
+                f"  Theirs, {f['window'][0]}-{f['window'][1]}: {ft(f['dalys'])} "
+                f"({ft(f['low'])} to {ft(f['high'])})",
+                f"  Theirs, {w0}-{w1}: {five}",
+                *(f"  Ours: {lancet.ours_name(o)}: {lancet.ours_value(o)}" for o in r["ours"]),
+                f"  Scope: {' '.join(r['scope'].split())}",
+                "",
+            ]
+        ft = lancet.fmt_theirs
+        big = ", ".join(f"{x['label'].lower()} ({ft(x['dalys'])})" for x in t["largest"])
+        lines += [
+            "Left out (no counterpart here): "
+            + "; ".join(f"{x['label']} ({ft(x['dalys'])}): {x['reason']}" for x in t["left_out"])
+            + ".",
+            f"The Commission's three largest threats are {big}"
+            + ("; none has a counterpart here." if t["largest_left_out"] else "."),
+            f"Mapping and reasons: {t['mapping']}. One row in detail: aiwelfare lancet --threat <id>.",
+        ]
+        _emit(t, as_json, "\n".join(lines))
+        return
+    if threat not in lancet.HAZARD:
+        _fail(f"--threat must be one of {', '.join(lancet.HAZARD)}", as_json)
+    w = lancet.window(ds, threat)
+    w0, w1 = w["window"]
+    lines = []
+    for r in w["rows"]:
+        b, x = r["by_2100"], r["window"]
+        head = b.get("headline")
+        lines += [
+            r["label"],
+            f"  By 2100:    catastrophe {b['catastrophe']:.1%}, extinction {b['extinction']:.1%}"
+            + (
+                f"; {head['value']:g} {head['units']}, {head['window'][0]}-{head['window'][1]}"
+                f" ({head['claim']})"
+                if head
+                else ""
+            )
+            + f"  ({', '.join(b['claims'])})",
+            f"  {w0}-{w1}:  catastrophe {x['catastrophe']:.2%}, extinction {x['extinction']:.3%}; "
+            f"expected deaths {fmt(x['deaths'])}, DALYs {fmt(x['dalys'])}",
+            "",
+        ]
+    py = w["per_year"]
+    lines += [
+        "Population and mean remaining reference life expectancy, by year:",
+        *(
+            f"  {y}  {v['population'] / 1e9:.2f} billion  {v['mean_remaining_life_expectancy']:.1f}"
+            " years"
+            for y, v in py.items()
+        ),
+        "",
+        f"Method claims: {', '.join(w['claims']['method'])}; life table "
+        f"{w['claims']['life_table'][0]}..{w['claims']['life_table'][-1].rsplit('-', 1)[1]}; "
+        f"population {w['claims']['population'][0]}..{w['claims']['population'][-1].rsplit('-', 1)[1]}.",
+        f"Left out: {w['left_out']}.",
+        f"Pessimistic row: {w['pessimistic_row']}.",
+    ]
+    _emit(w, as_json, "\n".join(lines))
 
 
 @app.command()

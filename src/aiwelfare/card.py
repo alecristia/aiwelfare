@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from . import dotplot, engine, literature, mit_index
+from . import dotplot, engine, lancet, literature, mit_index
 from .dotplot import fmt, fmt_net, fmt_ratio, power_of_ten, ratio_phrase
 
 DEFAULT_COUNTERFACTUAL = "frozen-2026"
@@ -695,6 +695,7 @@ def _literature_section(a: dict) -> list[str]:
     lit, rid = a["literature"], a["risk"]
     lan, sae = lit["lancet"], lit["saeri"]
     fig = lan["figure"]
+    w0, w1 = a["window"]
     L = [
         "## Complementary perspectives in previous literature",
         "",
@@ -703,16 +704,50 @@ def _literature_section(a: dict) -> list[str]:
         "",
         "### The *Lancet* Commission on 21st-century threats to health",
         "",
-        f"The Commission puts the health at stake from “malicious use of AI” at "
-        f"{fig['value']:g} {fig['units']} over {fig['window'][0]}–{fig['window'][1]} "
-        f"(claim `{fig['claim']}`): the same unit as this card, over "
-        f"{fig['window'][1] - fig['window'][0]} years. "
-        + f"It names three pathways (claim `{lan['claims'][1]}`); which of them touch this "
-        "card has not yet been assessed, because that needs a close reading of its main text "
-        f"and appendix ([how it will be done]({lan['matching_method']})). "
-        + "It counts only global catastrophes, in which at least a tenth of humanity dies, and "
-        "gives no split by pathway or year, so its figure cannot be set beside this card's.",
+        "The Commission estimates the health at stake from 17 threats in “amenable” DALYs: the "
+        "gap between a plausible worst and a plausible best future, summed over "
+        f"{fig['window'][0]}–{fig['window'][1]}. It counts the whole of each threat; this card "
+        "counts only what AI changes over five years. Its figures are set beside this card, "
+        "not compared with it.",
         "",
+    ]
+    if lan["threats"]:
+        L += [
+            f"| Their threat | Theirs, {fig['window'][0]}–{fig['window'][1]} | "
+            f"Theirs, {w0}–{w1} | How they differ |",
+            "|---|---|---|---|",
+        ]
+        for t in lan["threats"]:
+            f, fy = t["full"], t["five_year"]
+            five = (
+                f"{fmt(fy['dalys'])} † (median forecaster: {fmt(fy['median_forecaster'])})"
+                if fy["status"] == "computed"
+                else "*"
+            )
+            L.append(
+                f"| {t['label']} (claim `{t['claim']}`) | {lancet.fmt_theirs(f['dalys'])} "
+                f"({lancet.fmt_theirs(f['low'])} to {lancet.fmt_theirs(f['high'])}) | {five} | "
+                f"{_cell(t['scope'])} |"
+            )
+        notes = []
+        if any(t["five_year"]["status"] == "computed" for t in lan["threats"]):
+            notes.append(
+                "† Computed with the Commission's own equations, which model this threat as a "
+                "constant yearly risk; the pessimistic forecaster behind its headline."
+            )
+        if any(t["five_year"]["status"] != "computed" for t in lan["threats"]):
+            notes.append(
+                "* The Commission publishes only the total; its results by year were requested "
+                f"from IHME ({lan['requested_on']})."
+            )
+        L += ["", "*" + " ".join(notes).replace("*", "\\*") + "*", ""]
+    else:
+        L += [
+            "None of the Commission's threats corresponds to this card "
+            f"([why each threat sits where it does]({lan['mapping']})).",
+            "",
+        ]
+    L += [
         f"More: [the Commission on the Related work tab]({lan['related']}).",
         "",
     ]
