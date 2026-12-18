@@ -13,8 +13,8 @@ datalad run -m "Render the outreach report" \
   --input docs/outreach/report.qmd --input results --input claims --input sources \
   --input related_work --input src/aiwelfare --input models \
   --output docs/outreach/report.md --output docs/outreach/report_files \
-  --output docs/outreach/figures \
-  "uv run --group report quarto render docs/outreach/report.qmd"
+  --output docs/outreach/figures --output docs/outreach/report.pdf \
+  "uv run --group report quarto render docs/outreach/report.qmd && uv run --group report quarto render docs/outreach/report.qmd --to pdf"
 ```
 
-Rebuild the cards first (`aiwelfare rerun`) if their inputs changed: the report reads `results/`. Figure 3 (search flow) takes a few counts from `related_work/search_log.md` by hand (`SEARCH_LOG` in `src/aiwelfare/flowcharts.py`): update them when the log changes. For a file to share, render to another format without committing it: `uv run --group report quarto render docs/outreach/report.qmd --to docx` (or `pdf`). The PDF needs `rsvg-convert` (`brew install librsvg`; Debian or Ubuntu: `apt install librsvg2-bin`), because Figures 2 and 3 are SVG files that Quarto must convert.
+Rebuild the cards first (`aiwelfare rerun`) if their inputs changed: the report reads `results/`. Figure 3 (search flow) takes a few counts from `related_work/search_log.md` by hand (`SEARCH_LOG` in `src/aiwelfare/flowcharts.py`): update them when the log changes. `report.pdf` is rendered in the same `datalad run` (see the command above) and committed, in git rather than the annex (`.gitattributes` here), because the site banner links to it. For a file to share in another format, render it without committing it: `uv run --group report quarto render docs/outreach/report.qmd --to docx`. The PDF needs `rsvg-convert` (`brew install librsvg`; Debian or Ubuntu: `apt install librsvg2-bin`), because Figures 2 and 3 are SVG files that Quarto must convert.
