@@ -25,11 +25,13 @@ from . import engine
 from .dotplot import fmt, fmt_net, fmt_ratio
 
 DEFAULT_COUNTERFACTUAL = "frozen-2026"  # same as card.DEFAULT_COUNTERFACTUAL (card imports yaml)
-COUNTERFACTUALS = {
+COUNTERFACTUALS = {  # the site's comparisons; "open-only" (VISION.md) is left off (maintainer,
+    # 2026-12-21): no card models it, and the option only said so
     "no-ai": "No modern AI",
     "frozen-2026": "AI frozen at 2026 levels",
-    "open-only": "Only open-weight / older models advance",
 }
+WATERMARK = "AI-estimated"  # printed across every chart, so screenshots carry it (2026-12-21)
+WATERMARK_SUB = "orders of magnitude only"
 GROUPS = {  # International AI Safety Report categories plus benefits (D7), in display order
     "malicious-use": "Malicious use",
     "malfunctions": "Malfunctions and everyday use",
@@ -387,8 +389,8 @@ def forest_svg(
         banners.append(("#8a5a00", "YOUR SETTINGS, NOT THE CANONICAL CHART: " + describe(state)))
 
     any_triage = any(r["stage"] == "triage" for r in shown)
-    # title + banners + triage line + subtitle
-    lines_top = 18 + 18 * len(banners) + (20 if any_triage else 0) + 20
+    # title + banners + subtitle
+    lines_top = 18 + 18 * len(banners) + 20
     bl_sorted = sorted(baselines, key=lambda b: b["dalys_window"])
     label_h = 14 * (len(bl_sorted) + 1) + 8 if bl_sorted else 8  # + the band's heading
     plot_top = lines_top + label_h + 6
@@ -406,6 +408,7 @@ def forest_svg(
         f'<title id="forest-title">Global DALYs {w0}–{w1} by card, compared with '
         f"{_esc(COUNTERFACTUALS[state.counterfactual])}</title>",
         f'<rect width="{W}" height="{height:.0f}" fill="#fff"/>',
+        *_watermark(W, height),
         f'<text x="12" y="18" font-size="15" font-weight="600">Global DALYs, {w0}–{w1}, '
         f"compared with: {_esc(COUNTERFACTUALS[state.counterfactual])}</text>",
     ]
@@ -414,13 +417,6 @@ def forest_svg(
         y += 18
         o.append(
             f'<text x="12" y="{y}" fill="{colour}" font-weight="700">{_esc(text[:150])}</text>'
-        )
-    if any_triage:
-        y += 20
-        o.append(
-            f'<circle cx="18" cy="{y - 4}" r="5" fill="#fff" stroke="{TRIAGE_COLOUR}" '
-            f'stroke-width="2"/><text x="28" y="{y}" fill="{TRIAGE_COLOUR}" font-weight="700">'
-            "Triage estimates (hollow dots): orders of magnitude only, not full estimates</text>"
         )
     y += 18
     o.append(
@@ -621,6 +617,22 @@ def forest_svg(
         )
     o.append("</svg>")
     return "\n".join(o) + "\n"
+
+
+def _watermark(width: float, height: float) -> list[str]:
+    """Large, faint diagonal text behind the chart, one copy per ~500 px of height, so that any
+    crop or screenshot of the chart carries it."""
+    out = []
+    copies = max(1, round(height / 500))
+    for i in range(copies):
+        cx, cy = width / 2, height * (i + 0.5) / copies
+        out.append(
+            f'<g transform="rotate(-18 {cx:.0f} {cy:.0f})" fill="#8a5a00" fill-opacity="0.09" '
+            f'text-anchor="middle" font-weight="700" pointer-events="none" aria-hidden="true">'
+            f'<text x="{cx:.0f}" y="{cy:.0f}" font-size="72">{_esc(WATERMARK)}</text>'
+            f'<text x="{cx:.0f}" y="{cy + 34:.0f}" font-size="26">{_esc(WATERMARK_SUB)}</text></g>'
+        )
+    return out
 
 
 def ratio_label(v: float, b: dict) -> str:

@@ -12,7 +12,7 @@
     // Browsers do not let a page opened from disk load its data files, so the explorer cannot
     // start. The chart and the card pages are static and work as they are.
     status.innerHTML =
-      "Opened as a file: the chart above and the card pages work, but the sliders and the " +
+      "Opened as a file: the chart below and the card pages work, but the sliders and the " +
       "counterfactual switch need the folder served. In the repository, run " +
       "<code>python -m http.server --directory site</code> and open " +
       "<code>http://localhost:8000</code>.";
@@ -201,7 +201,7 @@ def _update(q):
       status.classList.add("warn");
     }
   } catch (e) {
-    status.textContent = "The explorer could not start (" + e + "). The chart above is the canonical default.";
+    status.textContent = "The explorer could not start (" + e + "). The chart below is the canonical default.";
     if (note) note.textContent = "The sliders could not start (" + e + ").";
     status.classList.add("warn");
   }

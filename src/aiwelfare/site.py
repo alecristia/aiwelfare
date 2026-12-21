@@ -90,13 +90,12 @@ which there is a great deal of evidence about what works to reduce them. They ar
 rather than diseases because an AI pathway acts like one: an exposure that causes harm through
 many different illnesses. Each line is read on its own; they overlap and do not add up.</li>
 <li><strong>Compared with what.</strong> To say AI causes some harm, the real world has to be
-compared with an imagined one without it. The chart offers three, because each answers a
+compared with an imagined one without it. The chart offers two, because each answers a
 different question: <em>no modern AI</em> (the whole effect of AI, including systems already in
-use); <em>AI frozen at its 2026 level</em> (the effect of the next five years of progress, the
-default); and <em>only open-weight or older models advance</em> (the effect of frontier
-development). These three are this project's choice, not taken from another study. None of these
-worlds can be observed, so each estimate rests on stated assumptions.
-<a href="{COUNTERFACTUALS_URL}">Why these three</a>.</li>
+use) and <em>AI frozen at its 2026 level</em> (the effect of the next five years of progress, the
+default). These are this project's choice, not taken from another study. Neither world can be
+observed, so each estimate rests on stated assumptions.
+<a href="{COUNTERFACTUALS_URL}">Why these</a>.</li>
 <li><strong>How the numbers are made.</strong> Each card has a small model: a few inputs,
 each a range taken from published studies and data (or, where none exists, a value flagged as speculation),
 combined by a stated formula, such as people exposed × extra risk × years of healthy life lost
@@ -575,9 +574,11 @@ def lancet_table(root: Path, spec: dict) -> str:
     """The Lancet Commission's threats beside the cards and baselines (`aiwelfare lancet`)."""
     from .dotplot import fmt
 
-    t = lancet.table(data.load(root))
+    ds = data.load(root)
+    t = lancet.table(ds)
     w0, w1 = t["window"]
     href = {c["risk"]: c["href"] for c in spec["cards"]}
+    timing = {th: lancet.timing_check(ds, th) for th in lancet.XPT_THREATS}
     ft = lancet.fmt_theirs
 
     def ours(o: dict) -> str:
@@ -595,6 +596,14 @@ def lancet_table(root: Path, spec: dict) -> str:
             if fy["status"] == "computed"
             else "*"
         )
+        if r["threat"] in timing:
+            adj = {a["key"]: a for a in timing[r["threat"]]["adjusted"]}
+            five += (
+                f'<br><span class="small">‡ with the forecasters\' own timing: '
+                f"{fmt(adj['pessimistic']['low'])}–{fmt(adj['pessimistic']['high'])} "
+                f"(median forecaster: {fmt(adj['median']['low'])}–"
+                f"{fmt(adj['median']['high'])})</span>"
+            )
         rows.append(
             f"<tr><td>{html.escape(r['label'])}</td>"
             f'<td>{ft(f["dalys"])}<br><span class="small">({ft(f["low"])} to '
@@ -622,6 +631,11 @@ The columns are set side by side, not compared, and never added.
 <strong>†</strong> For malicious use of AI and nuclear conflict the Commission models a constant
 yearly risk from forecasters' probabilities, so its own equations give {w0}–{w1}: the figure is for
 the pessimistic forecaster behind its headline, with the median forecaster in brackets.
+<strong>‡</strong> That even spreading is the Commission's choice. The forecasting tournament its
+probabilities come from also asked for 2030 and 2050: read with each group's own answers
+(superforecasters and domain experts give the two ends of the range), AI's risk falls mostly after
+2030, so its {w0}–{w1} figure is 2–7 times lower; nuclear catastrophe risk does not move much
+(<code>aiwelfare lancet --threat malicious-use-of-ai</code>).
 <strong>*</strong> For the other threats the Commission publishes only the 2025–2100 total, and
 it cannot be divided by years: its plausible best and worst futures start from the same 2025
 forecast and pull apart only from 2026, as fast as history allows (for air pollution, over 50
@@ -687,8 +701,8 @@ def related_work_section(root: Path, spec: dict) -> str:
 
 
 TABS = (  # the overview page's tabs; every other page links to them (D18, amended 2026-12-14)
-    ("overview", "Overview"),
     ("results", "Results"),
+    ("overview", "Overview"),
     ("left-out", "What is left out"),
     ("references", "References"),
     ("assumptions", "Change the assumptions"),
@@ -820,25 +834,14 @@ def index_page(root: Path, spec: dict, excluded: list[dict], refs: list[dict]) -
 <p class="lede">{LEDE}</p>
 <nav class="tabs" aria-label="Sections of this page">{tabs}</nav>
 
-<div class="tab-panel" id="overview">
-{ABOUT_SECTION}
-</div>
-
 <div class="tab-panel" id="results">
-<section id="planned">
-<h2>The cards</h2>
-{_table(planned, cols)}
-{excluded_note}
-</section>
-
 <h2 id="chart-heading">Results</h2>
 <section id="explorer">
 <div class="controls">
   <fieldset><legend>Compared with (counterfactual)</legend>{cf_radios}</fieldset>
-  <p><a class="reset" href="index.html">Canonical default chart</a></p>
 </div>
 <div class="banner settings settings-banner" hidden></div>
-<div id="status" class="status">Showing the canonical default chart. The explorer is loading
+<div id="status" class="status">Showing the default chart. The explorer is loading
 Python in your browser (about 10&nbsp;MB, once). If this page was opened as a file, the chart and
 cards work but the sliders need the folder served: <code>python -m http.server --directory site</code>,
 then open <code>http://localhost:8000</code>.</div>
@@ -854,6 +857,16 @@ so it shows the same numbers as these commands. The default chart above is drawn
 results. Every setting is in the page address.</p>
 </details>
 </section>
+
+<section id="planned">
+<h2>The cards</h2>
+{_table(planned, cols)}
+{excluded_note}
+</section>
+</div>
+
+<div class="tab-panel" id="overview">
+{ABOUT_SECTION}
 </div>
 
 <div class="tab-panel" id="left-out">
@@ -886,7 +899,7 @@ futures: it is the uncertainty of all the inputs together.</p>
 value, as <code>aiwelfare whatif --set</code> does. Its uncertainty is gone, so the bar usually
 narrows; what remains comes from the other inputs. Inputs are listed by how much they move the
 estimate, largest first (★ = top three, from <code>aiwelfare cruxes</code>). The chart below
-updates as you change them, under the comparison chosen on the <a href="#results">Overview</a>.</p>
+updates as you change them, under the comparison chosen on the <a href="#results">Results</a> tab.</p>
 <div class="banner settings settings-banner" hidden></div>
 <figure id="chart-assumptions" class="chart">{svg}</figure>
 <div id="sliders" class="sliders"><p class="status" id="sliders-note">The sliders appear once
@@ -918,7 +931,7 @@ def card_page(root: Path, c: dict, spec: dict, src_dir: Path) -> str:
     body = (
         f'<p class="small">Card built by <code>aiwelfare build card risk/{c["risk"]}</code>; '
         f"DALYs {w0}–{w1}, compared with {html.escape(c['counterfactual_label'])}. "
-        f'Switch the comparison on the <a href="../index.html#results">overview</a>, or '
+        f'Switch the comparison on the <a href="../index.html#results">Results</a> tab, or '
         f'<a href="../index.html#assume-{c["risk"]}">change this card\'s assumptions</a>.</p>\n'
         + body
     )

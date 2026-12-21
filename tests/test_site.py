@@ -140,9 +140,10 @@ def test_triage_rows_are_tagged(built):
         assert ">triage · " in row, c["risk"]
     assert svg.count('fill="#fff" stroke=') >= len(spec["cards"])  # hollow median dots
     assert "a triage estimate, order of magnitude only" in svg  # the legend line
-    # Under the title, inside the figure, so every screenshot carries it.
+    # A watermark drawn before the rows, behind them, so every screenshot or crop carries it
+    # (maintainer, 2026-12-21).
     head = svg.split('href="cards/', 1)[0]
-    assert "Triage estimates (hollow dots)" in head
+    assert f">{explorer.WATERMARK}<" in head and 'fill-opacity="0.09"' in head
 
 
 # ---- URL state (D6) ---------------------------------------------------------------------
@@ -155,7 +156,7 @@ _CATEGORY = "Fatal crashes per mile in Waymo's cities (Waymo benchmark)"
     [
         explorer.State(),
         explorer.State("no-ai"),
-        explorer.State("open-only", {TAIL: {"deaths_scenario_author": "1e06"}}),
+        explorer.State("no-ai", {TAIL: {"deaths_scenario_author": "1e06"}}),
         explorer.State(
             "frozen-2026",
             {BENEFIT: {"death_rate_source": _CATEGORY}, NET: {"causal_share": "0.25"}},
@@ -402,12 +403,17 @@ def test_refuses_to_clear_a_folder_it_did_not_write(tmp_path):
     assert (tmp_path / "mine.txt").exists()
 
 
-def test_overview_has_tabs_cards_above_results_and_no_filters(built):
+def test_results_tab_first_chart_above_cards_and_no_filters(built):
+    """Results is the first tab, so it shows by default; the chart comes before the card table
+    (maintainer, 2026-12-21); no reset link and no open-only option."""
     index = (built / "index.html").read_text()
     for tab in ("overview", "results", "left-out", "references", "assumptions"):
         assert f'<a href="#{tab}">' in index and f'class="tab-panel" id="{tab}"' in index
-    assert index.index('id="about"') < index.index('id="results"') < index.index('id="planned"')
-    assert index.index('id="planned"') < index.index('id="chart"') < index.index('id="left-out"')
+    assert index.index('<a href="#results">') < index.index('<a href="#overview">')
+    assert index.index('id="results"') < index.index('id="chart"') < index.index('id="planned"')
+    assert index.index('id="planned"') < index.index('id="about"') < index.index('id="left-out"')
+    assert 'class="reset"' not in index and "open-only" not in index
+    assert "open-weight" not in index.split('id="about"')[1].split("</section>")[0]
     assert index.index('id="left-out"') < index.index('id="sliders"')
     assert 'name="filter"' not in index and "Nine cards are planned" not in index
     assert "Why each estimate is a range" in index  # the variability is explained by the sliders
@@ -441,5 +447,5 @@ def test_card_table_follows_the_chart_order(built):
     spec = _spec(built)
     cf = spec["default_counterfactual"]
     chart = [r["href"] for _, m in explorer.ordered(explorer.canonical_rows(spec, cf)) for r in m]
-    table = index[index.index('id="planned"') : index.index('id="chart"')]
+    table = index[index.index('id="planned"') : index.index('id="about"')]
     assert [h for h in re.findall(r'href="(cards/[\w-]+\.html)"', table)] == chart
