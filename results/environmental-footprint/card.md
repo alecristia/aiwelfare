@@ -21,10 +21,10 @@ multiplies the electricity AI adds by the deaths each unit of electricity causes
 electricity comes from the International Energy Agency's projections. The deaths per unit come
 from two views, used in equal shares: the world's average power sector, and three US studies of
 data centres applied to the world. The toll is spread thinly over many people and is not a rare
-event, so the range is narrow by the standards of this project. What decides the number is how
-fast AI's electricity use grows; next, which view of deaths per unit is right. Climate damage
-from the same electricity, water use, chip manufacturing and the electricity AI uses outside
-data centres are not counted.
+event, so the range is narrow by the standards of this project. Our estimate is driven mostly by
+how fast AI's electricity use grows; next, which view of deaths per unit is right. Climate
+damage from the same electricity, water use, chip manufacturing and the electricity AI uses
+outside data centres are not counted.
 
 ## How the number is made
 
@@ -248,6 +248,6 @@ aiwelfare claims risk/environmental-footprint                      # every claim
 aiwelfare rerun risk/environmental-footprint                       # reproduce every number here
 ```
 
-*Inputs as of commit `6a8aeb7` · seed 20261125, 100,000 draws*
+*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
