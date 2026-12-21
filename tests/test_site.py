@@ -449,3 +449,22 @@ def test_card_table_follows_the_chart_order(built):
     chart = [r["href"] for _, m in explorer.ordered(explorer.canonical_rows(spec, cf)) for r in m]
     table = index[index.index('id="planned"') : index.index('id="about"')]
     assert [h for h in re.findall(r'href="(cards/[\w-]+\.html)"', table)] == chart
+
+
+def test_reader_feedback_of_2026_12_21(built):
+    """The report is linked from the lede; card links open a new tab; 'why a range' lives in
+    the overview and the sliders link to it; the way back from custom settings lands on Results."""
+    index = (built / "index.html").read_text()
+    lede = index.split('class="lede">', 1)[1].split("</p>", 1)[0]
+    assert "report.pdf" in lede
+    assert re.search(r'<a href="cards/[\w-]+\.html">', index) is None  # every card link: new tab
+    assert 'href="cards/bio-misuse.html" target="_blank"' in index
+    about = index.split('id="about"', 1)[1].split("</section>", 1)[0]
+    assert 'id="why-a-range"' in about
+    sliders = index.split('class="tab-panel" id="assumptions"', 1)[1]
+    assert 'href="#why-a-range"' in sliders and "Why each estimate is a range" not in sliders
+    assert "Every setting is in the page address" not in index
+    assert (
+        'href="index.html#results">Back to the canonical'
+        in (built / "assets/explorer.js").read_text()
+    )

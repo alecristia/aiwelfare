@@ -136,7 +136,7 @@
       banner.hidden = view.is_canonical;
       banner.innerHTML = view.is_canonical ? "" :
         "These are <strong>your settings, not the canonical chart</strong>. Do not cite them as " +
-        'the repository\'s estimates. <a href="index.html">Back to the canonical default chart</a>.';
+        'the repository\'s estimates. <a href="index.html#results">Back to the canonical default chart</a>.';
     });
     const nm = $("not-modelled");
     nm.innerHTML = view.not_modelled.length

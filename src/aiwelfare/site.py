@@ -59,7 +59,8 @@ LEDE = (
     "categories of risk, and of benefit, with every number traced to its sources. Both code and "
     "research were done by Claude (Opus 5.5) in early December 2026, prompted by Alex Cristia "
     '(<a href="mailto:alecristia@gmail.com">alecristia@gmail.com</a>, '
-    '<a href="https://acristia.org">acristia.org</a>).'
+    '<a href="https://acristia.org">acristia.org</a>). '
+    f'A report is accessible <a href="{REPORT_URL}" target="_blank" rel="noopener">here</a>.'
 )
 ABOUT_SECTION = f"""<section id="about" class="about">
 <h2>What this is</h2>
@@ -99,11 +100,14 @@ observed, so each estimate rests on stated assumptions.
 <li><strong>How the numbers are made.</strong> Each card has a small model: a few inputs,
 each a range taken from published studies and data (or, where none exists, a value flagged as speculation),
 combined by a stated formula, such as people exposed × extra risk × years of healthy life lost
-per case. The model simulates many possible futures, drawing a value for every input in each.
-Each input is a range rather than one value because the evidence does not pin it down: studies
-disagree, measure something close to but not exactly what the model needs, or do not exist. The
-dot on the chart is the median future, and the bar covers the middle 90% of futures, so a wide bar
-means the evidence leaves the size open.</li>
+per case.</li>
+<li id="why-a-range"><strong>Why each estimate is a range.</strong> Every input to a card's
+model is uncertain: studies disagree, measure something close to but not exactly what the model
+needs, or do not exist (the input is then speculation, flagged on the card). So each input is a
+range fitted to the claims it cites, not one value. The model simulates {engine.DEFAULT_DRAWS:,} possible
+futures; in each, every input takes one value from its range. The dot on the chart is the median
+future, and the bar covers the middle 90% of futures: the uncertainty of all the inputs together,
+so a wide bar means the evidence leaves the size open.</li>
 <li><strong>Check it yourself.</strong> Every number traces to short quotes from its sources and
 can be rerun with the project's command-line tool, <code>aiwelfare</code>. The method, the
 sources and the reasoning behind each choice are in <a href="{VISION_URL}">VISION.md</a>; code
@@ -851,10 +855,10 @@ then open <code>http://localhost:8000</code>.</div>
 <details class="reproduce" open>
 <summary>Reproduce this chart with the CLI</summary>
 <pre class="cmd"><code id="commands">{html.escape(commands)}</code></pre>
-<p class="small">The explorer runs the repository's own model files in your browser (Pyodide
-{PYODIDE_VERSION}), with the CLI's seed ({spec["seed"]}) and draw count ({spec["draws"]:,}),
-so it shows the same numbers as these commands. The default chart above is drawn from the CLI's
-results. Every setting is in the page address.</p>
+<p class="small">When you change a setting, the chart is recomputed in your browser with the
+repository's own model code (Pyodide {PYODIDE_VERSION}, same seed and number of draws as the CLI),
+so it matches these commands. Your settings are saved in the page's web address: copy it to share
+or come back to exactly this chart.</p>
 </details>
 </section>
 
@@ -889,14 +893,9 @@ results. Every setting is in the page address.</p>
 
 <div class="tab-panel" id="assumptions">
 <h2>Change the assumptions</h2>
-<p><strong>Why each estimate is a range.</strong> Every input to a card's model is uncertain:
-studies disagree, measure something close to but not exactly what the model needs, or do not
-exist (the input is then speculation, flagged on the card). So each input is a range fitted to
-the claims it cites, not one value. The model simulates {spec["draws"]:,} possible futures; in each,
-every input takes one value from its range. The bar on the chart covers the middle 90% of those
-futures: it is the uncertainty of all the inputs together.</p>
 <p><strong>What a slider does.</strong> Fixing an input means every simulated future uses your
-value, as <code>aiwelfare whatif --set</code> does. Its uncertainty is gone, so the bar usually
+value, as <code>aiwelfare whatif --set</code> does. Its uncertainty is gone (see
+<a href="#why-a-range">why each estimate is a range</a>), so the bar usually
 narrows; what remains comes from the other inputs. Inputs are listed by how much they move the
 estimate, largest first (★ = top three, from <code>aiwelfare cruxes</code>). The chart below
 updates as you change them, under the comparison chosen on the <a href="#results">Results</a> tab.</p>
@@ -917,6 +916,10 @@ Python has loaded in your browser. If this page was opened as a file, they need 
         'crossorigin="anonymous" defer></script>\n'
         '<script src="assets/explorer.js" defer></script>\n'
         '<script src="assets/tabs.js"></script>'
+    )
+    # Card links open in a new tab, so readers keep their place here (maintainer, 2026-12-21).
+    body = re.sub(
+        r'<a href="(cards/[^"]+)">', r'<a href="\1" target="_blank" rel="noopener">', body
     )
     return _page("AI and health: overview", body, spec, 0, scripts)
 

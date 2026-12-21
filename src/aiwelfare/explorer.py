@@ -493,7 +493,7 @@ def forest_svg(
             # Benefit cards report DALYs averted as positive numbers; on a mirrored axis (D17)
             # they belong on the benefit side, left of zero.
             sgn = -1 if signed and r["kind"] == "benefit" else 1
-            o.append(f'<a href="{_esc(r["href"])}" target="_top">')
+            o.append(f'<a href="{_esc(r["href"])}" target="_blank" rel="noopener">')
             o.append(
                 f'<text x="12" y="{cy - 3}" fill="#111" text-decoration="underline">'
                 f"{_esc(_short(r['title'], 44))}</text>"
@@ -597,8 +597,8 @@ def forest_svg(
     )
     o.append(
         f'<text x="12" y="{legend_y + 36}" fill="#555" font-size="11">Baselines: GBD 2023 '
-        f"risk factors, attributable DALYs per year × {w1 - w0 + 1} years; they overlap and are "
-        f"not additive. Source: Institute for Health Metrics and Evaluation.</text>"
+        f"(latest round, published 2025), attributable DALYs/year × {w1 - w0 + 1} years; "
+        "overlapping, not additive. Source: Institute for Health Metrics and Evaluation.</text>"
     )
     if ref is not None:
         legend_y += 14
