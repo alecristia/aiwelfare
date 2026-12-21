@@ -29,8 +29,8 @@ drugs that launch in 2027–2031, using the measured average effect of a new dru
 deaths from its disease: the few that may launch by 2031 save some years of life, but not many,
 and much of that would have come a little later without AI. Against AI frozen at 2026 levels the
 benefit is smaller still: a drug launched by 2031 was discovered before 2026, so later AI
-progress can only speed its last steps. What decides the number is which diseases the launched
-drugs treat; what could change the picture is AI shortening clinical trials for many drugs at
-once, which this triage does not model. Repurposed drugs, vaccines, diagnostics and research
-tools such as protein-structure prediction are not modelled separately either, and disability
-averted is not counted.
+progress can only speed its last steps. Our estimate is driven mostly by which diseases the
+launched drugs treat; what could change the picture is AI shortening clinical trials for many
+drugs at once, which this triage does not model. Repurposed drugs, vaccines, diagnostics and
+research tools such as protein-structure prediction are not modelled separately either, and
+disability averted is not counted.
