@@ -28,7 +28,7 @@ modelled. Unsafe medical advice from chatbots is on the clinical AI card.
 
 ## How the number is made
 
-The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/chatbots_mental_health.py`](https://github.com/alecristia/aiwelfare/blob/main/models/chatbots_mental_health.py).
 
 ```
 heavy users(t) = ChatGPT weekly users × all chatbots / ChatGPT
@@ -52,8 +52,6 @@ suicide (harm) and suicide averted (benefit), through depression
                                        ÷ major depression's YLDs (GBD 2010)
     DALYs = depression harm (or therapy benefit) × suicide DALYs per depression YLD
 ```
-
-The model, with the reasoning behind each fit: [`models/chatbots_mental_health.py`](https://github.com/alecristia/aiwelfare/blob/main/models/chatbots_mental_health.py).
 
 ## What it rests on
 
@@ -250,6 +248,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `6a8aeb7` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
