@@ -29,7 +29,7 @@ clinical algorithms. Chatbots' effects on mental health are on their own card.
 
 ## How the number is made
 
-The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/clinical_ai.py`](https://github.com/alecristia/aiwelfare/blob/main/models/clinical_ai.py).
 
 ```
 monitoring (benefit)
@@ -52,8 +52,6 @@ device errors (harm)
                 × under-reporting × world/US ratio × use growth, counted(t)
     DALYs     = Σ_t injuries(t) × DALYs per injury + deaths(t) × DALYs per death
 ```
-
-The model, with the reasoning behind each fit: [`models/clinical_ai.py`](https://github.com/alecristia/aiwelfare/blob/main/models/clinical_ai.py).
 
 ## What it rests on
 
@@ -228,6 +226,6 @@ aiwelfare claims risk/clinical-ai                            # every claim, with
 aiwelfare rerun risk/clinical-ai                             # reproduce every number here
 ```
 
-*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
