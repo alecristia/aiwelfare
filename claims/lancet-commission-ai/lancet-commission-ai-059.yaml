@@ -1,0 +1,16 @@
+id: lancet-commission-ai-059
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health
+locator:
+  page: 1604 (PDF p. 2)
+  section: Executive summary, the reference scenario
+quote: 'Although many risk drivers are expected to decline, in terms of population rates, obesity and fasting plasma glucose will steadily increase.'
+quantity: reference_risk_trends
+description: 'In the Commission''s reference scenario most risk factors decline in population rates, while obesity and high fasting plasma glucose rise.'
+units: not applicable
+geography: global
+evidence_type: epidemiological-model
+evidence_basis: modelled
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-21'

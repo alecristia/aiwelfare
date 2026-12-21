@@ -1,0 +1,16 @@
+id: lancet-commission-ai-057
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 103 (PDF p. 104)
+  section: '3.1 Air pollution'
+quote: 'T = 50 years is the transition window, beginning at the start of the forecast period in 2024.'
+quantity: scenario_construction
+description: 'For air pollution, PM2.5 moves from the reference forecast to the best or worst frontier along a logistic weight over 50 years from 2024 (eq. 110-111).'
+units: not applicable
+geography: global
+evidence_type: epidemiological-model
+evidence_basis: modelled
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-21'

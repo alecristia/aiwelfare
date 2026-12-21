@@ -1,0 +1,16 @@
+id: lancet-commission-ai-058
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health
+locator:
+  page: 1647 (PDF p. 45)
+  section: 'Quantifying expected amenable burden'
+quote: 'estimates of amenable DALYs (and deaths) are reduced by around 50% when competing risks are factored in'
+quantity: competing_risks_effect
+description: 'Running scenarios through a cohort-component model with competing risks roughly halves amenable burden, on average across threats, compared with methods that ignore competing risks.'
+units: not applicable
+geography: global
+evidence_type: epidemiological-model
+evidence_basis: modelled
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-21'

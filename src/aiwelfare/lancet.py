@@ -287,9 +287,13 @@ PATHWAY_LABELS = {"war": "war deaths part", "nuclear": "nuclear part"}
 
 
 def ours_name(o: dict) -> str:
-    """'Card: Conflict and power concentration, war deaths part' / 'Baseline: tobacco (…)'."""
+    """'Card: Conflict and power concentration, war deaths part' / 'Baseline: burden attributable
+    to tobacco (…)'."""
     if o["kind"] == "baseline":
-        return f"Baseline: {o['label']} (GBD {o['year']}, held for five years)"
+        return (
+            f"Baseline: burden attributable to {o['label']}, against ideal exposure "
+            f"(GBD {o['year']}, held for five years)"
+        )
     name = f"Card: {o['title']}"
     if o["pathway"]:
         name += f", {PATHWAY_LABELS.get(o['pathway'], o['pathway'])}"
@@ -349,6 +353,52 @@ def for_card(ds, risk: str) -> list[dict]:
             }
         )
     return out
+
+
+REFERENCE_QUANTITY = "reference_attributable_dalys_by_risk_2025_2100"  # Figure 9, claims 049-054
+REFERENCE_TRENDS = "lancet-commission-ai-059"  # most risks decline; glucose and obesity rise
+SCENARIO_METHOD = [  # how the best and worst futures are built, and why they start together
+    "lancet-commission-ai-055",
+    "lancet-commission-ai-056",
+    "lancet-commission-ai-057",
+    "lancet-commission-ai-058",
+]
+
+
+def reference_check(ds) -> dict:
+    """Our baselines beside the Commission's own reference-scenario burden attributable to the same
+    GBD level-2 risk factors (Figure 9): the same quantity from another source, so a check on the
+    yardstick. The Commission's cumulative 2025-2100 figure is spread evenly over its years to
+    give a yearly average; ours is GBD's latest year."""
+    rows = []
+    for c in sorted(ds.claims.values(), key=lambda c: c["id"]):
+        if c.get("quantity") != REFERENCE_QUANTITY:
+            continue
+        bid = _tag(c, "baseline")
+        b = ds.baselines[bid]
+        tw = c["time_window"]
+        years = tw["end"] - tw["start"] + 1
+        theirs = _value(c) * 1e6
+        rows.append(
+            {
+                "baseline": bid,
+                "label": b["label"],
+                "claim": c["id"],
+                "figure_label": c["quote"],
+                "theirs_cumulative": theirs,
+                "theirs_window": [tw["start"], tw["end"]],
+                "theirs_per_year": theirs / years,
+                "ours_per_year": b["dalys_per_year"],
+                "ours_year": b["year"],
+                "ours_source": b["source"],
+                "ratio": theirs / years / b["dalys_per_year"],
+            }
+        )
+    return {
+        "rows": sorted(rows, key=lambda r: -r["ours_per_year"]),
+        "trends_claim": REFERENCE_TRENDS,
+        "method_claims": SCENARIO_METHOD,
+    }
 
 
 def table(ds) -> dict:
@@ -411,4 +461,5 @@ def table(ds) -> dict:
         "largest_left_out": all(k in {r["label"] for r in left} for k, _ in largest),
         "requested_on": REQUESTED_ON,
         "mapping": THREATS,
+        "reference_check": reference_check(ds),
     }

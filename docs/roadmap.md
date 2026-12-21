@@ -2,7 +2,7 @@
 
 What we are working on **now**, and what we will **circle back to**. Update this file when a strand starts, finishes or changes status. Decisions themselves stay in `docs/decisions.md`; this file only tracks work.
 
-Last updated: 2026-12-08 (site published and reworked after feedback; private encrypted copies of non-downloadable files; two supplied papers used; checking rationale written; **coverage work added before the human check: the MIT AI Risk Repository mapping and Saeri et al.**; time spent and time left; see "Pick up here"). Progress notes added 2026-12-18 (*Lancet* threats table merged, PR #23; IHME data requested).
+Last updated: 2026-12-21 (Lancet vs baselines gap added to the top of "Pick up here"). Before that, 2026-12-08 (site published and reworked after feedback; private encrypted copies of non-downloadable files; two supplied papers used; checking rationale written; **coverage work added before the human check: the MIT AI Risk Repository mapping and Saeri et al.**; time spent and time left; see "Pick up here"). Progress notes added 2026-12-18 (*Lancet* threats table merged, PR #23; IHME data requested).
 
 **Two phases (decided 2026-12-04; `VISION.md`, scope decision 6).** **Phase 1, now,** is a minimum viable product at triage depth: a triage estimate (D18) for every card, a human check, then reader feedback. **Phase 2, later and in this repo,** builds full cards (D4), in the order the feedback suggests. Everything below about full cards belongs to phase 2.
 
@@ -68,6 +68,20 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 ---
 
 ## Pick up here (2026-12-08)
+
+**Top of the list (added 2026-12-21, maintainer): use the *Lancet* Commission to check our estimates.** Started because our baselines look 10–100× larger than the Commission's figures for the same threats on the Related work tab. **Findings so far (2026-12-21, PDFs read): `docs/reference/lancet-triangulation.md`** (working note; arithmetic in `related_work/lancet-commission/triangulation_check.py`). In short:
+1. **Baselines pass.** The Commission's own reference-scenario attributable burden for the same GBD level-2 risks (main text, Fig. 9) is 0.56–1.05× ours per year over 2025–2100, as its trends predict (1.9× for rising glucose). Nothing is wrong with the "× 5".
+2. **The gap in the table is a difference of measure, now sized.** Amenable = worst minus best future; both futures start from the 2025 reference and pull apart slowly (acceleration-bounded frontiers; for air pollution a 50-year logistic ramp, weight 0.04–0.09 in 2027–2031). Air pollution's amenable burden in 2027–2031 is ~10M DALYs, ~1% of its attributable burden. Over 75 years, amenable is 9–54% of attributable.
+3. **The useful check is AI and nuclear**, where "amenable" is a whole expected burden (best = 0). Within 2027–2031 the median forecaster's AI burden (239M) is ~20× air pollution's amenable burden, the reverse of the 75-year ranking.
+4. **Nuclear:** our forecasters' probabilities are similar to the Commission's, but our deaths per catastrophe (claim `conflict-power-015`, an assumption, mean 147M) are far below its 850M or extinction. If it is right, the conflict card's nuclear pathway is low by ~3–13×. The verdict holds; the magnitude does not.
+5. **AI catastrophe:** the Commission's catastrophe-only part (80M, median forecaster) is ~60× the bio card's expected value. Mostly scope (loss of control, extinction, the card's single scenario), plus even spreading over 75 years, which likely overstates the near term.
+
+**To do:**
+- ~~(a) Record as claims~~ **Done 2026-12-21:** Figure 9 as claims 049–054 (read by script from the figure's vector drawing, through `datalad run`), the scenario construction 055–057, competing risks 058, the reference trends 059.
+- ~~(b) The baselines in the *Lancet* table~~ **Done 2026-12-21 (maintainer's counteroffer):** baseline cells relabelled "burden attributable to …, against ideal exposure"; the note under the table explains amenable vs attributable and the AI/nuclear exception; a second table, "Checking our baselines", sets each baseline beside the Commission's Figure 9 value (`lancet.reference_check`, `aiwelfare lancet`, site Related work tab).
+- (c) ~~Reconsider `conflict-power-015`~~ **Not for now (maintainer, 2026-12-21).** The nuclear lead is tentative: it compares two different surveys (different people, questions and years), and the Commission's "exactly 10% die" is its own simplification. It needs direct evidence (e.g. nuclear-famine studies) before any card change. The comparison itself goes into the paper, as an example of how the resource can be used to triangulate.
+- (d) Check the even-spreading assumption against the FRI tournament's shorter-horizon AI questions.
+- (e) When IHME's yearly results arrive, check that air pollution's 2027–2031 amenable figure is near 10M.
 
 **Next session (note of 2026-12-18).**
 1. **First, check what the maintainer committed.** Left uncommitted on `main` at the end of 2026-12-18:
@@ -207,7 +221,8 @@ Session time, estimated from the first and last commit of each day (all branches
 | 2026-12-08 (later session) | uncommitted | MIT AI Risk Repository registered and every entry mapped (D3); Saeri data located | ~2 h |
 | 2026-12-10 | branch `coverage-mit-saeri` | Mapping decisions (D3 amended, gaps assigned); suicide on the chatbots card; Saeri sources registered; Related work tab; *Lancet* appendix checked | ~2 h |
 | 2026-12-18 | 08:58 → 10:55 (session log; branch `lancet-comparison`, PR #23) | Outreach report cited through `references.bib` (APA 7); *Lancet* Commission: its AI and nuclear figures over 2027–2031 with its own equations, life table and population as claims, its 17 threats set beside the cards and baselines on the Related work tab and every card; IHME data request drafted | ~2 h |
-| **Total** | | | **~27–29 h over seven recorded days** (days without a row, such as 2026-12-14, not counted) |
+| 2026-12-21 | 15:20 → ~16:30 (main) | *Lancet* threats vs baselines: the gap estimated, then the PDFs read (key imported on this computer) and the Commission used to check baselines and cards (`docs/reference/lancet-triangulation.md`) | ~2.5 h (0.5 h first look, ~0.25 h key setup, ~0.75 h appendix and triangulation; ~1 h Figure 9 claims and the site table) |
+| **Total** | | | **~29.5–31.5 h over eight recorded days** (days without a row, such as 2026-12-14, not counted) |
 
 Speed for planning: with the pipeline in place, a triage card takes about 15–60 minutes; a round of site changes about 30–60 minutes; filing and using a supplied paper about 30–45 minutes.
 

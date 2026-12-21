@@ -1064,6 +1064,17 @@ def lancet_cmd(
             f"The Commission's three largest threats are {big}"
             + ("; none has a counterpart here." if t["largest_left_out"] else "."),
             f"Mapping and reasons: {t['mapping']}. One row in detail: aiwelfare lancet --threat <id>.",
+            "",
+            "Check: our baselines beside the Commission's reference-scenario burden attributable to "
+            "the same risk factors (its Figure 9, read from the drawing; DALYs per year):",
+            *(
+                f"  {r['label']}: theirs {fmt(r['theirs_per_year'])} (average "
+                f"{r['theirs_window'][0]}-{r['theirs_window'][1]}, {r['claim']}), ours "
+                f"{fmt(r['ours_per_year'])} (GBD {r['ours_year']}); theirs / ours {r['ratio']:.2f}"
+                for r in t["reference_check"]["rows"]
+            ),
+            "  Below 1: the Commission forecasts a falling burden; above 1, a rising one "
+            f"({t['reference_check']['trends_claim']}).",
         ]
         _emit(t, as_json, "\n".join(lines))
         return
