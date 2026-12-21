@@ -30,7 +30,7 @@ credited, and mass political deepfakes are not modelled.
 
 ## How the number is made
 
-The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/conflict_power.py`](https://github.com/alecristia/aiwelfare/blob/main/models/conflict_power.py).
 
 ```
 AI factor(t)       = post-2026 share × (t − 2026) / 5                      [frozen-2026]
@@ -44,8 +44,6 @@ war(t)             = deaths in organised violence/yr × AI share of those deaths
                      × AI factor(t) × DALYs per death
 DALYs = Σ_t nuclear(t) + autocratisation(t) + war(t)
 ```
-
-The model, with the reasoning behind each fit: [`models/conflict_power.py`](https://github.com/alecristia/aiwelfare/blob/main/models/conflict_power.py).
 
 ## What it rests on
 
@@ -302,6 +300,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
