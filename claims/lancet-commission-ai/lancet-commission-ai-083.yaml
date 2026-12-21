@@ -1,0 +1,29 @@
+id: lancet-commission-ai-083
+risk: lancet-commission-ai
+claim_type: estimate
+source: fri-2023-xpt-existential-risk
+locator:
+  page: 45 (PDF p. 46)
+  table: 'Table 13, row Nuclear extinction risk, group Domain experts, column 2100'
+quote: 'Nuclear extinction risk'
+quantity: xpt_nuclear_extinction_probability
+description: 'XPT domain experts (median, final stage, N=13): probability that nuclear war causes human extinction by 2100.'
+value:
+  point: 0.55
+units: percent
+geography: global
+time_window:
+  start: 2023
+  end: 2100
+  per: period
+counterfactual: unspecified
+conditions: 'Median of final (stage 4) forecasts, 2022; N=13 domain experts. Causes not mutually exclusive (an AI system using nuclear weapons counts for both).'
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- xpt/nuclear-extinction
+- group/domain-experts
+- by/2100
+notes: 'Row label quoted (a table cell has no prose); value transcribed by hand. Window start taken as 2023, the year after the tournament (2022).'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-21'
