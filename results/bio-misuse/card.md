@@ -20,8 +20,8 @@ chance of an epidemic times its very large death toll. Righetti's model, reviewe
 superforecasters, puts the AI-added risk at thousands to tens of thousands of expected deaths a
 year if AI fully coaches would-be attackers through the lab work and the attack plan. The card
 follows that scenario ('AI Lab & Ops Coach'): lone actors or very small groups engineering an
-epidemic. What decides the number here is how much of that coaching is actually available to
-attackers by 2031, past the safeguards; what decides it in reality is a handful of rare,
+epidemic. Our estimate is driven mostly by how much of that coaching is actually available to
+attackers by 2031, past the safeguards; what drives the real toll is a handful of rare,
 catastrophic outbreaks, so most of the expected value sits in the tail. AI-assisted discovery of
 new viruses, state programmes and non-epidemic agents are not modelled.
 
@@ -222,6 +222,6 @@ aiwelfare claims risk/bio-misuse                            # every claim, with 
 aiwelfare rerun risk/bio-misuse                             # reproduce every number here
 ```
 
-*Inputs as of commit `6a8aeb7` · seed 20261125, 100,000 draws*
+*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
