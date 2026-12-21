@@ -2050,12 +2050,18 @@
  "provenance": {
   "model": "models/conflict_power.py",
   "card_source": "cards/conflict-power.md",
-  "commit": "6a8aeb7",
+  "commit": "74b0fc4",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "74b0fc4",
+   "date": "2026-12-21",
+   "change": "Cards: 'Our estimate is driven mostly by' instead of 'What decides the number'",
+   "why": "'The number' had no clear referent (maintainer, 2026-12-21). Text only."
+  },
   {
    "commit": "6a8aeb7",
    "date": "2026-12-21",
@@ -2109,12 +2115,6 @@
    "date": "2026-12-14",
    "change": "Cards point to the wider literature (D18, amended 2026-12-14)",
    "why": "The maintainer wants the site to be an entry point to the literature. Triage cards now put Sources right after the cruxes, then what a full card would add, then \"Complementary perspectives in previous literature\": the Lancet Commission (whether its AI pathways include the card's), the card's MIT entries, and Saeri et al.'s severity ratings for its subdomains, with the caveat that those levels are not death tolls. Each part links to the Related work tab, which now has anchors, the same order and a table of all 24 subdomains. Card pages carry the site's tabs. New command: aiwelfare literature risk/<id>."
-  },
-  {
-   "commit": "e3e18e3",
-   "date": "2026-12-14",
-   "change": "[DATALAD RUNCMD] Extract Saeri et al.'s severity distributions as claims",
-   "why": "All 24 subdomains x 2 scenarios x 5 levels (maintainer, 2026-12-14), so cards can show the panel's ratings for their MIT subdomains."
   }
  ]
 }

@@ -23,10 +23,10 @@ give a small chance of a nuclear catastrophe before 2045 and expect that keeping
 nuclear command and control would remove a part of it; a small part of a small chance of a very
 large death toll is still a large expected value. AI targeting and autocratisation add much less
 within the window, the latter because most of its health effects build up over a decade and fall
-after 2031. What decides the number is how many people a nuclear catastrophe would kill, and how
-much of the risk AI adds; the experts and the superforecasters disagree several-fold on both the
-risk and AI's share. Fewer civilian deaths from more precise targeting are not credited, and
-mass political deepfakes are not modelled.
+after 2031. Our estimate is driven mostly by how many people a nuclear catastrophe would kill,
+and how much of the risk AI adds; the experts and the superforecasters disagree several-fold on
+both the risk and AI's share. Fewer civilian deaths from more precise targeting are not
+credited, and mass political deepfakes are not modelled.
 
 ## How the number is made
 
@@ -302,6 +302,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `6a8aeb7` · seed 20261125, 100,000 draws*
+*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
