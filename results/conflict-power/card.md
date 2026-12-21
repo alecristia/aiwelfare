@@ -4,32 +4,33 @@
 
 # Conflict and power concentration (triage)
 
-**In one line:** AI in nuclear command and control, on the battlefield and in the hands of governments that erode democracy could each cost lives; the expected toll is dominated by a small chance of nuclear war, and by how much of that chance AI adds.
-
-*Scope: Global. Three pathways, summed within this card: AI's share of the risk of a nuclear catastrophe (at least 10 million deaths), as nuclear experts and superforecasters judged it; deaths in wars caused by AI targeting and AI-guided weapons; and the health lost in countries whose autocratisation AI causes. Fewer civilian deaths from more precise targeting are not credited, and most of autocratisation's health effects fall after 2031. Mass political deepfakes are not modelled.*
+**In one line:** Many lives (and thus DALYs) would be lost if AI is in nuclear command and control, on the battlefield and in the hands of governments that erode democracy; the precise estimate is driven by how many people a nuclear war would kill, how likely one is, and how much AI adds to that chance.
 
 | | |
 |---|---|
-| **Verdict** | **Plausibly large**: the upper end of the 90% interval (9.4M DALYs) reaches at least 1/1,000 of the smallest baseline |
+| **Verdict** | **Plausibly large**: the upper end of the 90% interval (9.4M DALYs) reaches at least 1/1,000 of the smallest baseline ([how verdicts are set](https://acristia.org/aiwelfare/index.html#verdicts)) |
 | **Order of magnitude, 2027–2031** | median ~10⁶ DALYs lost (90% range: ~10⁵ → ~10⁷) |
 | **Against the baselines** | about 1/530 of child and maternal malnutrition · about 1/120 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `deaths_nuclear`: Deaths given a nuclear catastrophe (speculation; claims [015](#claim-conflict-power-015)) |
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
 
-Three ways AI could make conflict and repression deadlier are counted here. The largest, by far,
-is nuclear: nuclear experts and superforecasters, surveyed in 2024, give a small chance of a
-nuclear catastrophe before 2045 and expect that keeping risky AI out of nuclear command and
-control would remove a part of it; a small part of a small chance of a very large death toll is
-still a large expected value. AI targeting in today's wars and AI-assisted autocratisation add
-much less within the window, the latter because its health effects build up over a decade. What
-decides the number is how many people a nuclear catastrophe would kill, and how much of the
-risk AI adds; the experts and the superforecasters disagree several-fold on both the risk and
-AI's share.
+Three ways AI could make conflict and repression deadlier are counted here, and summed: AI's
+share of the risk of a nuclear catastrophe (at least 10 million deaths), deaths in wars from AI
+targeting and AI-guided weapons, and the health lost in countries whose autocratisation AI
+causes. The largest, by far, is nuclear: nuclear experts and superforecasters, surveyed in 2024,
+give a small chance of a nuclear catastrophe before 2045 and expect that keeping risky AI out of
+nuclear command and control would remove a part of it; a small part of a small chance of a very
+large death toll is still a large expected value. AI targeting and autocratisation add much less
+within the window, the latter because most of its health effects build up over a decade and fall
+after 2031. What decides the number is how many people a nuclear catastrophe would kill, and how
+much of the risk AI adds; the experts and the superforecasters disagree several-fold on both the
+risk and AI's share. Fewer civilian deaths from more precise targeting are not credited, and
+mass political deepfakes are not modelled.
 
 ## How the number is made
 
-Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
 
 ```
 AI factor(t)       = post-2026 share × (t − 2026) / 5                      [frozen-2026]
@@ -112,9 +113,6 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
 - Evidence on how many deaths AI targeting adds or averts in current wars, which could change the sign of that pathway.
 - A study attributing autocratisation to AI-enabled surveillance and disinformation, and the health effect by year since onset in DALYs, replacing two assumptions.
 - Mass political deepfakes and the loss of rights under autocracy, which DALYs do not capture.
-
-*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
-
 ## Complementary perspectives in previous literature
 
 Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
@@ -304,6 +302,6 @@ aiwelfare claims risk/conflict-power                             # every claim, 
 aiwelfare rerun risk/conflict-power                              # reproduce every number here
 ```
 
-*Inputs as of commit `76d2550` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6a8aeb7` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
