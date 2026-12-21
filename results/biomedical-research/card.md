@@ -29,7 +29,7 @@ disability averted is not counted.
 
 ## How the number is made
 
-The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/biomedical_research.py`](https://github.com/alecristia/aiwelfare/blob/main/models/biomedical_research.py).
 
 ```
 life-years per launch per year (22 countries)
@@ -43,8 +43,6 @@ DALYs averted
       × AI-discovered launches in 2027–2031 × mean years on the market within the window
       × AI's share of the benefit × counted(counterfactual)
 ```
-
-The model, with the reasoning behind each fit: [`models/biomedical_research.py`](https://github.com/alecristia/aiwelfare/blob/main/models/biomedical_research.py).
 
 ## What it rests on
 
@@ -149,6 +147,6 @@ aiwelfare claims risk/biomedical-research                                  # eve
 aiwelfare rerun risk/biomedical-research                                   # reproduce every number here
 ```
 
-*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

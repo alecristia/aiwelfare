@@ -672,7 +672,7 @@
  "provenance": {
   "model": "models/biomedical_research.py",
   "card_source": "cards/biomedical-research.md",
-  "commit": "74b0fc4",
+  "commit": "6838ae6",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
