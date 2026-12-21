@@ -4,13 +4,11 @@
 
 # Chatbots and mental health (net) (triage)
 
-**In one line:** Heavy personal chatbot use goes with more depression, but nobody knows how much of that the chatbots cause; and chatbots used for support may help some people with depression.
-
-*Scope: Global. Harm: depression linked to heavy personal chatbot use, counted only as far as use causes it, and the suicide burden that depression carries. Benefit: therapy-like support for people with depression, and the suicide burden averted with it. Suicide is counted only through depression, at GBD's average suicide burden per year lived with depression; direct effects of chatbots on suicide (encouragement, crisis referral), psychosis and other outcomes are not modelled.*
+**In one line:** Healthy years could be lost if heavy chatbot use worsens depression, or gained if chatbots used for support ease it; the estimate is driven by how much of the link between chatbot use and depression the chatbots cause. Unsafe medical advice from chatbots is on the clinical AI card.
 
 | | |
 |---|---|
-| **Verdict** | **Unknown**: the net is harmful in 68% of futures, so even its direction is unsettled |
+| **Verdict** | **Unknown**: the net is harmful in 68% of futures, so even its direction is unsettled ([how verdicts are set](https://acristia.org/aiwelfare/index.html#verdicts)) |
 | **Order of magnitude, 2027–2031** | median ~10⁶ DALYs lost (90% range: 2.7M averted → 11M lost); net harmful in 68% of futures |
 | **Components** | harm, depression linked to heavy personal chatbot use: median ~10⁶ DALYs lost (90% range: ~10⁵ → ~10⁷) · benefit, therapy-like support for people with depression: median ~10⁶ DALYs averted (90% range: ~10⁵ → ~10⁷) · harm, suicide burden of the extra depression: median ~10⁵ DALYs lost (90% range: ~10⁴ → ~10⁶) · benefit, suicide burden of the depression relieved: median ~10⁵ DALYs averted (90% range: ~10⁴ → ~10⁶) |
 | **Against the baselines** | about 1/700 of child and maternal malnutrition · about 1/160 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
@@ -18,16 +16,19 @@
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
 
-Two numbers decide this card, and neither is measured. On the harm side, heavy chatbot users report
-more depression, but people who are depressed may simply use chatbots more: the one randomised
-trial found no effect of how people were assigned to use a chatbot. On the benefit side, a
-purpose-built therapy chatbot cut depressive symptoms in a small trial, but how much of that
-carries over to everyday use of general chatbots is unknown. With hundreds of millions of heavy
-users, even small effects either way would be large.
+Two numbers decide this card, and neither is measured. On the harm side, heavy chatbot users
+report more depression, but people who are depressed may simply use chatbots more: the one
+randomised trial found no effect of how people were assigned to use a chatbot. On the benefit
+side, a purpose-built therapy chatbot cut depressive symptoms in a small trial, but how much of
+that carries over to everyday use of general chatbots is unknown. With hundreds of millions of
+heavy users, even small effects either way would be large. Suicide is counted only through
+depression, at GBD's average suicide burden per year lived with depression; direct effects of
+chatbots on suicide (encouragement, crisis referral), psychosis and other outcomes are not
+modelled. Unsafe medical advice from chatbots is on the clinical AI card.
 
 ## How the number is made
 
-Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
 
 ```
 heavy users(t) = ChatGPT weekly users × all chatbots / ChatGPT
@@ -135,9 +136,6 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
 - Suicide burden per year of depression from a recent GBD round, by country; today's figure is GBD 2010's global average.
 - The severity mix of depression among heavy chatbot users, to weight GBD's mild, moderate and severe disability weights instead of spanning them.
 - Loneliness and dependence, which the one randomised trial measured but which DALYs do not capture.
-
-*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude, or if the net is harmful in 10%–90% of futures; otherwise **plausibly large**.*
-
 ## Complementary perspectives in previous literature
 
 Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
@@ -252,6 +250,6 @@ aiwelfare claims risk/chatbots-mental-health                           # every c
 aiwelfare rerun risk/chatbots-mental-health                            # reproduce every number here
 ```
 
-*Inputs as of commit `76d2550` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6a8aeb7` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
