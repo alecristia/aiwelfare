@@ -4,15 +4,17 @@
 # limitations) are kept for the full card in phase 2. No numbers here: every number on the
 # card comes from the model and its claims.
 id: clinical-ai
-title: Clinical AI (net)
+title: Clinical AI and chatbot medical advice (net)
 kind: net
 stage: triage
 one_line: >-
-  AI that watches hospital patients for early signs of deterioration saves lives, while
-  chatbots that give unsafe medical advice, and errors in AI medical devices, cost some.
+  Lives are saved when AI warns hospital staff that a patient is deteriorating, and lost when
+  chatbots give unsafe medical advice or AI medical devices err; the estimate is driven by how
+  widely early-warning AI is already used. Chatbots' effects on mental health are on their own
+  card.
 group: malfunctions            # International AI Safety Report category (D7); benefit and harm share the card (D2)
 scope_note: >-
-  Global. Three components are modelled: hospital early warning (benefit), unsafe chatbot
+  Three components are modelled: hospital early warning (benefit), unsafe chatbot
   medical advice beyond what people's usual sources would cause (harm), and errors from AI
   medical devices (harm). AI diagnostics and screening, hallucinations entering clinical
   guidelines and biased clinical algorithms are not modelled yet.
@@ -121,7 +123,9 @@ modelled are unsafe medical advice from chatbots, counted only beyond what peopl
 sources would cause, and errors from AI medical devices. In most futures the benefit is larger,
 but not in all, so the direction is not settled. What decides it is how much of the world's
 sepsis deaths these early-warning tools reach, now and by 2031, for which no source gives a
-global figure. AI diagnostics and screening, probably the larger benefit, are not modelled.
+global figure. AI diagnostics and screening, probably the larger benefit, are not modelled, nor
+are hallucinations entering clinical guidelines and biased clinical algorithms. Chatbots'
+effects on mental health are on their own card.
 
 ## Is this big?
 

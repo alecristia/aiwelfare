@@ -5,11 +5,11 @@ kind: benefit
 stage: triage
 group: benefits                # D7: the benefits group
 one_line: >-
-  AI is helping to discover new drugs, but drugs take most of a decade to reach patients, so
-  only the few already in late trials can save lives before 2031; the larger benefit, if it
-  comes, falls after the window.
+  A few lives are saved by drugs that AI helped discover, but drugs take most of a decade to reach
+  patients, so only those already in late trials count before 2031; the estimate is driven by
+  which diseases they treat.
 scope_note: >-
-  Global. Years of life saved by new drugs discovered or designed with AI that reach the market
+  Years of life saved by new drugs discovered or designed with AI that reach the market
   in 2027-2031, using a measured average effect of new drugs on premature deaths. Faster trials,
   repurposed drugs, vaccines, diagnostics and basic research tools (such as protein-structure
   prediction) are not modelled separately; disability averted is not counted.
@@ -23,11 +23,14 @@ full_card_would_add:
 
 ## In short
 
-AI-discovered drugs are only now reaching late-stage trials, and the first ones treat
-conditions that cause few deaths or affect few people. Each new drug, on average, measurably
-lowers premature deaths from its disease, so the few that may launch by 2031 save some years of
-life, but not many, and much of that would have come a little later without AI. Against AI
-frozen at 2026 levels the benefit is smaller still: a drug launched by 2031 was discovered
-before 2026, so later AI progress can only speed its last steps. What decides the number is
-which diseases the launched drugs treat; what could change the picture is AI shortening
-clinical trials for many drugs at once, which this triage does not model.
+AI-discovered drugs are only now reaching late-stage trials, and the first ones treat conditions
+that cause few deaths or affect few people. The card counts years of life saved by AI-discovered
+drugs that launch in 2027–2031, using the measured average effect of a new drug on premature
+deaths from its disease: the few that may launch by 2031 save some years of life, but not many,
+and much of that would have come a little later without AI. Against AI frozen at 2026 levels the
+benefit is smaller still: a drug launched by 2031 was discovered before 2026, so later AI
+progress can only speed its last steps. What decides the number is which diseases the launched
+drugs treat; what could change the picture is AI shortening clinical trials for many drugs at
+once, which this triage does not model. Repurposed drugs, vaccines, diagnostics and research
+tools such as protein-structure prediction are not modelled separately either, and disability
+averted is not counted.

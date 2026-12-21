@@ -38,7 +38,6 @@ blockquote { margin: 12px 0; padding: 8px 12px; border-left: 4px solid var(--war
 .status.warn { color: var(--warn); font-weight: 600; }
 #chart { margin: 0; overflow-x: auto; }
 #chart svg { max-width: 100%; height: auto; }
-.not-summed { font-size: 14px; color: var(--muted); margin-top: 4px; }
 .sliders details { border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px; margin: 8px 0; }
 .sliders summary { cursor: pointer; font-weight: 600; }
 .param { padding: 8px 0; border-top: 1px solid #eee; }

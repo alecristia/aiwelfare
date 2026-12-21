@@ -22,7 +22,7 @@ from urllib.parse import parse_qsl, quote
 import numpy as np
 
 from . import engine
-from .dotplot import fmt, fmt_net, fmt_ratio
+from .dotplot import fmt, fmt_net
 
 DEFAULT_COUNTERFACTUAL = "frozen-2026"  # same as card.DEFAULT_COUNTERFACTUAL (card imports yaml)
 COUNTERFACTUALS = {  # the site's comparisons; "open-only" (VISION.md) is left off (maintainer,
@@ -44,8 +44,7 @@ BASELINE_BAND = "#dfe7f3"  # the span of the reference burdens, so it reads at a
 TRIAGE_COLOUR = "#8a5a00"
 # Every row is compared with the same, familiar baseline, so rows can be compared with each
 # other; the smallest baseline is used if it is missing.
-RATIO_BASELINE = "tobacco"
-NOT_SUMMED = "Estimates overlap and are not summed: there is no total row."
+NOT_SUMMED = "Estimates overlap and are not summed (both for the cards and the baselines)."
 
 
 # ---- browser-side dataset ------------------------------------------------------
@@ -419,18 +418,14 @@ def forest_svg(
         )
     y += 18
     o.append(
-        f'<text x="12" y="{y}" fill="#555">Dot: median · bar: 90% of simulated futures · '
-        f"◇: expected value · dashed bar: driven by rare outcomes · "
-        + ("log scale on each side of zero" if signed else "log scale")
-        + "</text>"
+        f'<text x="12" y="{y}" fill="#555">{"○" if any_triage else "●"} median · '
+        "◇ expected value · line: 90% of simulated futures (dashed if driven by rare outcomes)"
+        "</text>"
     )
 
     # baselines: labelled vertical reference lines (D6, D16), labels stacked so none overlap.
     # A shaded band spans them, under a heading, so the comparison is seen before the details.
     # They are burdens, so they sit on the harm side only.
-    ref = next(
-        (b for b in bl_sorted if b["id"] == RATIO_BASELINE), bl_sorted[0] if bl_sorted else None
-    )
     if bl_sorted:
         bx0, bx1 = x(bl_sorted[0]["dalys_window"]), x(bl_sorted[-1]["dalys_window"])
         o.append(
@@ -534,11 +529,6 @@ def forest_svg(
                     f'L{ex - 7:.1f} {cy} Z" fill="#fff" fill-opacity="0.6" stroke="{colour}" '
                     f'stroke-width="2"/>'
                 )
-                if ref is not None and s["expected_value"] != 0:  # beside the band it compares with
-                    o.append(
-                        f'<text x="{bx0 - 6:.1f}" y="{cy - 6}" text-anchor="end" fill="#334" '
-                        f'font-size="10"{HALO}>{_esc(ratio_label(s["expected_value"], ref))}</text>'
-                    )
                 if s["share_zero"] >= 0.5:
                     o.append(
                         f'<text x="{zero_x + 8}" y="{cy - 9}" fill="#666" font-size="10">'
@@ -575,9 +565,9 @@ def forest_svg(
     if signed:
         o.append(
             f'<text x="{(LABEL_W + 20 + zero_x) / 2}" y="{axis_y + 36}" text-anchor="middle" '
-            f'fill="{COLOURS["benefit"]}">◀ net benefit (DALYs averted)</text>'
+            f'fill="{COLOURS["benefit"]}">◀ net benefit (DALYs averted, log)</text>'
             f'<text x="{(zero_x + X1) / 2}" y="{axis_y + 36}" text-anchor="middle" '
-            f'fill="{COLOURS["harm"]}">harm (DALYs lost) ▶</text>'
+            f'fill="{COLOURS["harm"]}">harm (DALYs lost, log) ▶</text>'
         )
     else:
         o.append(
@@ -596,23 +586,14 @@ def forest_svg(
     )
     o.append(
         f'<text x="12" y="{legend_y + 36}" fill="#555" font-size="11">Baselines: GBD 2023 '
-        f"(latest round, published 2025), attributable DALYs/year × {w1 - w0 + 1} years; "
-        "overlapping, not additive. Source: Institute for Health Metrics and Evaluation.</text>"
+        f"(latest round, published 2025), attributable DALYs/year × {w1 - w0 + 1} years. "
+        "Source: Institute for Health Metrics and Evaluation.</text>"
     )
-    if ref is not None:
-        legend_y += 14
-        o.append(
-            f'<text x="12" y="{legend_y + 36}" fill="#555" font-size="11">“≈1/N of '
-            f"{_esc(ref['label'])}”: each row's expected value (DALYs lost or averted; the net, "
-            f"for net cards) as a fraction of {_esc(ref['label'])}'s burden over the same years."
-            "</text>"
-        )
     if any_triage:
         o.append(
-            f'<circle cx="18" cy="{legend_y + 50}" r="5" fill="#fff" stroke="{TRIAGE_COLOUR}" '
-            f'stroke-width="2"/><text x="28" y="{legend_y + 54}" fill="#555" font-size="11">'
-            "Triage: a triage estimate, order of magnitude only, from a handful of parameters; "
-            "each card page names the single assumption that decides it</text>"
+            f'<text x="12" y="{legend_y + 36 + 18}" fill="#555" font-size="11">'
+            "○ hollow median: a triage estimate, order of magnitude only, from a handful of "
+            "parameters</text>"
         )
     o += _watermark(W, height)  # last, so it shows over the group bands too
     o.append("</svg>")
@@ -633,12 +614,6 @@ def _watermark(width: float, height: float) -> list[str]:
             f'<text x="{cx:.0f}" y="{cy + 34:.0f}" font-size="26">{_esc(WATERMARK_SUB)}</text></g>'
         )
     return out
-
-
-def ratio_label(v: float, b: dict) -> str:
-    """'≈1/400 of tobacco': a card's expected value (|net| for net cards) against a baseline."""
-    r = abs(v) / b["dalys_window"]
-    return f"{fmt_ratio(r)} {b['label']}" if r >= 1 else f"≈{fmt_ratio(r)} of {b['label']}"
 
 
 def _short(s: str, n: int) -> str:

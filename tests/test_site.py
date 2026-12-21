@@ -80,7 +80,7 @@ def test_net_card_gets_a_mirrored_axis(built):
     spec = _spec(built)
     assert explorer.signed_axis(spec)
     svg = (built / "overview-frozen-2026.svg").read_text()
-    assert "net benefit (DALYs averted)" in svg and "net harm in" in svg
+    assert "net benefit (DALYs averted, log)" in svg and "net harm in" in svg
     x = explorer.scale(3, 9, True)
     assert x(-1e5) < x(0) < x(1e5) and abs((x(1e5) - x(0)) - (x(0) - x(-1e5))) < 1e-9
 
@@ -123,12 +123,13 @@ def test_benefit_side_runs_only_as_far_as_benefits_reach():
     assert x(-1e9) == x(-1e7)  # clamped, never drawn past the axis
 
 
-def test_rows_carry_a_ratio_to_one_familiar_baseline(built):
+def test_chart_legend_wording_of_2026_12_21(built):
+    """No per-row tobacco ratios (the cards give them); the median's symbol in the key; log
+    scale named on the axis labels."""
     svg = (built / "overview-frozen-2026.svg").read_text()
-    spec = _spec(built)
-    for c in spec["cards"]:
-        row = svg.split(f'href="cards/{c["risk"]}.html"', 1)[1].split("<a href=", 1)[0]
-        assert re.search(r">≈1/[0-9,]+ of tobacco<", row), c["risk"]
+    assert "of tobacco<" not in svg and "Dot: median" not in svg
+    assert "○ median · ◇ expected value" in svg and "(DALYs lost, log)" in svg
+    assert "overlapping, not additive" not in svg and "single assumption" not in svg
 
 
 def test_triage_rows_are_tagged(built):
@@ -362,7 +363,9 @@ def test_overview_lists_scope_cuts_and_not_captured(built):
     if not with_items:  # triage cards (D18) list what a full card would add instead
         assert "do not list these yet" in index
     assert "<strong>Chatbots and mental health (net)</strong>: (" not in index  # no empty items
-    assert explorer.NOT_SUMMED in index
+    # Said once, in the chart's own legend, not repeated under it (maintainer, 2026-12-21).
+    assert 'class="not-summed"' not in index
+    assert explorer.NOT_SUMMED in (built / "overview-frozen-2026.svg").read_text()
 
 
 def test_file_opened_page_explains_how_to_start_the_explorer(built):
@@ -411,7 +414,7 @@ def test_results_tab_first_chart_above_cards_and_no_filters(built):
         assert f'<a href="#{tab}">' in index and f'class="tab-panel" id="{tab}"' in index
     assert index.index('<a href="#results">') < index.index('<a href="#overview">')
     assert index.index('id="results"') < index.index('id="chart"') < index.index('id="planned"')
-    assert index.index('id="planned"') < index.index('id="about"') < index.index('id="left-out"')
+    assert index.index('id="planned"') < index.index('id="using"') < index.index('id="left-out"')
     assert 'class="reset"' not in index and "open-only" not in index
     assert "open-weight" not in index.split('id="about"')[1].split("</section>")[0]
     assert index.index('id="left-out"') < index.index('id="sliders"')
@@ -448,7 +451,7 @@ def test_card_table_follows_the_chart_order(built):
     spec = _spec(built)
     cf = spec["default_counterfactual"]
     chart = [r["href"] for _, m in explorer.ordered(explorer.canonical_rows(spec, cf)) for r in m]
-    table = index[index.index('id="planned"') : index.index('id="about"')]
+    table = index[index.index('id="planned"') : index.index('id="using"')]
     assert [h for h in re.findall(r'href="(cards/[\w-]+\.html)"', table)] == chart
 
 
@@ -460,8 +463,8 @@ def test_reader_feedback_of_2026_12_21(built):
     assert "report.pdf" in lede
     assert re.search(r'<a href="cards/[\w-]+\.html">', index) is None  # every card link: new tab
     assert 'href="cards/bio-misuse.html" target="_blank"' in index
-    about = index.split('id="about"', 1)[1].split("</section>", 1)[0]
-    assert 'id="why-a-range"' in about
+    method = index.split('id="method"', 1)[1].split("</section>", 1)[0]
+    assert 'id="why-a-range"' in method
     sliders = index.split('class="tab-panel" id="assumptions"', 1)[1]
     assert 'href="#why-a-range"' in sliders and "Why each estimate is a range" not in sliders
     assert "Every setting is in the page address" not in index
@@ -479,3 +482,17 @@ def test_sliders_follow_the_chart_order(built):
     assert "spec.chart_order" in (built / "assets/explorer.js").read_text()
     page = (built / "cards/bio-misuse.html").read_text()
     assert "Switch the comparison in the <a" in page
+
+
+def test_overview_sections_and_card_method_link(built):
+    """Overview: how to use the site, what this is, how the estimates are made, limitations;
+    cards link to the overview's explanation of ranges instead of repeating it."""
+    index = (built / "index.html").read_text()
+    order = [index.index(f'id="{k}"') for k in ("using", "about", "method", "limitations")]
+    assert order == sorted(order)
+    using = index.split('id="using"', 1)[1].split("</section>", 1)[0]
+    assert "Check it yourself" in using and 'href="#references"' in using
+    assert 'href="#related-work"' in using
+    page = (built / "cards/conflict-power.html").read_text()
+    assert 'href="../index.html#why-a-range"' in page
+    assert "Each input below is uncertain" not in page

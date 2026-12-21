@@ -5,10 +5,11 @@ kind: net
 stage: triage
 group: malfunctions            # International AI Safety Report category (D7); benefit and harm share the card (D2)
 one_line: >-
-  Heavy personal chatbot use goes with more depression, but nobody knows how much of that the
-  chatbots cause; and chatbots used for support may help some people with depression.
+  Healthy years could be lost if heavy chatbot use worsens depression, or gained if chatbots used
+  for support ease it; the estimate is driven by how much of the link between chatbot use and
+  depression the chatbots cause. Unsafe medical advice from chatbots is on the clinical AI card.
 scope_note: >-
-  Global. Harm: depression linked to heavy personal chatbot use, counted only as far as use causes
+  Harm: depression linked to heavy personal chatbot use, counted only as far as use causes
   it, and the suicide burden that depression carries. Benefit: therapy-like support for people
   with depression, and the suicide burden averted with it. Suicide is counted only through
   depression, at GBD's average suicide burden per year lived with depression; direct effects of
@@ -26,9 +27,12 @@ full_card_would_add:
 
 ## In short
 
-Two numbers decide this card, and neither is measured. On the harm side, heavy chatbot users report
-more depression, but people who are depressed may simply use chatbots more: the one randomised
-trial found no effect of how people were assigned to use a chatbot. On the benefit side, a
-purpose-built therapy chatbot cut depressive symptoms in a small trial, but how much of that
-carries over to everyday use of general chatbots is unknown. With hundreds of millions of heavy
-users, even small effects either way would be large.
+Two numbers decide this card, and neither is measured. On the harm side, heavy chatbot users
+report more depression, but people who are depressed may simply use chatbots more: the one
+randomised trial found no effect of how people were assigned to use a chatbot. On the benefit
+side, a purpose-built therapy chatbot cut depressive symptoms in a small trial, but how much of
+that carries over to everyday use of general chatbots is unknown. With hundreds of millions of
+heavy users, even small effects either way would be large. Suicide is counted only through
+depression, at GBD's average suicide burden per year lived with depression; direct effects of
+chatbots on suicide (encouragement, crisis referral), psychosis and other outcomes are not
+modelled. Unsafe medical advice from chatbots is on the clinical AI card.

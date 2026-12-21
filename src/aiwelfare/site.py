@@ -62,15 +62,29 @@ LEDE = (
     '<a href="https://acristia.org">acristia.org</a>). '
     f'A report is accessible <a href="{REPORT_URL}" target="_blank" rel="noopener">here</a>.'
 )
-ABOUT_SECTION = f"""<section id="about" class="about">
-<h2>What this is</h2>
+ABOUT_SECTION = f"""<section id="using" class="about">
+<h2>How to use this site</h2>
 <ul>
 <li><strong>How to use this page.</strong> Get the overview from the chart under
 <a href="#results">Results</a>: one row per category of risk or benefit. Click a name to open
 its card, which shows how the number is made, the inputs and the sources behind each one. The tab
 <a href="#left-out">What is left out</a> lists what is not covered and what the numbers miss;
 <a href="#assumptions">Change the assumptions</a> lets you rerun every estimate with your own
-values.</li>
+values; <a href="#references">References</a> lists every source, with the cards that use it; and
+<a href="#related-work">Related work</a> sets these estimates beside other attempts to size AI's
+risks: the <em>Lancet</em> Commission's, the MIT AI Risk Repository and a survey of experts.</li>
+<li><strong>Check it yourself.</strong> Every number on this site traces back to a short quote
+from its source: on a card, each input lists the claims it rests on, and each claim gives the
+quote and the page it comes from. Nothing is computed here that you cannot recompute: code, data
+and the list of sources are public on <a href="{REPO_URL}">GitHub</a>, and the project's
+command-line tool, <code>aiwelfare</code>, reproduces every number (each section of a card ends
+with the commands). The method and the reasoning behind each choice are in
+<a href="{VISION_URL}">VISION.md</a>.</li>
+</ul>
+</section>
+<section id="about" class="about">
+<h2>What this is</h2>
+<ul>
 <li><strong>The question.</strong> Between 2026 and 2031, how much health could AI cost or save
 worldwide, risk by risk and benefit by benefit, and how confident can we be in each estimate?</li>
 <li><strong>The next five years, on purpose.</strong> The risks of AI are often discussed over
@@ -90,6 +104,11 @@ They give a sense of scale: they are problems humanity already understands very 
 which there is a great deal of evidence about what works to reduce them. They are risk factors
 rather than diseases because an AI pathway acts like one: an exposure that causes harm through
 many different illnesses. Each line is read on its own; they overlap and do not add up.</li>
+</ul>
+</section>
+<section id="method" class="about">
+<h2>How the estimates are made</h2>
+<ul>
 <li><strong>Compared with what.</strong> To say AI causes some harm, the real world has to be
 compared with an imagined one without it. The chart offers two, because each answers a
 different question: <em>no modern AI</em> (the whole effect of AI, including systems already in
@@ -105,13 +124,19 @@ per case.</li>
 model is uncertain: studies disagree, measure something close to but not exactly what the model
 needs, or do not exist (the input is then speculation, flagged on the card). So each input is a
 range fitted to the claims it cites, not one value. The model simulates {engine.DEFAULT_DRAWS:,} possible
-futures; in each, every input takes one value from its range. The dot on the chart is the median
+futures; in each, every input takes one value from its range and the card's formula combines
+them, giving one number per future. The dot on the chart is the median
 future, and the bar covers the middle 90% of futures: the uncertainty of all the inputs together,
 so a wide bar means the evidence leaves the size open.</li>
-<li><strong>Check it yourself.</strong> Every number traces to short quotes from its sources and
-can be rerun with the project's command-line tool, <code>aiwelfare</code>. The method, the
-sources and the reasoning behind each choice are in <a href="{VISION_URL}">VISION.md</a>; code
-and data are on <a href="{REPO_URL}">GitHub</a>.</li>
+<li id="verdicts"><strong>How each card's verdict is set.</strong> Every card is a triage
+estimate, and a fixed rule gives it one of three verdicts from its 90% range. For a card that
+weighs harms against benefits, the verdict is <em>unknown</em> if the net is harmful in between
+{cardmod.TRIAGE_NET_SIGN_BAND[0]:.0%} and {cardmod.TRIAGE_NET_SIGN_BAND[1]:.0%} of futures, since
+even its direction is unsettled. Otherwise it is <em>small</em> if even the upper end of the range
+is below 1/{round(1 / cardmod.TRIAGE_LARGE_SHARE):,} of the smallest grey reference line over the
+same years; <em>unknown</em> if the range spans a factor of {cardmod.TRIAGE_UNKNOWN_SPAN:,.0f} or
+more; and <em>plausibly large</em> in every other case. A verdict says whether a card is big
+enough to matter at this depth; it does not say whether the risk is worth working on.</li>
 </ul>
 </section>
 <section id="limitations" class="about">
@@ -850,7 +875,6 @@ Python in your browser (about 10&nbsp;MB, once). If this page was opened as a fi
 cards work but the sliders need the folder served: <code>python -m http.server --directory site</code>,
 then open <code>http://localhost:8000</code>.</div>
 <figure id="chart" class="chart">{svg}</figure>
-<p class="not-summed">{html.escape(explorer.NOT_SUMMED)}</p>
 <div id="not-modelled"></div>
 <details class="reproduce" open>
 <summary>Reproduce this chart with the CLI</summary>
