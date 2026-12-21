@@ -25,7 +25,7 @@ personal cars and to the countries where most road deaths happen, which is unlik
 
 ## How the number is made
 
-The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/autonomous_vehicles.py`](https://github.com/alecristia/aiwelfare/blob/main/models/autonomous_vehicles.py).
 
 ```
 driverless miles(t) = Waymo's 2026 annual rider-only miles (second quarter × 4)
@@ -35,8 +35,6 @@ deaths averted(t)   = driverless miles(t) × human road-death rate per mile (one
                       future, D14) × (1 − injury-crash rate ratio, one variant per future)
 DALYs               = Σ_t deaths averted(t) × road-injury DALYs per road death
 ```
-
-The model, with the reasoning behind each fit: [`models/autonomous_vehicles.py`](https://github.com/alecristia/aiwelfare/blob/main/models/autonomous_vehicles.py).
 
 ## What it rests on
 
@@ -158,6 +156,6 @@ aiwelfare claims risk/autonomous-vehicles                          # every claim
 aiwelfare rerun risk/autonomous-vehicles                           # reproduce every number here
 ```
 
-*Inputs as of commit `6a8aeb7` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
