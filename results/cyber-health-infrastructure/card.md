@@ -4,13 +4,11 @@
 
 # Cyberattacks on health and critical infrastructure (triage)
 
-**In one line:** AI can help criminals break into hospitals' computer systems; when ransomware shuts a hospital down, patients already on the wards die more often. The measured toll is small; attacks on power grids and other infrastructure, which could be far larger, have no estimate yet.
-
-*Scope: Global. Deaths of patients in hospital when ransomware hits, from the extra attacks AI makes possible. Ransomware on clinics and other services, attacks on power, water and other critical infrastructure, and AI malfunctions in that infrastructure are not modelled: no source gives deaths for them. AI used by defenders is counted only as slowing the rise in attacks.*
+**In one line:** Some lives are lost when AI helps criminals shut hospitals down with ransomware, because patients on the wards die more often; the estimate is driven by how fast successful attacks grow, and leaves out attacks on power grids, which could be far larger.
 
 | | |
 |---|---|
-| **Verdict** | **Small**: even the upper end of the 90% interval (25k DALYs) is below 1/1,000 of the smallest baseline |
+| **Verdict** | **Small**: even the upper end of the 90% interval (25k DALYs) is below 1/1,000 of the smallest baseline ([how verdicts are set](https://acristia.org/aiwelfare/index.html#verdicts)) |
 | **Order of magnitude, 2027–2031** | median ~10³ DALYs lost (90% range: ~10³ → ~10⁴) |
 | **Against the baselines** | about 1/200,000 of child and maternal malnutrition · about 1/45,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `ai_growth_2031`: Extra attacks in 2031 from AI progress after 2026, as a share of 2026's (speculation; claims [018](#claim-cyber-health-infrastructure-018)) |
@@ -20,15 +18,17 @@
 Ransomware attacks on hospitals are common and well recorded, and one careful US study shows
 they kill: when systems go down, patients already admitted die in hospital more often. Scaled to
 the world and to every patient, that is a modest toll each year, and AI adds to it only through
-the extra attacks it makes possible. So even generous assumptions keep this part small. What
-decides the number is how much AI progress after 2026 raises the number of successful attacks on
-hospitals; what could make the card large is something this triage does not model: an AI-enabled
-attack on a power grid or other infrastructure that people's lives depend on, for which no
-source yet estimates deaths.
+the extra attacks it makes possible; AI used by defenders is counted only as slowing that rise.
+So even generous assumptions keep this part small. Our estimate is driven mostly by how much AI
+progress after 2026 raises the number of successful attacks on hospitals; what could make the
+card large is something this triage does not model: an AI-enabled attack on a power grid or
+other infrastructure that people's lives depend on, for which no source yet estimates deaths.
+Ransomware on clinics and other services, and AI malfunctions in critical infrastructure, are
+not modelled either.
 
 ## How the number is made
 
-Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/cyber_health_infrastructure.py`](https://github.com/alecristia/aiwelfare/blob/main/models/cyber_health_infrastructure.py).
 
 ```
 deaths per attack on a provider = US Medicare deaths in hospital attacks, 2016-2021
@@ -42,8 +42,6 @@ AI-added deaths(t)              = deaths/yr at the 2026 level
                                      + AI growth by 2031 × (t − 2026) / 5)
 DALYs = Σ_t AI-added deaths(t) × DALYs per in-hospital death
 ```
-
-The model, with the reasoning behind each fit: [`models/cyber_health_infrastructure.py`](https://github.com/alecristia/aiwelfare/blob/main/models/cyber_health_infrastructure.py).
 
 ## What it rests on
 
@@ -101,9 +99,6 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
 - Harm beyond patients already in hospital: delayed and cancelled care, diverted ambulances, and illness rather than death, which the US study could not measure.
 - Evidence on how much AI actually helps attackers against hospitals, from incident data and threat reports, and how much AI-assisted defence offsets it, replacing the two AI-share assumptions.
 - Years of life lost per in-hospital death from life tables, replacing the DALYs-per-death assumption.
-
-*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
-
 ## Complementary perspectives in previous literature
 
 Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
@@ -233,6 +228,6 @@ aiwelfare claims risk/cyber-health-infrastructure                             # 
 aiwelfare rerun risk/cyber-health-infrastructure                              # reproduce every number here
 ```
 
-*Inputs as of commit `76d2550` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

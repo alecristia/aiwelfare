@@ -101,3 +101,24 @@ def test_compressed_data_quotes_must_be_whole_rows(tmp_path):
     found = quotes.rows_found([f], {"1,900,World,2027,642333.9", "1,900,World", "2,1"})
     assert found == {"1,900,World,2027,642333.9"}
     assert quotes.rows_found([tmp_path / "absent.csv.gz"], {"x"}) is None
+
+
+def test_timing_check_reproduces_even_spreading_and_the_horizon_answers():
+    """Even spreading over the window matches window(); a group whose answers follow a constant
+    yearly risk gets a ratio near 1; the adjusted range brackets the groups' ratios."""
+    ds = data.load(ROOT)
+    t = lancet.timing_check(ds, "malicious-use-of-ai")
+    n = 75
+    for g in t["groups"]:
+        for kind in ("catastrophe", "extinction"):
+            x = g[kind]
+            assert x["window_even"] == pytest.approx(1 - (1 - x["by"][2100]) ** (5 / n))
+            assert x["ratio"] == pytest.approx(x["window_own"] / x["window_even"])
+    p = 0.01  # constant yearly risk: by 2030 (8 years from 2023) and by 2050 (28 years)
+    own = lancet._window_from_horizons(1 - (1 - p) ** 8, 1 - (1 - p) ** 28, 2023)
+    assert own == pytest.approx(1 - (1 - p) ** 5)
+    for a in t["adjusted"]:
+        assert 0 < a["low"] <= a["high"] < a["dalys"]  # every AI ratio is below 1
+    out = CliRunner().invoke(app, ["lancet", "--threat", "nuclear-conflict", "--json"])
+    assert out.exit_code == 0, out.output
+    assert "timing_check" in json.loads(out.output)

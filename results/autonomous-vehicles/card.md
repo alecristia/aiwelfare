@@ -4,28 +4,28 @@
 
 # Autonomous vehicles (triage)
 
-**In one line:** Driverless cars crash less often than people do, so every mile they take over from a human driver saves some injuries and deaths; within 2031 they drive only a sliver of the world's miles.
-
-*Scope: Global. Driverless (no human driver) robotaxi miles only; crashes the vehicles cause are inside the measured difference from human drivers. Driver-assistance systems in cars with a human driver are not modelled.*
+**In one line:** A few lives are saved because driverless cars crash less often than people do; the estimate is driven by how many miles they take over from human drivers by 2031, still a sliver of the world's driving.
 
 | | |
 |---|---|
-| **Verdict** | **Small**: even the upper end of the 90% interval (19k DALYs) is below 1/1,000 of the smallest baseline |
+| **Verdict** | **Small**: even the upper end of the 90% interval (19k DALYs) is below 1/1,000 of the smallest baseline ([how verdicts are set](https://acristia.org/aiwelfare/index.html#verdicts)) |
 | **Order of magnitude, 2027–2031** | median ~10⁴ DALYs averted (90% range: ~10³ → ~10⁴) |
 | **Against the baselines** | about 1/230,000 of child and maternal malnutrition · about 1/51,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `growth_2031`: Global driverless miles in 2031 ÷ 2026 (speculation; claims [007](#claim-autonomous-vehicles-007)) |
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
 
-Robotaxis are the best-measured AI benefit to health: independent and developer comparisons agree
-that they have far fewer injury crashes per mile than human drivers in the same cities. The
-number stays small because so few miles are driverless, against the world's road traffic. What
-would change that is not the safety record but scale: whether driverless driving spreads to
+Robotaxis are the best-measured AI benefit to health: independent and developer comparisons
+agree that they have far fewer injury crashes per mile than human drivers in the same cities.
+Only driverless robotaxi miles are counted; crashes the robotaxis cause are already inside that
+measured difference, and driver-assistance systems in cars with a human driver are not modelled.
+The number stays small because so few miles are driverless, against the world's road traffic.
+What would change that is not the safety record but scale: whether driverless driving spreads to
 personal cars and to the countries where most road deaths happen, which is unlikely before 2031.
 
 ## How the number is made
 
-Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/autonomous_vehicles.py`](https://github.com/alecristia/aiwelfare/blob/main/models/autonomous_vehicles.py).
 
 ```
 driverless miles(t) = Waymo's 2026 annual rider-only miles (second quarter × 4)
@@ -35,8 +35,6 @@ deaths averted(t)   = driverless miles(t) × human road-death rate per mile (one
                       future, D14) × (1 − injury-crash rate ratio, one variant per future)
 DALYs               = Σ_t deaths averted(t) × road-injury DALYs per road death
 ```
-
-The model, with the reasoning behind each fit: [`models/autonomous_vehicles.py`](https://github.com/alecristia/aiwelfare/blob/main/models/autonomous_vehicles.py).
 
 ## What it rests on
 
@@ -100,9 +98,6 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
 - Road-death rates where the vehicles actually drive (Chinese and Gulf cities, not only US rates), and global road-injury DALYs per death from GBD.
 - A sourced forecast of driverless miles to 2031, replacing the growth assumption.
 - Effects on deaths specifically: so far the fatal crashes are too few to measure, so injury crashes stand in.
-
-*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
-
 ## Complementary perspectives in previous literature
 
 Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
@@ -161,6 +156,6 @@ aiwelfare claims risk/autonomous-vehicles                          # every claim
 aiwelfare rerun risk/autonomous-vehicles                           # reproduce every number here
 ```
 
-*Inputs as of commit `76d2550` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

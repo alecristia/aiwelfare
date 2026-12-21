@@ -1,0 +1,29 @@
+id: lancet-commission-ai-067
+risk: lancet-commission-ai
+claim_type: estimate
+source: fri-2023-xpt-existential-risk
+locator:
+  page: 53 (PDF p. 54)
+  table: 'Table 15, row AI extinction risk, group Superforecasters, column 2050'
+quote: 'AI extinction risk'
+quantity: xpt_ai_extinction_probability
+description: 'XPT superforecasters (median, final stage, N=88): probability that AI causes human extinction by 2050.'
+value:
+  point: 0.03
+units: percent
+geography: global
+time_window:
+  start: 2023
+  end: 2050
+  per: period
+counterfactual: unspecified
+conditions: 'Median of final (stage 4) forecasts, 2022; N=88 superforecasters. Causes not mutually exclusive (an AI system using nuclear weapons counts for both).'
+evidence_type: expert-forecast
+evidence_basis: expert-judgement
+tags:
+- xpt/ai-extinction
+- group/superforecasters
+- by/2050
+notes: 'Row label quoted (a table cell has no prose); value transcribed by hand. Window start taken as 2023, the year after the tournament (2022).'
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-21'

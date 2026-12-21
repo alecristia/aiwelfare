@@ -59,17 +59,33 @@ LEDE = (
     "categories of risk, and of benefit, with every number traced to its sources. Both code and "
     "research were done by Claude (Opus 5.5) in early December 2026, prompted by Alex Cristia "
     '(<a href="mailto:alecristia@gmail.com">alecristia@gmail.com</a>, '
-    '<a href="https://acristia.org">acristia.org</a>).'
+    '<a href="https://acristia.org">acristia.org</a>). '
+    f'A report is accessible <a href="{REPORT_URL}" target="_blank" rel="noopener">here</a>.'
 )
-ABOUT_SECTION = f"""<section id="about" class="about">
-<h2>What this is</h2>
+ABOUT_SECTION = f"""<section id="using" class="about">
+<h2>How to use this site</h2>
 <ul>
 <li><strong>How to use this page.</strong> Get the overview from the chart under
 <a href="#results">Results</a>: one row per category of risk or benefit. Click a name to open
 its card, which shows how the number is made, the inputs and the sources behind each one. The tab
 <a href="#left-out">What is left out</a> lists what is not covered and what the numbers miss;
 <a href="#assumptions">Change the assumptions</a> lets you rerun every estimate with your own
-values.</li>
+values; <a href="#references">References</a> lists every source, with the cards that use it; and
+<a href="#related-work">Related work</a> sets these estimates beside other attempts to size AI's
+risks: the <em>Lancet</em> Commission's, the MIT AI Risk Repository, a survey of experts and
+Rethink Priorities' cost-effectiveness model.</li>
+<li><strong>Check it yourself.</strong> Every number on this site traces back to a short quote
+from its source: on a card, each input lists the claims it rests on, and each claim gives the
+quote and the page it comes from. Nothing is computed here that you cannot recompute: code, data
+and the list of sources are public on <a href="{REPO_URL}">GitHub</a>, and the project's
+command-line tool, <code>aiwelfare</code>, reproduces every number (each section of a card ends
+with the commands). The method and the reasoning behind each choice are in
+<a href="{VISION_URL}">VISION.md</a>.</li>
+</ul>
+</section>
+<section id="about" class="about">
+<h2>What this is</h2>
+<ul>
 <li><strong>The question.</strong> Between 2026 and 2031, how much health could AI cost or save
 worldwide, risk by risk and benefit by benefit, and how confident can we be in each estimate?</li>
 <li><strong>The next five years, on purpose.</strong> The risks of AI are often discussed over
@@ -89,26 +105,48 @@ They give a sense of scale: they are problems humanity already understands very 
 which there is a great deal of evidence about what works to reduce them. They are risk factors
 rather than diseases because an AI pathway acts like one: an exposure that causes harm through
 many different illnesses. Each line is read on its own; they overlap and do not add up.</li>
+</ul>
+</section>
+<section id="method" class="about">
+<h2>How the estimates are made</h2>
+<ul>
 <li><strong>Compared with what.</strong> To say AI causes some harm, the real world has to be
-compared with an imagined one without it. The chart offers three, because each answers a
+compared with an imagined one without it. The chart offers two, because each answers a
 different question: <em>no modern AI</em> (the whole effect of AI, including systems already in
-use); <em>AI frozen at its 2026 level</em> (the effect of the next five years of progress, the
-default); and <em>only open-weight or older models advance</em> (the effect of frontier
-development). These three are this project's choice, not taken from another study. None of these
-worlds can be observed, so each estimate rests on stated assumptions.
-<a href="{COUNTERFACTUALS_URL}">Why these three</a>.</li>
+use) and <em>AI frozen at its 2026 level</em> (the effect of the next five years of progress, the
+default). These are this project's choice, not taken from another study. Neither world can be
+observed, so each estimate rests on stated assumptions.
+<a href="{COUNTERFACTUALS_URL}">Why these</a>.</li>
 <li><strong>How the numbers are made.</strong> Each card has a small model: a few inputs,
 each a range taken from published studies and data (or, where none exists, a value flagged as speculation),
 combined by a stated formula, such as people exposed × extra risk × years of healthy life lost
-per case. The model simulates many possible futures, drawing a value for every input in each.
-Each input is a range rather than one value because the evidence does not pin it down: studies
-disagree, measure something close to but not exactly what the model needs, or do not exist. The
-dot on the chart is the median future, and the bar covers the middle 90% of futures, so a wide bar
+per case.</li>
+<li id="why-a-range"><strong>Why each estimate is a range.</strong> Every input to a card's
+model is uncertain: studies disagree, measure something close to but not exactly what the model
+needs, or do not exist (the input is then speculation, flagged on the card). So each input is a
+range fitted to the claims it cites, not one value.</li>
+<li id="futures"><strong>Simulated futures.</strong> The model simulates
+{engine.DEFAULT_DRAWS:,} possible futures. In each, every input takes one value from its range,
+and the card's formula combines them into one number for that future.</li>
+<li id="reading-the-chart"><strong>Reading the chart.</strong> The circle is the
+<em>median</em> future: half the futures give a larger number, half a smaller one. The line
+covers the middle 90% of futures: the uncertainty of all the inputs together, so a wide line
 means the evidence leaves the size open.</li>
-<li><strong>Check it yourself.</strong> Every number traces to short quotes from its sources and
-can be rerun with the project's command-line tool, <code>aiwelfare</code>. The method, the
-sources and the reasoning behind each choice are in <a href="{VISION_URL}">VISION.md</a>; code
-and data are on <a href="{REPO_URL}">GitHub</a>.</li>
+<li id="expected-value"><strong>The expected value.</strong> The diamond is the average over
+all the futures, so a rare future with a very large toll counts in proportion to its chance.
+Where most futures are mild but a few are catastrophic, as for a deliberate epidemic, it sits
+well above the median; the line is dashed when the rarest 5% of futures make up more than half of
+it. Each card's comparison with the grey reference lines uses the expected value, because it
+weighs rare disasters.</li>
+<li id="verdicts"><strong>How each card's verdict is set.</strong> Every card is a triage
+estimate, and a fixed rule gives it one of three verdicts from its 90% range. For a card that
+weighs harms against benefits, the verdict is <em>unknown</em> if the net is harmful in between
+{cardmod.TRIAGE_NET_SIGN_BAND[0]:.0%} and {cardmod.TRIAGE_NET_SIGN_BAND[1]:.0%} of futures, since
+even its direction is unsettled. Otherwise it is <em>small</em> if even the upper end of the range
+is below 1/{round(1 / cardmod.TRIAGE_LARGE_SHARE):,} of the smallest grey reference line over the
+same years; <em>unknown</em> if the range spans a factor of {cardmod.TRIAGE_UNKNOWN_SPAN:,.0f} or
+more; and <em>plausibly large</em> in every other case. A verdict says whether a card is big
+enough to matter at this depth; it does not say whether the risk is worth working on.</li>
 </ul>
 </section>
 <section id="limitations" class="about">
@@ -575,9 +613,11 @@ def lancet_table(root: Path, spec: dict) -> str:
     """The Lancet Commission's threats beside the cards and baselines (`aiwelfare lancet`)."""
     from .dotplot import fmt
 
-    t = lancet.table(data.load(root))
+    ds = data.load(root)
+    t = lancet.table(ds)
     w0, w1 = t["window"]
     href = {c["risk"]: c["href"] for c in spec["cards"]}
+    timing = {th: lancet.timing_check(ds, th) for th in lancet.XPT_THREATS}
     ft = lancet.fmt_theirs
 
     def ours(o: dict) -> str:
@@ -595,6 +635,14 @@ def lancet_table(root: Path, spec: dict) -> str:
             if fy["status"] == "computed"
             else "*"
         )
+        if r["threat"] in timing:
+            adj = {a["key"]: a for a in timing[r["threat"]]["adjusted"]}
+            five += (
+                f'<br><span class="small">‡ with the forecasters\' own timing: '
+                f"{fmt(adj['pessimistic']['low'])}–{fmt(adj['pessimistic']['high'])} "
+                f"(median forecaster: {fmt(adj['median']['low'])}–"
+                f"{fmt(adj['median']['high'])})</span>"
+            )
         rows.append(
             f"<tr><td>{html.escape(r['label'])}</td>"
             f'<td>{ft(f["dalys"])}<br><span class="small">({ft(f["low"])} to '
@@ -622,6 +670,11 @@ The columns are set side by side, not compared, and never added.
 <strong>†</strong> For malicious use of AI and nuclear conflict the Commission models a constant
 yearly risk from forecasters' probabilities, so its own equations give {w0}–{w1}: the figure is for
 the pessimistic forecaster behind its headline, with the median forecaster in brackets.
+<strong>‡</strong> That even spreading is the Commission's choice. The forecasting tournament its
+probabilities come from also asked for 2030 and 2050: read with each group's own answers
+(superforecasters and domain experts give the two ends of the range), AI's risk falls mostly after
+2030, so its {w0}–{w1} figure is 2–7 times lower; nuclear catastrophe risk does not move much
+(<code>aiwelfare lancet --threat malicious-use-of-ai</code>).
 <strong>*</strong> For the other threats the Commission publishes only the 2025–2100 total, and
 it cannot be divided by years: its plausible best and worst futures start from the same 2025
 forecast and pull apart only from 2026, as fast as history allows (for air pollution, over 50
@@ -687,8 +740,8 @@ def related_work_section(root: Path, spec: dict) -> str:
 
 
 TABS = (  # the overview page's tabs; every other page links to them (D18, amended 2026-12-14)
-    ("overview", "Overview"),
     ("results", "Results"),
+    ("overview", "Overview"),
     ("left-out", "What is left out"),
     ("references", "References"),
     ("assumptions", "Change the assumptions"),
@@ -820,40 +873,38 @@ def index_page(root: Path, spec: dict, excluded: list[dict], refs: list[dict]) -
 <p class="lede">{LEDE}</p>
 <nav class="tabs" aria-label="Sections of this page">{tabs}</nav>
 
-<div class="tab-panel" id="overview">
-{ABOUT_SECTION}
-</div>
-
 <div class="tab-panel" id="results">
+<h2 id="chart-heading">Results</h2>
+<section id="explorer">
+<div class="controls">
+  <fieldset><legend>Compared with (counterfactual)</legend>{cf_radios}</fieldset>
+</div>
+<div class="banner settings settings-banner" hidden></div>
+<div id="status" class="status">Showing the default chart. The explorer is loading
+Python in your browser (about 10&nbsp;MB, once). If this page was opened as a file, the chart and
+cards work but the sliders need the folder served: <code>python -m http.server --directory site</code>,
+then open <code>http://localhost:8000</code>.</div>
+<figure id="chart" class="chart">{svg}</figure>
+<div id="not-modelled"></div>
+<details class="reproduce" open>
+<summary>Reproduce this chart with the CLI</summary>
+<pre class="cmd"><code id="commands">{html.escape(commands)}</code></pre>
+<p class="small">When you change a setting, the chart is recomputed in your browser with the
+repository's own model code (Pyodide {PYODIDE_VERSION}, same seed and number of draws as the CLI),
+so it matches these commands. Your settings are saved in the page's web address: copy it to share
+or come back to exactly this chart.</p>
+</details>
+</section>
+
 <section id="planned">
 <h2>The cards</h2>
 {_table(planned, cols)}
 {excluded_note}
 </section>
-
-<h2 id="chart-heading">Results</h2>
-<section id="explorer">
-<div class="controls">
-  <fieldset><legend>Compared with (counterfactual)</legend>{cf_radios}</fieldset>
-  <p><a class="reset" href="index.html">Canonical default chart</a></p>
 </div>
-<div class="banner settings settings-banner" hidden></div>
-<div id="status" class="status">Showing the canonical default chart. The explorer is loading
-Python in your browser (about 10&nbsp;MB, once). If this page was opened as a file, the chart and
-cards work but the sliders need the folder served: <code>python -m http.server --directory site</code>,
-then open <code>http://localhost:8000</code>.</div>
-<figure id="chart" class="chart">{svg}</figure>
-<p class="not-summed">{html.escape(explorer.NOT_SUMMED)}</p>
-<div id="not-modelled"></div>
-<details class="reproduce" open>
-<summary>Reproduce this chart with the CLI</summary>
-<pre class="cmd"><code id="commands">{html.escape(commands)}</code></pre>
-<p class="small">The explorer runs the repository's own model files in your browser (Pyodide
-{PYODIDE_VERSION}), with the CLI's seed ({spec["seed"]}) and draw count ({spec["draws"]:,}),
-so it shows the same numbers as these commands. The default chart above is drawn from the CLI's
-results. Every setting is in the page address.</p>
-</details>
-</section>
+
+<div class="tab-panel" id="overview">
+{ABOUT_SECTION}
 </div>
 
 <div class="tab-panel" id="left-out">
@@ -876,23 +927,19 @@ results. Every setting is in the page address.</p>
 
 <div class="tab-panel" id="assumptions">
 <h2>Change the assumptions</h2>
-<p><strong>Why each estimate is a range.</strong> Every input to a card's model is uncertain:
-studies disagree, measure something close to but not exactly what the model needs, or do not
-exist (the input is then speculation, flagged on the card). So each input is a range fitted to
-the claims it cites, not one value. The model simulates {spec["draws"]:,} possible futures; in each,
-every input takes one value from its range. The bar on the chart covers the middle 90% of those
-futures: it is the uncertainty of all the inputs together.</p>
 <p><strong>What a slider does.</strong> Fixing an input means every simulated future uses your
-value, as <code>aiwelfare whatif --set</code> does. Its uncertainty is gone, so the bar usually
+value, as <code>aiwelfare whatif --set</code> does. Its uncertainty is gone (see
+<a href="#why-a-range">why each estimate is a range</a>), so the bar usually
 narrows; what remains comes from the other inputs. Inputs are listed by how much they move the
-estimate, largest first (★ = top three, from <code>aiwelfare cruxes</code>). The chart below
-updates as you change them, under the comparison chosen on the <a href="#results">Overview</a>.</p>
-<div class="banner settings settings-banner" hidden></div>
-<figure id="chart-assumptions" class="chart">{svg}</figure>
+estimate, largest first (★ = top three, from <code>aiwelfare cruxes</code>); the cards are in
+the chart's order. The chart below the sliders updates as you change them, under the comparison
+chosen on the <a href="#results">Results</a> tab.</p>
 <div id="sliders" class="sliders"><p class="status" id="sliders-note">The sliders appear once
 Python has loaded in your browser. If this page was opened as a file, they need the folder served:
 <code>python -m http.server --directory site</code>, then open
 <code>http://localhost:8000</code>.</p></div>
+<div class="banner settings settings-banner" hidden></div>
+<figure id="chart-assumptions" class="chart">{svg}</figure>
 </div>
 
 <div class="tab-panel" id="related-work">
@@ -904,6 +951,10 @@ Python has loaded in your browser. If this page was opened as a file, they need 
         'crossorigin="anonymous" defer></script>\n'
         '<script src="assets/explorer.js" defer></script>\n'
         '<script src="assets/tabs.js"></script>'
+    )
+    # Card links open in a new tab, so readers keep their place here (maintainer, 2026-12-21).
+    body = re.sub(
+        r'<a href="(cards/[^"]+)">', r'<a href="\1" target="_blank" rel="noopener">', body
     )
     return _page("AI and health: overview", body, spec, 0, scripts)
 
@@ -918,7 +969,7 @@ def card_page(root: Path, c: dict, spec: dict, src_dir: Path) -> str:
     body = (
         f'<p class="small">Card built by <code>aiwelfare build card risk/{c["risk"]}</code>; '
         f"DALYs {w0}–{w1}, compared with {html.escape(c['counterfactual_label'])}. "
-        f'Switch the comparison on the <a href="../index.html#results">overview</a>, or '
+        f'Switch the comparison in the <a href="../index.html#results">Results</a> tab, or '
         f'<a href="../index.html#assume-{c["risk"]}">change this card\'s assumptions</a>.</p>\n'
         + body
     )
@@ -969,6 +1020,13 @@ def build_one(root: Path, out: Path, allow_regional: bool = False) -> dict:
     _clean(out)
     _write_assets(out)
     spec["py_files"] = _write_python(ds, out, spec)
+    spec["chart_order"] = [  # the default chart's rows, top to bottom: the sliders follow it
+        r["risk"]
+        for _, members in explorer.ordered(
+            explorer.canonical_rows(spec, spec["default_counterfactual"])
+        )
+        for r in members
+    ]
     (out / "data").mkdir()
     (out / "data/spec.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
     (out / "data/claims.json").write_text(

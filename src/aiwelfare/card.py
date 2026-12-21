@@ -597,21 +597,14 @@ def _how_made(a: dict) -> list[str]:
     L = [
         "## How the number is made",
         "",
-        "Each input below is uncertain: studies disagree, measure something close to but not "
-        "exactly what the model needs, or do not exist (the input is then flagged as "
-        "speculation). So each input is a range fitted to the claims it cites, not one value. The "
-        f"model simulates {p['draws']:,} possible futures: in each, every input takes one value "
-        "from its range, and the values are combined as below. That gives one number per future; "
-        "the card reports their median and the range that holds the middle 90% of them, which is "
-        "the uncertainty of all the inputs together.",
+        f"The inputs below are combined by this formula in each of {p['draws']:,} simulated "
+        "futures; the card reports the median and the middle 90% of the results "
+        f"([how the estimates are made]({literature.SITE_URL}index.html#method)). The model, "
+        f"with the reasoning behind each fit: [`{p['model']}`]({REPO_BLOB}/{p['model']}).",
     ]
     if a.get("formula"):
         L += ["", "```", a["formula"], "```"]
-    L += [
-        "",
-        f"The model, with the reasoning behind each fit: [`{p['model']}`]({REPO_BLOB}/{p['model']}).",
-        "",
-    ]
+    L += [""]
     return L
 
 
@@ -829,8 +822,8 @@ def render_triage(a: dict, cs: CardSource) -> str:
         f"**In one line:** {a['one_line']}",
         "",
     ]
-    if a["scope_note"]:
-        L += [f"*Scope: {a['scope_note']}*", ""]
+    # The scope note is not printed here: "In short", under the table, carries it (maintainer,
+    # 2026-12-21). It stays in card.json.
     if a["kind"] == "net":
         size = (
             f"median {_oom(s['median'])} DALYs {'averted' if s['median'] < 0 else 'lost'} "
@@ -863,7 +856,8 @@ def render_triage(a: dict, cs: CardSource) -> str:
     L += [
         "| | |",
         "|---|---|",
-        f"| **Verdict** | **{t['verdict'].capitalize()}**: {t['reason']} |",
+        f"| **Verdict** | **{t['verdict'].capitalize()}**: {t['reason']} "
+        f"([how verdicts are set]({literature.SITE_URL}index.html#verdicts)) |",
         f"| **Order of magnitude, {w0}–{w1}** | {size} |",
         *(
             [
@@ -942,22 +936,6 @@ def render_triage(a: dict, cs: CardSource) -> str:
     L += _sources(a)
     L += ["", "## What a full card would add", ""]
     L += [f"- {x}" for x in t["full_card_would_add"]] or ["- *not stated yet*"]
-    rule = t["rule"]
-    L += [
-        "",
-        f"*How the verdict is set (D18): **small** if even the upper end of the 90% interval is "
-        f"below 1/{round(1 / rule['large_share_of_smallest_baseline']):,} of the smallest "
-        f"baseline's burden over the same years; otherwise **unknown** if the interval spans "
-        f"three or more orders of magnitude"
-        + (
-            f", or if the net is harmful in {rule['net_sign_band'][0]:.0%}–"
-            f"{rule['net_sign_band'][1]:.0%} of futures"
-            if a["kind"] == "net"
-            else ""
-        )
-        + "; otherwise **plausibly large**.*",
-        "",
-    ]
     L += _literature_section(a)
     top = d["param"] if d else "PARAM"
     L += [

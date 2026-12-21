@@ -10,10 +10,10 @@ kind: risk
 stage: triage
 group: systemic-risks          # International AI Safety Report category (D7)
 one_line: >-
-  Power plants that supply AI data centres burn coal and gas, and the fine particles they emit
-  cause premature deaths downwind. The toll grows with AI's electricity use.
+  Lives are lost to air pollution from the coal and gas plants that power AI data centres; the
+  estimate is driven by how fast AI's electricity use grows.
 scope_note: >-
-  Global. Air pollution from the electricity that AI uses in data centres, from power plants
+  Air pollution from the electricity that AI uses in data centres, from power plants
   and backup generators. Climate damage from the same electricity, water use, chip
   manufacturing and the electricity used by AI outside data centres are not modelled.
 full_card_would_add:
@@ -98,15 +98,16 @@ limitations:
 
 ## In short
 
-AI runs in data centres, and the electricity they use comes partly from coal and gas plants
-whose fine particles cause premature deaths downwind. This card
+AI runs in data centres, and the electricity they use comes partly from coal and gas plants, and
+from backup generators, whose fine particles cause premature deaths downwind. This card
 multiplies the electricity AI adds by the deaths each unit of electricity causes. The
-electricity comes from the International Energy Agency's projections. The deaths per unit
-come from two views, used in equal shares: the world's average power sector, and three US
-studies of data centres applied to the world. The toll is spread thinly over many people
-and is not a rare event, so the range is narrow by the standards of this project. What decides
-the number is how fast AI's electricity use grows; next, which view of deaths per unit is
-right. Climate damage from the same electricity is not counted.
+electricity comes from the International Energy Agency's projections. The deaths per unit come
+from two views, used in equal shares: the world's average power sector, and three US studies of
+data centres applied to the world. The toll is spread thinly over many people and is not a rare
+event, so the range is narrow by the standards of this project. Our estimate is driven mostly by
+how fast AI's electricity use grows; next, which view of deaths per unit is right. Climate
+damage from the same electricity, water use, chip manufacturing and the electricity AI uses
+outside data centres are not counted.
 
 ## Is this big?
 

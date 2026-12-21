@@ -86,6 +86,21 @@ Population 8.37–8.63 billion; mean remaining reference life expectancy 56.2–
 
 **How to read it.** Even the median forecaster's 240 million DALYs is about fifty times the largest upper end among the cards (bio misuse, 4.8 million). That is not a disagreement about the same harm. Every DALY here comes from one kind of event, AI killing at least a tenth of humanity, and whether any card's model includes an event that large is yet to be checked card by card; the probabilities include loss of control, which no card covers; and the five-year share is set by the Commission's even spreading, not by anything the forecasters said about the next five years. The comparison card by card, with these differences spelled out, is the next step (below).
 
+### Does even spreading fit the forecasters? (added 2026-12-21)
+
+The Commission's five-year share comes from its even spreading, not from the forecasters. But the tournament its probabilities come from (FRI 2023, source `fri-2023-xpt-existential-risk`) also asked each group for 2030 and 2050 (Tables 13 and 15; claims 060–083). Reading each group's 2030 and 2050 answers as a constant yearly risk within 2023–2030 and 2031–2050 gives the window's probability as the forecasters themselves saw it (`aiwelfare lancet --threat <id>`, section "Timing check"):
+
+| 2027–2031 | Superforecasters: own timing ÷ even spreading | Domain experts: own timing ÷ even spreading |
+|---|---|---|
+| AI catastrophe | 0.29 | 0.49 |
+| AI extinction | 0.06 | 0.32 |
+| Nuclear catastrophe | 1.17 | 1.12 |
+| Nuclear extinction | 0.19 | 0.41 |
+
+- **AI: even spreading overstates the near term about 2–7×.** Both groups put most of AI's risk after 2030, extinction even more so. Applying the two groups' ratios to the Commission's five-year figures gives **33–89M DALYs for the median forecaster (instead of 240M) and 140–370M for the pessimistic one (instead of 960M)**. A range, not an estimate: the Commission pools the groups, and the report gives no pooled 2030 and 2050 answers.
+- **Nuclear: even spreading fits.** The forecasters' near-term catastrophe risk is as high as even spreading implies; only extinction is back-loaded. The five-year nuclear figure barely moves (median 175M → 178–180M).
+- **Caveats.** The tournament ran in 2022, before current AI systems; within 2023–2030 the yearly risk is taken as constant, although forecasters may expect it to rise towards 2030, which would raise the window's share; the window's last year, 2031, takes the 2031–2050 rate.
+
 ## Its 17 threats beside this repo's cards (added 2026-12-18)
 
 The site's Related work tab sets the Commission's threats beside the cards and baselines (`aiwelfare lancet`). It starts from the Commission's 17 threats, not from the cards, so that each of its numbers stays in its own frame, and keeps only the ten that have a counterpart here: a card, one pathway of a card, or a baseline (maintainer, 2026-12-18). Each row gives the Commission's figure for 2025–2100 (Table 2 of the main text, claims 026–042), its figure for 2027–2031 where its method allows, what sits beside it here, and how the two differ in scope. The pairings and their reasons are in `related_work/lancet-commission/threats.yaml`.

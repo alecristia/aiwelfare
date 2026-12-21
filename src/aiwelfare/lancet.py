@@ -170,7 +170,7 @@ def window(ds, threat: str = "malicious-use-of-ai") -> dict:
         p_ext = 1 - (1 - P_ext) ** (1 / n)
         p_cat = 1 - (1 - P_cat) ** (1 / n)
         p_nc = p_cat - p_ext
-        deaths = dalys = 0.0
+        deaths = dalys = dalys_ext = 0.0
         for y in years:
             k = y - start
             alive = (1 - p_ext) ** k
@@ -178,6 +178,7 @@ def window(ds, threat: str = "malicious-use-of-ai") -> dict:
             d = alive * (p_ext + (1 - p_ext) * p_nc * share) * pop_y
             deaths += d
             dalys += d * per_year[y]["mean_remaining_life_expectancy"]
+            dalys_ext += alive * p_ext * pop_y * per_year[y]["mean_remaining_life_expectancy"]
         alive_at_start = (1 - p_ext) ** (WINDOW[0] - start)
         span = len(years)
         row = {
@@ -193,6 +194,8 @@ def window(ds, threat: str = "malicious-use-of-ai") -> dict:
                 "extinction": 1 - (1 - p_ext) ** span,
                 "deaths": deaths,
                 "dalys": dalys,
+                "dalys_extinction": dalys_ext,
+                "dalys_catastrophe": dalys - dalys_ext,
                 "alive_at_start": alive_at_start,
             },
         }
@@ -227,6 +230,72 @@ def window(ds, threat: str = "malicious-use-of-ai") -> dict:
             "answers"
         ),
     }
+
+
+# ---- does even spreading fit the forecasters' own timing? ------------------------------------
+
+XPT_THREATS = {"malicious-use-of-ai": "ai", "nuclear-conflict": "nuclear"}
+XPT_GROUPS = {"superforecasters": "Superforecasters", "domain-experts": "Domain experts"}
+
+
+def _xpt(ds, threat: str, kind: str, group: str, year: int) -> dict:
+    tags = {f"xpt/{threat}-{kind}", f"group/{group}", f"by/{year}"}
+    c = next(c for c in ds.claims.values() if tags <= set(c.get("tags", [])))
+    return {"p": _value(c) / 100, "claim": c["id"], "start": c["time_window"]["start"]}
+
+
+def _window_from_horizons(p30: float, p50: float, start: int) -> float:
+    """P(event in the cards' window) from answers 'by 2030' and 'by 2050', with a constant yearly
+    risk within each span (start-2030, 2031-2050)."""
+    n1, n2 = 2030 - start + 1, 2050 - 2030
+    h1 = 1 - (1 - p30) ** (1 / n1)
+    h2 = 1 - (1 - (p50 - p30) / (1 - p30)) ** (1 / n2)
+    in1 = min(WINDOW[1], 2030) - WINDOW[0] + 1
+    in2 = WINDOW[1] - max(WINDOW[0], 2031) + 1
+    return 1 - (1 - h1) ** in1 * (1 - h2) ** max(in2, 0)
+
+
+def timing_check(ds, threat: str = "malicious-use-of-ai") -> dict:
+    """The Commission spreads each probability by 2100 evenly over 75 years (claims 015, 022).
+    The tournament its forecasts come from also asked for 2030 and 2050 (FRI 2023, Tables 13 and
+    15). For each group, this compares the window's probability under even spreading of the
+    group's by-2100 answer with the one implied by the group's own 2030 and 2050 answers.
+
+    The ratio (own timing / even spreading) says how far even spreading moves the window's
+    figure; `adjusted` applies the two groups' ratios, separately for catastrophe and extinction,
+    to the Commission's five-year DALYs, giving a range rather than an estimate (the Commission
+    pools the groups, whose 2030 and 2050 answers are not pooled in the report)."""
+    t = XPT_THREATS[threat]
+    n = _value(ds.claims[YEARS])
+    span = WINDOW[1] - WINDOW[0] + 1
+    groups = []
+    for g, label in XPT_GROUPS.items():
+        row = {"group": g, "label": label}
+        for kind in ("catastrophe", "extinction"):
+            a = {y: _xpt(ds, t, kind, g, y) for y in (2030, 2050, 2100)}
+            even = 1 - (1 - a[2100]["p"]) ** (span / n)
+            own = _window_from_horizons(a[2030]["p"], a[2050]["p"], a[2030]["start"])
+            row[kind] = {
+                "by": {y: a[y]["p"] for y in a},
+                "claims": [a[y]["claim"] for y in a],
+                "window_even": even,
+                "window_own": own,
+                "ratio": own / even,
+            }
+        groups.append(row)
+    w = window(ds, threat)
+    adjusted = []
+    for r in w["rows"]:
+        x = r["window"]
+        options = [
+            x["dalys_catastrophe"] * g["catastrophe"]["ratio"]
+            + x["dalys_extinction"] * g["extinction"]["ratio"]
+            for g in groups
+        ]
+        adjusted.append(
+            {"key": r["key"], "dalys": x["dalys"], "low": min(options), "high": max(options)}
+        )
+    return {"threat": threat, "window": list(WINDOW), "groups": groups, "adjusted": adjusted}
 
 
 # ---- the Commission's threats beside the cards and baselines ------------------------------

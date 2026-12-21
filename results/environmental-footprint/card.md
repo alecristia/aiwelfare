@@ -4,32 +4,31 @@
 
 # Environmental footprint: air pollution from AI's electricity (triage)
 
-**In one line:** Power plants that supply AI data centres burn coal and gas, and the fine particles they emit cause premature deaths downwind. The toll grows with AI's electricity use.
-
-*Scope: Global. Air pollution from the electricity that AI uses in data centres, from power plants and backup generators. Climate damage from the same electricity, water use, chip manufacturing and the electricity used by AI outside data centres are not modelled.*
+**In one line:** Lives are lost to air pollution from the coal and gas plants that power AI data centres; the estimate is driven by how fast AI's electricity use grows.
 
 | | |
 |---|---|
-| **Verdict** | **Plausibly large**: the upper end of the 90% interval (330k DALYs) reaches at least 1/1,000 of the smallest baseline |
+| **Verdict** | **Plausibly large**: the upper end of the 90% interval (330k DALYs) reaches at least 1/1,000 of the smallest baseline ([how verdicts are set](https://acristia.org/aiwelfare/index.html#verdicts)) |
 | **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: ~10⁴ → ~10⁶) |
 | **Against the baselines** | about 1/13,000 of child and maternal malnutrition · about 1/2,800 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `dc_case`: Where global data-centre electricity falls in the range of the IEA's cases (modelled; claims [022](#claim-environmental-footprint-022), [023](#claim-environmental-footprint-023), [024](#claim-environmental-footprint-024), [025](#claim-environmental-footprint-025), [026](#claim-environmental-footprint-026), [041](#claim-environmental-footprint-041)) |
 | **Confidence** | 🔺 **Low** (triage) |
 | **Compared with** | AI frozen at 2026 levels |
 
-AI runs in data centres, and the electricity they use comes partly from coal and gas plants
-whose fine particles cause premature deaths downwind. This card
+AI runs in data centres, and the electricity they use comes partly from coal and gas plants, and
+from backup generators, whose fine particles cause premature deaths downwind. This card
 multiplies the electricity AI adds by the deaths each unit of electricity causes. The
-electricity comes from the International Energy Agency's projections. The deaths per unit
-come from two views, used in equal shares: the world's average power sector, and three US
-studies of data centres applied to the world. The toll is spread thinly over many people
-and is not a rare event, so the range is narrow by the standards of this project. What decides
-the number is how fast AI's electricity use grows; next, which view of deaths per unit is
-right. Climate damage from the same electricity is not counted.
+electricity comes from the International Energy Agency's projections. The deaths per unit come
+from two views, used in equal shares: the world's average power sector, and three US studies of
+data centres applied to the world. The toll is spread thinly over many people and is not a rare
+event, so the range is narrow by the standards of this project. Our estimate is driven mostly by
+how fast AI's electricity use grows; next, which view of deaths per unit is right. Climate
+damage from the same electricity, water use, chip manufacturing and the electricity AI uses
+outside data centres are not counted.
 
 ## How the number is made
 
-Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/environmental_footprint.py`](https://github.com/alecristia/aiwelfare/blob/main/models/environmental_footprint.py).
 
 ```
 total(t)  = global data-centre electricity: IEA 2024 estimate, then geometric paths to the
@@ -40,8 +39,6 @@ deaths(t) = AI electricity counted under the counterfactual(t)
             × deaths per TWh (one variant per future, D14) × grid trend(t)
 DALYs     = Σ_t deaths(t) × DALYs per death (global GBD ratio)
 ```
-
-The model, with the reasoning behind each fit: [`models/environmental_footprint.py`](https://github.com/alecristia/aiwelfare/blob/main/models/environmental_footprint.py).
 
 ## What it rests on
 
@@ -139,9 +136,6 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
 - Ozone as well as fine particles in the global variant, and illness as well as deaths.
 - Water use by data centres and their power plants, and pollution from manufacturing chips and servers.
 - A projection of how much cleaner the world's grids get per TWh by 2031, replacing the grid-trend assumption.
-
-*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
-
 ## Complementary perspectives in previous literature
 
 Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
@@ -252,6 +246,6 @@ aiwelfare claims risk/environmental-footprint                      # every claim
 aiwelfare rerun risk/environmental-footprint                       # reproduce every number here
 ```
 
-*Inputs as of commit `76d2550` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

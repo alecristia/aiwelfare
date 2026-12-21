@@ -1,0 +1,23 @@
+id: fri-2023-xpt-existential-risk
+title: "Forecasting Existential Risks: Evidence from a Long-Run Forecasting Tournament"
+authors: ["Ezra Karger", "Josh Rosenberg", "Zachary Jacobs", "Molly Hickman", "Rose Hadshar", "Kayla Gamin", "Taylor Smith", "Bridget Williams", "Tegan McCaslin", "Stephen Thomas", "Philip E. Tetlock"]
+publisher: Forecasting Research Institute (FRI Working Paper #1)
+type: expert-survey
+evidence_date: "2022"
+published: "2023-07-10"
+version: "Current version: August 8, 2023, as accessed 2026-12-21"
+accessed: 2026-12-21
+url: https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf
+redistribution: url-only
+sha256: 6dcb14eb85da2c207cfb49380ce485f013e51a184f799ab15176a9e4c7abb0c0
+evidence_basis: [expert-judgement]
+author_interests:
+  - kind: funder
+    note: Supported by the Musk Foundation and the Long-Term Future Fund (acknowledgements, footnote 1).
+notes: >
+  The Existential Risk Persuasion Tournament (XPT, 2022): superforecasters and domain experts
+  forecast catastrophe (more than 10% of humans die within five years) and extinction from AI,
+  nuclear war, pathogens and other causes, by 2030, 2050 and 2100. The Lancet Commission's AI
+  and nuclear figures are built from this tournament's by-2100 answers (pooled; cited there as
+  Karger et al. 2025, the journal version). Used here for the 2030 and 2050 answers, to test the
+  Commission's even spreading of risk over the century.

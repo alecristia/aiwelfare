@@ -1,6 +1,6 @@
 # Related work
 
-Three bodies of work look at the same risks from other angles, and every card points to them under "Complementary perspectives in previous literature". None of them can check a card's number. The *Lancet* Commission estimates the health at stake from 17 threats, AI among them, in the same unit, DALYs, but over 2025–2100 and as the gap between a best and a worst future; the MIT AI Risk Repository collects every risk named in published frameworks, which this project uses to check that its cards miss no pathway; and Saeri et al. asked experts how severe each kind of risk is likely to be.
+Three bodies of work look at the same risks from other angles, and every card points to them under "Complementary perspectives in previous literature". None of them can check a card's number. The *Lancet* Commission estimates the health at stake from 17 threats, AI among them, in the same unit, DALYs, but over 2025–2100 and as the gap between a best and a worst future; the MIT AI Risk Repository collects every risk named in published frameworks, which this project uses to check that its cards miss no pathway; and Saeri et al. asked experts how severe each kind of risk is likely to be. A fourth, Rethink Priorities' cost-effectiveness model, shares this project's method rather than its question.
 
 <a id="related-lancet"></a>
 
@@ -43,3 +43,9 @@ In a Delphi study, Saeri et al. (2026) asked 272 experts, for each of the MIT re
 {{saeri_table}}
 
 Every number above is a claim (`claims/saeri-delphi/`), read from the study's data on OSF by [a script](REPO/blob/main/related_work/saeri-delphi/extract_claims.R) and listed with its 95% interval by `aiwelfare claims risk/saeri-delphi`.
+
+<a id="related-ccm"></a>
+
+## Rethink Priorities' Cross-Cause Cost-Effectiveness Model
+
+Rethink Priorities' [Cross-Cause Cost-Effectiveness Model](https://rethinkpriorities.org/publications/rethink-priorities-cross-cause-cost-effectiveness-model-introduction-and-overview) (Shiller, 2023) is the closest precedent for this project's method: a Monte Carlo model whose parameters readers can change. Its question is different: it compares the cost-effectiveness of work in global health, animal welfare and the reduction of existential risks, AI among them, over centuries, in DALYs averted per dollar, rather than the size of AI's health effects over five years. So it cannot check a card's number directly. Its code is public on [GitHub](https://github.com/rethinkpriorities/cross-cause-cost-effectiveness-model-public); whether parts of it can be used to check these estimates is on this project's list of things to do.

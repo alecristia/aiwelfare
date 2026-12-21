@@ -4,13 +4,11 @@
 
 # Biological misuse (triage)
 
-**In one line:** AI that coaches someone through making a virus and planning an attack could make a deliberate epidemic more likely; it has not happened, so the estimate is an expected value dominated by rare, very large outbreaks.
-
-*Scope: Global. Lone actors or very small groups engineering an epidemic, with AI coaching on laboratory work and attack planning (Righetti's 'AI Lab & Ops Coach' scenario), as far as that uplift is realised. AI-assisted discovery of new viruses, state programmes and non-epidemic agents are not modelled.*
+**In one line:** Lives would be lost if AI coaches someone through making a virus and planning an attack; no such attack has happened, so the estimate is driven by how much of that help gets past safeguards by 2031, and by rare, very large outbreaks.
 
 | | |
 |---|---|
-| **Verdict** | **Plausibly large**: the upper end of the 90% interval (4.8M DALYs) reaches at least 1/1,000 of the smallest baseline |
+| **Verdict** | **Plausibly large**: the upper end of the 90% interval (4.8M DALYs) reaches at least 1/1,000 of the smallest baseline ([how verdicts are set](https://acristia.org/aiwelfare/index.html#verdicts)) |
 | **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: ~10⁴ → ~10⁷) |
 | **Against the baselines** | about 1/1,100 of child and maternal malnutrition · about 1/240 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `progress_2031`: Share of the remaining added risk realised by 2031 (speculation; claims [112](#claim-bio-misuse-112)) |
@@ -20,14 +18,16 @@
 No AI-assisted biological attack has happened, so this card is an expected value: a small yearly
 chance of an epidemic times its very large death toll. Righetti's model, reviewed by experts and
 superforecasters, puts the AI-added risk at thousands to tens of thousands of expected deaths a
-year if AI fully coaches would-be attackers through the lab work and the attack plan. What decides
-the number here is how much of that coaching is actually available to attackers by 2031, past the
-safeguards; what decides it in reality is a handful of rare, catastrophic outbreaks, so most of the
-expected value sits in the tail.
+year if AI fully coaches would-be attackers through the lab work and the attack plan. The card
+follows that scenario ('AI Lab & Ops Coach'): lone actors or very small groups engineering an
+epidemic. Our estimate is driven mostly by how much of that coaching is actually available to
+attackers by 2031, past the safeguards; what drives the real toll is a handful of rare,
+catastrophic outbreaks, so most of the expected value sits in the tail. AI-assisted discovery of
+new viruses, state programmes and non-epidemic agents are not modelled.
 
 ## How the number is made
 
-Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/bio_misuse.py`](https://github.com/alecristia/aiwelfare/blob/main/models/bio_misuse.py).
 
 ```
 added deaths/yr if the scenario is fully realised
@@ -38,8 +38,6 @@ realised share(t) = share realised in 2026
                     + (1 − share realised in 2026) × progress by 2031 × (t − 2026) / 5
 DALYs = Σ_t added deaths/yr × realised share counted(t) × DALYs per epidemic death
 ```
-
-The model, with the reasoning behind each fit: [`models/bio_misuse.py`](https://github.com/alecristia/aiwelfare/blob/main/models/bio_misuse.py).
 
 ## What it rests on
 
@@ -96,9 +94,6 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
 - Evidence on how much uplift current models, including open-weight ones, actually provide end to end, replacing the realised-share assumptions.
 - The effect of safeguards and of biosecurity measures (DNA synthesis screening, detection), which lower the risk.
 - Deaths by age for engineered epidemics, from GBD's influenza and COVID-19 burden, for DALYs per death.
-
-*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
-
 ## Complementary perspectives in previous literature
 
 Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
@@ -225,6 +220,6 @@ aiwelfare claims risk/bio-misuse                            # every claim, with 
 aiwelfare rerun risk/bio-misuse                             # reproduce every number here
 ```
 
-*Inputs as of commit `76d2550` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**

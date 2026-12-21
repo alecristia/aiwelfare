@@ -1115,6 +1115,30 @@ def lancet_cmd(
         f"Left out: {w['left_out']}.",
         f"Pessimistic row: {w['pessimistic_row']}.",
     ]
+    tc = lancet.timing_check(ds, threat)
+    w["timing_check"] = tc
+    lines += [
+        "",
+        f"Timing check: the Commission spreads each probability by 2100 evenly over the century. "
+        f"The same tournament also asked for 2030 and 2050; each group's own answers give for "
+        f"{w0}-{w1}:",
+    ]
+    for g in tc["groups"]:
+        for kind in ("catastrophe", "extinction"):
+            x = g[kind]
+            lines.append(
+                f"  {g['label']}, {kind}: even spreading {x['window_even']:.3%}, own timing "
+                f"{x['window_own']:.3%} (x{x['ratio']:.2f})  ({', '.join(x['claims'])})"
+            )
+    lines += [
+        f"  With these ratios, the Commission's {w0}-{w1} DALYs would be:",
+        *(
+            f"    {a['key']}: {fmt(a['dalys'])} -> {fmt(a['low'])} to {fmt(a['high'])}"
+            for a in tc["adjusted"]
+        ),
+        "  (each group's 2030 and 2050 answers read as a constant yearly risk within 2023-2030 "
+        "and 2031-2050; a range, since the Commission pools the groups)",
+    ]
     _emit(w, as_json, "\n".join(lines))
 
 

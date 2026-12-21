@@ -23,6 +23,9 @@ blockquote { margin: 12px 0; padding: 8px 12px; border-left: 4px solid var(--war
 .banner.alert { background: var(--alert); color: #fff; }
 .banner.draft { background: #fff4dc; color: #6b4a00; border-bottom: 1px solid #e9c46a; font-weight: 500; }
 .banners.top { position: sticky; top: 0; z-index: 10; }  /* every screenshot carries the banner */
+@media (max-width: 640px) {  /* phones: the sticky banner stays, but small (maintainer, 2026-12-21) */
+  .banners.top .banner { font-size: 10px; line-height: 1.25; padding: 2px 8px; }
+}
 .banner.settings { background: #fff4dc; color: var(--warn); border: 1px solid #e9c46a;
   text-align: left; font-weight: 400; margin: 8px 0; }
 .triage-note { color: var(--warn); }
@@ -35,7 +38,6 @@ blockquote { margin: 12px 0; padding: 8px 12px; border-left: 4px solid var(--war
 .status.warn { color: var(--warn); font-weight: 600; }
 #chart { margin: 0; overflow-x: auto; }
 #chart svg { max-width: 100%; height: auto; }
-.not-summed { font-size: 14px; color: var(--muted); margin-top: 4px; }
 .sliders details { border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px; margin: 8px 0; }
 .sliders summary { cursor: pointer; font-weight: 600; }
 .param { padding: 8px 0; border-top: 1px solid #eee; }
