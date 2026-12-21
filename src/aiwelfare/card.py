@@ -599,15 +599,12 @@ def _how_made(a: dict) -> list[str]:
         "",
         f"The inputs below are combined by this formula in each of {p['draws']:,} simulated "
         "futures; the card reports the median and the middle 90% of the results "
-        f"([why each estimate is a range]({literature.SITE_URL}index.html#why-a-range)).",
+        f"([how the estimates are made]({literature.SITE_URL}index.html#method)). The model, "
+        f"with the reasoning behind each fit: [`{p['model']}`]({REPO_BLOB}/{p['model']}).",
     ]
     if a.get("formula"):
         L += ["", "```", a["formula"], "```"]
-    L += [
-        "",
-        f"The model, with the reasoning behind each fit: [`{p['model']}`]({REPO_BLOB}/{p['model']}).",
-        "",
-    ]
+    L += [""]
     return L
 
 

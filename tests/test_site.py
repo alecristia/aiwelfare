@@ -494,5 +494,5 @@ def test_overview_sections_and_card_method_link(built):
     assert "Check it yourself" in using and 'href="#references"' in using
     assert 'href="#related-work"' in using
     page = (built / "cards/conflict-power.html").read_text()
-    assert 'href="../index.html#why-a-range"' in page
+    assert 'href="../index.html#method"' in page
     assert "Each input below is uncertain" not in page
