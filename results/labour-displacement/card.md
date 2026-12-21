@@ -4,13 +4,11 @@
 
 # Labour displacement (triage)
 
-**In one line:** People who lose their jobs, and their partners, die sooner; AI is expected to displace more jobs than any other technology over the next five years.
-
-*Scope: Global. Deaths among men who lose their jobs to AI and their partners, within 2027-2031. Jobs AI creates are not netted off, because the mortality evidence follows displaced workers whatever happens next. Loss of income, meaning and wellbeing beyond health is not counted in DALYs.*
+**In one line:** Lives are lost because people who lose their jobs, and their partners, die sooner; the estimate is driven by how far a Finnish study of job loss carries over to the rest of the world.
 
 | | |
 |---|---|
-| **Verdict** | **Small**: even the upper end of the 90% interval (300k DALYs) is below 1/1,000 of the smallest baseline |
+| **Verdict** | **Small**: even the upper end of the 90% interval (300k DALYs) is below 1/1,000 of the smallest baseline ([how verdicts are set](https://acristia.org/aiwelfare/index.html#verdicts)) |
 | **Order of magnitude, 2027–2031** | median ~10⁵ DALYs lost (90% range: ~10⁴ → ~10⁵) |
 | **Against the baselines** | about 1/14,000 of child and maternal malnutrition · about 1/3,000 of unsafe water, sanitation and handwashing (expected value; the largest and smallest baselines) |
 | **Decided by** | `transfer`: Excess mortality after job loss worldwide ÷ Finland's (speculation; claims [006](#claim-labour-displacement-006)) |
@@ -24,11 +22,13 @@ a job to AI rather than see roles shrink through attrition, and whether the Finn
 for today's office workers around the world. The estimate sits right at the triage line: small
 against AI frozen at 2026, plausibly large against no modern AI. Two things it leaves out would
 push it up: most of the excess deaths from job losses inside the window fall after 2031, and the
-effect may be larger where job loss is less cushioned than in Finland.
+effect may be larger where job loss is less cushioned than in Finland. Jobs AI creates are not
+netted off, because the mortality evidence follows displaced workers whatever happens next; loss
+of income, meaning and wellbeing beyond health is not counted in DALYs.
 
 ## How the number is made
 
-Each input below is uncertain: studies disagree, measure something close to but not exactly what the model needs, or do not exist (the input is then flagged as speculation). So each input is a range fitted to the claims it cites, not one value. The model simulates 100,000 possible futures: in each, every input takes one value from its range, and the values are combined as below. That gives one number per future; the card reports their median and the range that holds the middle 90% of them, which is the uncertainty of all the inputs together.
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
 
 ```
 men losing jobs to AI = jobs displaced by generative and agentic AI, 2027-2032
@@ -96,9 +96,6 @@ Claim numbers match the table under “What it rests on”. Each quote is checke
 - Women's job loss: the Finnish study found no mortality effect, which may not hold elsewhere.
 - Health effects beyond death: depression and other illness after job loss, and the years after 2031 when most of the excess deaths fall.
 - The wellbeing, income and status lost with a job, which DALYs do not capture.
-
-*How the verdict is set (D18): **small** if even the upper end of the 90% interval is below 1/1,000 of the smallest baseline's burden over the same years; otherwise **unknown** if the interval spans three or more orders of magnitude; otherwise **plausibly large**.*
-
 ## Complementary perspectives in previous literature
 
 Three bodies of work look at this card's risk from other angles. None of them can check its number; each is described in full on the site's Related work tab.
@@ -201,6 +198,6 @@ aiwelfare claims risk/labour-displacement                       # every claim, w
 aiwelfare rerun risk/labour-displacement                        # reproduce every number here
 ```
 
-*Inputs as of commit `76d2550` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6a8aeb7` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
