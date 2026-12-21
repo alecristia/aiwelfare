@@ -125,9 +125,15 @@ model is uncertain: studies disagree, measure something close to but not exactly
 needs, or do not exist (the input is then speculation, flagged on the card). So each input is a
 range fitted to the claims it cites, not one value. The model simulates {engine.DEFAULT_DRAWS:,} possible
 futures; in each, every input takes one value from its range and the card's formula combines
-them, giving one number per future. The dot on the chart is the median
-future, and the bar covers the middle 90% of futures: the uncertainty of all the inputs together,
-so a wide bar means the evidence leaves the size open.</li>
+them, giving one number per future. The circle on the chart is the median
+future: half the futures give a larger number, half a smaller one. The line covers the middle 90% of futures: the
+uncertainty of all the inputs together, so a wide line means the evidence leaves the size open.
+The diamond is the <em>expected value</em>: the average over all the futures, so a rare future
+with a very large toll counts in proportion to its chance. Where most futures are mild but a few
+are catastrophic, as for a deliberate epidemic, the expected value sits well above the median;
+the line is dashed when the rarest 5% of futures make up more than half of it. Each card's
+comparison with the grey reference lines uses the expected value, because it is the one that
+weighs rare disasters.</li>
 <li id="verdicts"><strong>How each card's verdict is set.</strong> Every card is a triage
 estimate, and a fixed rule gives it one of three verdicts from its 90% range. For a card that
 weighs harms against benefits, the verdict is <em>unknown</em> if the net is harmful in between
