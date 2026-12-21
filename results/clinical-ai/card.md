@@ -21,11 +21,11 @@ AI early warning in hospitals, which watches patients' records and alerts staff 
 deteriorate; studies at the hospitals that built these tools found fewer deaths. The harms
 modelled are unsafe medical advice from chatbots, counted only beyond what people's usual
 sources would cause, and errors from AI medical devices. In most futures the benefit is larger,
-but not in all, so the direction is not settled. What decides it is how much of the world's
-sepsis deaths these early-warning tools reach, now and by 2031, for which no source gives a
-global figure. AI diagnostics and screening, probably the larger benefit, are not modelled, nor
-are hallucinations entering clinical guidelines and biased clinical algorithms. Chatbots'
-effects on mental health are on their own card.
+but not in all, so the direction is not settled. Whether it is a net benefit or a net harm is
+driven mostly by how much of the world's sepsis deaths these early-warning tools reach, now and
+by 2031, for which no source gives a global figure. AI diagnostics and screening, probably the
+larger benefit, are not modelled, nor are hallucinations entering clinical guidelines and biased
+clinical algorithms. Chatbots' effects on mental health are on their own card.
 
 ## How the number is made
 
@@ -228,6 +228,6 @@ aiwelfare claims risk/clinical-ai                            # every claim, with
 aiwelfare rerun risk/clinical-ai                             # reproduce every number here
 ```
 
-*Inputs as of commit `6a8aeb7` · seed 20261125, 100,000 draws*
+*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
