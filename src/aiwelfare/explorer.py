@@ -408,7 +408,6 @@ def forest_svg(
         f'<title id="forest-title">Global DALYs {w0}–{w1} by card, compared with '
         f"{_esc(COUNTERFACTUALS[state.counterfactual])}</title>",
         f'<rect width="{W}" height="{height:.0f}" fill="#fff"/>',
-        *_watermark(W, height),
         f'<text x="12" y="18" font-size="15" font-weight="600">Global DALYs, {w0}–{w1}, '
         f"compared with: {_esc(COUNTERFACTUALS[state.counterfactual])}</text>",
     ]
@@ -615,19 +614,20 @@ def forest_svg(
             "Triage: a triage estimate, order of magnitude only, from a handful of parameters; "
             "each card page names the single assumption that decides it</text>"
         )
+    o += _watermark(W, height)  # last, so it shows over the group bands too
     o.append("</svg>")
     return "\n".join(o) + "\n"
 
 
 def _watermark(width: float, height: float) -> list[str]:
-    """Large, faint diagonal text behind the chart, one copy per ~500 px of height, so that any
-    crop or screenshot of the chart carries it."""
+    """Large, faint grey diagonal text over the chart (drawn last, translucent, ignoring the
+    pointer), one copy per ~500 px of height, so that any crop or screenshot carries it."""
     out = []
     copies = max(1, round(height / 500))
     for i in range(copies):
         cx, cy = width / 2, height * (i + 0.5) / copies
         out.append(
-            f'<g transform="rotate(-18 {cx:.0f} {cy:.0f})" fill="#8a5a00" fill-opacity="0.09" '
+            f'<g transform="rotate(-18 {cx:.0f} {cy:.0f})" fill="#555" fill-opacity="0.16" '
             f'text-anchor="middle" font-weight="700" pointer-events="none" aria-hidden="true">'
             f'<text x="{cx:.0f}" y="{cy:.0f}" font-size="72">{_esc(WATERMARK)}</text>'
             f'<text x="{cx:.0f}" y="{cy + 34:.0f}" font-size="26">{_esc(WATERMARK_SUB)}</text></g>'

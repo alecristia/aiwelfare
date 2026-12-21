@@ -140,10 +140,10 @@ def test_triage_rows_are_tagged(built):
         assert ">triage · " in row, c["risk"]
     assert svg.count('fill="#fff" stroke=') >= len(spec["cards"])  # hollow median dots
     assert "a triage estimate, order of magnitude only" in svg  # the legend line
-    # A watermark drawn before the rows, behind them, so every screenshot or crop carries it
-    # (maintainer, 2026-12-21).
-    head = svg.split('href="cards/', 1)[0]
-    assert f">{explorer.WATERMARK}<" in head and 'fill-opacity="0.09"' in head
+    # A translucent grey watermark drawn last, over the rows and group bands, so every
+    # screenshot or crop carries it (maintainer, 2026-12-21).
+    tail = svg.rsplit('href="cards/', 1)[1]
+    assert f">{explorer.WATERMARK}<" in tail and 'fill="#555" fill-opacity=' in tail
 
 
 # ---- URL state (D6) ---------------------------------------------------------------------
