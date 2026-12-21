@@ -28,7 +28,7 @@ not modelled either.
 
 ## How the number is made
 
-The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/cyber_health_infrastructure.py`](https://github.com/alecristia/aiwelfare/blob/main/models/cyber_health_infrastructure.py).
 
 ```
 deaths per attack on a provider = US Medicare deaths in hospital attacks, 2016-2021
@@ -42,8 +42,6 @@ AI-added deaths(t)              = deaths/yr at the 2026 level
                                      + AI growth by 2031 × (t − 2026) / 5)
 DALYs = Σ_t AI-added deaths(t) × DALYs per in-hospital death
 ```
-
-The model, with the reasoning behind each fit: [`models/cyber_health_infrastructure.py`](https://github.com/alecristia/aiwelfare/blob/main/models/cyber_health_infrastructure.py).
 
 ## What it rests on
 
@@ -230,6 +228,6 @@ aiwelfare claims risk/cyber-health-infrastructure                             # 
 aiwelfare rerun risk/cyber-health-infrastructure                              # reproduce every number here
 ```
 
-*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
