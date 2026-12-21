@@ -19,7 +19,7 @@ Ransomware attacks on hospitals are common and well recorded, and one careful US
 they kill: when systems go down, patients already admitted die in hospital more often. Scaled to
 the world and to every patient, that is a modest toll each year, and AI adds to it only through
 the extra attacks it makes possible; AI used by defenders is counted only as slowing that rise.
-So even generous assumptions keep this part small. What decides the number is how much AI
+So even generous assumptions keep this part small. Our estimate is driven mostly by how much AI
 progress after 2026 raises the number of successful attacks on hospitals; what could make the
 card large is something this triage does not model: an AI-enabled attack on a power grid or
 other infrastructure that people's lives depend on, for which no source yet estimates deaths.
@@ -230,6 +230,6 @@ aiwelfare claims risk/cyber-health-infrastructure                             # 
 aiwelfare rerun risk/cyber-health-infrastructure                              # reproduce every number here
 ```
 
-*Inputs as of commit `6a8aeb7` · seed 20261125, 100,000 draws*
+*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
