@@ -1366,7 +1366,7 @@
  "provenance": {
   "model": "models/bio_misuse.py",
   "card_source": "cards/bio-misuse.md",
-  "commit": "74b0fc4",
+  "commit": "6838ae6",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000

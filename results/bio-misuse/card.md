@@ -27,7 +27,7 @@ new viruses, state programmes and non-epidemic agents are not modelled.
 
 ## How the number is made
 
-The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/bio_misuse.py`](https://github.com/alecristia/aiwelfare/blob/main/models/bio_misuse.py).
 
 ```
 added deaths/yr if the scenario is fully realised
@@ -38,8 +38,6 @@ realised share(t) = share realised in 2026
                     + (1 − share realised in 2026) × progress by 2031 × (t − 2026) / 5
 DALYs = Σ_t added deaths/yr × realised share counted(t) × DALYs per epidemic death
 ```
-
-The model, with the reasoning behind each fit: [`models/bio_misuse.py`](https://github.com/alecristia/aiwelfare/blob/main/models/bio_misuse.py).
 
 ## What it rests on
 
@@ -222,6 +220,6 @@ aiwelfare claims risk/bio-misuse                            # every claim, with 
 aiwelfare rerun risk/bio-misuse                             # reproduce every number here
 ```
 
-*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
