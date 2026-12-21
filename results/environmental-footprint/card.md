@@ -28,7 +28,7 @@ outside data centres are not counted.
 
 ## How the number is made
 
-The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([why each estimate is a range](https://acristia.org/aiwelfare/index.html#why-a-range)).
+The inputs below are combined by this formula in each of 100,000 simulated futures; the card reports the median and the middle 90% of the results ([how the estimates are made](https://acristia.org/aiwelfare/index.html#method)). The model, with the reasoning behind each fit: [`models/environmental_footprint.py`](https://github.com/alecristia/aiwelfare/blob/main/models/environmental_footprint.py).
 
 ```
 total(t)  = global data-centre electricity: IEA 2024 estimate, then geometric paths to the
@@ -39,8 +39,6 @@ deaths(t) = AI electricity counted under the counterfactual(t)
             × deaths per TWh (one variant per future, D14) × grid trend(t)
 DALYs     = Σ_t deaths(t) × DALYs per death (global GBD ratio)
 ```
-
-The model, with the reasoning behind each fit: [`models/environmental_footprint.py`](https://github.com/alecristia/aiwelfare/blob/main/models/environmental_footprint.py).
 
 ## What it rests on
 
@@ -248,6 +246,6 @@ aiwelfare claims risk/environmental-footprint                      # every claim
 aiwelfare rerun risk/environmental-footprint                       # reproduce every number here
 ```
 
-*Inputs as of commit `74b0fc4` · seed 20261125, 100,000 draws*
+*Inputs as of commit `6838ae6` · seed 20261125, 100,000 draws*
 
 > △ **TRIAGE ESTIMATE: order of magnitude only. Not a full card (D18).**
