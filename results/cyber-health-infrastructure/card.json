@@ -32,8 +32,8 @@
    ]
   }
  },
- "one_line": "AI can help criminals break into hospitals' computer systems; when ransomware shuts a hospital down, patients already on the wards die more often. The measured toll is small; attacks on power grids and other infrastructure, which could be far larger, have no estimate yet.",
- "scope_note": "Global. Deaths of patients in hospital when ransomware hits, from the extra attacks AI makes possible. Ransomware on clinics and other services, attacks on power, water and other critical infrastructure, and AI malfunctions in that infrastructure are not modelled: no source gives deaths for them. AI used by defenders is counted only as slowing the rise in attacks.",
+ "one_line": "Some lives are lost when AI helps criminals shut hospitals down with ransomware, because patients on the wards die more often; the estimate is driven by how fast successful attacks grow, and leaves out attacks on power grids, which could be far larger.",
+ "scope_note": "Deaths of patients in hospital when ransomware hits, from the extra attacks AI makes possible. Ransomware on clinics and other services, attacks on power, water and other critical infrastructure, and AI malfunctions in that infrastructure are not modelled: no source gives deaths for them. AI used by defenders is counted only as slowing the rise in attacks.",
  "geography": "global",
  "window": [
   2027,
@@ -1339,12 +1339,36 @@
  "provenance": {
   "model": "models/cyber_health_infrastructure.py",
   "card_source": "cards/cyber-health-infrastructure.md",
-  "commit": "76d2550",
+  "commit": "6a8aeb7",
   "uncommitted_input_changes": false,
   "seed": 20261125,
   "draws": 100000
  },
  "changelog": [
+  {
+   "commit": "6a8aeb7",
+   "date": "2026-12-21",
+   "change": "Card prose and site text from the maintainer's newcomer read (2026-12-21)",
+   "why": "One-liners say what happens, then what drives the estimate. 'Global.' dropped from scope notes (a remnant of the US-vs-global question). Triage cards no longer print the scope note above the table: its unique content is merged into 'In short'. Clinical AI renamed 'Clinical AI and chatbot medical advice (net)' so chatbots on two cards is explicit (maintainer chose renaming over moving the component). The range explanation and the verdict rule move to the Overview, which is regrouped into four sections; cards link to them. Chart key: hollow circle is the median, log named on the axes, no per-row tobacco ratios, 'not summed' said once. No estimate changes. Cards rebuilt in the next commits."
+  },
+  {
+   "commit": "34118e0",
+   "date": "2026-12-21",
+   "change": "Test the Lancet Commission's even spreading against the forecasters' own timing",
+   "why": "The Commission's 2027-2031 figure for AI comes from spreading forecasters' by-2100 probabilities evenly over 75 years: its choice, not theirs. The tournament it draws on (FRI 2023, now a source) also asked for 2030 and 2050 (claims 060-083). Read as a constant yearly risk within 2023-2030 and 2031-2050, each group's own answers put 0.29-0.49 of the even-spread AI catastrophe probability and 0.06-0.32 of the extinction probability in 2027-2031, so even spreading overstates AI's near term about 2-7x (median forecaster 240M -> 33-89M DALYs). For nuclear catastrophe it fits (ratios 1.1-1.2). Shown in `aiwelfare lancet --threat <id>`; not on the site yet. No card estimate changes."
+  },
+  {
+   "commit": "464ce61",
+   "date": "2026-12-21",
+   "change": "[DATALAD RUNCMD] Read the Lancet Commission's Figure 9 (reference burden by risk) as claims",
+   "why": "=== Do not change lines below === {  \"chain\": [],  \"cmd\": \"uv run --with pdfplumber python related_work/lancet-commission/extract_figure9.py\",  \"dsid\": \"f9163495-71f2-466f-bbb6-97c15416a40c\",  \"exit\": 0,  \"extra_inputs\": [],  \"inputs\": [   \"sources/lancet-2026-commission-21-health\"  ],  \"outputs\": [   \"claims/lancet-commission-ai\"  ],  \"pwd\": \".\" } ^^^ Do not change lines above ^^^"
+  },
+  {
+   "commit": "b42bc8e",
+   "date": "2026-12-21",
+   "change": "Check our baselines against the Lancet Commission's own attributable burden",
+   "why": "The Related work tab set our baselines (GBD attributable burden x 5) beside the Commission's amenable figures, which are 10-100x smaller over 2027-2031. The appendix explains why: amenable is the gap between a plausible worst and best future, which start together in 2026 and pull apart slowly (claims 055-057), not a burden against ideal exposure. So the table now labels the baselines as attributable and explains the difference, and a second table checks each baseline against the quantity that matches it, the Commission's reference-scenario attributable burden (Figure 9, claims 049-054, added by the next commit through datalad run). The ratios (0.53-1.89 per year) follow the Commission's forecast trends (claim 059): the yardstick holds. No card estimate changes."
+  },
   {
    "commit": "76d2550",
    "date": "2026-12-18",
@@ -1380,30 +1404,6 @@
    "date": "2026-12-14",
    "change": "[DATALAD RUNCMD] Extract Saeri et al.'s severity distributions as claims",
    "why": "All 24 subdomains x 2 scenarios x 5 levels (maintainer, 2026-12-14), so cards can show the panel's ratings for their MIT subdomains."
-  },
-  {
-   "commit": "9893015",
-   "date": "2026-12-14",
-   "change": "Saeri et al.: extraction script and the two claims on what the severity levels mean",
-   "why": "The levels mix deaths, money and intangible harm (p. 8); every card that shows the panel's ratings cites these two claims as its caveat."
-  },
-  {
-   "commit": "0f9074f",
-   "date": "2026-12-10",
-   "change": "`aiwelfare index entry/<key>`: an MIT entry's text, page and framework",
-   "why": "Why: to judge a mapping decision, a reader needs what the framework says, not only the risk's one-line name. The mapping script now also writes each entry's description, page and additional evidence, and each framework's full reference, from the database (CC BY 4.0, with attribution). `aiwelfare index entry/<key>` shows one entry in full, labelled quoted or possibly paraphrased; `index risk/<id> --text` adds the text to a card's list. The text stays off the cards and the website (maintainer)."
-  },
-  {
-   "commit": "ad92641",
-   "date": "2026-12-10",
-   "change": "Conflict card keeps only political 4.1 entries of the MIT repository",
-   "why": "Why: subdomain 4.1 (disinformation, surveillance, influence) sent every entry to the conflict card by default, so general disinformation, deepfakes and persuasion counted as conflict and power concentration. The maintainer decided (2026-12-10) that the conflict card keeps only entries about politics, elections or repression."
-  },
-  {
-   "commit": "a1a8245",
-   "date": "2026-12-10",
-   "change": "Map the MIT AI Risk Repository v4 to the cards (D3, amended: causes and mechanisms are not mapped); add a Related work tab",
-   "why": "Every one of the repository's 1,835 entries now has a destination, so the cards' coverage can be checked: five gaps, each assigned to an existing card or a scope cut by the maintainer. The new website tab shows how often frameworks name each card's pathways, the Lancet Commission's figure and why it cannot be checked against the cards, and a place for Saeri et al.'s expert severity estimates, whose paper and data are registered here. openpyxl reads the repository's spreadsheet."
   }
  ]
 }
