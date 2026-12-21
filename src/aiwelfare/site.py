@@ -622,11 +622,54 @@ The columns are set side by side, not compared, and never added.
 <strong>†</strong> For malicious use of AI and nuclear conflict the Commission models a constant
 yearly risk from forecasters' probabilities, so its own equations give {w0}–{w1}: the figure is for
 the pessimistic forecaster behind its headline, with the median forecaster in brackets.
-<strong>*</strong> For the other threats the Commission publishes only the 2025–2100 total; its
-plausible best and worst futures drift apart over time, so the total cannot be divided by years.
-We have requested its results by year from IHME ({t["requested_on"]}).
+<strong>*</strong> For the other threats the Commission publishes only the 2025–2100 total, and
+it cannot be divided by years: its plausible best and worst futures start from the same 2025
+forecast and pull apart only from 2026, as fast as history allows (for air pollution, over 50
+years; claims <code>lancet-commission-ai-055</code>–<code>057</code>), so the gap is small in the
+first years. We have requested its results by year from IHME
+({t["requested_on"]}).
+<strong>Amenable is not attributable.</strong> A baseline here is GBD's burden attributable to a
+risk factor: the health lost against a world at the ideal exposure. The Commission's figure for
+the same risk is the gap between two realistic futures, both of which keep most of the exposure,
+so it is far smaller, especially in the first years; the next table checks the baselines against
+the Commission's own attributable burden instead. For malicious use of AI and nuclear conflict,
+the Commission's best future has no burden at all, so its figure is the whole expected burden in
+a pessimistic forecaster's world (claim <code>lancet-commission-ai-016</code>): the closest
+thing it offers to a card's estimate.
 <strong>Left out</strong>, because nothing here corresponds to them: {left}. They include the
 Commission's three largest threats, {big}.</p>"""
+
+
+def lancet_baselines_table(root: Path, spec: dict) -> str:
+    """Our baselines beside the Commission's reference-scenario attributable burden (Figure 9)."""
+    from .dotplot import fmt
+
+    t = lancet.reference_check(data.load(root))
+    w0, w1 = t["rows"][0]["theirs_window"]
+    rows = "".join(
+        f"<tr><td>{html.escape(r['label'][:1].upper() + r['label'][1:])}</td>"
+        f"<td>{lancet.fmt_theirs(r['theirs_cumulative'])}</td>"
+        f"<td>{fmt(r['theirs_per_year'])}</td>"
+        f"<td>{fmt(r['ours_per_year'])}</td>"
+        f"<td>{r['ratio']:.2f}</td>"
+        f'<td class="small"><code>{r["claim"]}</code></td></tr>'
+        for r in t["rows"]
+    )
+    year = t["rows"][0]["ours_year"]
+    return f"""<table class="lancet">
+<thead><tr><th>Risk factor (GBD level 2)</th><th>Commission, reference scenario,
+{w0}–{w1}</th><th>Theirs, per year (average)</th><th>Ours: GBD {year}, per year</th>
+<th>Theirs ÷ ours</th><th>Claim</th></tr></thead>
+<tbody>{rows}</tbody></table>
+<p class="small"><strong>Reading the table.</strong> Both columns are DALYs attributable to the
+risk factor in GBD's sense, worldwide. The Commission's are read from its Figure 9, which prints
+no numbers: each value is the length of the bar, read by script from the figure's drawing (exact
+to the drawing, but worth checking against IHME's numbers, which we have requested). Its
+cumulative figure is spread evenly over its {w1 - w0 + 1} years. A ratio below 1 means the
+Commission forecasts the burden to fall over the century, above 1 to rise: in its reference
+scenario most risks decline, while high fasting plasma glucose rises (claim
+<code>{t["trends_claim"]}</code>). Over {lancet.WINDOW[0]}–{lancet.WINDOW[1]} its burden is close
+to today's, so holding GBD {year} for five years is a reasonable yardstick.</p>"""
 
 
 def related_work_section(root: Path, spec: dict) -> str:
@@ -634,6 +677,7 @@ def related_work_section(root: Path, spec: dict) -> str:
     out = markdown(text)
     for marker, fn in (
         ("{{lancet_table}}", lancet_table),
+        ("{{lancet_baselines_table}}", lancet_baselines_table),
         ("{{mit_table}}", mit_table),
         ("{{saeri_table}}", saeri_table),
     ):

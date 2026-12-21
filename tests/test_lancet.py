@@ -70,6 +70,29 @@ def test_threat_table_follows_the_mapping():
     assert [r["threat"] for r in json.loads(out.output)["rows"]] == [r["threat"] for r in t["rows"]]
 
 
+def test_reference_check_covers_every_baseline_and_matches_its_claims():
+    """Each baseline has one Figure 9 claim beside it; per-year values are the cumulative figure
+    over the claim's own years, and the ratio is theirs over ours; the CLI and the site show it."""
+    ds = data.load(ROOT)
+    t = lancet.reference_check(ds)
+    assert {r["baseline"] for r in t["rows"]} == set(ds.baselines)
+    for r in t["rows"]:
+        c = ds.claims[r["claim"]]
+        years = c["time_window"]["end"] - c["time_window"]["start"] + 1
+        assert r["theirs_per_year"] == pytest.approx(c["value"]["point"] * 1e6 / years)
+        assert r["ours_per_year"] == ds.baselines[r["baseline"]]["dalys_per_year"]
+        assert r["ratio"] == pytest.approx(r["theirs_per_year"] / r["ours_per_year"])
+        assert 0.3 < r["ratio"] < 3  # same quantity, so the same order of magnitude
+    out = CliRunner().invoke(app, ["lancet", "--json"])
+    assert out.exit_code == 0, out.output
+    assert json.loads(out.output)["reference_check"]["rows"] == json.loads(json.dumps(t["rows"]))
+    from aiwelfare import site
+
+    html_out = site.lancet_baselines_table(ROOT, {"cards": []})
+    for r in t["rows"]:
+        assert r["claim"] in html_out
+
+
 def test_compressed_data_quotes_must_be_whole_rows(tmp_path):
     f = tmp_path / "table.csv.gz"
     with gzip.open(f, "wt") as g:

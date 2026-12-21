@@ -1,0 +1,16 @@
+id: lancet-commission-ai-056
+risk: lancet-commission-ai
+claim_type: qualitative
+source: lancet-2026-commission-21-health-appendix
+locator:
+  page: 101 (PDF p. 102)
+  section: '2.3 Constrained dynamical model'
+quote: 'Thus, the exposure-maximizing scenario begins in 2026.'
+quantity: scenario_construction
+description: 'The best and worst trajectories start from the reference values of 2024 and 2025 and depart from them only from 2026, so the gap between the two futures starts near zero.'
+units: not applicable
+geography: global
+evidence_type: epidemiological-model
+evidence_basis: modelled
+extracted_by: Claude Code (Opus 5.5), for review
+extracted_on: '2026-12-21'

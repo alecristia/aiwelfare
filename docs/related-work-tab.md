@@ -12,6 +12,10 @@ So the table below does not compare or check: it sets the Commission's numbers b
 
 {{lancet_table}}
 
+**Checking our baselines.** The Commission also publishes, for its most likely future, the burden attributable to each GBD risk factor over 2025–2100 (its Figure 9): the same quantity as our baselines, from another source. Where the two agree, the yardstick the cards are measured against is confirmed; where they differ, the Commission's forecast trend says why.
+
+{{lancet_baselines_table}}
+
 Every number is a claim with a page and a quote, or comes from a card; how the five-year figures for AI and nuclear conflict were computed, and why each threat sits beside what it does: [the reference page](REPO/blob/main/docs/reference/lancet-commission-ai.md) and [the mapping](REPO/blob/main/related_work/lancet-commission/threats.yaml).
 
 <a id="related-mit"></a>
