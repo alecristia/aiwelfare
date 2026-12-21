@@ -1,0 +1,28 @@
+id: lancet-commission-ai-050
+risk: lancet-commission-ai
+claim_type: estimate
+source: lancet-2026-commission-21-health
+locator:
+  page: 1617 (PDF p. 15)
+  figure: 'Figure 9, bar Malnutrition (total of all causes)'
+quote: 'Malnutrition'
+quantity: reference_attributable_dalys_by_risk_2025_2100
+description: 'The Commission''s reference scenario: cumulative DALYs attributable to malnutrition (a GBD level-2 risk factor), worldwide, 2025-2100.'
+value:
+  point: 11630
+units: million DALYs, cumulative
+geography: global
+time_window:
+  start: 2025
+  end: 2100
+  per: period
+counterfactual: not-applicable
+conditions: 'Reference scenario (most likely future); attributable burden, i.e. against the theoretical minimum exposure, as in GBD. No uncertainty interval is shown.'
+evidence_type: epidemiological-model
+evidence_basis: modelled
+tags:
+- figure-9
+- baseline/child-maternal-malnutrition
+notes: 'Row label quoted (a figure has no prose). The figure prints no numbers: the value is the bar''s length, read by script from the PDF''s vector drawing (axis labels 0 and 25 at x = 155.25 and 467.96 pt; the label 10 falls at 10.000), rounded to 10 million. Worth checking against IHME''s own numbers, which were requested in December 2026.'
+extracted_by: Script related_work/lancet-commission/extract_figure9.py (written by Claude Code, Opus 5.5), for review
+extracted_on: '2026-12-21'
