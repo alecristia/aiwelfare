@@ -123,16 +123,19 @@ per case.</li>
 <li id="why-a-range"><strong>Why each estimate is a range.</strong> Every input to a card's
 model is uncertain: studies disagree, measure something close to but not exactly what the model
 needs, or do not exist (the input is then speculation, flagged on the card). So each input is a
-range fitted to the claims it cites, not one value. The model simulates {engine.DEFAULT_DRAWS:,} possible
-futures; in each, every input takes one value from its range and the card's formula combines
-them, giving one number per future. The circle on the chart is the median
-future: half the futures give a larger number, half a smaller one. The line covers the middle 90% of futures: the
-uncertainty of all the inputs together, so a wide line means the evidence leaves the size open.
-The diamond is the <em>expected value</em>: the average over all the futures, so a rare future
-with a very large toll counts in proportion to its chance. Where most futures are mild but a few
-are catastrophic, as for a deliberate epidemic, the expected value sits well above the median;
-the line is dashed when the rarest 5% of futures make up more than half of it. Each card's
-comparison with the grey reference lines uses the expected value, because it is the one that
+range fitted to the claims it cites, not one value.</li>
+<li id="futures"><strong>Simulated futures.</strong> The model simulates
+{engine.DEFAULT_DRAWS:,} possible futures. In each, every input takes one value from its range,
+and the card's formula combines them into one number for that future.</li>
+<li id="reading-the-chart"><strong>Reading the chart.</strong> The circle is the
+<em>median</em> future: half the futures give a larger number, half a smaller one. The line
+covers the middle 90% of futures: the uncertainty of all the inputs together, so a wide line
+means the evidence leaves the size open.</li>
+<li id="expected-value"><strong>The expected value.</strong> The diamond is the average over
+all the futures, so a rare future with a very large toll counts in proportion to its chance.
+Where most futures are mild but a few are catastrophic, as for a deliberate epidemic, it sits
+well above the median; the line is dashed when the rarest 5% of futures make up more than half of
+it. Each card's comparison with the grey reference lines uses the expected value, because it
 weighs rare disasters.</li>
 <li id="verdicts"><strong>How each card's verdict is set.</strong> Every card is a triage
 estimate, and a fixed rule gives it one of three verdicts from its 90% range. For a card that
