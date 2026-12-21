@@ -415,6 +415,7 @@ def test_results_tab_first_chart_above_cards_and_no_filters(built):
     assert 'class="reset"' not in index and "open-only" not in index
     assert "open-weight" not in index.split('id="about"')[1].split("</section>")[0]
     assert index.index('id="left-out"') < index.index('id="sliders"')
+    assert index.index('id="sliders"') < index.index('id="chart-assumptions"')  # inputs first
     assert 'name="filter"' not in index and "Nine cards are planned" not in index
     assert "Why each estimate is a range" in index  # the variability is explained by the sliders
     assert (built / "assets/tabs.js").exists()
@@ -468,3 +469,13 @@ def test_reader_feedback_of_2026_12_21(built):
         'href="index.html#results">Back to the canonical'
         in (built / "assets/explorer.js").read_text()
     )
+
+
+def test_sliders_follow_the_chart_order(built):
+    spec = _spec(built)
+    cf = spec["default_counterfactual"]
+    rows = [r["risk"] for _, m in explorer.ordered(explorer.canonical_rows(spec, cf)) for r in m]
+    assert spec["chart_order"] == rows
+    assert "spec.chart_order" in (built / "assets/explorer.js").read_text()
+    page = (built / "cards/bio-misuse.html").read_text()
+    assert "Switch the comparison in the <a" in page

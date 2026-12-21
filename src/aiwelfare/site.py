@@ -897,14 +897,15 @@ or come back to exactly this chart.</p>
 value, as <code>aiwelfare whatif --set</code> does. Its uncertainty is gone (see
 <a href="#why-a-range">why each estimate is a range</a>), so the bar usually
 narrows; what remains comes from the other inputs. Inputs are listed by how much they move the
-estimate, largest first (★ = top three, from <code>aiwelfare cruxes</code>). The chart below
-updates as you change them, under the comparison chosen on the <a href="#results">Results</a> tab.</p>
-<div class="banner settings settings-banner" hidden></div>
-<figure id="chart-assumptions" class="chart">{svg}</figure>
+estimate, largest first (★ = top three, from <code>aiwelfare cruxes</code>); the cards are in
+the chart's order. The chart below the sliders updates as you change them, under the comparison
+chosen on the <a href="#results">Results</a> tab.</p>
 <div id="sliders" class="sliders"><p class="status" id="sliders-note">The sliders appear once
 Python has loaded in your browser. If this page was opened as a file, they need the folder served:
 <code>python -m http.server --directory site</code>, then open
 <code>http://localhost:8000</code>.</p></div>
+<div class="banner settings settings-banner" hidden></div>
+<figure id="chart-assumptions" class="chart">{svg}</figure>
 </div>
 
 <div class="tab-panel" id="related-work">
@@ -934,7 +935,7 @@ def card_page(root: Path, c: dict, spec: dict, src_dir: Path) -> str:
     body = (
         f'<p class="small">Card built by <code>aiwelfare build card risk/{c["risk"]}</code>; '
         f"DALYs {w0}–{w1}, compared with {html.escape(c['counterfactual_label'])}. "
-        f'Switch the comparison on the <a href="../index.html#results">Results</a> tab, or '
+        f'Switch the comparison in the <a href="../index.html#results">Results</a> tab, or '
         f'<a href="../index.html#assume-{c["risk"]}">change this card\'s assumptions</a>.</p>\n'
         + body
     )
@@ -985,6 +986,13 @@ def build_one(root: Path, out: Path, allow_regional: bool = False) -> dict:
     _clean(out)
     _write_assets(out)
     spec["py_files"] = _write_python(ds, out, spec)
+    spec["chart_order"] = [  # the default chart's rows, top to bottom: the sliders follow it
+        r["risk"]
+        for _, members in explorer.ordered(
+            explorer.canonical_rows(spec, spec["default_counterfactual"])
+        )
+        for r in members
+    ]
     (out / "data").mkdir()
     (out / "data/spec.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
     (out / "data/claims.json").write_text(

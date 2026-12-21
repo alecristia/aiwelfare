@@ -79,11 +79,16 @@
 
   const sliders = $("sliders");
   const note = $("sliders-note");
-  spec.cards.forEach((card, k) => {
+  // Same order as the rows of the default chart (spec.chart_order), so the two can be read together.
+  const rank = (c) => {
+    const i = (spec.chart_order || []).indexOf(c.risk);
+    return i < 0 ? Infinity : i;
+  };
+  [...spec.cards].sort((a, b) => rank(a) - rank(b)).forEach((card, k) => {
     const d = document.createElement("details");
     d.id = "assume-" + card.risk;
     d.open = k === 0;
-    d.innerHTML = `<summary>${card.title}</summary><p class="small"><a href="${card.href}">Open the card</a>: ` +
+    d.innerHTML = `<summary>${card.title}</summary><p class="small"><a href="${card.href}" target="_blank" rel="noopener">Open the card</a>: ` +
       "how the number is made, and the sources behind each input.</p>";
     const more = document.createElement("details");
     more.innerHTML = "<summary>More parameters</summary>";
@@ -193,7 +198,7 @@ def _update(q):
     const startQuery = location.search.replace(/^\?/, "");
     status.textContent = "Computing…";
     apply(JSON.parse(py.runPython(`_update(${JSON.stringify(startQuery)})`)));
-    if (note) note.textContent = "Ready: fix any input below; the chart above updates.";
+    if (note) note.textContent = "Ready: fix any input below; the chart under the sliders updates.";
     status.textContent = `Ready. Computed in your browser: ${spec.draws.toLocaleString()} draws, seed ${spec.seed}, same code as the CLI.`;
     status.classList.remove("warn");
     if (JSON.parse(diffs).length) {
