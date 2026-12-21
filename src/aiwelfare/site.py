@@ -72,7 +72,8 @@ its card, which shows how the number is made, the inputs and the sources behind 
 <a href="#assumptions">Change the assumptions</a> lets you rerun every estimate with your own
 values; <a href="#references">References</a> lists every source, with the cards that use it; and
 <a href="#related-work">Related work</a> sets these estimates beside other attempts to size AI's
-risks: the <em>Lancet</em> Commission's, the MIT AI Risk Repository and a survey of experts.</li>
+risks: the <em>Lancet</em> Commission's, the MIT AI Risk Repository, a survey of experts and
+Rethink Priorities' cost-effectiveness model.</li>
 <li><strong>Check it yourself.</strong> Every number on this site traces back to a short quote
 from its source: on a card, each input lists the claims it rests on, and each claim gives the
 quote and the page it comes from. Nothing is computed here that you cannot recompute: code, data
