@@ -1,0 +1,30 @@
+id: rp-2023-ccm-xrisk-model
+title: "CCM Existential Risk Mitigation Model"
+authors: ["Rethink Priorities"]
+publisher: Rethink Priorities (Google Doc linked from the CCM overview post)
+type: commentary
+evidence_date: "2023"
+published: "2023-11"
+version: "v0.2.0, exported to Markdown by the maintainer from the Google Doc, 2026-12-22. Not dated in the document; v0.2.0 matches the public code (commit ffdde01, 2023-11-28)."
+accessed: 2026-12-22
+url: https://docs.google.com/document/d/1hCD3p1qbq9HY360N5Owjt691GmYH44uFY23rCqU2vmk/
+landing_page: https://rethinkpriorities.org/publications/rethink-priorities-cross-cause-cost-effectiveness-model-introduction-and-overview
+redistribution: url-only
+sha256: d2699cfbcf41710f1b7f560cae9c42f860a1551ae4e1cf620900b681e09927e6
+evidence_basis: [modelled]
+author_interests:
+  - kind: none-identified
+    note: >
+      Rethink Priorities, a research non-profit that advises foundations on where to give,
+      including on existential-risk work. No authors named in the document.
+notes: >
+  Documentation of the existential-risk sub-model of Rethink Priorities' Cross-Cause
+  Cost-Effectiveness Model: two effects (averting non-extinction catastrophes, delaying
+  extinction), the parameter list, and the sampling method. It describes the parameters but
+  gives no values or sources for them: not the yearly extinction risk by type, the
+  catastrophe-to-extinction ratios or the share of people who die. The Google Doc needs a
+  login; the file was exported by the maintainer, so the checksum is of that export. It is a
+  Markdown file but is annexed, not committed to git, because it may not be redistributed.
+  Private source: no URL can provide this export, so its only copies are the maintainer's
+  computer and the encrypted Dropbox remote (docs/sources.md, section 6).
+  Read for docs/reference/rp-ccm-triangulation.md.
