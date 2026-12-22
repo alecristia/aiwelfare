@@ -1,0 +1,26 @@
+id: rp-2023-ccm-code
+title: "Cross-Cause Cost-Effectiveness Model (public code, v0.2.0)"
+authors: ["Derek Shiller", "Rethink Priorities"]
+publisher: Rethink Priorities (GitHub)
+type: dataset
+evidence_date: "2023"
+published: "2023-11-28"
+version: "Commit ffdde0184f79382a043893ebc77a95acc695fa0c ('squashed git history from v0.2.0'), the repository's only commit, as of 2026-12-22. Source archive from GitHub."
+accessed: 2026-12-22
+url: https://github.com/rethinkpriorities/cross-cause-cost-effectiveness-model-public/archive/ffdde0184f79382a043893ebc77a95acc695fa0c.tar.gz
+landing_page: https://github.com/rethinkpriorities/cross-cause-cost-effectiveness-model-public
+redistribution: url-only
+sha256: d996560da267942f3cf552a602fe50926adc20e716248cb0c2f105d2430aefe4
+evidence_basis: [modelled, expert-judgement]
+author_interests:
+  - kind: none-identified
+    note: >
+      Rethink Priorities, a research non-profit that advises foundations on where to give,
+      including on existential-risk work. The commit is by Derek Shiller; the overview post
+      names eight people as designers and writers of the model.
+notes: >
+  Python core (ccm/), API and web front end of the CCM. The repository states no licence,
+  so no code from it is copied into this repo; only parameter values are cited, by file and
+  line (e.g. ccm/world/longterm_params.py: catastrophe-to-extinction ratios, share of people
+  who die per catastrophe type; data/projects/xrisk_df.csv: yearly extinction risk by type,
+  2023-2121, with no stated source). Read for docs/reference/rp-ccm-triangulation.md.
