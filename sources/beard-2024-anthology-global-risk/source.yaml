@@ -11,7 +11,7 @@ url: https://books.openbookpublishers.com/10.11647/obp.0360.pdf
 landing_page: https://doi.org/10.11647/OBP.0360
 doi: 10.11647/OBP.0360
 license: CC BY-NC 4.0
-redistribution: url-only
+redistribution: open
 sha256: 8b47e62e3b0d6d99a37caaf568abe0d831654140607373b45e7262467964daf5
 evidence_basis: [expert-judgement]
 author_interests:
@@ -24,8 +24,6 @@ notes: >
   Evaluation of Methods Currently Used to Quantify the Likelihood of Existential Hazards",
   a reprint of their article in Futures 115 (2020) 102469, doi:10.1016/j.futures.2019.102469.
   No claims are extracted from it; it is read for docs/reference/quality-tools-review.md.
-  evidence_date is that article's year. Handled like the private sources, as the maintainer
-  asked: annexed, not reshared. The book itself states a CC BY-NC 4.0 licence, so sharing it
-  non-commercially with attribution would be allowed. The publisher's site refuses automated
-  downloads, so the copies are the maintainer's computer and, once copied, the encrypted
-  Dropbox remote (docs/sources.md, section 6).
+  evidence_date is that article's year. The book is open access and may be shared
+  non-commercially with attribution. The publisher's site refuses automated downloads, so
+  fetch it by hand from the landing page; it is not in the private Dropbox storage.

@@ -95,10 +95,7 @@ Harms that fall inside a card but outside DALYs (e.g. loss of rights under autoc
 3. **Then: a separate agent proposes an evaluation framework** for this kind of work, from the meta-analysis tools and this review (the maintainer's plan; no brief written yet). The review deliberately proposes none and does not score this project.
 4. **Separate effort, not planned:** quality problems specific to reviews done by AI.
 
-**Left from the same session:**
-- **Dropbox copy of the book** (needs the maintainer's passphrase): `git annex copy --to dropbox sources/beard-2024-anthology-global-risk`.
-- **`docs/outreach/report.pdf` is out of date:** the six `@claude` notes in `report.qmd` were addressed and `report.md` rendered, but this computer has neither LaTeX nor `rsvg-convert`. The site banner links to the PDF, so render it before the next site release (`docs/outreach/README.md`).
-- **One sentence of the report to revise (maintainer):** the introduction says the search for tools equivalent to quality assessments for meta-analyses "failed". The review found partial equivalents.
+**Report, same day:** the six `@claude` notes are addressed; the stress-test table is now a dot grid (`report.verdict_figure`: size is the verdict, colour the direction, pale means unchanged; the maintainer's idea); LaTeX (TinyTeX) and `rsvg-convert` are installed on this computer, so `report.pdf` can be rendered here. `sources/Longtermist funding landscape.xlsx` stays uncommitted for now (maintainer).
 
 **Next session (note of 2026-12-18).**
 1. **First, check what the maintainer committed.** Left uncommitted on `main` at the end of 2026-12-18:
@@ -240,8 +237,8 @@ Session time, estimated from the first and last commit of each day (all branches
 | 2026-12-18 | 08:58 → 10:55 (session log; branch `lancet-comparison`, PR #23) | Outreach report cited through `references.bib` (APA 7); *Lancet* Commission: its AI and nuclear figures over 2027–2031 with its own equations, life table and population as claims, its 17 threats set beside the cards and baselines on the Related work tab and every card; IHME data request drafted | ~2 h |
 | 2026-12-21 | 15:20 → 17:55 (system clock) | *Lancet* threats vs baselines: the gap sized, then the PDFs read (key imported on this computer) and the Commission used to check baselines and cards (`docs/reference/lancet-triangulation.md`); Figure 9 as claims and the "Checking our baselines" table (PR #25); the forecasters' own timing vs even spreading, and site changes from the maintainer's review (PR #26); then the traceability pass with the maintainer (newcomer read of the local site: card prose, overview sections, chart key, verdict rule; cards rebuilt, no estimate changed) and a pointer to Rethink Priorities' model | ~2.6 h by the clock (step-by-step estimates during the session added up to more; the clock is the better record) |
 | 2026-12-22 | ~30 min (maintainer's estimate) | Rethink Priorities' CCM read (code and x-risk documentation, all risk types) and set beside the bio and conflict cards (`docs/reference/rp-ccm-triangulation.md`); two sources registered (the documentation as a private source, in Dropbox); Related work tab and paper section 3.5 updated; questions for RP logged, not sent | ~0.5 h |
-| 2026-12-24 | 13:18 → 14:25 (system clock) | Roadmap total and stale entries corrected; explorer's "Return to the default values" button; brief and literature review on quality tools for "review + estimation" (`docs/reference/quality-tools-review.md`); the maintainer's notes in the report addressed (abstract, Figure 1, forecasting, triangulation methods, cross-references) | ~1.1 h |
-| **Total** | | | **~35.7–36.7 h over eleven recorded days** (days without a row, such as 2026-12-14, not counted) |
+| 2026-12-24 | 13:18 → 14:35 (system clock) | Roadmap total and stale entries corrected; explorer's "Return to the default values" button; brief and literature review on quality tools for "review + estimation" (`docs/reference/quality-tools-review.md`); the maintainer's notes in the report addressed (abstract, Figure 1, forecasting, triangulation methods, cross-references, dot grid) | ~1.3 h |
+| **Total** | | | **~35.9–36.9 h over eleven recorded days** (days without a row, such as 2026-12-14, not counted) |
 
 Speed for planning: with the pipeline in place, a triage card takes about 15–60 minutes; a round of site changes about 30–60 minutes; filing and using a supplied paper about 30–45 minutes.
 

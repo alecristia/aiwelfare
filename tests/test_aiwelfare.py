@@ -716,3 +716,24 @@ def test_literature_command_matches_the_card():
     assert out["saeri"] == literature.saeri(ds, "chatbots-mental-health")
     assert out["saeri"]["not_rated"] == ["X.1"]
     assert [t["threat"] for t in out["lancet"]["threats"]] == ["poor-mental-health"]
+
+
+def test_verdict_grid_matches_the_stress_test():
+    """The report's dot grid: every changed verdict is marked, unknown has no direction, and the
+    cards are ordered by how often their verdict changes."""
+    from aiwelfare import report
+
+    r = report.load(ROOT)
+    keys = ("deciding_low", "deciding_high", "speculation_down", "speculation_up")
+    results = report.stress_all(r)
+    grid = {row["risk"]: row for row in report.verdict_grid(r, results)}
+    assert len(grid) == len(r["cards"])
+    for res in results:
+        row = grid[res["risk"]]
+        assert row["cells"][0]["verdict"] == r["by_id"][res["risk"]]["triage"]["verdict"]
+        for key, cell in zip(keys, row["cells"][1:], strict=True):
+            assert (cell["changed"] if cell else False) == res["changed"][key]
+        for c in filter(None, row["cells"]):
+            assert (c["verdict"] == "unknown") == (c["direction"] is None)
+    changes = [row["changes"] for row in grid.values()]
+    assert changes == sorted(changes, reverse=True)

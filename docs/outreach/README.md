@@ -6,7 +6,7 @@
 
 ## Cross-references
 
-Sections, tables and figures are numbered by Quarto. Refer to them as `@sec-checks`, `@tbl-stress` or `@fig-search`, never by a typed number, and give a new section an ID (`{#sec-...}`). `number-headings.lua` writes the section numbers into the Markdown output, which Quarto leaves out.
+Sections, tables and figures are numbered by Quarto. Refer to them as `@sec-checks`, `@tbl-estimates` or `@fig-search`, never by a typed number, and give a new section an ID (`{#sec-...}`). `number-headings.lua` writes the section numbers into the Markdown output, which Quarto leaves out.
 
 ## Rendering
 

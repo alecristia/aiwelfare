@@ -55,7 +55,7 @@ sae_lo, sae_hi = f"{sae_cat[0]:.0f}%", f"{sae_cat[-1]:.0f}%"
 sae_env = sae["6.6"]["bau"]
 sae_env_low = f"{sae_env['negligible']['mid'] + sae_env['minor']['mid']:.0f}%"
 
-# The Lancet Commission's 17 threats, ranked by cumulative amenable DALYs 2025-2100 (its @tbl-stress,
+# The Lancet Commission's 17 threats, ranked by cumulative amenable DALYs 2025-2100 (its Table 2,
 # claims tagged table-2 in claims/lancet-commission-ai/; values in millions).
 lancet_t2 = sorted(
     (c for c in r["ds"].claims.values() if "table-2" in (c.get("tags") or [])),
@@ -149,13 +149,13 @@ Path("figures/funnel-plot.svg").write_text(flowcharts.funnel_plot())
 
 ::: {#fig-pyramid layout-ncol=1}
 
-![The pyramid of evidence. Image: Daphne Morrow, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MEDRS_Pyramid_of_evidence_2.png).](figures/MEDRS_Pyramid_of_evidence_2.png){#fig-pyramid-tiers}
+![The pyramid of evidence. Image: Daphne Morrow, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MEDRS_Pyramid_of_evidence_2.png).](figures/MEDRS_Pyramid_of_evidence_2.png){#fig-pyramid-tiers width=75%}
 
-![Four questions about the quality of a meta-analysis, and tools that help answer them.](figures/meta-analysis-tools.svg){#fig-pyramid-tools}
+![Four questions about the quality of a meta-analysis, and tools that help answer them.](figures/meta-analysis-tools.svg){#fig-pyramid-tools width=85%}
 
-![How a funnel plot shows a field's bias. Schematic, with invented points.](figures/funnel-plot.svg){#fig-pyramid-funnel}
+![How a funnel plot shows a field's bias. Schematic, with invented points.](figures/funnel-plot.svg){#fig-pyramid-funnel width=75%}
 
-Evidence in medicine, and how the quality of its top tier is judged. (a) From background information and expert opinion at the base, through individual studies of increasing quality, to systematic reviews and meta-analyses at the top. (b) Being at the top is no guarantee of quality, so tools exist to check the reporting [PRISMA, @page2021], each study [for trials, RoB 2, @sterne2019], the field as a whole [funnel plot, @egger1997; p-curve, @simonsohn2014], and the conclusion [GRADE, @guyatt2008; AMSTAR 2, @shea2017]. (c) Each point is one study. Without bias, small studies scatter evenly around the average effect. When small studies with weak results go unpublished (dotted points), one side of the funnel looks empty and the average is too high.
+Evidence in medicine, and how the quality of its top tier is judged. (b) Tools exist to check a meta-analysis's reporting [PRISMA, @page2021], each study [for trials, RoB 2, @sterne2019], the field [funnel plot, @egger1997; p-curve, @simonsohn2014] and the conclusion [GRADE, @guyatt2008; AMSTAR 2, @shea2017]. (c) Each point is a study. When weak results from small studies go unpublished (dotted), one side of the funnel looks empty and the average is too high.
 :::
 
 Meta-analysis is a technique consisting of a systematic review of the literature, which includes evaluating risk of bias for each study and the domain as a whole, as well as the extraction of information that can be quantitatively integrated. Among the crown jewels of meta-analytic research is the link between aspirin and heart stroke risk, an association that is so weak that many, even large, studies failed to detect an effect [@att2002]. That technique is so well-developed that there are even tools that help us diagnose domain-wide failures in a body of literature: For instance, using a quantitative tool called funnel plot (@fig-pyramid-funnel), cognitive psychologists were able to demonstrate that an effect popularized under the name of romantic priming was likely an artefact of publication bias [@shanks2015]. The recipe for creating meta-analyses has now been rather standardized, allowing for instance the emergence of Community-Augmented Meta-Analyses (CAMAs), where responsibility for data input and analyses can be distributed across a scientific community [@tsuji2014]. 
@@ -177,7 +177,7 @@ My vision was that consumers would be most interested in *interrogating* specifi
 
 The implementation is currently 100% AI. An AI agent (Claude Opus 5.5) researched, modelled and wrote every card under my direction, in about 25–27 hours of session time over six days, to yield a triage-level estimate based on superficial (i.e. not deep) research. A main instruction given to the agent is to keep extraction of parameters apart from judgement, and to take note where there is disagreement in the literature (e.g., two types of experts yielding very different parameters). The scale of this literature (and our resulting set of files) makes me think that other consumers may also use agents to work with this tool, and I included instructions to this end. Next, I wanted to find ways of triangulating the results and/or checking content, which meant about 8 additional hours logged by the agent. 
 
-Importantly, I claim no expertise in AI risk and safety, and as I describe below, I was unable to verify even one section of one of the formulas of one of the cards. My efforts to use AI to triangulate even one of the estimates against extant published work, and to find scientific tools equivalent to the quality assessments for meta-analyses also failed. Thus, I do not think the *estimates* provided are the most useful aspect of this project, and should not be taken at face value. At present, this is at best a conversation and thinking tool, and I showcase a couple of ways in which I used it below.
+Importantly, I claim no expertise in AI risk and safety, and as I describe below, I was unable to verify even one section of one of the formulas of one of the cards. My efforts to use AI to triangulate even one of the estimates against extant published work also failed, and a search for scientific tools equivalent to the quality assessments for meta-analyses found only partial equivalents. Thus, I do not think the *estimates* provided are the most useful aspect of this project, and should not be taken at face value. At present, this is at best a conversation and thinking tool, and I showcase a couple of ways in which I used it below.
 
 Before moving on to describing how this tool was built and laying out initial results, I wanted to draw readers' attention to several previous reports that are particularly relevant. The *Lancet* Commission on 21st Century Global Threats to Health [@murray2026], led by the Institute for Health Metrics and Evaluation (IHME), which produces the Global Burden of Disease study, set out to estimate how much health is at stake from `{python} lancet_n` threats, from air pollution and obesity to nuclear conflict and AI, over the rest of the century. Its unit is the "amenable" DALY: the gap between a plausible worst and a plausible best future, summed over 2025–2100, which measures how much policy could change. Its largest figures are for `{python} lancet_top[0][0]` (`{python} lancet_top[0][1]` DALYs), `{python} lancet_top[1][0]` (`{python} lancet_top[1][1]`) and `{python} lancet_top[2][0]` (`{python} lancet_top[2][1]`); malicious use of AI comes `{python} ORDINAL[lancet_ai_rank]`. It reports 10.4 billion "amenable" DALYs for malicious use of AI over 2025–2100. It is particularly interesting because its lengthy appendix details how these estimations were made. Some of their design and scope choices are different from the ones used in the present report. Therefore, in one section of the website, we juxtapose the two estimates.
 
@@ -378,7 +378,7 @@ A result is flagged as **tail-dominated** if the top 5% of simulated futures con
 - **Deciding input fixed.** The card's deciding parameter is fixed at the 5th, then the 95th percentile of its range, using the same values as `cruxes`.
 - **All speculation fixed.** *Every* speculative parameter is fixed at once: first each at the end of its range that lowers the expected value, then each at the end that raises it. All other parameters keep their distributions.
 
-The second test is a stress test, not a scenario. If the parameters are independent, a future in which all of them sit at their 5th or 95th percentiles at once is very unlikely. It asks a narrower question: does the verdict survive the uncertainty that the card itself states about the values no source gives? `aiwelfare stress all` reproduces @tbl-stress; its code and tests are in the repository.
+The second test is a stress test, not a scenario. If the parameters are independent, a future in which all of them sit at their 5th or 95th percentiles at once is very unlikely. It asks a narrower question: does the verdict survive the uncertainty that the card itself states about the values no source gives? `aiwelfare stress all` reproduces @fig-verdicts; its code and tests are in the repository.
 
 ### Checks {#sec-checks}
 
@@ -422,13 +422,12 @@ Because every input is labelled with its evidence basis, the tool can show where
 - **It carries most of the swing.** In those `{python} n_spec_decides` cards, `{python} share_lo`–`{python} share_hi` of the sensitivity swing comes from inputs based on speculation or expert judgement. In `{python} other_name` the figure is `{python} other_share`.
 - **It sets the spread.** When labour displacement's speculative inputs are all fixed at their low ends, its 5th, 50th and 95th percentiles become `{python} fmt(lab["p05"])`, `{python} fmt(lab["median"])` and `{python} fmt(lab["p95"])`. In cyberattacks, the 90% interval shrinks from `{python} fmt(cyb_pub["p05"])`–`{python} fmt(cyb_pub["p95"])` DALYs to `{python} fmt(cyb_down["p05"])`–`{python} fmt(cyb_down["p95"])` when its speculative inputs are fixed low. In such cards, the interval on the card describes the agent's uncertainty, not the evidence.
 
-The stress test asks whether the verdicts survive the agent's own ranges (@tbl-stress).
+The stress test asks whether the verdicts survive the agent's own ranges (@fig-verdicts).
 
 ```{python}
-#| label: tbl-stress
-#| tbl-cap: "Verdicts when speculative inputs are fixed at the ends of their own 90% ranges. 'Low' and 'high' are the 5th and 95th percentiles of the deciding input. 'All down' and 'all up' fix every speculative input at once, at the end that lowers or raises the expected value. Verdicts that differ from the published one are in bold."
-#| output: asis
-print(R.stress_table(r, stress))
+#| label: fig-verdicts
+#| fig-cap: "Does each verdict survive its speculative inputs? Each dot is a verdict: large dots are plausibly large, small dots small, and rings unknown. Colour gives the direction: orange for harm, blue for benefit. Verdicts that differ from the published one are in full colour, and the others are pale. 'Low' and 'high' fix the deciding input at the 5th and 95th percentiles of its range. 'All down' and 'all up' fix every speculative input at once, at the end that lowers or raises the expected value. Cards whose verdict changes most often come first. The numbers behind each dot: `aiwelfare stress all`."
+R.verdict_figure(r, stress);
 ```
 
 Three results stand out.
@@ -461,6 +460,7 @@ For biological misuse, the upper end stays above the line even with all speculat
 
 ```{python}
 #| label: tbl-estimates
+#| tbl-colwidths: [16, 12, 14, 10, 12, 18, 8, 10]
 #| tbl-cap: "Triage estimates, 2027–2031, against AI frozen at 2026 levels, not yet checked by a person. DALYs are lost unless marked averted. 'Swing' is the share of the sensitivity swing that comes from inputs based on speculation or expert judgement. The last column counts the frameworks in the MIT AI Risk Repository that name the card's pathways, and their entries (`aiwelfare index risk/<id>`)."
 #| output: asis
 print(R.estimates_table(r))
@@ -513,7 +513,7 @@ The attempt says more about the tool than about the conflict card. Its intended 
 
 - **Put effort where verdicts are decided** (the proposals in `docs/checking.md`):
   - *Expert elicitation on the deciding inputs.* Ask domain experts for their own 90% range for each card's deciding input, and ask them "which paper would you be embarrassed to see missing?" This is the only check that brings in knowledge the project lacks.
-  - *A flip-point command.* For the deciding input, compute the value at which the verdict changes. A checker can then judge whether the true value is likely to lie beyond it, which is a sharper question than "is this range right?". @tbl-stress shows that this matters for at least `{python} len(sc["decider_changes"])` cards.
+  - *A flip-point command.* For the deciding input, compute the value at which the verdict changes. A checker can then judge whether the true value is likely to lie beyond it, which is a sharper question than "is this range right?". @fig-verdicts shows that this matters for at least `{python} len(sc["decider_changes"])` cards.
   - *Independent searches for each deciding quantity,* by a person or a fresh agent session that has not seen the card. The overlap between two such searches gives a rough sense of how much is still missing.
   - *Blind re-derivation of each formula* by someone who has seen only the card's title, scope and counterfactual: a direct test of anchoring. The first attempt at the human check included it for one card.
 - **Make traceability work for non-experts** (@sec-triangulation): on each card, how every parameter enters the formula, and each conversion from source to value, in words; the passage behind each value, not only a table's caption.
