@@ -457,7 +457,7 @@ def test_card_table_follows_the_chart_order(built):
 
 def test_reader_feedback_of_2026_12_21(built):
     """The report is linked from the lede; card links open a new tab; 'why a range' lives in
-    the overview and the sliders link to it; the way back from custom settings lands on Results."""
+    the overview and the sliders link to it; custom settings are undone in place (2026-12-24)."""
     index = (built / "index.html").read_text()
     lede = index.split('class="lede">', 1)[1].split("</p>", 1)[0]
     assert "report.pdf" in lede
@@ -468,10 +468,8 @@ def test_reader_feedback_of_2026_12_21(built):
     sliders = index.split('class="tab-panel" id="assumptions"', 1)[1]
     assert 'href="#why-a-range"' in sliders and "Why each estimate is a range" not in sliders
     assert "Every setting is in the page address" not in index
-    assert (
-        'href="index.html#results">Back to the canonical'
-        in (built / "assets/explorer.js").read_text()
-    )
+    js = (built / "assets/explorer.js").read_text()
+    assert 'class="to-defaults"' in js and "index.html#results" not in js
 
 
 def test_sliders_follow_the_chart_order(built):

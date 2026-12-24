@@ -108,6 +108,19 @@
     render();
   }
 
+  // Every parameter back to its default, in place: same tab, same comparison.
+  function resetParams() {
+    state.settings = {};
+    document.querySelectorAll(".param").forEach((div) => {
+      const p = spec.cards.find((c) => c.risk === div.dataset.risk).params.find((x) => x.name === div.dataset.param);
+      if (p.categorical) return; // syncControls resets the menus and the "fix at" boxes
+      div.querySelector("input[type=range]").value = toPos(p, p.median);
+      div.querySelector("output").textContent = show(sig3(p.median));
+    });
+    render();
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest(".to-defaults")) resetParams(); });
+
   function syncControls() {
     document.querySelectorAll("input[name=cf]").forEach((el) => (el.checked = el.value === state.counterfactual));
     document.querySelectorAll(".param").forEach((div) => {
@@ -141,7 +154,7 @@
       banner.hidden = view.is_canonical;
       banner.innerHTML = view.is_canonical ? "" :
         "These are <strong>your settings, not the canonical chart</strong>. Do not cite them as " +
-        'the repository\'s estimates. <a href="index.html#results">Back to the canonical default chart</a>.';
+        'the repository\'s estimates. <button type="button" class="to-defaults">Return to the default values</button>';
     });
     const nm = $("not-modelled");
     nm.innerHTML = view.not_modelled.length
