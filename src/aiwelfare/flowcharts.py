@@ -1,5 +1,7 @@
 """Flowcharts for the outreach report (`docs/outreach/report.qmd`), as SVG text.
 
+- `meta_analysis_tools`, `funnel_plot`: Figure 1, panels b and c (panel a is an image): tools that
+  judge a meta-analysis, and a schematic funnel plot whose points are invented.
 - `mapping_flow`: Figure 2, where the cards' pathways came from, and where each entry of the
   MIT AI Risk Repository went (a card, a scope cut, not counted in DALYs, not mapped, excluded
   by the repository, or a gap).
@@ -15,6 +17,7 @@ from __future__ import annotations
 import collections
 import csv
 import json
+import random
 from html import escape
 from pathlib import Path
 
@@ -73,7 +76,9 @@ def _svg(width: int, height: int, title: str, arrows: list[str], parts: list[str
         f'markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{EDGE}"/>'
         f"</marker></defs>"
         f'<text x="24" y="32" font-size="15" font-weight="600" fill="{INK}">{escape(title)}</text>'
-        f'<g fill="none" stroke="{EDGE}" stroke-width="1.25">{path}</g>' + "".join(parts) + "</svg>\n"
+        f'<g fill="none" stroke="{EDGE}" stroke-width="1.25">{path}</g>'
+        + "".join(parts)
+        + "</svg>\n"
     )
 
 
@@ -233,7 +238,9 @@ def mapping_counts(root: Path) -> dict:
         "entries": s["entries"],
         "frameworks": s["frameworks"],
         "read_one_by_one": s["entries_by_basis"].get("entry", 0),
-        "subdomains": sum(1 for k in s["subdomain_names"] if k[:1].isdigit() and not k.endswith(".0")),
+        "subdomains": sum(
+            1 for k in s["subdomain_names"] if k[:1].isdigit() and not k.endswith(".0")
+        ),
         "cards": len({p.name for p in (root / "results").iterdir() if (p / "card.json").exists()}),
         "on_cards": len(on_cards),
         "frameworks_on_cards": len({r["paper_id"] for r in on_cards}),
@@ -264,9 +271,7 @@ SHORT_CARD = {
 
 def mapping_flow(root: Path) -> str:
     c = mapping_counts(root)
-    title = (
-        f"Where the cards come from, and where the {c['entries']:,} MIT entries go"
-    )
+    title = f"Where the cards come from, and where the {c['entries']:,} MIT entries go"
     per = [f"{SHORT_CARD.get(k, k)} {n}" for k, n in c["per_card"]]
     per_lines = [" · ".join(per[i : i + 3]) for i in range(0, len(per), 3)]
     cuts = c["cuts"]
@@ -391,3 +396,111 @@ def mapping_flow(root: Path) -> str:
         f'marker-end="url(#arrow)"/>'
     )
     return _svg(RX + RW + 40, height, title, arrows, parts + [dashed])
+
+
+# ---- Figure 1, panels b and c: judging a meta-analysis -----------------------------------
+
+
+def meta_analysis_tools() -> str:
+    """Four questions about a meta-analysis, and the tools for each. Cited in the caption."""
+    steps = [
+        (
+            "reporting",
+            "1. Reporting",
+            ["Was every step reported?"],
+            "PRISMA",
+            "checklist, flow diagram",
+        ),
+        ("studies", "2. Each study", ["Is each study sound?"], "RoB 2", "risk-of-bias ratings"),
+        (
+            "field",
+            "3. The field",
+            ["Are results missing?"],
+            "Funnel plot, p-curve",
+            "patterns across results",
+        ),
+        (
+            "conclusion",
+            "4. The conclusion",
+            ["How far can we trust it?"],
+            "GRADE, AMSTAR 2",
+            "structured ratings",
+        ),
+    ]
+    w, gap, x0, top = 196, 20, 24, 54
+    parts, arrows = [], []
+    for i, (key, name, lines, tool, form) in enumerate(steps):
+        x = x0 + i * (w + gap)
+        parts.append(_box(x, top, w, {"id": key, "name": name, "lines": lines}))
+        tools = {"id": f"{key}-tools", "name": tool, "lines": [form], "accent": True}
+        parts.append(_box(x, top + 90, w, tools))
+        arrows.append(f"M{x + w // 2} {top + 56}V{top + 88}")
+        if i:
+            arrows.append(f"M{x - gap} {top + 28}H{x - 2}")
+    title = "Judging a meta-analysis: what is asked, and the tools that help answer"
+    return _svg(2 * x0 + 4 * w + 3 * gap, top + 90 + 56 + 24, title, arrows, parts)
+
+
+def funnel_points(seed: int = 9, n: int = 40) -> list[tuple[float, float]]:
+    """Invented studies as (effect, standard error), scattered around a true effect of 0.2."""
+    rng = random.Random(seed)
+    errors = [0.07 + 0.23 * (i + 0.5) / n for i in range(n)]
+    return [(0.2 + rng.gauss(0, 1) * se, se) for se in errors]
+
+
+def funnel_plot() -> str:
+    every = funnel_points()
+    # Bias: the less precise half of the studies appears only if the effect looks clearly positive.
+    published = [(e, se) for e, se in every if se < 0.1 or e > 0.3]
+    pw, ph, top, lo, hi, se_max = 380, 230, 86, -0.7, 1.1, 0.32
+    parts = []
+    for x0, name, points in (
+        (44, "No sign of bias", every),
+        (468, "Bias: weak results of small studies are missing", published),
+    ):
+
+        def px(e, x0=x0):
+            return round(x0 + (e - lo) / (hi - lo) * pw, 1)
+
+        def py(se):
+            return round(top + se / se_max * ph, 1)
+
+        mean = sum(e / se**2 for e, se in points) / sum(1 / se**2 for _, se in points)
+        spread = 1.96 * se_max
+        parts.append(
+            f'<text x="{x0}" y="{top - 14}" font-weight="600" fill="{INK}">{escape(name)}</text>'
+            f'<rect x="{x0}" y="{top}" width="{pw}" height="{ph}" fill="none" stroke="{EDGE}"/>'
+            f'<path d="M{px(0.2 - spread)} {py(se_max)}L{px(0.2)} {top}L{px(0.2 + spread)} {py(se_max)}Z" '
+            f'fill="{ACCENT_FILL}" stroke="none"/>'
+            f'<path d="M{px(0.2)} {top}V{top + ph}" stroke="{INK}" stroke-dasharray="4 3"/>'
+            f'<path d="M{px(mean)} {top}V{top + ph}" stroke="{ACCENT}" stroke-width="2"/>'
+        )
+        parts += [
+            f'<circle cx="{px(e)}" cy="{py(se)}" r="4" fill="none" stroke="{EDGE}" stroke-dasharray="2 2"/>'
+            for e, se in every
+            if (e, se) not in points
+        ]
+        parts += [
+            f'<circle cx="{px(e)}" cy="{py(se)}" r="4" fill="white" stroke="{INK}" stroke-width="1.25"/>'
+            for e, se in points
+        ]
+        parts.append(
+            f'<text x="{x0 + pw // 2}" y="{top + ph + 22}" text-anchor="middle" font-size="12" '
+            f'fill="{QUIET}">Effect found by the study (larger to the right)</text>'
+        )
+    foot = top + ph + 50
+    parts.append(
+        f'<text transform="translate(30 {top + ph // 2}) rotate(-90)" text-anchor="middle" '
+        f'font-size="12" fill="{QUIET}">Small studies · · · large studies</text>'
+        f'<path d="M44 {foot}h26" stroke="{INK}" stroke-dasharray="4 3"/>'
+        f'<text x="78" y="{foot + 4}" font-size="12" fill="{INK}">true effect</text>'
+        f'<path d="M168 {foot}h26" stroke="{ACCENT}" stroke-width="2"/>'
+        f'<text x="202" y="{foot + 4}" font-size="12" fill="{INK}">average of the published studies</text>'
+        f'<circle cx="412" cy="{foot}" r="4" fill="white" stroke="{INK}" stroke-width="1.25"/>'
+        f'<text x="424" y="{foot + 4}" font-size="12" fill="{INK}">published study</text>'
+        f'<circle cx="540" cy="{foot}" r="4" fill="none" stroke="{EDGE}" stroke-dasharray="2 2"/>'
+        f'<text x="552" y="{foot + 4}" font-size="12" fill="{INK}">unpublished study (a reader never sees it)</text>'
+    )
+    return _svg(
+        892, foot + 24, "A funnel plot can reveal missing studies (invented points)", [], parts
+    )

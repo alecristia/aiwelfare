@@ -176,44 +176,6 @@ def stress_all(r: dict) -> list[dict]:
     return out
 
 
-def stress_table(r: dict, results: list[dict]) -> str:
-    rows = []
-    for res in results:
-        c = r["by_id"][res["risk"]]
-        pub = res["published"]["verdict"]
-
-        def cell(run, pub=pub, kind=c["kind"]):
-            if run is None:
-                return "—"
-            lab = verdict_label(run["verdict"], kind, run["median"])
-            return f"**{lab}**" if run["verdict"] != pub else lab
-
-        d, s = res["deciding"], res["speculation"]
-        rows.append(
-            [
-                c["title"],
-                res["n_speculation"],
-                verdict_label(pub, c["kind"], res["published"]["median"]),
-                cell(d["low"]),
-                cell(d["high"]),
-                cell(s["down"]),
-                cell(s["up"]),
-            ]
-        )
-    return md_table(
-        [
-            "Card",
-            "Speculative inputs",
-            "Published verdict",
-            "Deciding input low",
-            "Deciding input high",
-            "All speculation down",
-            "All speculation up",
-        ],
-        rows,
-    )
-
-
 def stress_counts(results: list[dict]) -> dict:
     decider = [r for r in results if r["changed"]["deciding_low"] or r["changed"]["deciding_high"]]
     spec = [
@@ -224,6 +186,107 @@ def stress_counts(results: list[dict]) -> dict:
         "speculation_changes": [r["risk"] for r in spec],
         "robust": [r["risk"] for r in results if not any(r["changed"].values())],
     }
+
+
+HARM, BENEFIT, UNKNOWN = "#d55e00", "#0072b2", "#777777"  # distinct for colour-blind readers
+
+
+def verdict_grid(r: dict, results: list[dict]) -> list[dict]:
+    """One row per card: its verdict and direction as published, and in each of the four runs of
+    the stress test. Cards whose verdict changes most often come first."""
+    rows = []
+    for res in results:
+        kind = r["by_id"][res["risk"]]["kind"]
+        pub, d, s = res["published"], res["deciding"], res["speculation"]
+        cells = []
+        for run in (pub, d["low"], d["high"], s["down"], s["up"]):
+            if run is None:
+                cells.append(None)
+                continue
+            benefit = run["median"] < 0 if kind == "net" else kind == "benefit"
+            cells.append(
+                {
+                    "verdict": run["verdict"],
+                    "direction": None
+                    if run["verdict"] == "unknown"
+                    else ("benefit" if benefit else "harm"),
+                    "changed": run["verdict"] != pub["verdict"],
+                }
+            )
+        rows.append(
+            {
+                "risk": res["risk"],
+                "net": kind == "net",
+                "n_speculation": res["n_speculation"],
+                "cells": cells,
+                "changes": sum(c["changed"] for c in cells if c),
+            }
+        )
+    return sorted(rows, key=lambda x: -x["changes"])  # stable: ties keep the table's order
+
+
+def verdict_figure(r: dict, results: list[dict]):
+    """The stress test at a glance: size is the verdict, colour the direction, and verdicts equal
+    to the published one are pale."""
+    import matplotlib.pyplot as plt
+
+    colour = {"harm": HARM, "benefit": BENEFIT, None: UNKNOWN}
+    size = {"plausibly large": 330, "small": 40, "unknown": 150}
+    xs = [0, 1.35, 2.35, 3.7, 4.7]
+
+    def dot(ax, x, y, cell, pale):
+        ring = cell["verdict"] == "unknown"
+        c = colour[cell["direction"]]
+        ax.scatter(
+            [x],
+            [y],
+            s=size[cell["verdict"]],
+            facecolors="none" if ring else c,
+            edgecolors=c,
+            linewidths=1.8 if ring else 0,
+            alpha=0.25 if pale else 1,
+            clip_on=False,
+        )
+
+    rows = verdict_grid(r, results)
+    n = len(rows)
+    fig, ax = plt.subplots(figsize=(7, 0.42 * n + 1.75))
+    for i, row in enumerate(rows):
+        y = n - 1 - i
+        ax.axhline(y - 0.5, color="#e4e4e4", lw=0.6, zorder=0)
+        name = short(row["risk"])
+        ax.text(-3.35, y + 0.13, name[:1].upper() + name[1:], fontsize=9, va="center")
+        k = row["n_speculation"]
+        note = f"{k} speculative input{'s' if k != 1 else ''}"
+        note += " · harms and benefits netted" if row["net"] else ""
+        ax.text(-3.35, y - 0.23, note, fontsize=6.5, color="#777", va="center")
+        for j, (x, cell) in enumerate(zip(xs, row["cells"], strict=True)):
+            if cell:
+                dot(ax, x, y, cell, pale=j > 0 and not cell["changed"])
+            else:
+                ax.text(x, y, "–", ha="center", va="center", color="#777")
+    top = n - 0.3
+    for x, label in zip(xs, ["Published", "low", "high", "all down", "all up"], strict=True):
+        ax.text(x, top, label, ha="center", va="bottom", fontsize=8.5)
+    for a, b, label in ((xs[1], xs[2], "Deciding input"), (xs[3], xs[4], "All speculation")):
+        ax.text((a + b) / 2, top + 0.62, label, ha="center", va="bottom", fontsize=9, weight="bold")
+        ax.plot([a - 0.4, b + 0.4], [top + 0.55] * 2, color="#999", lw=0.8, clip_on=False)
+    key = [
+        (-3.2, "plausibly large", "harm", "large harm"),
+        (-1.75, "small", "harm", "small harm"),
+        (-0.4, "plausibly large", "benefit", "large benefit"),
+        (1.25, "small", "benefit", "small benefit"),
+        (2.75, "unknown", None, "unknown"),
+    ]
+    for x, verdict, direction, label in key:
+        dot(ax, x, -1.15, {"verdict": verdict, "direction": direction}, pale=False)
+        ax.text(x + 0.22, -1.15, label, fontsize=8, va="center")
+    ax.text(3.95, -1.15, "pale: unchanged", fontsize=8, va="center", color="#777")
+    ax.set_xlim(-3.4, 5.25)
+    ax.set_ylim(-1.5, n + 1)
+    ax.axis("off")
+    fig.tight_layout(pad=0.3)
+    return fig
 
 
 def stress_figure(r: dict, results: list[dict], path: str | None = None):
@@ -309,8 +372,8 @@ def estimates_table(r: dict) -> str:
             "Median (DALYs)",
             "90% interval (DALYs)",
             "Deciding input (evidence basis)",
-            "Swing from speculation or expert judgement",
-            "MIT frameworks naming it (entries)",
+            "Swing",
+            "MIT (entries)",
         ],
         rows,
     )

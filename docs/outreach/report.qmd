@@ -12,6 +12,10 @@ execute:
 jupyter: python3
 bibliography: references.bib
 csl: apa.csl
+number-sections: true
+filters:
+  - at: post-render
+    path: number-headings.lua
 ---
 
 ```{python}
@@ -42,7 +46,7 @@ other_share = f"{other_conf.get('swing_share_expert_or_speculation', 0):.0%}"
 counts = R.verdict_counts(r)
 n_large, n_small, n_unknown = (counts.get(k, 0) for k in ("plausibly large", "small", "unknown"))
 
-# Saeri et al.'s ratings (claims saeri-delphi-*, Section 3.5): business as usual.
+# Saeri et al.'s ratings (claims saeri-delphi-*, reported under Results): business as usual.
 from aiwelfare import literature
 
 sae = literature.saeri_table(r["ds"])
@@ -111,83 +115,83 @@ gaps = mit["gaps"]
 
 <!-- *Draft for the author. Rendered from commit `{python} commit` of the repository; every number and table below is computed when the report is rendered, so it follows the cards.* -->
 
-## Abstract
+## Abstract {.unnumbered}
 
-The AI-risk literature is flourishing, going from a niche concern two decades ago to gaining central attention over the last two years.
-This richness makes it hard to manage for full-time, specialized researchers, and virtually indigestible for anyone else.
-To address the flurry of individual reports, meta-scientists have created a number of approaches, starting with systematic reviews, the more recent proposal of
-Community-Augmented Meta-Analyses (CAMAs), and the creation of systems or artifacts that synthesize previous literature in a traceable and transparent way.
-Such solutions meet two complementary goals: They provide literature consumers with an overarching view of the literature; and specialists with a detailed view of sources they can interrogate further. In so doing, these approaches often highlight the gaps and limitations that future work should address.
-The present paper presents one such artifact that was created for a specific use case: 
-That of AI/ML researchers/engineers who are choosing what to work on within their field, and are concerned by short-term risks and benefits for human global health. 
-Today, such a person is easily overwhelmed by the plethora of potential risks for AI: 
-At the time of writing, the most exhaustive resource for AI risks catalogued over 1600 entries.
-The present paper's contribution is through the creation of an open-sourced repository and website (aiwelfare) that estimates AI's short-term effect 
-on global health,
-grouped into `{python} inv["cards"]` topical cards, through a metric often used to measure the Global Burden of Disease (GBD), namely Disability-Adjusted Life Years (DALYs) over `{python} window`. The use of GBD additionally allows us to contextualize effects by placing them side by side with well-studied global health risks, such as tobacco and child malnutrition.
-The estimation of AI's positive and negative effects on human health is produced through a formula, where each parameter of said formula is traced to a quoted source passage or flagged as speculation.
-Based on a quick triage (rather than deep research), we find that AI effects are plausibly large in `{python} n_large` out of the `{python} inv["cards"]` cards, small for `{python} n_small`, and `{python} n_unknown` of unknown sign.
-However, previous literature does not provide clear, citable estimates for many parameters: 
-speculation is the deciding input in `{python} n_spec_decides` of the `{python} inv["cards"]` cards and drives `{python} share_lo`–`{python} share_hi` of their sensitivity. 
-When every speculative input is set to one end of its own range, the verdict changes in `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` cards.
-Further inspection of the card with the largest estimated negative effects was undertaken to trace sources, break down effects into pathways, and understand how such evidence could guide individuals in the choice of what to work on.
-This paper closes with a reflection of strengths and weaknesses of the present approach, including the similarities and differences between the present enterprise and traditional meta-scientific efforts.
-
+The literature on AI risks is growing faster than even specialists can follow, and offers little help to people in the field who are choosing what to work on.
+This paper presents aiwelfare, an open repository and website that estimates AI's short-term effects on global health for AI/ML researchers and engineers facing that choice.
+It groups harms and benefits into `{python} inv["cards"]` topical cards and expresses each in Disability-Adjusted Life Years (DALYs) over `{python} window`, so that they can be set beside well-studied risks such as tobacco and child malnutrition.
+Each estimate comes from a formula in which every parameter is traced to a quoted source passage or flagged as speculation.
+In a quick triage, AI's effects are plausibly large for `{python} n_large` cards, small for `{python} n_small`, and of unknown size or sign for `{python} n_unknown`.
+However, the literature gives few citable values: speculation is the deciding input in `{python} n_spec_decides` cards, and setting every speculative input to one end of its range changes the verdict in `{python} len(sc["speculation_changes"])`.
+We trace one card from its verdict back to its sources, to show how such evidence could inform the choice of what to work on, and close by comparing this approach with traditional meta-science.
 
 <!-- assessing the potential reduction of uncertainty through deep research;  -->
 <!-- integrating experts' views particularly when parameters arise from speculation;  -->
 <!-- whether this tool truly is helpful in discussions with AI/ML researchers/engineers;  -->
 <!-- its potential use in educational settings; and  -->
+<!-- This paper closes with a reflection of strengths and weaknesses of the present approach, including the similarities and differences between the present enterprise and traditional meta-scientific efforts -->
 
-
-## 1. Introduction
+## Introduction {#sec-intro}
 
 The AI risk and safety literature is flourishing, going from a niche concern to center stage in the last few months. For example, a conference tracker reports safety’s share of the thousands of papers accepted at major machine learning conferences (ICLR, ICML and NeurIPS) rising from 0.3% in 2019 to 8.3% in 2026, with 999 papers found in the first half of 2026 alone [@emanuelr2026mlsafety]. At the time of writing, the most exhaustive resource for AI risks catalogued over 1600 entries [@slattery2024]. This richness makes it hard for full-time, specialized researchers to keep up with the literature, and virtually indigestible for anyone else. And yet, writing as someone who has contributed to AI applications, I believe a better understanding of AI-related risks and potential safety approaches would be helpful to many of us. But how can we approach this massive and quickly evolving literature?
 
-## 1.1. Meta-science to the rescue
+### Meta-science to the rescue {#sec-metascience}
 
 Fortunately, a century of quantitative science yields varied approaches to synthesize large bodies of literature into summaries that are informative for practice and decision-making. In evidence-based medicine, literature reports are traditionally categorized into a pyramid of evidence (@fig-pyramid). At the bottom of the pyramid, the most frequent but lowest quality evidence is background information and expert opinion. The next set of tiers include individual studies that report on observations, ranging from lower (e.g., case reports) to higher quality (e.g., randomized control trials). At the top of the pyramid lie efforts that seek to both filter and organize information, with systematic reviews and meta-analysis representing the peak. 
 
 
-![The pyramid of evidence in evidence-based medicine: from background information and expert opinion at the base, through individual studies of increasing quality, to systematic reviews and meta-analyses at the top. Image: Daphne Morrow, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MEDRS_Pyramid_of_evidence_2.png).](figures/MEDRS_Pyramid_of_evidence_2.png){#fig-pyramid}
+```{python}
+#| include: false
+Path("figures").mkdir(exist_ok=True)
+Path("figures/meta-analysis-tools.svg").write_text(flowcharts.meta_analysis_tools())
+Path("figures/funnel-plot.svg").write_text(flowcharts.funnel_plot())
+```
 
+::: {#fig-pyramid layout-ncol=1}
 
-Meta-analysis is a technique consisting of a systematic review of the literature, which includes evaluating risk of bias for each study and the domain as a whole, as well as the extraction of information that can be quantitatively integrated. Among the crown jewels of meta-analytic research is the link between aspirin and heart stroke risk, an association that is so weak that many, even large, studies failed to detect an effect [@att2002]. That technique is so well-developed that there are even tools that help us diagnose domain-wide failures in a body of literature: For instance, using a quantitative tool called funnel plot, cognitive psychologists were able to demonstrate that an effect popularized under the name of romantic priming was likely an artefact of publication bias [@shanks2015]. The recipe for creating meta-analyses has now been rather standardized, allowing for instance the emergence of Community-Augmented Meta-Analyses (CAMAs), where responsibility for data input and analyses can be distributed across a scientific community [@tsuji2014]. 
+![The pyramid of evidence. Image: Daphne Morrow, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MEDRS_Pyramid_of_evidence_2.png).](figures/MEDRS_Pyramid_of_evidence_2.png){#fig-pyramid-tiers width=75%}
+
+![Four questions about the quality of a meta-analysis, and tools that help answer them.](figures/meta-analysis-tools.svg){#fig-pyramid-tools width=85%}
+
+![How a funnel plot shows a field's bias. Schematic, with invented points.](figures/funnel-plot.svg){#fig-pyramid-funnel width=75%}
+
+Evidence in medicine, and how the quality of its top tier is judged. (b) Tools exist to check a meta-analysis's reporting [PRISMA, @page2021], each study [for trials, RoB 2, @sterne2019], the field [funnel plot, @egger1997; p-curve, @simonsohn2014] and the conclusion [GRADE, @guyatt2008; AMSTAR 2, @shea2017]. (c) Each point is a study. When weak results from small studies go unpublished (dotted), one side of the funnel looks empty and the average is too high.
+:::
+
+Meta-analysis is a technique consisting of a systematic review of the literature, which includes evaluating risk of bias for each study and the domain as a whole, as well as the extraction of information that can be quantitatively integrated. Among the crown jewels of meta-analytic research is the link between aspirin and heart stroke risk, an association that is so weak that many, even large, studies failed to detect an effect [@att2002]. That technique is so well-developed that there are even tools that help us diagnose domain-wide failures in a body of literature: For instance, using a quantitative tool called funnel plot (@fig-pyramid-funnel), cognitive psychologists were able to demonstrate that an effect popularized under the name of romantic priming was likely an artefact of publication bias [@shanks2015]. The recipe for creating meta-analyses has now been rather standardized, allowing for instance the emergence of Community-Augmented Meta-Analyses (CAMAs), where responsibility for data input and analyses can be distributed across a scientific community [@tsuji2014]. 
 
 Meta-analyses are most appropriate when we are trying to answer a simple question, like "do the odds of dying increase or decrease for patients taking medication X versus placebo". For more complex and less well-defined questions, other approaches are needed in order to synthesize previous literature in a traceable and transparent way. For instance, Sean Roberts proposed an open-source database and web tool called CHIELD (Causal Hypotheses in Evolutionary Linguistics Database), allowing users to map, compare, and test causal claims about how language originated, diversified, and changed [@roberts2020].
 
 Naturally, a topic like how humans came to have language is not one that can be resolved with the same level of precision as the association between aspirin and heart stroke, but these approaches have several aspects in common. Centrally, such solutions meet two complementary goals of literature surveys: They provide literature consumers with an overarching view of the literature; and specialists with a detailed view of sources they can interrogate further. In so doing, these approaches often highlight the gaps and limitations that future work should address. In terms of their method, their creators need to be systematic, clear on their inclusion and exclusion criteria, transparent regarding their process, and maximally open to enable others to draw insights, for instance by being able to more easily discover the papers on which a certain conclusion rests. These are the principles that guided my work below.  
 
-## 1.2. The present use case: Informing career or work choice by AI creators
+### The present use case: Informing career or work choice by AI creators {#sec-usecase}
 
-Among the many people potentially interested in gaining an overview of the AI risk and safety literature are people like me, who have actively been working in the broad AI/ML field, and wonder whether (and how) to consider AI risks in their choice of what to work on. I will call these people "consumers" in the sense that we are consuming literature produced by others. Risks are often classified by producers of this literature into taxonomies (the International AI Safety Report's groups [@bengio2026], the MIT AI Risk Repository's `{python} f"{mit['entries']:,}"` risks from `{python} mit["frameworks"]` frameworks [@slattery2024]), which helps getting a better idea of the different causal paths through which AI could cause harm (or benefit), but does not help us prioritize.
+Among the many people potentially interested in gaining an overview of the AI risk and safety literature are people like me, who have actively been working in the broad AI/ML field, and wonder whether (and how) to consider AI risks in their choice of what to work on. I will call these people "consumers" in the sense that we are consuming literature produced by others. Risks are often classified by producers of this literature into taxonomies (the International AI Safety Report's groups, @bengio2026; the MIT AI Risk Repository's `{python} f"{mit['entries']:,}"` risks from `{python} mit["frameworks"]` frameworks, @slattery2024), which helps getting a better idea of the different causal paths through which AI could cause harm (or benefit), but does not help us prioritize.
 
 It is helpful to conceptualize prioritization as a process that takes into account three conceptually distinct dimensions [@macaskill2015]: Importance of a problem (e.g. how many people it affects, and how much does it affect them); its tractability (i.e., do we have ways of making progress on solving it); and its neglectedness (how much resources are already being devoted to it). My intuition was that the first step in this process was estimating the importance of AI risks in different domains. We could then prioritize the domains with highest importance to assess their relative neglectedness, for instance by interrogating datasets such as @emanuelr2026mlsafety's to see how much research was being published on the topic. The last step would be to get information about tractability, since this is most variable depending on the position the consumer is in. 
 
-Based on a couple of discussions and my own interests, I focused the scope of importance in several ways that are important to acknowledge at the outset. First, I chose to focus on the next 5 years rather than a longer term. In part this is because I am not sure of how accurate the resulting estimates will be and choosing a shorter term made it feasible that I would be able to check estimates against observations. Second, I did not explicitly integrate loss of control over advanced AI, which is in part also related to the short term window. Third, I focused immediately only on one metric of importance, DALYs. A DALY (disability-adjusted life-year) is one year of healthy life lost, to early death or to illness and disability. It is the standard unit of global health, so a harm from AI can be set beside any disease or risk, and through which we can connect with many other parts of the literature, including saliently public health reports on various risks to human health. DALYs don't capture everything that matters to humanity; and it completely leaves out non-humans. Depending on the reader, this will be a salient limitation they may want to overcome.
+
+Based on a couple of discussions and my own interests, I focused the scope of importance in several ways that are important to acknowledge at the outset. First, I chose to focus on the next 5 years rather than a longer term. In part this is because I am not sure of how accurate the resulting estimates will be and choosing a shorter term made it feasible that I would be able to check estimates against observations. Second, I did not explicitly integrate loss of control over advanced AI, which is in part also related to the short term window. Third, I focused immediately only on one metric of importance, DALYs. A DALY (disability-adjusted life-year) is one year of healthy life lost, to early death or to illness and disability. It is the standard unit of global health, so a harm from AI can be set beside any disease or risk. This also allowed us to connect present results with many other parts of the literature, including saliently public health reports on various risks to human health, such as @murray2026, which will be discussed below. Of course, DALYs don't capture everything that matters to humanity; and it completely leaves out non-humans. Depending on the reader, this will be a salient limitation they may want to overcome by cloning the code and re-running the process with a different outcome metric such as quality-adjusted life-years [QALYs, @weinstein2009].
 
 My vision was that consumers would be most interested in *interrogating* specific sections of the literature, since we would not be able to read all of it. I conceived of this project as a multi-layer answer. At the top layer are the overall conclusions, namely the estimates of AI effects, represented through an intuitive graph. The second layer are cards representing the logic behind each of those global estimates. Through this view, the consumer can then dig deeper by looking at the formula used to generate those estimates as well as reading the context of the parameters entered into that formula, and understanding limitations and cuts in scope. Cruxes, including parameters that are contested, are highlighted too.
 
-The implementation is currently 100% AI. An AI agent (Claude Opus 5.5) researched, modelled and wrote every card under my direction, in about 25–27 hours of session time over six days, to yield a triage-level estimate based on superficial (i.e. not deep) research. A main instruction given to the agent is to keep extraction of parameters apart from judgement, and to take note where there is disagreement in the literature (e.g., two types of experts yielding very different parameters). The scale of this work makes me think that other consumers may also use agents to work with this tool, and I included instructions to this end.
+The implementation is currently 100% AI. An AI agent (Claude Opus 5.5) researched, modelled and wrote every card under my direction, in about 25–27 hours of session time over six days, to yield a triage-level estimate based on superficial (i.e. not deep) research. A main instruction given to the agent is to keep extraction of parameters apart from judgement, and to take note where there is disagreement in the literature (e.g., two types of experts yielding very different parameters). The scale of this literature (and our resulting set of files) makes me think that other consumers may also use agents to work with this tool, and I included instructions to this end. Next, I wanted to find ways of triangulating the results and/or checking content, which meant about 8 additional hours logged by the agent. 
 
-Importantly, I claim no expertise in AI risk and safety, and as I describe below, I was unable to verify even one section of one of the formulas of one of the cards. Thus, I do not think the *estimates* provided are the most useful aspect of this project, and should not be taken at face value. At present, this is at best a conversation and thinking tool, and I showcase a couple of ways in which I used it.
+Importantly, I claim no expertise in AI risk and safety, and as I describe below, I was unable to verify even one section of one of the formulas of one of the cards. My efforts to use AI to triangulate even one of the estimates against extant published work also failed, and a search for scientific tools equivalent to the quality assessments for meta-analyses found only partial equivalents. Thus, I do not think the *estimates* provided are the most useful aspect of this project, and should not be taken at face value. At present, this is at best a conversation and thinking tool, and I showcase a couple of ways in which I used it below.
 
 Before moving on to describing how this tool was built and laying out initial results, I wanted to draw readers' attention to several previous reports that are particularly relevant. The *Lancet* Commission on 21st Century Global Threats to Health [@murray2026], led by the Institute for Health Metrics and Evaluation (IHME), which produces the Global Burden of Disease study, set out to estimate how much health is at stake from `{python} lancet_n` threats, from air pollution and obesity to nuclear conflict and AI, over the rest of the century. Its unit is the "amenable" DALY: the gap between a plausible worst and a plausible best future, summed over 2025–2100, which measures how much policy could change. Its largest figures are for `{python} lancet_top[0][0]` (`{python} lancet_top[0][1]` DALYs), `{python} lancet_top[1][0]` (`{python} lancet_top[1][1]`) and `{python} lancet_top[2][0]` (`{python} lancet_top[2][1]`); malicious use of AI comes `{python} ORDINAL[lancet_ai_rank]`. It reports 10.4 billion "amenable" DALYs for malicious use of AI over 2025–2100. It is particularly interesting because its lengthy appendix details how these estimations were made. Some of their design and scope choices are different from the ones used in the present report. Therefore, in one section of the website, we juxtapose the two estimates.
 
-The MIT AI Risk Repository [@slattery2024], maintained by the MIT AI Risk Initiative at MIT FutureTech, set out to give a common frame of reference to a field whose risk frameworks each use their own categories. It collects every risk named in published AI-risk frameworks into one database (`{python} f"{mit['entries']:,}"` entries from `{python} mit["frameworks"]` frameworks in version 4) and sorts each entry by its cause (human or AI, intended or not, before or after deployment) and into 7 domains and 24 subdomains. It does not estimate how large any risk is; its contribution is coverage. I used it as an index, to check that the cards miss no health pathway (Section 2.3), and the website's Related work tab shows, for each card, how many frameworks name its pathways.
+The MIT AI Risk Repository [@slattery2024], maintained by the MIT AI Risk Initiative at MIT FutureTech, set out to give a common frame of reference to a field whose risk frameworks each use their own categories. It collects every risk named in published AI-risk frameworks into one database (`{python} f"{mit['entries']:,}"` entries from `{python} mit["frameworks"]` frameworks in version 4) and sorts each entry by its cause (human or AI, intended or not, before or after deployment) and into 7 domains and 24 subdomains. It does not estimate how large any risk is; its contribution is coverage. I used it as an index, to check that the cards miss no health pathway (@sec-cards), and the website's Related work tab shows, for each card, how many frameworks name its pathways.
 
-The same group then asked how severe each of these kinds of risk is likely to be. In a Delphi study, @saeri2026 asked 272 experts, for each of the repository's 24 subdomains, how likely the harm is to reach each of five severity levels, from negligible to catastrophic, between late 2025 and late 2030, with and without new mitigations. Under business as usual, the panel gave every subdomain between `{python} sae_lo` and `{python} sae_hi` chance of a catastrophic outcome (more than a million deaths, or another harm of similar scale). Their severity levels do not translate into DALYs (Section 3.5), but they are the closest set of expert judgements to the present window, so the website's Related work tab shows them for all subdomains, and each card for its own.
+The same group then asked how severe each of these kinds of risk is likely to be. In a Delphi study, @saeri2026 asked 272 experts, for each of the repository's 24 subdomains, how likely the harm is to reach each of five severity levels, from negligible to catastrophic, between late 2025 and late 2030, with and without new mitigations. Under business as usual, the panel gave every subdomain between `{python} sae_lo` and `{python} sae_hi` chance of a catastrophic outcome (more than a million deaths, or another harm of similar scale). Their severity levels do not translate into DALYs (@sec-triangulation), but they are the closest set of expert judgements to the present window, so the website's Related work tab shows them for all subdomains, and each card for its own.
 
-Finally, the methodological precedent for the present work is Rethink Priorities' Cross-Cause Cost-Effectiveness Model [@shiller2023]. Rethink Priorities, a research non-profit, built it to compare the cost-effectiveness of work in global health, animal welfare and existential-risk reduction, including AI safety, on a common scale. It does so by Monte Carlo simulation over parameters that users can change, so that a reader who disagrees with an input can see what follows from their own view. Its question differs from mine (the value of interventions over centuries, not the size of AI's health effects over five years), but I recommend that readers [try it](https://rethinkpriorities.org/publications/rethink-priorities-cross-cause-cost-effectiveness-model-introduction-and-overview).
-
-
+Finally, I want to highlight Rethink Priorities' Cross-Cause Cost-Effectiveness Model [@shiller2023]. Rethink Priorities, a research non-profit, built it to compare the cost-effectiveness of work in global health, animal welfare and existential-risk reduction, including AI safety, on a common scale. Although our scopes are different (they are interested in the value of interventions over centuries, not the size of AI's health effects over five years), the present project drew from some of their methodology, e.g. the use of Monte Carlo simulation to capture uncertainty and a live website allowing users to change parameters. At the time of writing, their website was still live [here](https://rethinkpriorities.org/publications/rethink-priorities-cross-cause-cost-effectiveness-model-introduction-and-overview), and their code was available on GitHub (unfortunately, without a license). Given the important similarities across the two, a section on the Related work tab of the website discusses the Cross-Cause Cost-Effectiveness Model as well.
 
 
 
+## Methods {#sec-methods}
 
-## 2. Methods
-
-### 2.1 Design: a traceable evidence synthesis
+### Design: a traceable evidence synthesis {#sec-design}
 
 The repository applies the logic of meta-analysis to a literature that is mostly not made of effect sizes. Like a meta-analysis, it gathers estimates from many sources into one structured dataset, combines them with explicit models, and reports the result with its uncertainty. It borrows three ideas from community-augmented meta-analysis (CAMA): the dataset is open, anyone can extend it, and readers reach it through an interface rather than a static paper [@tsuji2014]. MetaLab applies these ideas to language development [@bergmann2018]. Like a living systematic review, the repository is meant to be updated as evidence arrives, rather than published once [@elliott2014]. It differs from these models in two ways. Most of its inputs are forecasts, model outputs and speculation rather than measured effects. And an AI agent did most of the searching, extraction and modelling.
 
@@ -207,9 +211,7 @@ Generated files are never edited by hand: a change to a number has to go through
 
 **Copyright and private sources.** The public repository holds no copyrighted text beyond short quotes, each with its page or table. Sources the repository may not redistribute, such as most papers and IHME data, are tracked by URL and checksum only, so each user fetches them from the publisher. Files no URL can serve, such as PDFs the maintainer supplied, are kept in the maintainer's own encrypted storage. One consequence is that someone could add a private source, such as an internal evaluation report, and share only the claims taken from it. Others would then see each value, where it came from and a short quote, without access to the full text. They could not run the quote check themselves unless they obtained the file.
 
-**Comparison with machine extraction in metascience.** Automated extraction is established in research on research practices. @serghiou2021 used rule-based text mining to code five transparency indicators, such as data sharing and preregistration, across 2.75 million open-access articles. ODDPub detects open data statements in the same way [@riedel2020]. These tools code a fixed set of indicators across a very large corpus, and they are validated against manual coding of the kind done by @hardwicke2022. Large language models now extract data for evidence synthesis with high accuracy, though they still miss items [@gartlehner2024]. This repository sits at the opposite end. It has few sources, its quantities are open-ended (a share of risk, a growth rate), and one agent searches, extracts and models. Its mechanical safeguard is the verbatim quote check. That check catches an invented quote, but not a misread one (Section 2.9).
-
-**How it was built.** The maintainer directed Claude Code, an agentic coding tool [@anthropic2025], running Claude Opus 5.5. The agent wrote the code and tests, ran the literature searches, extracted claims, wrote the models and drafted the prose. The maintainer made the decisions, supplied paywalled papers and reviewed each pull request. Phase 1 took about 25–27 hours of session time over six days. Three kinds of files steer the agent:
+**How it was built.** The maintainer directed Claude Code, an agentic coding tool [@anthropic2025], running Claude Opus 5.5. The agent wrote the code and tests, ran the literature searches, extracted claims, wrote the models and drafted the prose. The maintainer made the decisions, supplied paywalled papers and reviewed each pull request. It took about 25–27 hours of session time over six days. Three kinds of files steer the agent:
 
 - an agent guide (`CLAUDE.md`, also `AGENTS.md`) with the hard rules, such as "never invent a number";
 - self-contained task briefs (`docs/tasks/`), one per kind of session, such as building one card;
@@ -217,7 +219,7 @@ Generated files are never edited by hand: a change to a number has to go through
 
 Files for human readers (the vision, card prose, the README) are kept short and plain. Files for agents and auditors (the decision log, the search log, the task briefs) are kept complete, with every decision's date and reason. An agent reads a long file cheaply, while missing context leads to repeated or contradictory work.
 
-**How readers and contributors use it.** There are three ways in, for three kinds of reader.
+**How readers and contributors can use this tool.** There are three ways in, for three kinds of reader.
 
 - **The website** is for a first look: an overview chart against the baselines, one page per card, and sliders to change the inputs. It is static, and its sliders run the same Python models in the browser.
 - **The command-line tool** (`aiwelfare`) is for interrogation. It answers the questions the cards raise: what moves an estimate (`cruxes`), what changes if an input changes (`whatif`), what each number rests on (`claims`), whether a verdict survives its speculation (`stress`), and which entries of the MIT AI Risk Repository a card covers (`index`). Every command has a `--json` option, and the website shows nothing the command line cannot reproduce.
@@ -225,22 +227,22 @@ Files for human readers (the vision, card prose, the README) are kept short and 
 
 The README tells contributors how to fork the repository, add sources and claims, and open a pull request. The documentation follows the Diátaxis split between how-to guides, reference and explanation [@procida2017; @lee2018]. The cards follow model cards, a format ML engineers already know [@mitchell2019].
 
-**Design choices and the limitations they bring.** Each choice above has a cost. Table 1 traces the main limitations in Section 4 back to the choice that causes them.
-
-**Table 1.** Design choices, why they were made, and the limitation each brings.
+**Design choices and the limitations they bring.** Each choice above has a cost. @tbl-choices traces the main limitations in @sec-discussion back to the choice that causes them.
 
 | Choice | Why | Limitation it brings |
 | --- | --- | --- |
 | One AI agent searches, extracts and models | Speed and consistency across cards | Shared blind spots and anchoring on the first source found; checks need someone independent |
 | Every value is a claim with a short verbatim quote | Mechanical checking; respects copyright | A quote can be exact but misread; long arguments are compressed |
-| Values no source gives are recorded as speculation, with a rationale | Nothing is hidden, and every model can run | The ranges are the agent's judgement, and they decide most verdicts (Section 3.3) |
+| Values no source gives are recorded as speculation, with a rationale | Nothing is hidden, and every model can run | The ranges are the agent's judgement, and they decide most verdicts (@sec-thin) |
 | Forward Monte Carlo, no Bayesian updating | Simple, fast enough for the browser, easy to change | The models do not learn from data; inputs are only as good as the judgements behind them |
 | Triage depth: a few parameters per card | The whole picture quickly | Missing components; confidence always low |
 | Website, command line and the reader's own agent; no chatbot | Answers can be checked and versioned | Interrogation needs technical readers |
 | Sources tracked by URL and checksum only | No redistribution of copyrighted files | Others must fetch files themselves; paywalls block their quote checks |
 | DALYs, five years, global | Comparable with established burdens | Non-health and long-term harms are left out |
 
-### 2.2 Question and scope
+: Design choices, why they were made, and the limitation each brings. {#tbl-choices}
+
+### Question and scope {#sec-scope}
 
 The repository asks one question: over the next five years, how much will AI change human health, risk by risk and benefit by benefit, and how sure can we be of each answer? Answering it required six choices about scope, each of which leaves something out.
 
@@ -249,11 +251,11 @@ The repository asks one question: over the next five years, how much will AI cha
 - **Five years.** All estimates cover the calendar years `{python} window`. This keeps the models tied to systems that exist and to trends that can be observed. It also means that risks whose harm falls mostly later, including most loss-of-control scenarios, look small here even if they dominate over longer horizons [@ord2020].
 - **Harms and benefits together.** Benefits are estimated in the same way as harms, so that no risk looks large or small for lack of a counterweight.
 - **The whole world.** Every estimate is global. Evidence from a single country, often the United States, is used as an input to a global estimate and never reported on its own.
-- **Triage first.** This phase gives each card an estimate to within an order of magnitude, from a handful of parameters. As in a rapid review, depth is traded for coverage, and the shortcuts are reported [@garritty2021]. Fuller estimates are left for a second phase, for the cards readers say they need.
+- **Triage first.** This phase gives each card an estimate to within an order of magnitude, from a handful of parameters. As in a rapid review, depth is traded for coverage, and the shortcuts are reported [@garritty2021]. Fuller estimates are left for future work.
 
-### 2.3 Cards, and a check of their coverage
+### Cards, and a check of their coverage {#sec-cards}
 
-The cards were defined from the top down, to avoid one card per pathway that the literature happens to measure. We started from the three groups of the International AI Safety Report [@bengio2026]: malicious use, malfunctions, and systemic risks. We added a group for benefits and aimed for 8–12 cards. The narrower pathways inside a card are parts of its model, not cards of their own. Harms and benefits of the same technology share a card and are reported as one net effect. This gave `{python} inv["cards"]` cards (Table 3 in Section 3.4). Three pathways were left out on purpose, and every listing of the cards names them:
+The cards were defined from the top down, to avoid one card per pathway that the literature happens to measure, because there are so many pathways to start with. We were aiming for about 10 conceptually understandable cards. We started from the three groups of the International AI Safety Report [@bengio2026]: malicious use, malfunctions, and systemic risks; and added a group for benefits. A card thus may group together multiple pathways, some of which lead to harm and others to benefits. This process resulted in `{python} inv["cards"]` cards (@tbl-estimates in @sec-estimates). The maintainer decided to leave out three pathways:
 
 - loss of control by misaligned autonomous AI, which within five years is almost entirely a tail risk;
 - health misinformation;
@@ -261,7 +263,7 @@ The cards were defined from the top down, to avoid one card per pathway that the
 
 **The MIT AI Risk Repository as an index.** Because the cards started from a list of pathways, some pathways could be missing. To check, every entry of the MIT AI Risk Repository [@slattery2024, version 4, December 2025] was mapped. Its `{python} f"{mit['entries']:,}"` entries are risks as `{python} mit["frameworks"]` published frameworks state them, each coded to one of 24 subdomains. Each subdomain was given a default destination with a reason. Subdomains whose entries split across destinations were read entry by entry, and `{python} mit["by_basis"]["entry"]` entries carry their own destination and reason. An entry goes to one or more of:
 
-- a card (Table 3 gives, for each card, how many frameworks name its pathways);
+- a card (@tbl-estimates gives, for each card, how many frameworks name its pathways);
 - a deliberate scope cut: loss of control (`{python} mit["scope_cuts"]["loss-of-control"]` entries), health misinformation (`{python} mit["scope_cuts"]["health-misinformation"]`), financial disruption (`{python} mit["scope_cuts"]["financial-disruption"]`);
 - a real harm not counted in DALYs within the window, such as discrimination or privacy (`{python} mit["not_dalys"]`);
 - "not mapped" (`{python} mit["not_mapped"]`): entries that name a cause or mechanism (racing between developers, weak governance, hallucination in general) or a type of harm ("loss of life") rather than a pathway, since the project maps risks, not their causes;
@@ -283,9 +285,9 @@ print(
 )
 ```
 
-These counts measure how often frameworks mention a pathway, not how large it is. The frameworks are mostly about general-purpose AI, so sector uses such as medicine and driving are rare in them while they are among the better-measured pathways here, and the benefit cards have no entries at all. The mapping is one agent's reading; a spot-check by the maintainer is planned (Section 4).
+These counts measure how often frameworks mention a pathway, not how large it is. The frameworks are mostly about general-purpose AI, so sector uses such as medicine and driving are rare in them while they are among the better-measured pathways here, and the benefit cards have no entries at all. The mapping is one agent's reading; a spot-check by the maintainer is planned (@sec-discussion).
 
-### 2.4 Finding sources
+### Finding sources {#sec-search}
 
 Sources were found in two stages, summarised in @fig-search in the style of a PRISMA flow diagram [@page2021].
 
@@ -305,21 +307,27 @@ print(
 
 **Stage 1: a search for prior work (2026-11-25 and 27).** The aim was to find any work that had already estimated AI's health effects, and the main evidence for each pathway. The agent followed a written brief that listed the pathways to cover, the kinds of source to admit and a stopping rule: stop after two consecutive rounds with no new item of the two most relevant kinds. It ran four rounds of web searches (57 queries, about 620 results screened). Rounds 1–3 covered the pathways in the brief, and round 4 followed forward citations from the closest items. It used Europe PMC for abstracts when publishers blocked automated access. The maintainer's review found that the brief had not named two pathways, AI-enabled autocratisation and AI in armed conflict, so a fifth, targeted round of eight queries followed. Each item opened and read was catalogued in one of five tiers, from multi-risk syntheses (A) to methods (D) and adjacent evidence (E). Every query is logged with what it found, including queries that found nothing.
 
-**Stage 2: searches for each card (2026-12-03 to 08).** Each card session ran its own short search for the quantities its model needed, logged in the same file. Sources used by a card were registered in the repository, and their values extracted as claims (Section 2.5).
+**Stage 2: searches for each card (2026-12-03 to 08).** Each card session ran its own short search for the quantities its model needed, logged in the same file. Sources used by a card were registered in the repository, and their values extracted as claims (@sec-claims).
 
 **Grey literature was admitted on purpose.** In AI, much of the relevant evidence is in preprints, technical reports, evaluations by AI developers and forecasting platforms, and peer review lags it by months or years. Systematic reviews in health have long included grey literature to reduce publication bias [@hopewell2007; @paez2017]. Software engineering, a field that also moves fast, has formalised reviews that mix academic and grey sources [@garousi2019]. In exchange for admitting these sources, every source is tagged with its type, the date of its evidence, its authors' interests (e.g. a developer reporting on its own model) and its evidence basis: *measured*, *modelled*, *expert judgement* or *speculation*.
 
-**Known limits of the search.** It was run in English, on a US-indexed search engine. One agent screened every result, whereas double screening is the standard [@waffenschmidt2019]. Forward citations were followed with web search rather than a citation index. The stopping rule was applied to new pathways rather than new items, because the clinical AI literature alone would never have stopped it. And 13 items that looked relevant could not be read because of paywalls or blocked access. Comparing two independent searches would give a rough estimate of what both missed, as in capture–recapture studies of search completeness [@spoor1996; @kastner2009]. This is proposed for the next phase (Section 4).
+**Known limits of the search.** It was run in English, on a US-indexed search engine. One agent screened every result, whereas double screening is the standard [@waffenschmidt2019]. Forward citations were followed with web search rather than a citation index. The stopping rule was applied to new pathways rather than new items, because the clinical AI literature alone would never have stopped it. And 13 items that looked relevant could not be read because of paywalls or blocked access. Comparing two independent searches would give a rough estimate of what both missed, as in capture–recapture studies of search completeness [@spoor1996; @kastner2009]. This is proposed for the next phase (@sec-discussion).
 
-### 2.5 Claims
+### Claims {#sec-claims}
 
 A source enters a model only through claims. A claim is a small YAML file that holds one value or range, its units, the conditions it applies under, a pointer to the page or table, and a verbatim quote of under 25 words. Claims record what a source says. How claims are weighed and combined is decided in the models, never in the claims. A command (`aiwelfare check-quotes`) checks that every quote appears in the text of its source file.
 
 When a model needs a value that no source gives, the agent writes a claim of type *assumption*. Its value is the agent's 90% range, and a written rationale says what evidence the range draws on and why it is set where it is. The cards and this report call these inputs **speculation**. The `{python} inv["cards"]` cards rest on `{python} inv["claims"]` claims from `{python} inv["sources"]` sources. Of these claims, `{python} inv["speculation_claims"]` are speculation.
 
-Using an LLM agent to read and extract from sources is a recent practice, and its accuracy has been measured only for simpler tasks. In evidence synthesis, LLM extraction of predefined data items from trial reports reaches high accuracy, with missed items as the commonest error [@gartlehner2024]. Agents that answer questions from the scientific literature with citations can now match experts on some tasks [@skarlinski2024]. FutureSearch's benchmark of web research agents, which controls for a changing web by freezing a snapshot of it, shows that the best agents still fall well short of correct answers on multi-step research tasks [@bosse2025]. The same group's benchmark of forecasting agents on questions whose answers are already known suggests that agents can produce useful probability judgements [@wildman2025], as do comparisons of LLM and human forecasters [@halawi2024; @karger2025]. None of this work tests the task done here: reading a source, choosing which of its numbers measures a model's parameter, and judging how far it transfers to a global, five-year question. That task is checked by a person (Section 2.9).
+**What is known about AI doing this work.** The agent did two different jobs. It extracted values from sources, and, where no source gave a value, it judged a plausible range itself. The evidence on each is different.
 
-### 2.6 Models and simulation
+*Extracting values.* Automated extraction is established in research on research practices. @serghiou2021 used rule-based text mining to code five transparency indicators, such as data sharing and preregistration, across 2.75 million open-access articles, and ODDPub detects open data statements in the same way [@riedel2020]. These tools code a fixed set of indicators across a very large corpus, and are validated against manual coding of the kind done by @hardwicke2022. Large language models (LLMs) can extract predefined items from trial reports with high accuracy, with missed items as the commonest error [@gartlehner2024]; a review of 27 studies found the same pattern, with numbers extracted less reliably (47–88% accurate) than categories [@shankar2026]. Agents that answer questions from the scientific literature with citations can match experts on some tasks [@skarlinski2024], but FutureSearch's benchmark of web research agents, which freezes a snapshot of the web, shows that they still fall short on multi-step research tasks [@bosse2025]. The present task differs from all of these. It involves few sources and open-ended quantities (a share of risk, a growth rate), and the same agent searches, chooses which number measures a model's parameter, and judges how far it transfers to a global, five-year question. The quote check catches an invented quote, but not a misread one, so this judgement is left to a person (@sec-checks).
+
+*Speculating, which is a kind of forecasting.* Many of the parameters below are speculation, and most of those are in effect forecasts. How well LLMs forecast is measured on questions whose answers can be checked, either later or, in FutureSearch's benchmarks, because the events have already happened [@wildman2025; @liptay2026]. In 2024, a system built for the purpose came close to the combined forecast of human forecasters [@halawi2024], while expert forecasters still beat the best LLM on ForecastBench [@karger2025]. By July 2026, ForecastBench's authors reported that several systems could no longer be told apart from superforecasters, with the caveat that their human forecasts date from 2024 [@fri2026parity].
+
+These results do not carry over directly to the speculation here, for three reasons. First, the best systems are built for forecasting: they retrieve recent information and combine several forecasts. Our agent was asked for a range, a written rationale and the source that would replace it. It was not asked to start from base rates, to make several independent forecasts or to look for its own blind spots, which is what most distinguished the best forecaster in one FutureSearch study [@liptay2026]. Second, we do not know how much this cost. In a test of 38 prompts on earlier models, most changed accuracy very little, and mentioning base rates helped slightly [@schoenegger2025]; newer models may also forecast well without special instructions, but we have not tested ours. Third, those benchmarks mostly score the probability of an event, whereas most inputs here are quantities given as 90% ranges, and LLMs tend to make such ranges too narrow: in one benchmark, their 99% intervals held the true answer only 65% of the time [@epstein2025]. The ranges on the cards may therefore be too narrow, which the stress test (@sec-stress) cannot detect.
+
+### Models and simulation {#sec-models}
 
 **The formula.** Each card is a short Python model (`models/<card>.py`) that multiplies a few factors and sums them over the years `{python} window`. The general shape follows comparative risk assessment, the method GBD uses to attribute burden to risk factors [@murray2003]: how many people are exposed, how much the exposure changes their health, and how much of that change is due to AI. For rare catastrophic events the same shape becomes probability × consequence, the classic definition of risk [@kaplan1981]:
 
@@ -327,7 +335,7 @@ $$
 \text{DALYs} = \sum_{t \in \text{window}} \text{exposure}(t) \times \text{health effect per unit of exposure} \times \text{share due to AI}(t)
 $$
 
-The specific factors differ from card to card. For autonomous vehicles, for example, they are driverless miles, road deaths per mile, the reduction in injury crashes per mile, and DALYs per road death. The agent wrote each card's formula, starting from the main source's own model where one existed [e.g. @righetti2025, for biological misuse] and otherwise from the chain of causes the sources describe. Each formula is stated in its model's docstring and printed on its card, and the maintainer reviewed it. No one independent has yet derived the formulas afresh; this check is proposed in Section 4.
+The specific factors differ from card to card. For autonomous vehicles, for example, they are driverless miles, road deaths per mile, the reduction in injury crashes per mile, and DALYs per road death. The agent wrote each card's formula, starting from the main source's own model where one existed [e.g. @righetti2025, for biological misuse] and otherwise from the chain of causes the sources describe. Each formula is stated in its model's docstring and printed on its card, and the maintainer reviewed it. No one independent has yet derived the formulas afresh; this check is proposed in @sec-discussion.
 
 **Parameters.** Each factor is a parameter whose value is uncertain, so it is represented as a probability distribution fitted to its claims. For example, a lognormal distribution is fitted through a claim's 5th and 95th percentiles. When several sources estimate the same quantity, the model keeps one version per source rather than averaging them. By default each type of evidence gets equal weight, and so does each source within a type.
 
@@ -340,7 +348,7 @@ The specific factors differ from card to card. For autonomous vehicles, for exam
 
 **Why forward propagation, not Bayesian inference.** The models push uncertainty forward from inputs to outputs. They do not update on data. This is the approach of probabilistic sensitivity analysis in health economics [@briggs2006], of GiveWell's cost-effectiveness models [@givewell2024], of tools such as Guesstimate [@gooen2016] and Squiggle [@quri2022], and of Rethink Priorities' Cross-Cause Cost-Effectiveness Model [@shiller2023]. The alternative we considered was Bayesian evidence synthesis, a causal model in which each source is a noisy observation of an underlying quantity, with biases by type of evidence, updated as new observations arrive [@ades2006]. We did not adopt it for this phase, because for most of these risks there is nothing to update on. An AI-assisted pandemic or a loss-of-control event has not happened, so the posteriors would be the priors, which are the same expert judgements the models already use directly. A Bayesian model may become worthwhile for pathways where incidents start to be recorded systematically.
 
-### 2.7 Baselines and the verdict rule
+### Baselines and the verdict rule {#sec-baselines}
 
 **Why compare AI with things that are not AI.** The repository is a thinking tool for people who work on AI, not an assessment for governments or health agencies. A number of DALYs means little to most of these readers on its own. So each card is set beside burdens that global health has measured for decades, as a sense of scale: is this risk closer to tobacco, or a thousand times smaller? The comparison is a framing device. It does not imply that AI work competes with work on these burdens.
 
@@ -361,7 +369,7 @@ The specific factors differ from card to card. For autonomous vehicles, for exam
 
 A result is flagged as **tail-dominated** if the top 5% of simulated futures contribute more than half its expected value. Every triage card's confidence is set to "low".
 
-### 2.8 Sensitivity analysis and stress test
+### Sensitivity analysis and stress test {#sec-stress}
 
 **Cruxes.** For each parameter, `aiwelfare cruxes` moves that parameter alone from the 5th to the 95th percentile of its range, with every other parameter still drawn from its distribution, and records how far the expected value moves (20,000 runs). This is a one-at-a-time sensitivity analysis. It is simple to read, but it misses interactions between parameters [@saltelli2008]. The parameter with the largest swing is reported as the one that **decides** the card. For each card we also report the share of the total swing that comes from parameters whose claims are all speculation or expert judgement.
 
@@ -370,23 +378,30 @@ A result is flagged as **tail-dominated** if the top 5% of simulated futures con
 - **Deciding input fixed.** The card's deciding parameter is fixed at the 5th, then the 95th percentile of its range, using the same values as `cruxes`.
 - **All speculation fixed.** *Every* speculative parameter is fixed at once: first each at the end of its range that lowers the expected value, then each at the end that raises it. All other parameters keep their distributions.
 
-The second test is a stress test, not a scenario. If the parameters are independent, a future in which all of them sit at their 5th or 95th percentiles at once is very unlikely. It asks a narrower question: does the verdict survive the uncertainty that the card itself states about the values no source gives? `aiwelfare stress all` reproduces Table 2; its code and tests are in the repository.
+The second test is a stress test, not a scenario. If the parameters are independent, a future in which all of them sit at their 5th or 95th percentiles at once is very unlikely. It asks a narrower question: does the verdict survive the uncertainty that the card itself states about the values no source gives? `aiwelfare stress all` reproduces @fig-verdicts; its code and tests are in the repository.
 
-### 2.9 Checks
+### Checks {#sec-checks}
 
-Machines check three things: that every quote appears in its source, that every number on a card traces to a claim, and that every card rebuilds identically. Nothing mechanical checks that the reasoning is right: that a claim was read correctly, that a formula is complete, or that a key source was not missed. A written procedure for a human check exists (`docs/human-check.md`; its rationale is in `docs/checking.md`). As decided before the first attempt, it has four parts. The first is a full audit of one card (conflict and power concentration): the checker first writes down, without seeing the model, how they would compute the card's number and what evidence they would expect to exist; then checks each parameter against its source, the formula against the code, units, limiting cases and the card's prose. The second is a sample of ten claims across all cards, weighted by how much each moves its card. The third reviews each card's deciding input, and the fourth works through a log of open questions. A first attempt was made; Section 3.5 reports what happened.
+Machines check three things: that every quote appears in its source, that every number on a card traces to a claim, and that every card rebuilds identically. Nothing mechanical checks that the reasoning is right: that a claim was read correctly, that a formula is complete, or that a key source was not missed. A written procedure for a human check exists (`docs/human-check.md`; its rationale is in `docs/checking.md`). As decided before the first attempt, it has four parts. The first is a full audit of one card (conflict and power concentration): the checker first writes down, without seeing the model, how they would compute the card's number and what evidence they would expect to exist; then checks each parameter against its source, the formula against the code, units, limiting cases and the card's prose. The second is a sample of ten claims across all cards, weighted by how much each moves its card. The third reviews each card's deciding input, and the fourth works through a log of open questions. A first attempt was made; @sec-triangulation reports what happened.
 
-We also planned to triangulate: to set each card against independent estimates of the same quantity, starting with Saeri et al.'s [-@saeri2026] expert severity ratings for the MIT subdomains each card covers.
+**Triangulation.** We also looked for work that could confirm or contradict the cards from outside. For each candidate we asked three questions: does it measure the same quantity, over the same years, and does it rest on sources the card does not already use? We set four kinds of evidence beside the cards. @sec-triangulation reports what each could and could not show.
 
-## 3. Results
+- **Expert severity ratings.** We read the paper and data of @saeri2026 and matched their ratings to each card through the MIT subdomains it covers.
+- **The *Lancet* Commission** [@murray2026]. We recomputed its figures for malicious use of AI and for nuclear conflict over `{python} window` instead of 2025–2100, using the equations in its appendix, and split them into how likely a catastrophe is and how many it would kill, so that each part could be compared with the conflict card's. We also compared our baselines with the burden it attributes to the same six risk factors.
+- **Rethink Priorities' Cross-Cause Model** [@shiller2023]. We read its code [@rp2023ccmcode] and documentation, computed the chance and death toll of each type of catastrophe over `{python} window` from its default inputs, and compared them with the conflict and biological misuse cards. We also traced where those inputs came from.
+- **Other independent estimates.** For every card, we searched the sources already collected for an estimate of the same quantity, in deaths, that the card does not use.
 
-The main result is the repository itself: a synthesis in which every number on a card can be traced, in a few steps, to a quoted passage or to a flagged speculation. This section describes what it contains (3.1), shows the trace on one card (3.2), and reports what the tool reveals about the evidence behind its own estimates (3.3). The estimates themselves follow (3.4). They are provisional, have not yet been checked by a person, and are shown to illustrate the tool, not as findings. Section 3.5 reports our attempts to check and triangulate them.
+These comparisons were made by the agent and reviewed by the maintainer. They can reveal a disagreement worth investigating, but agreement is weak support, because the sources often share experts, assumptions or both. No card was changed because of them.
 
-### 3.1 What the repository contains
+## Results {#sec-results}
+
+The main result is the repository itself: a synthesis in which every number on a card can be traced, in a few steps, to a quoted passage or to a flagged speculation. This section describes what it contains (@sec-contents), shows the trace on one card (@sec-trace), and reports what the tool reveals about the evidence behind its own estimates (@sec-thin). The estimates themselves follow (@sec-estimates). They are provisional, have not yet been checked by a person, and are shown to illustrate the tool, not as findings. @sec-triangulation reports our attempts to check and triangulate them.
+
+### What the repository contains {#sec-contents}
 
 At the time of writing, the repository holds `{python} inv["cards"]` triage cards and their models, resting on `{python} inv["sources"]` sources and `{python} inv["claims"]` claims. Only `{python} n_peer` of the `{python} inv["sources"]` sources are peer-reviewed. The others are `{python} source_mix`. The models have `{python} inv["params"]` parameters in all. By evidence basis, `{python} basis.get("measured", 0)` are measured, `{python} basis.get("modelled", 0)` are modelled, `{python} basis.get("expert-judgement", 0)` rest on expert judgement and `{python} n_param_spec` (`{python} share_param_spec`) are speculation. Every parameter cites at least one claim, and every speculative claim has a written rationale. The website shows each card with its formula, its parameters and their claims, its sources with their quotes, and the MIT AI Risk Repository entries it covers. The command-line tool has about twenty commands, each with a `--json` option.
 
-### 3.2 Tracing a number to its source
+### Tracing a number to its source {#sec-trace}
 
 The biological misuse card shows the trace a reader can follow, on the website or with one command per step.
 
@@ -399,7 +414,7 @@ The biological misuse card shows the trace a reader can follow, on the website o
 
 Each step is a public file: the card's prose, its model, its claims and the source record. A reader who disagrees with a step can change that file and open a pull request.
 
-### 3.3 Where the evidence is thin
+### Where the evidence is thin {#sec-thin}
 
 Because every input is labelled with its evidence basis, the tool can show where its own estimates rest on speculation. It shows that speculation decides most of them.
 
@@ -407,13 +422,12 @@ Because every input is labelled with its evidence basis, the tool can show where
 - **It carries most of the swing.** In those `{python} n_spec_decides` cards, `{python} share_lo`–`{python} share_hi` of the sensitivity swing comes from inputs based on speculation or expert judgement. In `{python} other_name` the figure is `{python} other_share`.
 - **It sets the spread.** When labour displacement's speculative inputs are all fixed at their low ends, its 5th, 50th and 95th percentiles become `{python} fmt(lab["p05"])`, `{python} fmt(lab["median"])` and `{python} fmt(lab["p95"])`. In cyberattacks, the 90% interval shrinks from `{python} fmt(cyb_pub["p05"])`–`{python} fmt(cyb_pub["p95"])` DALYs to `{python} fmt(cyb_down["p05"])`–`{python} fmt(cyb_down["p95"])` when its speculative inputs are fixed low. In such cards, the interval on the card describes the agent's uncertainty, not the evidence.
 
-The stress test asks whether the verdicts survive the agent's own ranges (Table 2).
-
-**Table 2.** Verdicts when speculative inputs are fixed at the ends of their own 90% ranges. "Low" and "high" are the 5th and 95th percentiles of the deciding input. "All down" and "all up" fix every speculative input at once, at the end that lowers or raises the expected value. Verdicts that differ from the published one are in bold.
+The stress test asks whether the verdicts survive the agent's own ranges (@fig-verdicts).
 
 ```{python}
-#| output: asis
-print(R.stress_table(r, stress))
+#| label: fig-verdicts
+#| fig-cap: "Does each verdict survive its speculative inputs? Each dot is a verdict: large dots are plausibly large, small dots small, and rings unknown. Colour gives the direction: orange for harm, blue for benefit. Verdicts that differ from the published one are in full colour, and the others are pale. 'Low' and 'high' fix the deciding input at the 5th and 95th percentiles of its range. 'All down' and 'all up' fix every speculative input at once, at the end that lowers or raises the expected value. Cards whose verdict changes most often come first. The numbers behind each dot: `aiwelfare stress all`."
+R.verdict_figure(r, stress);
 ```
 
 Three results stand out.
@@ -440,13 +454,14 @@ straddle = [x for x in sc["speculation_changes"] if kind[x] != "net"]
 
 For biological misuse, the upper end stays above the line even with all speculation low (`{python} fmt(bio_down)`). For autonomous vehicles and cyberattacks, it stays below the line even with all speculation high (`{python} fmt(av_up)` and `{python} fmt(cy_up)`). For the other `{python} len(straddle)` cards, the agent's own range for its speculation straddles the line.
 
-### 3.4 The provisional estimates
+### The provisional estimates {#sec-estimates}
 
-Table 3 shows what the cards say today. Given Section 3.3, the verdicts should be read as what follows from the current sources and the agent's speculation, not as measurements. Their value is in what they make arguable: a reader who disagrees with a verdict can see which input to dispute.
-
-**Table 3.** Triage estimates, `{python} window`, against AI frozen at 2026 levels, not yet checked by a person. DALYs are lost unless marked averted. "Swing" is the share of the sensitivity swing that comes from inputs based on speculation or expert judgement. The last column counts the frameworks in the MIT AI Risk Repository that name the card's pathways, and their entries (`aiwelfare index risk/<id>`).
+@tbl-estimates shows what the cards say today. Given @sec-thin, the verdicts should be read as what follows from the current sources and the agent's speculation, not as measurements. Their value is in what they make arguable: a reader who disagrees with a verdict can see which input to dispute.
 
 ```{python}
+#| label: tbl-estimates
+#| tbl-colwidths: [16, 12, 14, 10, 12, 18, 8, 10]
+#| tbl-cap: "Triage estimates, 2027–2031, against AI frozen at 2026 levels, not yet checked by a person. DALYs are lost unless marked averted. 'Swing' is the share of the sensitivity swing that comes from inputs based on speculation or expert judgement. The last column counts the frameworks in the MIT AI Risk Repository that name the card's pathways, and their entries (`aiwelfare index risk/<id>`)."
 #| output: asis
 print(R.estimates_table(r))
 ```
@@ -455,7 +470,7 @@ print(R.estimates_table(r))
 
 **The comparison world matters for `{python} len(noai["changed"])` verdicts.** Compared with a world with no modern AI, `{python} " and ".join(f"{R.short(t)} (median {fmt(a['median'])}, upper end {fmt(a['p95'])})" for t, v, a in noai["changed"])` become `{python} " and ".join(sorted({v for _, v, _ in noai["changed"]}))`. The other verdicts are the same under both comparisons. Medians against no modern AI are `{python} f"{noai['ratio_min']:.1f}"` to `{python} f"{noai['ratio_max']:.0f}"` times those against AI frozen at 2026 (cards with a fixed sign).
 
-### 3.5 Attempts to check and triangulate the estimates
+### Attempts to check and triangulate the estimates {#sec-triangulation}
 
 **A first human check, paused.** The maintainer, a scientist with no background in the topics of the audited card, started the human check on the conflict card. Steps written before seeing the model went as planned. Checking the parameters did not. Values stated in a source's abstract could be checked quickly, but the links that decide the card could not be followed by a non-expert in the time the procedure assumed. One parameter (`survey_group`) does not appear in the formula as written: it picks whose forecasts, experts' or superforecasters', the other parameters use. Another, AI's share of nuclear risk, is one minus the relative risk that surveyed experts gave for a policy keeping risky AI out of nuclear command and control. Reading a policy's effect as AI's share of the risk is the model's choice, not the survey's, and only an expert can judge it. The check was stopped after about an hour, during its second parameter (`docs/checks/2026-12-14.md`). It still found two problems: a quantity labelled "per year" that is in fact per event (the arithmetic was right), and a quote that is only a table's caption and does not support the value taken from the table.
 
@@ -463,9 +478,11 @@ The attempt says more about the tool than about the conflict card. Its intended 
 
 **Saeri et al. cannot check magnitudes.** @saeri2026 asked 272 experts, in a Delphi study, for a probability distribution over five severity levels for each of the MIT repository's 24 subdomains, from late 2025 to late 2030. Reading the paper and the data showed that the ratings cannot confirm or contradict a card's order of magnitude. Each level is defined across ten areas of harm at once: "catastrophic" means more than a million deaths, *or* more than USD 100 billion in losses, *or* civilisation-scale intangible harm such as "authoritarian lock-in", and the authors note that experts may have focused on any one of these. The ratings also barely separate the subdomains: under business as usual, the panel gave each of the `{python} len(sae)` subdomains between `{python} sae_lo` and `{python} sae_hi` chance of a catastrophic outcome. Environmental harm, for instance, received about the same probability as inequality and unemployment, and `{python} sae_env_low` of its probability went to the two lowest levels, fewer than one casualty, whereas the corresponding card is almost certain of thousands of deaths from air pollution. The ratings remain a useful perspective on each risk, so each card shows them for its own subdomains, with this caveat, alongside the *Lancet* Commission and the MIT repository entries, under "Complementary perspectives in previous literature".
 
+**Rethink Priorities' model checks one input, and shows why sources matter.** We read the code [@rp2023ccmcode] and the documentation of the existential-risk part of the Cross-Cause Cost-Effectiveness Model [@shiller2023], for all of its risk types, to see whether its inputs could check the conflict and biological-misuse cards. Mostly they cannot. Its near-term catastrophes are derived from a table of yearly extinction risk by type, multiplied by a fixed number of non-extinction catastrophes per extinction, each killing a fixed share of the world's population; neither the code nor the documentation gives a source for the table, the multipliers or the shares. One comparison is still informative. For nuclear war, its probability of a catastrophe in 2027–2031 is close to the nuclear experts' that the conflict card uses, but in its defaults a catastrophe kills 36–96% of the world's population, against 12–500 million deaths in the card's assumption and 10% of the world in the *Lancet* Commission's method. Three sources thus agree roughly on how likely a nuclear catastrophe is and differ by more than an order of magnitude on how many would die, which makes severity, not probability, the input to research first. Its AI-misuse defaults (10% of AI's extinction risk, "in the absence of specific estimates", with 50 catastrophes per extinction) imply catastrophe rates orders of magnitude above both the cards and the Commission, and we read them as placeholders rather than forecasts. The model's construction is itself a lesson for this project. It is close to ours in structure, with typed parameters, 90% ranges and Monte Carlo sampling, but its sources live in code comments and in documents outside the code, some private, so its most influential near-term inputs cannot be traced from outside the organisation that wrote it. That is the gap the claim files and quote checks here are meant to close (`docs/reference/rp-ccm-triangulation.md`).
+
 **Few independent estimates exist.** Independent estimates in deaths, from sources the cards do not already use, exist for about three cards: an expert survey on biorisk from language models [@williams2025, for biological misuse\; only partly independent, since it shares an author with the model that card uses], a forecasting panel's probabilities of an AI catastrophe by 2030 (for the tails of biological misuse and conflict), and the *Lancet* Commission's figure for malicious use of AI [@murray2026], which runs to 2100 and has no breakdown by pathway. For the other cards our search found none: they are, as far as we know, the only estimates of their quantity.
 
-## 4. Discussion
+## Discussion {#sec-discussion}
 
 ### What the tool does well
 
@@ -473,18 +490,18 @@ The attempt says more about the tool than about the conflict card. Its intended 
 - **Traceability.** A reader can go from a verdict to the formula, then to a claim, then to a quoted passage. Every number that has no source is labelled speculation, with its rationale.
 - **Coverage is checked, not assumed.** Every entry of the MIT AI Risk Repository has a destination, and each card shows the entries it covers.
 - **Disagreement and uncertainty are the output.** Variants are mixed rather than averaged. Tail-dominated results are flagged. Net cards report the share of futures in which the effect is harmful.
-- **Disagreement can be acted on.** To disagree with an input, a reader can change it (`whatif`, or the sliders on the site), rerun the model and open a pull request. Sections 3.2 and 3.3 are examples of what this allows.
+- **Disagreement can be acted on.** To disagree with an input, a reader can change it (`whatif`, or the sliders on the site), rerun the model and open a pull request. @sec-trace and @sec-thin are examples of what this allows.
 - **Agent-ready, no chatbot.** The CLI has `--json` everywhere, and there is an agent guide. A reader's own agent answers questions by running the repo's own commands and citing what it ran.
 - **Speed.** Nine cards took about 25–27 hours of session time with an AI agent. Possible point: this kind of triage is now cheap enough to redo whenever a major paper comes out.
 - **A report that follows the cards.** This report is rendered from the repository, so a change to a claim or a model changes its tables at the next render.
 
 ### Limitations
 
-- **Speculation decides most verdicts (the limitation that is not yet obvious; Section 3.3).** In `{python} n_spec_decides` of `{python} inv["cards"]` cards the deciding input has no source, and `{python} share_lo`–`{python} share_hi` of the swing comes from speculation or expert judgement. Within the agent's own ranges, `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` verdicts change when all speculation is moved together, and both net cards change sign. The ranges themselves are the agent's judgement, so the test cannot show whether they are wide enough. Implications to draw out:
+- **Speculation decides most verdicts (the limitation that is not yet obvious; @sec-thin).** In `{python} n_spec_decides` of `{python} inv["cards"]` cards the deciding input has no source, and `{python} share_lo`–`{python} share_hi` of the swing comes from speculation or expert judgement. Within the agent's own ranges, `{python} len(sc["speculation_changes"])` of `{python} inv["cards"]` verdicts change when all speculation is moved together, and both net cards change sign. The ranges themselves are the agent's judgement, so the test cannot show whether they are wide enough. Implications to draw out:
   - Readers should read the cards as *"what you would have to believe"*, not as measurements. The cruxes are the most useful output.
   - The planned claim sample checks the sourced inputs, which move the estimates least. A check of extraction alone would give false comfort.
   - The interval on a card is mostly a statement about the agent's uncertainty, not about the evidence.
-- **One agent built every card, and mapped the MIT repository.** That means anchoring on the first credible source and shared blind spots across cards. Nothing mechanical checks the reasoning. The human check started and was paused (Section 3.5), and the spot-check of the mapping has not yet run.
+- **One agent built every card, and mapped the MIT repository.** That means anchoring on the first credible source and shared blind spots across cards. Nothing mechanical checks the reasoning. The human check started and was paused (@sec-triangulation), and the spot-check of the mapping has not yet run.
 - **Coverage.** The search started from a list of pathways. The MIT mapping checks it against `{python} mit["frameworks"]` frameworks and found `{python} len(gaps)` gaps, now assigned to cards or scope cuts but not yet modelled. The frameworks list harms, not benefits, so missing benefits would not show up. The search was in English only, with one screener.
 - **DALYs and the five-year window** leave out non-health harms, loss of control and most long-run risk. Risks that are mostly non-health (power concentration, epistemic harm) look small by construction.
 - **Triage depth.** Only a few components per card; known missing components are listed on each card (e.g. AI diagnostics in clinical AI, infrastructure attacks beyond hospitals in cyberattacks, virus discovery in biological misuse, climate and water in environmental footprint), and the components the MIT gaps call for are not built yet.
@@ -496,27 +513,27 @@ The attempt says more about the tool than about the conflict card. Its intended 
 
 - **Put effort where verdicts are decided** (the proposals in `docs/checking.md`):
   - *Expert elicitation on the deciding inputs.* Ask domain experts for their own 90% range for each card's deciding input, and ask them "which paper would you be embarrassed to see missing?" This is the only check that brings in knowledge the project lacks.
-  - *A flip-point command.* For the deciding input, compute the value at which the verdict changes. A checker can then judge whether the true value is likely to lie beyond it, which is a sharper question than "is this range right?". Table 2 shows that this matters for at least `{python} len(sc["decider_changes"])` cards.
+  - *A flip-point command.* For the deciding input, compute the value at which the verdict changes. A checker can then judge whether the true value is likely to lie beyond it, which is a sharper question than "is this range right?". @fig-verdicts shows that this matters for at least `{python} len(sc["decider_changes"])` cards.
   - *Independent searches for each deciding quantity,* by a person or a fresh agent session that has not seen the card. The overlap between two such searches gives a rough sense of how much is still missing.
   - *Blind re-derivation of each formula* by someone who has seen only the card's title, scope and counterfactual: a direct test of anchoring. The first attempt at the human check included it for one card.
-- **Make traceability work for non-experts** (Section 3.5): on each card, how every parameter enters the formula, and each conversion from source to value, in words; the passage behind each value, not only a table's caption.
+- **Make traceability work for non-experts** (@sec-triangulation): on each card, how every parameter enters the formula, and each conversion from source to value, in words; the passage behind each value, not only a table's caption.
 - **Check extraction by double extraction,** then resume the human check, with the person keeping the judgement calls.
-- **Triangulate where an independent estimate exists** (about three cards; Section 3.5).
+- **Triangulate where an independent estimate exists** (about three cards; @sec-triangulation).
 - **Finish the coverage check:** a spot-check of the MIT mapping by the maintainer, then the components that the gaps call for.
 - **Phase 2: full cards** where readers say they need them. Full cards would include the breakdown by access mode (open-weight, local and API models), which answers the question most relevant to ML engineers.
 - **Report results as conditional where speculation dominates.** For example: "if more than X% of the coaching uplift is realised by 2031, the card is plausibly large".
 - **Later:** tractability and neglectedness as separate layers; a second unit such as WELLBYs; Bayesian updating once incident data accumulate; a joint model that allows a total.
 - **The request to readers:** which cards would you need in more depth, which speculative inputs would you sign, and which sources are missing?
 
-## Code and data availability
+## Code and data availability {.unnumbered}
 
 Code, claims, models and results are available at [github.com/alecristia/aiwelfare](https://github.com/alecristia/aiwelfare/). The website, a draft until the human check is done, is at [acristia.org/aiwelfare](https://acristia.org/aiwelfare/). All numbers in this report come from commit `{python} commit`, with seed `{python} engine.DEFAULT_SEED` and `{python} f"{engine.DEFAULT_DRAWS:,}"` draws; the report's source is `docs/outreach/report.qmd`.
 
-## Use of AI statement
+## Use of AI statement {.unnumbered}
 
 An AI agent (Claude) built the repository and drafted this report's Methods and Results.
 
-## References
+## References {.unnumbered}
 
 ::: {#refs}
 :::

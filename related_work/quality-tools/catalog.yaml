@@ -1,0 +1,1283 @@
+# Peer-reviewed articles behind docs/reference/quality-tools-review.md. One entry per article.
+# read: full = full text opened and the relevant sections read (not cover to cover); abstract = abstract only.
+# version_read: which copy was read. question: 1 parallels, 2 desirability, 3 difficulty.
+
+- id: page2021
+  title: "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews"
+  authors: ["Matthew J Page", "Joanne E McKenzie", "Patrick M Bossuyt", "et al."]
+  year: 2021
+  journal: "BMJ"
+  doi: "10.1136/bmj.n71"
+  article_type: guideline statement
+  field: "evidence synthesis"
+  function: anchor
+  question: [1]
+  summary: "PRISMA 2020: 27-item checklist for reporting systematic reviews. Reporting, not correctness."
+  read: full
+  version_read: "published"
+
+- id: hopewell2025
+  title: "CONSORT 2025 statement: updated guideline for reporting randomised trials"
+  authors: ["Sally Hopewell", "An-Wen Chan", "Gary S Collins", "et al."]
+  year: 2025
+  journal: "BMJ"
+  doi: "10.1136/bmj-2024-081123"
+  article_type: guideline statement
+  field: "clinical trials"
+  function: anchor
+  question: [1]
+  summary: "CONSORT 2025: checklist for reporting randomised trials, i.e. primary studies, not reviews."
+  read: full
+  version_read: "published"
+
+- id: campbell2020
+  title: "Synthesis without meta-analysis (SWiM) in systematic reviews: reporting guideline"
+  authors: ["Mhairi Campbell", "Joanne E McKenzie", "Amanda Sowden", "et al."]
+  year: 2020
+  journal: "BMJ"
+  doi: "10.1136/bmj.l6890"
+  article_type: guideline statement
+  field: "evidence synthesis"
+  function: reporting-synthesis
+  question: [1]
+  summary: "SWiM: 9-item reporting guideline for syntheses of effect data that do not use meta-analysis."
+  read: full
+  version_read: "published"
+
+- id: shea2017
+  title: "AMSTAR 2: a critical appraisal tool for systematic reviews that include randomised or non-randomised studies of healthcare interventions, or both"
+  authors: ["Beverley J Shea", "Barnaby C Reeves", "George Wells", "et al."]
+  year: 2017
+  journal: "BMJ"
+  doi: "10.1136/bmj.j4008"
+  article_type: tool development
+  field: "evidence synthesis"
+  function: anchor
+  question: [1]
+  summary: "AMSTAR 2: 16-item appraisal of finished systematic reviews of interventions; rates confidence from weaknesses in critical domains, deliberately without a summed score."
+  read: full
+  version_read: "published"
+  short_quote: "AMSTAR 2 is not intended to generate an overall score"
+  locator: "Summary points"
+
+- id: whiting2016
+  title: "ROBIS: A new tool to assess risk of bias in systematic reviews was developed"
+  authors: ["Penny Whiting", "Jelena Savović", "Julian P.T. Higgins", "et al."]
+  year: 2016
+  journal: "Journal of Clinical Epidemiology"
+  doi: "10.1016/j.jclinepi.2015.06.005"
+  article_type: tool development
+  field: "evidence synthesis"
+  function: anchor
+  question: [1]
+  summary: "ROBIS: tool to judge the risk of bias in a finished systematic review."
+  read: full
+  version_read: "published"
+
+- id: guyatt2008
+  title: "GRADE: an emerging consensus on rating quality of evidence and strength of recommendations"
+  authors: ["Gordon H Guyatt", "Andrew D Oxman", "Gunn E Vist", "et al."]
+  year: 2008
+  journal: "BMJ"
+  doi: "10.1136/bmj.39489.470347.ad"
+  article_type: guideline statement
+  field: "guideline development"
+  function: anchor
+  question: [1]
+  summary: "GRADE: rates the certainty of a body of evidence and the strength of recommendations."
+  read: abstract
+  version_read: "abstract"
+
+- id: egger1997
+  title: "Bias in meta-analysis detected by a simple, graphical test"
+  authors: ["Matthias Egger", "George Davey Smith", "Martin Schneider", "Christoph Minder"]
+  year: 1997
+  journal: "BMJ"
+  doi: "10.1136/bmj.315.7109.629"
+  article_type: methods article
+  field: "evidence synthesis"
+  function: anchor
+  question: [1]
+  summary: "Funnel-plot asymmetry test for small-study effects in meta-analyses."
+  read: abstract
+  version_read: "abstract"
+
+- id: simonsohn2014
+  title: "P-curve: A key to the file-drawer."
+  authors: ["Uri Simonsohn", "Leif D. Nelson", "Joseph P. Simmons"]
+  year: 2014
+  journal: "Journal of Experimental Psychology: General"
+  doi: "10.1037/a0033242"
+  article_type: methods article
+  field: "meta-science"
+  function: anchor
+  question: [1]
+  summary: "P-curve: uses the distribution of significant p-values to detect selective reporting."
+  read: abstract
+  version_read: "abstract"
+
+- id: ioannidis2016
+  title: "The Mass Production of Redundant, Misleading, and Conflicted Systematic Reviews and Meta‐analyses"
+  authors: ["JOHN P.A. IOANNIDIS"]
+  year: 2016
+  journal: "The Milbank Quarterly"
+  doi: "10.1111/1468-0009.12210"
+  article_type: critique
+  field: "meta-science"
+  function: critique
+  question: [1, 3]
+  summary: "Ioannidis: systematic reviews and meta-analyses are mass-produced (1991-2014: +2728% and +2635%, against +153% for all PubMed items), and many are redundant, misleading or conflicted."
+  read: abstract
+  version_read: "abstract"
+
+- id: greenland1994
+  title: "Invited Commentary: A Critical Look at Some Popular Meta-Analytic Methods"
+  authors: ["Sander Greenland"]
+  year: 1994
+  journal: "American Journal of Epidemiology"
+  doi: "10.1093/oxfordjournals.aje.a117248"
+  article_type: commentary
+  field: "epidemiology"
+  function: critique
+  question: [1, 3]
+  summary: "Greenland: some popular meta-analytic methods hide heterogeneity and can amplify publication bias; quality scores add the analyst's own bias and should be replaced by analysis of the separate quality items."
+  read: abstract
+  version_read: "abstract"
+
+- id: stevens2016
+  title: "Guidelines for Accurate and Transparent Health Estimates Reporting: the GATHER statement"
+  authors: ["Gretchen A. Stevens", "Leontine Alkema", "Robert E. Black", "et al."]
+  year: 2016
+  journal: "PLOS Medicine"
+  doi: "10.1371/journal.pmed.1002056"
+  article_type: guideline statement
+  field: "global burden of disease"
+  function: reporting-synthesis
+  question: [1, 2]
+  summary: "GATHER: 18-item checklist for reporting health estimates that combine multiple data sources, DALYs included. A reporting tool; it may improve quality only as a by-product. A correction exists (10.1371/journal.pmed.1002116)."
+  read: full
+  version_read: "published"
+  short_quote: "Improvements in reporting may incidentally improve quality"
+  locator: "Paragraph just before the section 'Scope of GATHER'"
+
+- id: cokljat2017
+  title: "Reporting of health estimates prior to GATHER: a scoping review"
+  authors: ["Mia Cokljat", "James Henderson", "Angus Paterson", "Igor Rudan", "Gretchen A. Stevens"]
+  year: 2017
+  journal: "Global Health Action"
+  doi: "10.1080/16549716.2017.1267958"
+  article_type: empirical study
+  field: "global burden of disease"
+  function: reporting-synthesis
+  question: [1]
+  summary: "Applies GATHER to published global health estimates, showing how it can be used to audit reporting."
+  read: full
+  version_read: "published"
+
+- id: stevens2016b
+  title: "Improving reporting of health estimates"
+  authors: ["Gretchen A Stevens", "Daniel R Hogan", "Ties Boerma"]
+  year: 2016
+  journal: "Bulletin of the World Health Organization"
+  doi: "10.2471/blt.16.179259"
+  article_type: commentary
+  field: "global burden of disease"
+  function: reporting-synthesis
+  question: [2]
+  summary: "Argues for better reporting of health estimates and presents GATHER to its users."
+  read: full
+  version_read: "published"
+
+- id: devleesschauwer2024
+  title: "Standardised reporting of burden of disease studies: the STROBOD statement"
+  authors: ["Brecht Devleesschauwer", "Periklis Charalampous", "Vanessa Gorasso", "et al."]
+  year: 2024
+  journal: "Population Health Metrics"
+  doi: "10.1186/s12963-024-00347-9"
+  article_type: guideline statement
+  field: "global burden of disease"
+  function: reporting-synthesis
+  question: [1]
+  summary: "STROBOD: 28-item reporting checklist for burden-of-disease studies that calculate DALYs, usable alongside GATHER."
+  read: full
+  version_read: "published"
+  short_quote: "not intended to serve as a tool to assess the quality of BOD studies or estimates"
+  locator: "Introduction"
+
+- id: meng2026
+  title: "Publication Characteristics and Reporting Quality of GBD‐Derived Burden of Disease Studies: A Cross‐Sectional Analysis of Lung Cancer"
+  authors: ["Min Meng", "Min Tian", "Jieyu Wang", "et al."]
+  year: 2026
+  journal: "Journal of Evidence-Based Medicine"
+  doi: "10.1111/jebm.70152"
+  article_type: empirical study
+  field: "global burden of disease"
+  function: reporting-synthesis
+  question: [1, 3]
+  summary: "Applies STROBOD to 32 lung-cancer papers built on GBD data and finds most core items (15 of 17) deficiently reported."
+  read: abstract
+  version_read: "abstract"
+
+- id: husereau2022
+  title: "Consolidated Health Economic Evaluation Reporting Standards 2022 (CHEERS 2022) statement: updated reporting guidance for health economic evaluations"
+  authors: ["Don Husereau", "Michael Drummond", "Federico Augustovski", "et al."]
+  year: 2022
+  journal: "BMC Medicine"
+  doi: "10.1186/s12916-021-02204-0"
+  article_type: guideline statement
+  field: "health economics"
+  function: reporting-synthesis
+  question: [1]
+  summary: "CHEERS 2022: 28-item reporting checklist for economic evaluations, model-based ones included."
+  read: full
+  version_read: "published"
+
+- id: pollett2021
+  title: "Recommended reporting items for epidemic forecasting and prediction research: The EPIFORGE 2020 guidelines"
+  authors: ["Simon Pollett", "Michael A. Johansson", "Nicholas G. Reich", "et al."]
+  year: 2021
+  journal: "PLOS Medicine"
+  doi: "10.1371/journal.pmed.1003793"
+  article_type: guideline statement
+  field: "forecasting"
+  function: reporting-synthesis
+  question: [1]
+  summary: "EPIFORGE 2020: 19-item checklist for reporting epidemic forecasts and predictions. A correction exists (10.1371/journal.pmed.1004316)."
+  read: full
+  version_read: "published"
+
+- id: hess2020
+  title: "Guidelines for Modeling and Reporting Health Effects of Climate Change Mitigation Actions"
+  authors: ["Jeremy J. Hess", "Nikhil Ranadive", "Chris Boyer", "et al."]
+  year: 2020
+  journal: "Environmental Health Perspectives"
+  doi: "10.1289/ehp6745"
+  article_type: guideline statement
+  field: "environmental and climate risk"
+  function: reporting-synthesis
+  question: [1, 2]
+  summary: "Guidance and checklist for modelling the health effects of climate-change mitigation; explicitly not a test of study quality."
+  read: full
+  version_read: "published"
+  short_quote: "we are not advocating that adherence be required as a test of study quality"
+  locator: "Paragraph introducing the guidance recommendations"
+
+- id: chaturvedi2025
+  title: "Guidelines on reporting and assessing dynamic mathematical models of infectious diseases: a scoping review"
+  authors: ["Madhav Chaturvedi", "Antonia Bartz", "Claudia M. Denkinger", "et al."]
+  year: 2025
+  journal: "BMC Infectious Diseases"
+  doi: "10.1186/s12879-025-12211-8"
+  article_type: scoping review
+  field: "infectious-disease modelling"
+  function: reporting-synthesis
+  question: [1, 3]
+  summary: "Reviews guidelines for dynamic infectious-disease models and finds no widely used one."
+  read: full
+  version_read: "published"
+  short_quote: "lack of widely-used guidelines"
+  locator: "Introduction"
+
+- id: caro2014
+  title: "Questionnaire to Assess Relevance and Credibility of Modeling Studies for Informing Health Care Decision Making: An ISPOR-AMCP-NPC Good Practice Task Force Report"
+  authors: ["J. Jaime Caro", "David M. Eddy", "Hong Kan", "et al."]
+  year: 2014
+  journal: "Value in Health"
+  doi: "10.1016/j.jval.2014.01.003"
+  article_type: guideline statement
+  field: "health economics"
+  function: judging-finished
+  question: [1]
+  summary: "ISPOR questionnaire for judging the relevance and credibility of a modelling study for a decision; a serious weakness can be flagged as a 'fatal flaw'."
+  read: abstract
+  version_read: "abstract"
+
+- id: philips2004
+  title: "Review of guidelines for good practice in decision-analytic modelling in health technology assessment"
+  authors: ["Z Philips", "L Ginnelly", "M Sculpher", "et al."]
+  year: 2004
+  journal: "Health Technology Assessment"
+  doi: "10.3310/hta8360"
+  article_type: systematic review
+  field: "health economics"
+  function: judging-finished
+  question: [1, 3]
+  summary: "Philips: consolidates 15 guidelines into a checklist for decision models and pilots it. It flags concerns but misses model-specific problems and is no substitute for critical appraisal."
+  read: full
+  version_read: "repository copy"
+  short_quote: "too general to pick up on the specific nuances of each model"
+  locator: "Abstract, Results"
+
+- id: philips2006
+  title: "Good Practice Guidelines for Decision-Analytic Modelling in Health Technology Assessment"
+  authors: ["Zo?? Philips", "Laura Bojke", "Mark Sculpher", "Karl Claxton", "Su Golder"]
+  year: 2006
+  journal: "PharmacoEconomics"
+  doi: "10.2165/00019053-200624040-00006"
+  article_type: methods article
+  field: "health economics"
+  function: judging-finished
+  question: [1, 3]
+  summary: "Philips 2006: consolidated good-practice framework for appraising decision-analytic models; notes contradictions between guidelines, notably on incorporating data."
+  read: abstract
+  version_read: "abstract"
+
+- id: adarkwah2015
+  title: "Risk of bias in model-based economic evaluations: the ECOBIAS checklist"
+  authors: ["Charles Christian Adarkwah", "Paul F. van Gils", "Mickaël Hiligsmann", "Silvia M.A.A. Evers"]
+  year: 2015
+  journal: "Expert Review of Pharmacoeconomics & Outcomes Research"
+  doi: "10.1586/14737167.2015.1103185"
+  article_type: tool development
+  field: "health economics"
+  function: judging-finished
+  question: [1]
+  summary: "ECOBIAS: 22-item risk-of-bias checklist for economic evaluations, 11 of the biases specific to models; its authors ask for further validation."
+  read: abstract
+  version_read: "abstract"
+
+- id: vemer2015
+  title: "AdViSHE: A Validation-Assessment Tool of Health-Economic Models for Decision Makers and Model Users"
+  authors: ["P. Vemer", "I. Corro Ramos", "G. A. K. van Voorn", "M. J. Al", "T. L. Feenstra"]
+  year: 2015
+  journal: "PharmacoEconomics"
+  doi: "10.1007/s40273-015-0327-2"
+  article_type: tool development
+  field: "health economics"
+  function: judging-finished
+  question: [1]
+  summary: "AdViSHE: structured form in which modellers report which validation was done (concept, inputs, code, outcomes), so that others need not repeat it."
+  read: full
+  version_read: "published"
+
+- id: buyukkaramikli2019
+  title: "TECH-VER: A Verification Checklist to Reduce Errors in Models and Improve Their Credibility"
+  authors: ["Nasuh C. Büyükkaramikli", "Maureen P. M. H. Rutten-van Mölken", "Johan L. Severens", "Maiwenn Al"]
+  year: 2019
+  journal: "PharmacoEconomics"
+  doi: "10.1007/s40273-019-00844-y"
+  article_type: tool development
+  field: "health economics"
+  function: judging-finished
+  question: [1]
+  summary: "TECH-VER: checklist of tests, black-box and white-box, for finding technical errors in a decision model."
+  read: full
+  version_read: "published"
+
+- id: eddy2012
+  title: "Model Transparency and Validation"
+  authors: ["David M. Eddy", "William Hollingworth", "J. Jaime Caro", "Joel Tsevat", "Kathryn M. McDonald", "John B. Wong"]
+  year: 2012
+  journal: "Medical Decision Making"
+  doi: "10.1177/0272989x12454579"
+  article_type: guideline statement
+  field: "health economics"
+  function: judging-finished
+  question: [1, 2]
+  summary: "ISPOR-SMDM good practice on transparency and validation: face, internal, cross, external and predictive validity."
+  read: abstract
+  version_read: "abstract"
+
+- id: kim2023
+  title: "Developing Criteria for Health Economic Quality Evaluation Tool"
+  authors: ["David D. Kim", "Lauren A. Do", "Patricia G. Synnott", "et al."]
+  year: 2023
+  journal: "Value in Health"
+  doi: "10.1016/j.jval.2023.04.004"
+  article_type: tool development
+  field: "health economics"
+  function: judging-finished
+  question: [1]
+  summary: "CHEQUE: scores the methods quality and the reporting quality of cost-effectiveness studies separately."
+  read: abstract
+  version_read: "abstract"
+
+- id: abraham2025
+  title: "Under-reporting of Validation Efforts for Health Economic Models Persists Despite the Availability of Validation Tools: A Systematic Review"
+  authors: ["Katharina Abraham", "Isaac Corro Ramos", "C. Louwrens Braal", "et al."]
+  year: 2025
+  journal: "PharmacoEconomics"
+  doi: "10.1007/s40273-025-01491-2"
+  article_type: systematic review
+  field: "health economics"
+  function: judging-finished
+  question: [3]
+  summary: "Validation of health-economic models remains under-reported although dedicated tools exist."
+  read: full
+  version_read: "published"
+
+- id: huang2022
+  title: "Identifying best modelling practices for tobacco control policy simulations: a systematic review and a novel quality assessment framework"
+  authors: ["Vincy Huang", "Anna Head", "Lirije Hyseni", "et al."]
+  year: 2022
+  journal: "Tobacco Control"
+  doi: "10.1136/tobaccocontrol-2021-056825"
+  article_type: systematic review
+  field: "health policy modelling"
+  function: judging-finished
+  question: [1, 3]
+  summary: "Finds no suitable quality tool for tobacco policy models and builds a domain-specific one, judging a generic one harder."
+  read: full
+  version_read: "published"
+  short_quote: "developing a generic quality assessment framework for simulation models appears challenging"
+  locator: "Introduction"
+
+- id: frank2021
+  title: "Development of a critical appraisal tool for models predicting the impact of ‘test, trace, and protect’ programmes on COVID-19 transmission"
+  authors: ["J.W. Frank", "G. Marion", "A. Doeschl-Wilson"]
+  year: 2021
+  journal: "Public Health"
+  doi: "10.1016/j.puhe.2021.10.003"
+  article_type: tool development
+  field: "infectious-disease modelling"
+  function: judging-finished
+  question: [1]
+  summary: "Short appraisal tool that lets non-modellers judge models of test-trace-protect programmes; not independently validated."
+  read: full
+  version_read: "published"
+
+- id: anyomih2026
+  title: "Systematic review of the Lancet Commission on Global Surgery indicators with quality assessment of modelled estimates"
+  authors: ["Theophilus T K Anyomih", "Anita E Agbeko", "Alazar B Aregawi", "et al."]
+  year: 2026
+  journal: "British Journal of Surgery"
+  doi: "10.1093/bjs/znaf289"
+  article_type: systematic review
+  field: "global health"
+  function: judging-finished
+  question: [1]
+  summary: "Turns GATHER's items into a low/intermediate/high quality rating for modelled surgical-care estimates. The closest use found of an adapted tool to grade modelled estimates; only 25% of models were validated against observed data."
+  read: full
+  version_read: "published"
+  short_quote: "only 25% validated their models against observed data"
+  locator: "Discussion"
+
+- id: gerrits2018
+  title: "Improving interpretation of publically reported statistics on health and healthcare: the Figure Interpretation Assessment Tool (FIAT-Health)"
+  authors: ["Reinie G. Gerrits", "Dionne S. Kringos", "Michael J. van den Berg", "Niek S. Klazinga"]
+  year: 2018
+  journal: "Health Research Policy and Systems"
+  doi: "10.1186/s12961-018-0279-z"
+  article_type: tool development
+  field: "public health"
+  function: judging-finished
+  question: [1, 2]
+  summary: "FIAT-Health: questionnaire with which experts appraise a single publicly reported health-economic figure."
+  read: full
+  version_read: "published"
+
+- id: gerrits2019
+  title: "Figure Interpretation Assessment Tool-Health (FIAT-health) 2.0: from a scoring instrument to a critical appraisal tool"
+  authors: ["Reinie G. Gerrits", "Niek S. Klazinga", "Michael J. van den Berg", "Dionne S. Kringos"]
+  year: 2019
+  journal: "BMC Medical Research Methodology"
+  doi: "10.1186/s12874-019-0797-6"
+  article_type: tool development
+  field: "public health"
+  function: judging-finished
+  question: [1]
+  summary: "FIAT-Health 2.0: revised version of the tool for appraising a single reported figure."
+  read: full
+  version_read: "published"
+
+- id: waller2024
+  title: "Lessons identified from applications of the Risk Analysis Quality Test Release 1.0"
+  authors: ["Robert Waller", "Margaret Coleman", "Samuel Denard", "Emma Soane"]
+  year: 2024
+  journal: "Risk Analysis"
+  doi: "10.1111/risa.14292"
+  article_type: empirical study
+  field: "risk analysis"
+  function: judging-finished
+  question: [1, 3]
+  summary: "Tests the 76-question Risk Analysis Quality Test on two food-safety risk assessments and finds shortfalls in all 15 categories. The questions were built from shortfalls seen in real analyses."
+  read: full
+  version_read: "repository copy"
+  short_quote: "identified shortfalls in all 15 categories of RAQT1.0 questions"
+  locator: "Discussion of the food-safety case (microbiologists' evaluation)"
+
+- id: lathrop2024
+  title: "Defining and assessing risk analysis quality: insights from applications of the SRA risk analysis quality test"
+  authors: ["John Lathrop", "Irem Dikmen", "Emma Soane", "Terje Aven"]
+  year: 2024
+  journal: "Journal of Risk Research"
+  doi: "10.1080/13669877.2024.2431902"
+  article_type: empirical study
+  field: "risk analysis"
+  function: judging-finished
+  question: [1]
+  summary: "Second journal article applying the Risk Analysis Quality Test."
+  read: full
+  version_read: "repository copy"
+
+- id: rae2014
+  title: "Fixing the cracks in the crystal ball: A maturity model for quantitative risk assessment"
+  authors: ["Andrew Rae", "Rob Alexander", "John McDermid"]
+  year: 2014
+  journal: "Reliability Engineering & System Safety"
+  doi: "10.1016/j.ress.2013.09.008"
+  article_type: methods article
+  field: "risk analysis"
+  function: judging-finished
+  question: [1, 2, 3]
+  summary: "Rae: maturity model for quantitative risk assessment, organising the flaws described in the literature by level; an assessment qualifies for a level only if free of the flaws below it. Partly checked against real peer reviews."
+  read: full
+  version_read: "repository copy"
+  short_quote: "there is insufficient evidence that QRA in general is fit for purpose"
+  locator: "Abstract"
+
+- id: goerlandt2017
+  title: "Validity and validation of safety-related quantitative risk analysis: A review"
+  authors: ["Floris Goerlandt", "Nima Khakzad", "Genserik Reniers"]
+  year: 2017
+  journal: "Safety Science"
+  doi: "10.1016/j.ssci.2016.08.023"
+  article_type: review
+  field: "risk analysis"
+  function: statistical-detection
+  question: [1, 3]
+  summary: "Reviews evidence on whether quantitative risk assessment works. Independent teams given the same facility differed by orders of magnitude, which refutes strong claims of accuracy; agreement could not have confirmed them."
+  read: full
+  version_read: "repository copy"
+  short_quote: "two to three orders of magnitude are not uncommon"
+  locator: "Section on the evidence for the accuracy claim, discussing the benchmark exercises of section 4.1"
+
+- id: brozek2021
+  title: "GRADE Guidelines 30: the GRADE approach to assessing the certainty of modeled evidence—An overview in the context of health decision-making"
+  authors: ["Jan L. Brozek", "Carlos Canelo-Aybar", "Elie A. Akl", "et al."]
+  year: 2021
+  journal: "Journal of Clinical Epidemiology"
+  doi: "10.1016/j.jclinepi.2020.09.018"
+  article_type: guideline statement
+  field: "guideline development"
+  function: input-certainty
+  question: [1, 2, 3]
+  summary: "GRADE Guidelines 30: applies GRADE's certainty domains to modelled evidence, separating the certainty of inputs from the credibility of the model. Certainty of an output is limited by the lowest certainty among inputs it is sensitive to. Many existing credibility tools cover only selected aspects."
+  read: full
+  version_read: "repository copy"
+  short_quote: "many addressed only selected aspects"
+  locator: "Introduction"
+
+- id: laguna2023
+  title: "Certainty of the Global Burden of Disease 2019 Modelled Prevalence Estimates for Musculoskeletal Conditions: A Meta-Epidemiological Study"
+  authors: ["Javier Muñoz Laguna", "Milo A. Puhan", "Fernando Rodríguez Artalejo", "et al."]
+  year: 2023
+  journal: "International Journal of Public Health"
+  doi: "10.3389/ijph.2023.1605763"
+  article_type: empirical study
+  field: "global burden of disease"
+  function: input-certainty
+  question: [1]
+  summary: "Applies GRADE to GBD 2019 modelled prevalence of musculoskeletal conditions and rates the certainty low."
+  read: full
+  version_read: "published"
+
+- id: laguna2024
+  title: "Global Burden of Disease Estimates of Low Back Pain: Time to Consider and Assess Certainty?"
+  authors: ["Javier Muñoz Laguna"]
+  year: 2024
+  journal: "International Journal of Public Health"
+  doi: "10.3389/ijph.2024.1606557"
+  article_type: commentary
+  field: "global burden of disease"
+  function: critique
+  question: [2, 3]
+  summary: "Editorial on judging the certainty of GBD estimates; hard to tell how far each input drives the output."
+  read: full
+  version_read: "published"
+
+- id: egger2018
+  title: "Developing WHO guidelines: Time to formally include evidence from mathematical modelling studies"
+  authors: ["Matthias Egger", "Leigh Johnson", "Christian Althaus", "et al."]
+  year: 2018
+  journal: "F1000Research"
+  doi: "10.12688/f1000research.12367.2"
+  article_type: review
+  field: "guideline development"
+  function: input-certainty
+  question: [1, 2, 3]
+  summary: "Egger 2018: how to use and appraise mathematical models in guidelines. No one-size-fits-all approach; 'credibility' suits models better than 'risk of bias'; modellers should not be the only judges."
+  read: full
+  version_read: "published"
+
+- id: mustafa2021
+  title: "GRADE notes: How to use GRADE when there is “no” evidence? A case study of the expert evidence approach"
+  authors: ["Reem A. Mustafa", "Carlos A. Cuello Garcia", "Meha Bhatt", "et al."]
+  year: 2021
+  journal: "Journal of Clinical Epidemiology"
+  doi: "10.1016/j.jclinepi.2021.02.026"
+  article_type: methods article
+  field: "guideline development"
+  function: input-certainty
+  question: [1]
+  summary: "GRADE notes: when published evidence is missing, survey experts for their observed cases, not their opinions, and rate that as evidence."
+  read: abstract
+  version_read: "abstract"
+  short_quote: "Focus was on collecting data about cases and outcome, not panel opinions"
+  locator: "Abstract, Study design and setting"
+
+- id: zheng2022
+  title: "The Burden of Proof studies: assessing the evidence of risk"
+  authors: ["Peng Zheng", "Ashkan Afshin", "Stan Biryukov", "et al."]
+  year: 2022
+  journal: "Nature Medicine"
+  doi: "10.1038/s41591-022-01973-2"
+  article_type: methods article
+  field: "global burden of disease"
+  function: input-certainty
+  question: [1]
+  summary: "Burden of Proof: converts a meta-analysis of a risk-outcome pair into a star rating from the conservative end of its uncertainty, with a flag for small-study effects. Of 180 pairs, 8 had five stars. Needs a set of comparable studies."
+  read: full
+  version_read: "published"
+
+- id: grimm2019
+  title: "Development and Validation of the TRansparent Uncertainty ASsessmenT (TRUST) Tool for Assessing Uncertainties in Health Economic Decision Models"
+  authors: ["Sabine E. Grimm", "Xavier Pouwels", "Bram L. T. Ramaekers", "et al."]
+  year: 2019
+  journal: "PharmacoEconomics"
+  doi: "10.1007/s40273-019-00855-9"
+  article_type: tool development
+  field: "health economics"
+  function: input-certainty
+  question: [1]
+  summary: "TRUST: tool to identify, assess and report uncertainties systematically in health technology assessment."
+  read: full
+  version_read: "published"
+
+- id: cooper2005
+  title: "Use of evidence in decision models: an appraisal of health technology assessments in the UK since 1997"
+  authors: ["Nicola Cooper", "Douglas Coyle", "Keith Abrams", "Miranda Mugford", "Alexander Sutton"]
+  year: 2005
+  journal: "Journal of Health Services Research & Policy"
+  doi: "10.1258/135581905774414187"
+  article_type: review
+  field: "health economics"
+  function: input-certainty
+  question: [1, 3]
+  summary: "Cooper: hierarchies of evidence for each type of model input, applied to past assessments; how inputs other than the main effect were found was rarely explicit."
+  read: abstract
+  version_read: "abstract"
+
+- id: kaltenthaler2013
+  title: "Reviewing the Evidence to Inform the Population of Cost-Effectiveness Models within Health Technology Assessments"
+  authors: ["Eva Kaltenthaler", "Paul Tappenden", "Suzy Paisley"]
+  year: 2013
+  journal: "Value in Health"
+  doi: "10.1016/j.jval.2013.04.009"
+  article_type: qualitative study
+  field: "health economics"
+  function: input-certainty
+  question: [1, 3]
+  summary: "Kaltenthaler: how evidence for model parameters is found and reviewed. Exhaustive searching for each is not feasible; criteria must stay flexible, so choices must be transparent."
+  read: full
+  version_read: "repository copy"
+  short_quote: "it is not possible to have pre-specified criteria for every parameter"
+  locator: "Theme 1: Selection and prioritisation of data to inform parameter estimates"
+
+- id: vandersluijs2005
+  title: "Combining Quantitative and Qualitative Measures of Uncertainty in Model‐Based Environmental Assessment: The NUSAP System"
+  authors: ["Jeroen P. Van Der Sluijs", "Matthieu Craye", "Silvio Funtowicz", "Penny Kloprogge", "Jerry Ravetz", "James Risbey"]
+  year: 2005
+  journal: "Risk Analysis"
+  doi: "10.1111/j.1539-6924.2005.00604.x"
+  article_type: methods article
+  field: "environmental and climate risk"
+  function: input-certainty
+  question: [1]
+  summary: "NUSAP: combines numerical uncertainty with a pedigree score for the strength of each input's basis."
+  read: abstract
+  version_read: "abstract"
+
+- id: kloprogge2011
+  title: "A method for the analysis of assumptions in model-based environmental assessments"
+  authors: ["Penny Kloprogge", "Jeroen P. van der Sluijs", "Arthur C. Petersen"]
+  year: 2011
+  journal: "Environmental Modelling & Software"
+  doi: "10.1016/j.envsoft.2009.06.009"
+  article_type: methods article
+  field: "environmental and climate risk"
+  function: input-certainty
+  question: [1]
+  summary: "Kloprogge: procedure for listing, prioritising and scoring the assumptions in a model-based assessment, including their value-ladenness, with a pedigree matrix."
+  read: abstract
+  version_read: "abstract"
+
+- id: knol2009
+  title: "Dealing with uncertainties in environmental burden of disease assessment"
+  authors: ["Anne B Knol", "Arthur C Petersen", "Jeroen P van der Sluijs", "Erik Lebret"]
+  year: 2009
+  journal: "Environmental Health"
+  doi: "10.1186/1476-069x-8-21"
+  article_type: review
+  field: "global burden of disease"
+  function: input-certainty
+  question: [1, 2]
+  summary: "Knol 2009: typology of uncertainties in environmental burden-of-disease (DALY) assessment, many beyond statistical uncertainty."
+  read: abstract
+  version_read: "abstract"
+  short_quote: "uncertainties and assumptions which are not always made explicit"
+  locator: "Abstract"
+
+- id: saltelli2013
+  title: "What do I make of your latinorumc Sensitivity auditing of mathematical modelling"
+  authors: ["Andrea Saltelli", "Ângela Guimaraes Pereira", "Jeroen P. Van der Sluijs", "Silvio Funtowicz"]
+  year: 2013
+  journal: "International Journal of Foresight and Innovation Policy"
+  doi: "10.1504/ijfip.2013.058610"
+  article_type: methods article
+  field: "uncertainty and sensitivity analysis"
+  function: input-certainty
+  question: [1, 2]
+  summary: "Saltelli: sensitivity auditing, seven rules for examining a model used for policy, from hunting assumptions to checking the framing."
+  read: full
+  version_read: "preprint copy"
+
+- id: lopiano2022
+  title: "Unpacking the modelling process via sensitivity auditing"
+  authors: ["Samuele Lo Piano", "Razi Sheikholeslami", "Arnald Puy", "Andrea Saltelli"]
+  year: 2022
+  journal: "Futures"
+  doi: "10.1016/j.futures.2022.103041"
+  article_type: empirical study
+  field: "uncertainty and sensitivity analysis"
+  function: input-certainty
+  question: [1, 3]
+  summary: "Applies the seven-point sensitivity-auditing checklist to six cases. Also warns that agreement within a model ensemble may reflect a shared blind spot."
+  read: full
+  version_read: "repository copy"
+  short_quote: "A limitation of model ensembles is that they do not systematically sample the uncertainty space"
+  locator: "Section 4, passage on model ensembles, shortly before section 5"
+
+- id: saltelli2020
+  title: "Five ways to ensure that models serve society: a manifesto"
+  authors: ["Andrea Saltelli", "Gabriele Bammer", "Isabelle Bruno", "et al."]
+  year: 2020
+  journal: "Nature"
+  doi: "10.1038/d41586-020-01812-9"
+  article_type: commentary
+  field: "uncertainty and sensitivity analysis"
+  function: critique
+  question: [2]
+  summary: "Manifesto, 'Five ways to ensure that models serve society': assumptions, hubris, framing, consequences, unknowns."
+  read: full
+  version_read: "repository copy"
+
+- id: linga2025
+  title: "Global Irrigation Modeling Relies More on Pragmatic Than Empirical Assumptions"
+  authors: ["Seth N. Linga", "Carmen Aguiló‐Rivera", "Joshua Larsen", "Michela Massimi", "Nanxin Wei", "Arnald Puy"]
+  year: 2025
+  journal: "Water Resources Research"
+  doi: "10.1029/2025wr040674"
+  article_type: empirical study
+  field: "uncertainty and sensitivity analysis"
+  function: input-certainty
+  question: [1, 2]
+  summary: "Extracts the assumptions of 50 irrigation modelling studies; most were made for pragmatic reasons."
+  read: abstract
+  version_read: "abstract"
+
+- id: saltelli2019
+  title: "Why so many published sensitivity analyses are false: A systematic review of sensitivity analysis practices"
+  authors: ["Andrea Saltelli", "Ksenia Aleksankina", "William Becker", "et al."]
+  year: 2019
+  journal: "Environmental Modelling & Software"
+  doi: "10.1016/j.envsoft.2019.01.012"
+  article_type: systematic review
+  field: "uncertainty and sensitivity analysis"
+  function: critique
+  question: [2, 3]
+  summary: "Many highly cited sensitivity analyses are done wrongly, for example by varying one factor at a time in non-linear models."
+  read: full
+  version_read: "repository copy"
+
+- id: jackson2011
+  title: "A Framework for Addressing Structural Uncertainty in Decision Models"
+  authors: ["Christopher H. Jackson", "Laura Bojke", "Simon G. Thompson", "Karl Claxton", "Linda D. Sharples"]
+  year: 2011
+  journal: "Medical Decision Making"
+  doi: "10.1177/0272989x11406986"
+  article_type: methods article
+  field: "health economics"
+  function: input-certainty
+  question: [1, 3]
+  summary: "Jackson: framework for putting structural choices into the model as parameters, informed by data or expert beliefs."
+  read: abstract
+  version_read: "abstract"
+  short_quote: "usually only explored informally"
+  locator: "Abstract"
+
+- id: martin2018
+  title: "Weight of Evidence for Hazard Identification: A Critical Review of the Literature"
+  authors: ["Pierre Martin", "Claire Bladier", "Bette Meek", "et al."]
+  year: 2018
+  journal: "Environmental Health Perspectives"
+  doi: "10.1289/ehp3067"
+  article_type: review
+  field: "environmental and climate risk"
+  function: input-certainty
+  question: [1, 3]
+  summary: "Reviews 24 approaches to weighing evidence for hazard identification."
+  read: abstract
+  version_read: "abstract"
+
+- id: gutierrez2025
+  title: "Evidence triangulation in health research"
+  authors: ["Sirena Gutierrez", "M. Maria Glymour", "George Davey Smith"]
+  year: 2025
+  journal: "European Journal of Epidemiology"
+  doi: "10.1007/s10654-024-01194-6"
+  article_type: methods article
+  field: "epidemiology"
+  function: input-certainty
+  question: [1, 3]
+  summary: "Triangulation of evidence with different biases in aetiological epidemiology. It opens room for cherry-picking, so protocols should be registered."
+  read: full
+  version_read: "published"
+
+- id: colson2018
+  title: "Expert Elicitation: Using the Classical Model to Validate Experts’ Judgments"
+  authors: ["Abigail R. Colson", "Roger M. Cooke"]
+  year: 2018
+  journal: "Review of Environmental Economics and Policy"
+  doi: "10.1093/reep/rex022"
+  article_type: review
+  field: "expert elicitation"
+  function: input-certainty
+  question: [1]
+  summary: "Cooke's classical model: weights experts by performance on calibration questions with known answers. In the applications reviewed, 87 of 320 experts gave statistically accurate assessments."
+  read: full
+  version_read: "repository copy"
+
+- id: hemming2017
+  title: "A practical guide to structured expert elicitation using the IDEA protocol"
+  authors: ["Victoria Hemming", "Mark A. Burgman", "Anca M. Hanea", "Marissa F. McBride", "Bonnie C. Wintle"]
+  year: 2017
+  journal: "Methods in Ecology and Evolution"
+  doi: "10.1111/2041-210x.12857"
+  article_type: methods article
+  field: "expert elicitation"
+  function: input-certainty
+  question: [1]
+  summary: "IDEA protocol: structured elicitation in four steps (investigate, discuss, estimate, aggregate)."
+  read: abstract
+  version_read: "abstract"
+
+- id: cadham2021
+  title: "The Use of Expert Elicitation among Computational Modeling Studies in Health Research: A Systematic Review"
+  authors: ["Christopher J. Cadham", "Marie Knoll", "Luz María Sánchez-Romero", "et al."]
+  year: 2021
+  journal: "Medical Decision Making"
+  doi: "10.1177/0272989x211053794"
+  article_type: systematic review
+  field: "expert elicitation"
+  function: input-certainty
+  question: [1, 3]
+  summary: "Review of 152 studies using elicitation in models: 112 indeterminate, 47 with no method reported."
+  read: abstract
+  version_read: "abstract"
+
+- id: tol2025
+  title: "Trends and biases in the social cost of carbon"
+  authors: ["Richard S. J. Tol"]
+  year: 2025
+  journal: "Annals of the New York Academy of Sciences"
+  doi: "10.1111/nyas.15340"
+  article_type: meta-analysis
+  field: "environmental and climate risk"
+  function: statistical-detection
+  question: [1, 3]
+  summary: "Tol: publication-bias tests made for regression results do not suit estimates of the social cost of carbon; tests confirmation and citation bias across the literature instead. A correction exists (10.1111/nyas.70437)."
+  read: full
+  version_read: "preprint copy"
+
+- id: moore2024
+  title: "Synthesis of evidence yields high social cost of carbon due to structural model variation and uncertainties"
+  authors: ["Frances C. Moore", "Moritz A. Drupp", "James Rising", "Simon Dietz", "Ivan Rudik", "Gernot Wagner"]
+  year: 2024
+  journal: "Proceedings of the National Academy of Sciences"
+  doi: "10.1073/pnas.2410733121"
+  article_type: meta-analysis
+  field: "environmental and climate risk"
+  function: statistical-detection
+  question: [1, 3]
+  summary: "Moore: combines 1823 published estimates of the social cost of carbon (147 studies) with an author survey; 82.8% of experts put their best estimate above the literature's."
+  read: full
+  version_read: "published"
+
+- id: bell2006
+  title: "Bias in published cost effectiveness studies: systematic review"
+  authors: ["Chaim M Bell", "David R Urbach", "Joel G Ray", "et al."]
+  year: 2006
+  journal: "BMJ"
+  doi: "10.1136/bmj.38737.607558.80"
+  article_type: empirical study
+  field: "health economics"
+  function: statistical-detection
+  question: [1, 2]
+  summary: "Bell: about half of 1433 published cost-effectiveness ratios fell below $20,000 per QALY; industry-funded studies were more likely to report such favourable ratios, higher-quality studies less likely."
+  read: abstract
+  version_read: "abstract"
+
+- id: xie2022
+  title: "Industry sponsorship bias in cost effectiveness analysis: registry based analysis"
+  authors: ["Feng Xie", "Ting Zhou"]
+  year: 2022
+  journal: "BMJ"
+  doi: "10.1136/bmj-2021-069573"
+  article_type: empirical study
+  field: "health economics"
+  function: statistical-detection
+  question: [1, 2]
+  summary: "Xie: across 8192 cost-effectiveness analyses, industry sponsorship goes with ratios below the usual thresholds."
+  read: full
+  version_read: "published"
+
+- id: presanis2013
+  title: "Conflict Diagnostics in Directed Acyclic Graphs, with Applications in Bayesian Evidence Synthesis"
+  authors: ["Anne M. Presanis", "David Ohlssen", "David J. Spiegelhalter", "Daniela De Angelis"]
+  year: 2013
+  journal: "Statistical Science"
+  doi: "10.1214/13-sts426"
+  article_type: methods article
+  field: "evidence synthesis"
+  function: statistical-detection
+  question: [1]
+  summary: "Presanis: diagnostics for conflict between sources, or between sources and prior or model, in Bayesian evidence synthesis."
+  read: full
+  version_read: "preprint copy"
+
+- id: ades2003
+  title: "A chain of evidence with mixed comparisons: models for multi‐parameter synthesis and consistency of evidence"
+  authors: ["A. E. Ades"]
+  year: 2003
+  journal: "Statistics in Medicine"
+  doi: "10.1002/sim.1566"
+  article_type: methods article
+  field: "evidence synthesis"
+  function: statistical-detection
+  question: [1]
+  summary: "Ades: a chain of evidence with mixed comparisons can be checked for consistency when direct evidence on a derived quantity also exists."
+  read: abstract
+  version_read: "abstract"
+
+- id: silberzahn2018
+  title: "Many Analysts, One Data Set: Making Transparent How Variations in Analytic Choices Affect Results"
+  authors: ["R. Silberzahn", "E. L. Uhlmann", "D. P. Martin", "et al."]
+  year: 2018
+  journal: "Advances in Methods and Practices in Psychological Science"
+  doi: "10.1177/2515245917747646"
+  article_type: empirical study
+  field: "meta-science"
+  function: statistical-detection
+  question: [1, 3]
+  summary: "Many analysts: 29 teams given the same data and question got odds ratios from 0.89 to 2.93; expertise, prior beliefs and peer-rated quality did not explain the spread."
+  read: full
+  version_read: "repository copy"
+  short_quote: "Peer ratings of the quality of the analyses also did not account for the variability"
+  locator: "Abstract"
+
+- id: boon2019
+  title: "Guidelines for multi-model comparisons of the impact of infectious disease interventions"
+  authors: ["Saskia den Boon", "Mark Jit", "Marc Brisson", "et al."]
+  year: 2019
+  journal: "BMC Medicine"
+  doi: "10.1186/s12916-019-1403-9"
+  article_type: guideline statement
+  field: "infectious-disease modelling"
+  function: statistical-detection
+  question: [1]
+  summary: "Guidelines for multi-model comparisons: select models systematically, harmonise only as needed, pool with care."
+  read: full
+  version_read: "repository copy"
+
+- id: harrington2000
+  title: "On the accuracy of regulatory cost estimates"
+  authors: ["Winston Harrington", "Richard D. Morgenstern", "Peter Nelson"]
+  year: 2000
+  journal: "Journal of Policy Analysis and Management"
+  doi: "10.1002/(sici)1520-6688(200021)19:2<297::aid-pam7>3.0.co;2-x"
+  article_type: empirical study
+  field: "regulatory economics"
+  function: statistical-detection
+  question: [1, 2]
+  summary: "Harrington: compares forecast with actual regulatory costs; 14 of 28 total-cost estimates were too high and 3 too low."
+  read: full
+  version_read: "repository copy"
+
+- id: howerton2023
+  title: "Evaluation of the US COVID-19 Scenario Modeling Hub for informing pandemic response under uncertainty"
+  authors: ["Emily Howerton", "Lucie Contamin", "Luke C. Mullany", "et al."]
+  year: 2023
+  journal: "Nature Communications"
+  doi: "10.1038/s41467-023-42680-x"
+  article_type: empirical study
+  field: "forecasting"
+  function: statistical-detection
+  question: [1, 3]
+  summary: "Evaluates US COVID-19 scenario projections against outcomes, which requires separating wrong scenarios from wrong models."
+  read: full
+  version_read: "published"
+
+- id: hazel2010
+  title: "Comparing modelled to measured mortality reductions: applying the Lives Saved Tool to evaluation data from the Accelerated Child Survival Programme in West Africa"
+  authors: ["E. Hazel", "K. Gilroy", "I. Friberg", "R. E. Black", "J. Bryce", "G. Jones"]
+  year: 2010
+  journal: "International Journal of Epidemiology"
+  doi: "10.1093/ije/dyq019"
+  article_type: empirical study
+  field: "global health"
+  function: statistical-detection
+  question: [1]
+  summary: "Compares deaths averted as modelled by the Lives Saved Tool with measured mortality: within the confidence interval in Ghana, a significant underestimate in Mali."
+  read: full
+  version_read: "published"
+  short_quote: "In Mali LiST significantly underestimated the reduction"
+  locator: "Abstract, Results"
+
+- id: henrion1986
+  title: "Assessing uncertainty in physical constants"
+  authors: ["Max Henrion", "Baruch Fischhoff"]
+  year: 1986
+  journal: "American Journal of Physics"
+  doi: "10.1119/1.14447"
+  article_type: empirical study
+  field: "meta-science"
+  function: statistical-detection
+  question: [1, 2]
+  summary: "Henrion and Fischhoff: past estimates of physical constants understated their uncertainty, judged by later values."
+  read: abstract
+  version_read: "abstract"
+
+- id: bermejo2017
+  title: "Replicating Health Economic Models: Firm Foundations or a House of Cards?"
+  authors: ["Inigo Bermejo", "Paul Tappenden", "Ji-Hee Youn"]
+  year: 2017
+  journal: "PharmacoEconomics"
+  doi: "10.1007/s40273-017-0553-x"
+  article_type: empirical study
+  field: "health economics"
+  function: statistical-detection
+  question: [1, 2, 3]
+  summary: "Tries to rebuild five published health-economic models from their reports: two succeeded, two could not be replicated, one failed though potentially replicable."
+  read: full
+  version_read: "repository copy"
+  short_quote: "two models were fully replicated"
+  locator: "Pilot replication study, results across the five case studies"
+
+- id: johansson2026
+  title: "Reproducibility Status of Economic Evaluations of Cancer Drugs: An Assessment of 150 Cost-Effectiveness Models"
+  authors: ["Naimi Johansson", "Jonathan Siverskog", "Martin Henriksson", "Mikael Svensson"]
+  year: 2026
+  journal: "JCO Oncology Practice"
+  doi: "10.1200/op-26-00690"
+  article_type: empirical study
+  field: "health economics"
+  function: statistical-detection
+  question: [2, 3]
+  summary: "Of 150 cancer-drug cost-effectiveness models, 2.7% were computationally reproducible and 16.7% described well enough to rebuild."
+  read: abstract
+  version_read: "abstract"
+
+- id: zavalis2022
+  title: "A meta-epidemiological assessment of transparency indicators of infectious disease models"
+  authors: ["Emmanuel A. Zavalis", "John P. A. Ioannidis"]
+  year: 2022
+  journal: "PLOS ONE"
+  doi: "10.1371/journal.pone.0275380"
+  article_type: empirical study
+  field: "meta-science"
+  function: critique
+  question: [2, 3]
+  summary: "Zavalis and Ioannidis: of 1338 epidemic modelling articles, 21.5% shared code, 24.8% shared data, 0.4% were registered. Registration may not suit exploratory models."
+  read: full
+  version_read: "published"
+  short_quote: "Registration may not be easy or relevant to have for many mathematical models"
+  locator: "Introduction"
+
+- id: ioannidis2022
+  title: "Forecasting for COVID-19 has failed"
+  authors: ["John P.A. Ioannidis", "Sally Cripps", "Martin A. Tanner"]
+  year: 2022
+  journal: "International Journal of Forecasting"
+  doi: "10.1016/j.ijforecast.2020.08.004"
+  article_type: critique
+  field: "forecasting"
+  function: critique
+  question: [2, 3]
+  summary: "Ioannidis and colleagues: why COVID-19 forecasting failed and what could be done about it."
+  read: abstract
+  version_read: "abstract"
+
+- id: abouzahr2017
+  title: "Global estimates of country health indicators: useful, unnecessary, inevitable?"
+  authors: ["Carla AbouZahr", "Ties Boerma", "Daniel Hogan"]
+  year: 2017
+  journal: "Global Health Action"
+  doi: "10.1080/16549716.2017.1290370"
+  article_type: commentary
+  field: "global burden of disease"
+  function: critique
+  question: [2, 3]
+  summary: "AbouZahr: global health estimates and their relation to country data and decisions."
+  read: full
+  version_read: "published"
+
+- id: sankoh2010
+  title: "Global Health Estimates: Stronger Collaboration Needed with Low- and Middle-Income Countries"
+  authors: ["Osman Sankoh"]
+  year: 2010
+  journal: "PLoS Medicine"
+  doi: "10.1371/journal.pmed.1001005"
+  article_type: commentary
+  field: "global burden of disease"
+  function: critique
+  question: [3]
+  summary: "Sankoh: argues against relying on global modelled estimates in place of better measurement in countries."
+  read: full
+  version_read: "published"
+
+- id: tichenor2020
+  title: "Metric partnerships: global burden of disease estimates within the World Bank, the World Health Organisation and the Institute for Health Metrics and Evaluation"
+  authors: ["Marlee Tichenor", "Devi Sridhar"]
+  year: 2020
+  journal: "Wellcome Open Research"
+  doi: "10.12688/wellcomeopenres.15011.2"
+  article_type: review
+  field: "global burden of disease"
+  function: critique
+  question: [3]
+  summary: "Tichenor and Sridhar: shows with two examples how GBD estimates can gloss over the assumptions and knowledge gaps in their production."
+  read: full
+  version_read: "published"
+
+- id: baum2020
+  title: "Quantifying the probability of existential catastrophe: A reply to Beard et al."
+  authors: ["Seth D. Baum"]
+  year: 2020
+  journal: "Futures"
+  doi: "10.1016/j.futures.2020.102608"
+  article_type: commentary
+  field: "existential and catastrophic risk"
+  function: critique
+  question: [2, 3]
+  summary: "Baum: builds on Beard, Rowe and Fox's evaluation of ten methods for quantifying existential catastrophe (criteria: rigour, uncertainty, accessibility, utility; ratings subjective). Finds a trade-off between ease of use and quality."
+  read: full
+  version_read: "author's version"
+  short_quote: "inverse relationship between a methodology’s ease of use and the quality of results it produces"
+  locator: "Abstract"
+
+- id: boyd2023
+  title: "Assumptions, uncertainty, and catastrophic/existential risk: National risk assessments need improved methods and stakeholder engagement"
+  authors: ["Matt Boyd", "Nick Wilson"]
+  year: 2023
+  journal: "Risk Analysis"
+  doi: "10.1111/risa.14123"
+  article_type: commentary
+  field: "existential and catastrophic risk"
+  function: critique
+  question: [2]
+  summary: "Boyd and Wilson: national risk assessments do not justify foundational assumptions (time horizon, discount rate, scenario choice, decision rule), and these change the ranking of risks."
+  read: abstract
+  version_read: "abstract"
+
+- id: shankar2026
+  title: "Performance of large language models in data extraction for evidence synthesis: A systematic review"
+  authors: ["Ravi Shankar", "Amaevia Lim", "Xu Qian"]
+  year: 2026
+  journal: "Journal of Biomedical Informatics"
+  doi: "10.1016/j.jbi.2026.105086"
+  article_type: systematic review
+  field: "AI-assisted reviewing"
+  function: ai-reviews
+  question: [1, 3]
+  summary: "LLM data extraction, 27 studies: numeric items 47-88% accurate; omissions were most of the errors (60-74%), hallucination a small share."
+  read: abstract
+  version_read: "abstract"
+
+- id: chelli2024
+  title: "Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis"
+  authors: ["Mikaël Chelli", "Jules Descamps", "Vincent Lavoué", "et al."]
+  year: 2024
+  journal: "Journal of Medical Internet Research"
+  doi: "10.2196/53164"
+  article_type: empirical study
+  field: "AI-assisted reviewing"
+  function: ai-reviews
+  question: [3]
+  summary: "Asked to list a review's studies, three chatbots of 2023 invented 28.6% to 91.4% of references and missed most real ones. Old models."
+  read: full
+  version_read: "published"
+
+- id: mazzali2026
+  title: "Evaluating Elicit’s systematic reviews workflow in an umbrella review on air pollution and acute lower respiratory infections: a methodological study for quality appraisal"
+  authors: ["Cristina Mazzali", "Tiziana Pinciroli", "Maria Rosa Valetto", "et al."]
+  year: 2026
+  journal: "BMC Medical Research Methodology"
+  doi: "10.1186/s12874-026-02892-3"
+  article_type: empirical study
+  field: "AI-assisted reviewing"
+  function: ai-reviews
+  question: [3]
+  summary: "An AI research assistant's searches overlapped little with a conventional search and were not repeatable."
+  read: full
+  version_read: "published"
+
+- id: bertran2026
+  title: "Many AI analysts, one dataset: Navigating the agentic data science multiverse"
+  authors: ["Martin Bertran", "Riccardo Fogliato", "Zhiwei Steven Wu"]
+  year: 2026
+  journal: "Proceedings of the National Academy of Sciences"
+  doi: "10.1073/pnas.2606495123"
+  article_type: empirical study
+  field: "AI-assisted analysis"
+  function: ai-reviews
+  question: [3]
+  summary: "Many AI analysts: 4946 runs on fixed data. Conclusions reversed between runs that passed an audit, and shifted with the persona or model used."
+  read: full
+  version_read: "published"
+
+- id: flemyng2025
+  title: "Position statement on artificial intelligence (AI) use in evidence synthesis across Cochrane, the Campbell Collaboration, JBI and the Collaboration for Environmental Evidence 2025"
+  authors: ["Ella Flemyng", "Anna Noel-Storr", "Biljana Macura", "et al."]
+  year: 2025
+  journal: "Environmental Evidence"
+  doi: "10.1186/s13750-025-00374-5"
+  article_type: guideline statement
+  field: "AI-assisted reviewing"
+  function: ai-reviews
+  question: [2]
+  summary: "Joint position of evidence-synthesis organisations: humans stay responsible and AI use must be reported."
+  read: full
+  version_read: "repository copy"
+
+- id: beard2020
+  title: "An analysis and evaluation of methods currently used to quantify the likelihood of existential hazards"
+  authors: ["Simon Beard", "Thomas Rowe", "James Fox"]
+  year: 2020
+  journal: "Futures"
+  doi: "10.1016/j.futures.2019.102469"
+  article_type: review
+  field: "existential and catastrophic risk"
+  function: critique
+  question: [1, 2, 3]
+  summary: "Beard, Rowe and Fox: reviews 67 published claims about the likelihood of existential hazards and rates the ten kinds of method behind them, on a scale from Very Low to High, for rigour, handling of uncertainty, accessibility and utility. An informal rating by the authors of methods, not of single estimates. No method is best; claims from poor implementations keep being cited although better ones exist. Read as the 2024 open-access reprint, Chapter 6 of An Anthology of Global Risk."
+  read: full
+  version_read: "open-access reprint (source beard-2024-anthology-global-risk)"
+  short_quote: "the mere fact that a certain probability assessment has been produced does not mean it is worthy of reproduction"
+  locator: "Conclusion (p. 252 of the reprint)"
+
+- id: tonn2013
+  title: "Evaluating Methods for Estimating Existential Risks"
+  authors: ["Bruce Tonn", "Dorian Stiefel"]
+  year: 2013
+  journal: "Risk Analysis"
+  doi: "10.1111/risa.12039"
+  article_type: methods article
+  field: "existential and catastrophic risk"
+  function: critique
+  question: [1, 2]
+  summary: "Tonn and Stiefel: evaluate seven methods for estimating the probability of human extinction on criteria such as effort, transparency, credibility and accuracy in other contexts; recommend combining methods."
+  read: abstract
+  version_read: "abstract"
+  short_quote: "none of these estimates have been based upon a rigorous methodology"
+  locator: "Abstract"
