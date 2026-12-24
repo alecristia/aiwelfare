@@ -1,7 +1,7 @@
 # aiwelfare: A transparent and traceable estimate of AI’s short-term effects on human health
 Alejandrina Cristia
 
-<!-- *Draft for the author. Rendered from commit b73674b of the repository; every number and table below is computed when the report is rendered, so it follows the cards.* -->
+<!-- *Draft for the author. Rendered from commit a709282 of the repository; every number and table below is computed when the report is rendered, so it follows the cards.* -->
 
 ## Abstract
 
@@ -33,7 +33,7 @@ Fortunately, a century of quantitative science yields varied approaches to synth
 
 <div id="fig-pyramid-tiers">
 
-<img src="figures/MEDRS_Pyramid_of_evidence_2.png" data-ref-parent="fig-pyramid" />
+<img src="figures/MEDRS_Pyramid_of_evidence_2.png" style="width:75.0%" data-ref-parent="fig-pyramid" />
 
 (a) The pyramid of evidence. Image: Daphne Morrow, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MEDRS_Pyramid_of_evidence_2.png).
 
@@ -41,7 +41,7 @@ Fortunately, a century of quantitative science yields varied approaches to synth
 
 <div id="fig-pyramid-tools">
 
-<img src="figures/meta-analysis-tools.svg" data-ref-parent="fig-pyramid" />
+<img src="figures/meta-analysis-tools.svg" style="width:85.0%" data-ref-parent="fig-pyramid" />
 
 (b) Four questions about the quality of a meta-analysis, and tools that help answer them.
 
@@ -49,13 +49,13 @@ Fortunately, a century of quantitative science yields varied approaches to synth
 
 <div id="fig-pyramid-funnel">
 
-<img src="figures/funnel-plot.svg" data-ref-parent="fig-pyramid" />
+<img src="figures/funnel-plot.svg" style="width:75.0%" data-ref-parent="fig-pyramid" />
 
 (c) How a funnel plot shows a field’s bias. Schematic, with invented points.
 
 </div>
 
-Figure 1: Evidence in medicine, and how the quality of its top tier is judged. (a) From background information and expert opinion at the base, through individual studies of increasing quality, to systematic reviews and meta-analyses at the top. (b) Being at the top is no guarantee of quality, so tools exist to check the reporting (PRISMA, <span class="nocase">Page et al.</span>, 2021), each study (for trials, RoB 2, <span class="nocase">Sterne et al.</span>, 2019), the field as a whole (funnel plot, Egger et al., 1997; p-curve, Simonsohn et al., 2014), and the conclusion (GRADE, Guyatt et al., 2008; AMSTAR 2, <span class="nocase">Shea et al.</span>, 2017). (c) Each point is one study. Without bias, small studies scatter evenly around the average effect. When small studies with weak results go unpublished (dotted points), one side of the funnel looks empty and the average is too high.
+Figure 1: Evidence in medicine, and how the quality of its top tier is judged. (b) Tools exist to check a meta-analysis’s reporting (PRISMA, <span class="nocase">Page et al.</span>, 2021), each study (for trials, RoB 2, <span class="nocase">Sterne et al.</span>, 2019), the field (funnel plot, Egger et al., 1997; p-curve, Simonsohn et al., 2014) and the conclusion (GRADE, Guyatt et al., 2008; AMSTAR 2, <span class="nocase">Shea et al.</span>, 2017). (c) Each point is a study. When weak results from small studies go unpublished (dotted), one side of the funnel looks empty and the average is too high.
 
 </div>
 
@@ -79,7 +79,7 @@ My vision was that consumers would be most interested in *interrogating* specifi
 
 The implementation is currently 100% AI. An AI agent (Claude Opus 5.5) researched, modelled and wrote every card under my direction, in about 25–27 hours of session time over six days, to yield a triage-level estimate based on superficial (i.e. not deep) research. A main instruction given to the agent is to keep extraction of parameters apart from judgement, and to take note where there is disagreement in the literature (e.g., two types of experts yielding very different parameters). The scale of this literature (and our resulting set of files) makes me think that other consumers may also use agents to work with this tool, and I included instructions to this end. Next, I wanted to find ways of triangulating the results and/or checking content, which meant about 8 additional hours logged by the agent.
 
-Importantly, I claim no expertise in AI risk and safety, and as I describe below, I was unable to verify even one section of one of the formulas of one of the cards. My efforts to use AI to triangulate even one of the estimates against extant published work, and to find scientific tools equivalent to the quality assessments for meta-analyses also failed. Thus, I do not think the *estimates* provided are the most useful aspect of this project, and should not be taken at face value. At present, this is at best a conversation and thinking tool, and I showcase a couple of ways in which I used it below.
+Importantly, I claim no expertise in AI risk and safety, and as I describe below, I was unable to verify even one section of one of the formulas of one of the cards. My efforts to use AI to triangulate even one of the estimates against extant published work also failed, and a search for scientific tools equivalent to the quality assessments for meta-analyses found only partial equivalents. Thus, I do not think the *estimates* provided are the most useful aspect of this project, and should not be taken at face value. At present, this is at best a conversation and thinking tool, and I showcase a couple of ways in which I used it below.
 
 Before moving on to describing how this tool was built and laying out initial results, I wanted to draw readers’ attention to several previous reports that are particularly relevant. The *Lancet* Commission on 21st Century Global Threats to Health (<span class="nocase">Murray et al.</span>, 2026), led by the Institute for Health Metrics and Evaluation (IHME), which produces the Global Burden of Disease study, set out to estimate how much health is at stake from 17 threats, from air pollution and obesity to nuclear conflict and AI, over the rest of the century. Its unit is the “amenable” DALY: the gap between a plausible worst and a plausible best future, summed over 2025–2100, which measures how much policy could change. Its largest figures are for obesity (23.1 billion DALYs), low education attainment (16.1 billion) and income inequality (13.8 billion); malicious use of AI comes fourth. It reports 10.4 billion “amenable” DALYs for malicious use of AI over 2025–2100. It is particularly interesting because its lengthy appendix details how these estimations were made. Some of their design and scope choices are different from the ones used in the present report. Therefore, in one section of the website, we juxtapose the two estimates.
 
@@ -167,7 +167,7 @@ The repository asks one question: over the next five years, how much will AI cha
 
 ### 2.3 Cards, and a check of their coverage
 
-The cards were defined from the top down, to avoid one card per pathway that the literature happens to measure, because there are so many pathways to start with. We were aiming for about 10 conceptually understandable cards. We started from the three groups of the International AI Safety Report (<span class="nocase">Bengio et al.</span>, 2026): malicious use, malfunctions, and systemic risks; and added a group for benefits. A card thus may group together multiple pathways, some of which lead to harm and others to benefits. This process resulted in 9 cards (<a href="#tbl-estimates" class="quarto-xref">Table 3</a> in <a href="#sec-estimates" class="quarto-xref">Section 3.4</a>). The maintainer decided to leave out three pathways:
+The cards were defined from the top down, to avoid one card per pathway that the literature happens to measure, because there are so many pathways to start with. We were aiming for about 10 conceptually understandable cards. We started from the three groups of the International AI Safety Report (<span class="nocase">Bengio et al.</span>, 2026): malicious use, malfunctions, and systemic risks; and added a group for benefits. A card thus may group together multiple pathways, some of which lead to harm and others to benefits. This process resulted in 9 cards (<a href="#tbl-estimates" class="quarto-xref">Table 2</a> in <a href="#sec-estimates" class="quarto-xref">Section 3.4</a>). The maintainer decided to leave out three pathways:
 
 - loss of control by misaligned autonomous AI, which within five years is almost entirely a tail risk;
 - health misinformation;
@@ -175,7 +175,7 @@ The cards were defined from the top down, to avoid one card per pathway that the
 
 **The MIT AI Risk Repository as an index.** Because the cards started from a list of pathways, some pathways could be missing. To check, every entry of the MIT AI Risk Repository (<span class="nocase">Slattery et al.</span>, 2024, version 4, December 2025) was mapped. Its 1,835 entries are risks as 74 published frameworks state them, each coded to one of 24 subdomains. Each subdomain was given a default destination with a reason. Subdomains whose entries split across destinations were read entry by entry, and 446 entries carry their own destination and reason. An entry goes to one or more of:
 
-- a card (<a href="#tbl-estimates" class="quarto-xref">Table 3</a> gives, for each card, how many frameworks name its pathways);
+- a card (<a href="#tbl-estimates" class="quarto-xref">Table 2</a> gives, for each card, how many frameworks name its pathways);
 - a deliberate scope cut: loss of control (178 entries), health misinformation (59), financial disruption (9);
 - a real harm not counted in DALYs within the window, such as discrimination or privacy (621);
 - “not mapped” (439): entries that name a cause or mechanism (racing between developers, weak governance, hallucination in general) or a type of harm (“loss of life”) rather than a pathway, since the project maps risks, not their causes;
@@ -289,7 +289,7 @@ A result is flagged as **tail-dominated** if the top 5% of simulated futures con
 - **Deciding input fixed.** The card’s deciding parameter is fixed at the 5th, then the 95th percentile of its range, using the same values as `cruxes`.
 - **All speculation fixed.** *Every* speculative parameter is fixed at once: first each at the end of its range that lowers the expected value, then each at the end that raises it. All other parameters keep their distributions.
 
-The second test is a stress test, not a scenario. If the parameters are independent, a future in which all of them sit at their 5th or 95th percentiles at once is very unlikely. It asks a narrower question: does the verdict survive the uncertainty that the card itself states about the values no source gives? `aiwelfare stress all` reproduces <a href="#tbl-stress" class="quarto-xref">Table 2</a>; its code and tests are in the repository.
+The second test is a stress test, not a scenario. If the parameters are independent, a future in which all of them sit at their 5th or 95th percentiles at once is very unlikely. It asks a narrower question: does the verdict survive the uncertainty that the card itself states about the values no source gives? `aiwelfare stress all` reproduces <a href="#fig-verdicts" class="quarto-xref">Figure 4</a>; its code and tests are in the repository.
 
 <a id="sec-checks"></a>
 
@@ -343,23 +343,13 @@ Because every input is labelled with its evidence basis, the tool can show where
 - **It carries most of the swing.** In those 8 cards, 70%–100% of the sensitivity swing comes from inputs based on speculation or expert judgement. In environmental footprint the figure is 12%.
 - **It sets the spread.** When labour displacement’s speculative inputs are all fixed at their low ends, its 5th, 50th and 95th percentiles become 3.5k, 3.5k and 3.5k. In cyberattacks, the 90% interval shrinks from 340–25k DALYs to 65–70 when its speculative inputs are fixed low. In such cards, the interval on the card describes the agent’s uncertainty, not the evidence.
 
-The stress test asks whether the verdicts survive the agent’s own ranges (<a href="#tbl-stress" class="quarto-xref">Table 2</a>).
+The stress test asks whether the verdicts survive the agent’s own ranges (<a href="#fig-verdicts" class="quarto-xref">Figure 4</a>).
 
-<div id="tbl-stress">
+<div id="fig-verdicts">
 
-Table 2: Verdicts when speculative inputs are fixed at the ends of their own 90% ranges. ‘Low’ and ‘high’ are the 5th and 95th percentiles of the deciding input. ‘All down’ and ‘all up’ fix every speculative input at once, at the end that lowers or raises the expected value. Verdicts that differ from the published one are in bold.
+![](report_files/figure-commonmark/fig-verdicts-output-1.svg)
 
-| Card | Speculative inputs | Published verdict | Deciding input low | Deciding input high | All speculation down | All speculation up |
-|----|----|----|----|----|----|----|
-| Conflict and power concentration | 6 | Plausibly large | Plausibly large | Plausibly large | **Small** | Plausibly large |
-| Biological misuse | 3 | Plausibly large | Plausibly large | Plausibly large | Plausibly large | Plausibly large |
-| Environmental footprint: air pollution from AI’s electricity | 1 | Plausibly large | **Small** | Plausibly large | **Small** | Plausibly large |
-| Chatbots and mental health (net) | 6 | Unknown | Unknown | **Plausibly large (harm)** | **Plausibly large (benefit)** | **Plausibly large (harm)** |
-| Clinical AI and chatbot medical advice (net) | 16 | Unknown | Unknown | **Plausibly large (benefit)** | **Plausibly large (benefit)** | **Plausibly large (harm)** |
-| Labour displacement | 5 | Small | Small | **Plausibly large** | Small | **Plausibly large** |
-| Faster biomedical research | 5 | Small | Small | Small | Small | **Plausibly large** |
-| Autonomous vehicles | 3 | Small | Small | Small | Small | Small |
-| Cyberattacks on health and critical infrastructure | 5 | Small | Small | Small | Small | Small |
+Figure 4: Does each verdict survive its speculative inputs? Each dot is a verdict: large dots are plausibly large, small dots small, and rings unknown. Colour gives the direction: orange for harm, blue for benefit. Verdicts that differ from the published one are in full colour, and the others are pale. ‘Low’ and ‘high’ fix the deciding input at the 5th and 95th percentiles of its range. ‘All down’ and ‘all up’ fix every speculative input at once, at the end that lowers or raises the expected value. Cards whose verdict changes most often come first. The numbers behind each dot: `aiwelfare stress all`.
 
 </div>
 
@@ -369,13 +359,13 @@ Three results stand out.
 2.  **All speculative inputs together change 6 of 9 verdicts.** Only biological misuse, autonomous vehicles and cyberattacks keep their verdict at both ends. Their verdicts are robust to speculation as the agent bounded it. Whether those bounds are wide enough is a separate question this test cannot answer.
 3.  **For both net cards, speculation decides the sign.** With every speculative input at one end, clinical AI’s median is 16M averted DALYs; at the other end it is 22M lost. Chatbots and mental health goes from 610k averted to 43M lost. Fixing inputs removes spread, so part of the move from “unknown” to a definite verdict is mechanical. The reversal of sign is not.
 
-<a href="#fig-stress" class="quarto-xref">Figure 4</a> shows the same test for the cards with a fixed sign, plotting the quantity the verdict rule reads: the upper end of the 90% interval.
+<a href="#fig-stress" class="quarto-xref">Figure 5</a> shows the same test for the cards with a fixed sign, plotting the quantity the verdict rule reads: the upper end of the 90% interval.
 
 <div id="fig-stress">
 
 ![](report_files/figure-commonmark/fig-stress-output-1.svg)
 
-Figure 4: Output of `aiwelfare stress all`: frozen-2026 comparison, the repository’s seed and draws. The two net cards are omitted because their sign changes. Dashed line: 1/1,000 of the smallest baseline.
+Figure 5: Output of `aiwelfare stress all`: frozen-2026 comparison, the repository’s seed and draws. The two net cards are omitted because their sign changes. Dashed line: 1/1,000 of the smallest baseline.
 
 </div>
 
@@ -385,13 +375,13 @@ For biological misuse, the upper end stays above the line even with all speculat
 
 ### 3.4 The provisional estimates
 
-<a href="#tbl-estimates" class="quarto-xref">Table 3</a> shows what the cards say today. Given <a href="#sec-thin" class="quarto-xref">Section 3.3</a>, the verdicts should be read as what follows from the current sources and the agent’s speculation, not as measurements. Their value is in what they make arguable: a reader who disagrees with a verdict can see which input to dispute.
+<a href="#tbl-estimates" class="quarto-xref">Table 2</a> shows what the cards say today. Given <a href="#sec-thin" class="quarto-xref">Section 3.3</a>, the verdicts should be read as what follows from the current sources and the agent’s speculation, not as measurements. Their value is in what they make arguable: a reader who disagrees with a verdict can see which input to dispute.
 
 <div id="tbl-estimates">
 
-Table 3: Triage estimates, 2027–2031, against AI frozen at 2026 levels, not yet checked by a person. DALYs are lost unless marked averted. ‘Swing’ is the share of the sensitivity swing that comes from inputs based on speculation or expert judgement. The last column counts the frameworks in the MIT AI Risk Repository that name the card’s pathways, and their entries (`aiwelfare index risk/<id>`).
+Table 2: Triage estimates, 2027–2031, against AI frozen at 2026 levels, not yet checked by a person. DALYs are lost unless marked averted. ‘Swing’ is the share of the sensitivity swing that comes from inputs based on speculation or expert judgement. The last column counts the frameworks in the MIT AI Risk Repository that name the card’s pathways, and their entries (`aiwelfare index risk/<id>`).
 
-| Card | Group | Verdict | Median (DALYs) | 90% interval (DALYs) | Deciding input (evidence basis) | Swing from speculation or expert judgement | MIT frameworks naming it (entries) |
+| Card | Group | Verdict | Median (DALYs) | 90% interval (DALYs) | Deciding input (evidence basis) | Swing | MIT (entries) |
 |----|----|----|----|----|----|----|----|
 | Conflict and power concentration | Malicious use | Plausibly large | 1.1M | 200k – 9.4M | Deaths given a nuclear catastrophe (speculation) | 100% | 46 (125) |
 | Biological misuse | Malicious use | Plausibly large; tail-dominated | 190k | 6.9k – 4.8M | Share of the remaining added risk realised by 2031 (speculation) | 70% | 35 (62) |
@@ -456,7 +446,7 @@ The attempt says more about the tool than about the conflict card. Its intended 
 
 - **Put effort where verdicts are decided** (the proposals in `docs/checking.md`):
   - *Expert elicitation on the deciding inputs.* Ask domain experts for their own 90% range for each card’s deciding input, and ask them “which paper would you be embarrassed to see missing?” This is the only check that brings in knowledge the project lacks.
-  - *A flip-point command.* For the deciding input, compute the value at which the verdict changes. A checker can then judge whether the true value is likely to lie beyond it, which is a sharper question than “is this range right?”. <a href="#tbl-stress" class="quarto-xref">Table 2</a> shows that this matters for at least 4 cards.
+  - *A flip-point command.* For the deciding input, compute the value at which the verdict changes. A checker can then judge whether the true value is likely to lie beyond it, which is a sharper question than “is this range right?”. <a href="#fig-verdicts" class="quarto-xref">Figure 4</a> shows that this matters for at least 4 cards.
   - *Independent searches for each deciding quantity,* by a person or a fresh agent session that has not seen the card. The overlap between two such searches gives a rough sense of how much is still missing.
   - *Blind re-derivation of each formula* by someone who has seen only the card’s title, scope and counterfactual: a direct test of anchoring. The first attempt at the human check included it for one card.
 - **Make traceability work for non-experts** (<a href="#sec-triangulation" class="quarto-xref">Section 3.5</a>): on each card, how every parameter enters the formula, and each conversion from source to value, in words; the passage behind each value, not only a table’s caption.
@@ -470,7 +460,7 @@ The attempt says more about the tool than about the conflict card. Its intended 
 
 ## Code and data availability
 
-Code, claims, models and results are available at [github.com/alecristia/aiwelfare](https://github.com/alecristia/aiwelfare/). The website, a draft until the human check is done, is at [acristia.org/aiwelfare](https://acristia.org/aiwelfare/). All numbers in this report come from commit b73674b, with seed 20261125 and 100,000 draws; the report’s source is `docs/outreach/report.qmd`.
+Code, claims, models and results are available at [github.com/alecristia/aiwelfare](https://github.com/alecristia/aiwelfare/). The website, a draft until the human check is done, is at [acristia.org/aiwelfare](https://acristia.org/aiwelfare/). All numbers in this report come from commit a709282, with seed 20261125 and 100,000 draws; the report’s source is `docs/outreach/report.qmd`.
 
 ## Use of AI statement
 
