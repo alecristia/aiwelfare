@@ -1,8 +1,12 @@
 # Outreach
 
 - `report.qmd`: the write-up for people the maintainer shares the project with (roadmap, item 9). A [Quarto](https://quarto.org) document: prose, with Python chunks and inline expressions that compute every number, table and figure from the generated cards, the claims, the MIT mapping and fresh model runs (`src/aiwelfare/report.py`, `src/aiwelfare/flowcharts.py`). Edit this file, never `report.md`.
-- `report.md`, `report_files/` and `figures/`: the rendered report and its figures, generated. Committed so it can be read on GitHub. Figures are SVG: binary files would be annexed, and GitHub does not hold annexed content. The one exception, `figures/MEDRS_Pyramid_of_evidence_2.png` (Figure 1, CC BY-SA 4.0, not generated), is kept in git, not the annex, by `figures/.gitattributes`.
+- `report.md`, `report_files/` and `figures/`: the rendered report and its figures, generated. Committed so it can be read on GitHub. Figures are SVG: binary files would be annexed, and GitHub does not hold annexed content. Figure 1's panels b and c are generated too (`flowcharts.py`; the funnel plot's points are invented, and say so). The one exception, `figures/MEDRS_Pyramid_of_evidence_2.png` (Figure 1a, CC BY-SA 4.0, not generated), is kept in git, not the annex, by `figures/.gitattributes`.
 - `ea-forum-post.md`: a draft post introducing the repository (not yet posted).
+
+## Cross-references
+
+Sections, tables and figures are numbered by Quarto. Refer to them as `@sec-checks`, `@tbl-stress` or `@fig-search`, never by a typed number, and give a new section an ID (`{#sec-...}`). `number-headings.lua` writes the section numbers into the Markdown output, which Quarto leaves out.
 
 ## Rendering
 

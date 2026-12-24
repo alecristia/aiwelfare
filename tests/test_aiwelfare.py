@@ -630,6 +630,15 @@ def test_report_flowcharts_use_the_repository_counts():
         inv["speculation_claims"],
         inv["sources"],
     )
+    # Figure 1, panel c: invented points are labelled, and missing studies raise the average.
+    assert "invented points" in flowcharts.funnel_plot()
+    every = flowcharts.funnel_points()
+    published = [(e, se) for e, se in every if se < 0.1 or e > 0.3]
+
+    def average(points):
+        return sum(e / se**2 for e, se in points) / sum(1 / se**2 for _, se in points)
+
+    assert average(published) > average(every) + 0.05
     svg = flowcharts.search_flow(ROOT)
     assert svg.startswith("<svg") and f"{c['claims']} claims" in svg
     m = flowcharts.mapping_counts(ROOT)

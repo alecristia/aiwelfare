@@ -209,7 +209,7 @@ Relevant titles were then opened (full text where free, else abstract). Articles
 
 | Source | Query | Matches | Screened | In catalogue |
 |---|---|---|---|---|
-| Crossref | `Beard Rowe Fox analysis and evaluation of methods currently used to quantify the likelihood of existential hazards` | 274176 | 10 | 0 |
+| Crossref | `Beard Rowe Fox analysis and evaluation of methods currently used to quantify the likelihood of existential hazards` | 274176 | 10 | 1 |
 | Crossref | `Baum Quantifying the probability of existential catastrophe: a reply to Beard et al.` | 3303376 | 10 | 1 |
 | Crossref | `Existential risk assessment: a reply to Baum` | 2743705 | 10 | 1 |
 | Crossref | `probing the improbable methodological challenges for risks with low probabilities and high stakes` | failed (rate limit) | 0 | 0 |
@@ -222,8 +222,8 @@ Relevant titles were then opened (full text where free, else abstract). Articles
 
 | Source | Query | Matches | Screened | In catalogue |
 |---|---|---|---|---|
-| Europe PMC | `TITLE:("existential risk" OR "existential risks" OR "catastrophic risk" OR "catastrophic risks") AND ABSTRACT:(quantif* OR probability OR estimates OR methods)` | 14 | 14 | 1 |
-| Europe PMC | `JOURNAL:"Risk Anal" AND ABSTRACT:("existential" OR "global catastrophic")` | 13 | 13 | 1 |
+| Europe PMC | `TITLE:("existential risk" OR "existential risks" OR "catastrophic risk" OR "catastrophic risks") AND ABSTRACT:(quantif* OR probability OR estimates OR methods)` | 14 | 14 | 2 |
+| Europe PMC | `JOURNAL:"Risk Anal" AND ABSTRACT:("existential" OR "global catastrophic")` | 13 | 13 | 2 |
 | Europe PMC | `TITLE:("low probability" OR "low-probability") AND ABSTRACT:(argument OR model) AND ABSTRACT:(flawed OR methodological)` | 0 | 0 | 0 |
 
 ## Round 11
@@ -297,13 +297,17 @@ Lists of citing articles, screened by keyword in the title.
 
 References were followed only where a passage pointed to a tool or an argument; reference lists were not screened in full.
 
+## After the search
+
+The maintainer supplied Beard, Rowe and Fox 2020 the same day, as a chapter of an open-access book (source `beard-2024-anthology-global-risk`). Following its references added Tonn and Stiefel 2013.
+
 ## Stopping rule
 
 The brief asks for two consecutive rounds with no new tool and no new argument.
 
 - Round 7: almost dry (one new use of a tool, one consistency method).
 - Round 8: database queries dry; a web search opened the existential-risk exchange.
-- Round 9: Baum 2020 read; Beard and colleagues found but not accessible.
+- Round 9: Baum 2020 read; Beard and colleagues found but not accessible at the time.
 - Round 10: dry.
 - Round 11: one new tool (GRADE's expert evidence approach).
 - Rounds 12 and 13: no new kind of tool or argument, but two more articles of kinds already listed (Jackson 2011, Hazel 2010).

@@ -1249,3 +1249,35 @@
   summary: "Joint position of evidence-synthesis organisations: humans stay responsible and AI use must be reported."
   read: full
   version_read: "repository copy"
+
+- id: beard2020
+  title: "An analysis and evaluation of methods currently used to quantify the likelihood of existential hazards"
+  authors: ["Simon Beard", "Thomas Rowe", "James Fox"]
+  year: 2020
+  journal: "Futures"
+  doi: "10.1016/j.futures.2019.102469"
+  article_type: review
+  field: "existential and catastrophic risk"
+  function: critique
+  question: [1, 2, 3]
+  summary: "Beard, Rowe and Fox: reviews 67 published claims about the likelihood of existential hazards and rates the ten kinds of method behind them, on a scale from Very Low to High, for rigour, handling of uncertainty, accessibility and utility. An informal rating by the authors of methods, not of single estimates. No method is best; claims from poor implementations keep being cited although better ones exist. Read as the 2024 open-access reprint, Chapter 6 of An Anthology of Global Risk."
+  read: full
+  version_read: "open-access reprint (source beard-2024-anthology-global-risk)"
+  short_quote: "the mere fact that a certain probability assessment has been produced does not mean it is worthy of reproduction"
+  locator: "Conclusion (p. 252 of the reprint)"
+
+- id: tonn2013
+  title: "Evaluating Methods for Estimating Existential Risks"
+  authors: ["Bruce Tonn", "Dorian Stiefel"]
+  year: 2013
+  journal: "Risk Analysis"
+  doi: "10.1111/risa.12039"
+  article_type: methods article
+  field: "existential and catastrophic risk"
+  function: critique
+  question: [1, 2]
+  summary: "Tonn and Stiefel: evaluate seven methods for estimating the probability of human extinction on criteria such as effort, transparency, credibility and accuracy in other contexts; recommend combining methods."
+  read: abstract
+  version_read: "abstract"
+  short_quote: "none of these estimates have been based upon a rigorous methodology"
+  locator: "Abstract"

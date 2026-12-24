@@ -13,7 +13,7 @@
 - **Judging the finished work (AMSTAR 2, ROBIS): several partial parallels,** mostly built for cost-effectiveness models or engineering risk analysis.
 - **Assumptions: tools with no real counterpart in meta-analysis,** namely pedigree matrices and sensitivity auditing.
 - **Detecting bias from the results themselves (funnel plot, p-curve): no parallel found for a single estimate.** Such tests need many estimates of the same quantity. The nearest substitutes are independent teams answering the same question, checks for conflict between sources, and comparison with what later happened.
-- **Critique of the enterprise (Ioannidis): yes,** though spread across fields. Ioannidis has also written about epidemic models.
+- **Critique of the enterprise (Ioannidis): yes,** though spread across fields. Ioannidis has also written about epidemic models. For existential risk, the topic nearest to this project's, Beard, Rowe and Fox [2020](https://doi.org/10.1016/j.futures.2019.102469) rate the methods used to produce such estimates.
 
 ## 1. The closest parallels
 
@@ -75,7 +75,7 @@ A wider review of 24 approaches to weighing evidence found that most met only on
 |---|---|---|---|---|---|---|
 | **Bias tests across a literature of model results** | Whether published estimates lean one way. Social cost of carbon: tests designed for regression results do not suit it, so confirmation and citation bias are tested instead ([Tol 2025](https://doi.org/10.1111/nyas.15340)); an author survey asks what the literature leaves out ([Moore et al. 2024](https://doi.org/10.1073/pnas.2410733121)). Cost-effectiveness: results cluster on the favourable side of thresholds, more so with industry funding ([Bell et al. 2006](https://doi.org/10.1136/bmj.38737.607558.80); [Xie & Zhou 2022](https://doi.org/10.1136/bmj-2021-069573)) | Correctness of a literature | Statistic, survey | Large samples: 1,823 estimates; 8,192 analyses | Checking the *inputs*, where many estimates of one quantity exist | The project's own result |
 | **Conflict diagnostics** ([Presanis et al. 2013](https://doi.org/10.1214/13-sts426); [Ades 2003](https://doi.org/10.1002/sim.1566)) | Whether sources disagree with each other or with the model | Correctness | Statistic | Worked examples | Wherever a quantity can be reached by two routes | Chains with one source per link |
-| **Independent teams, same question** | How far the answer depends on the analyst. 29 teams with the same data got odds ratios from 0.89 to 2.93, and peer-rated quality did not explain the spread ([Silberzahn et al. 2018](https://doi.org/10.1177/2515245917747646)). In engineering risk analysis, teams differed by two to three orders of magnitude ([Goerlandt et al. 2017](https://doi.org/10.1016/j.ssci.2016.08.023)). Guidelines exist for comparing models ([Boon et al. 2019](https://doi.org/10.1186/s12916-019-1403-9)) | Correctness | Procedure | The clearest evidence found that analyst choices matter | Directly | Agreement does not prove accuracy: teams may share a blind spot ([Lo Piano et al. 2022](https://doi.org/10.1016/j.futures.2022.103041); [Goerlandt et al. 2017](https://doi.org/10.1016/j.ssci.2016.08.023)) |
+| **Independent teams, same question** | How far the answer depends on the analyst. 29 teams with the same data got odds ratios from 0.89 to 2.93, and peer-rated quality did not explain the spread ([Silberzahn et al. 2018](https://doi.org/10.1177/2515245917747646)). In engineering risk analysis, teams differed by two to three orders of magnitude ([Goerlandt et al. 2017](https://doi.org/10.1016/j.ssci.2016.08.023)). Two groups using the same simple model of the same pandemic risk came out more than seven orders of magnitude apart ([Beard et al. 2020](https://doi.org/10.1016/j.futures.2019.102469)). Guidelines exist for comparing models ([Boon et al. 2019](https://doi.org/10.1186/s12916-019-1403-9)) | Correctness | Procedure | The clearest evidence found that analyst choices matter | Directly | Agreement does not prove accuracy: teams may share a blind spot ([Lo Piano et al. 2022](https://doi.org/10.1016/j.futures.2022.103041); [Goerlandt et al. 2017](https://doi.org/10.1016/j.ssci.2016.08.023)) |
 | **Comparison with outcomes** | Whether past estimates came true. Regulatory costs: 14 of 28 too high, 3 too low ([Harrington et al. 2000](https://doi.org/10.1002/%28sici%291520-6688%28200021%2919:2%3C297::aid-pam7%3E3.0.co;2-x)). Lives Saved Tool: matched in Ghana, too low in Mali ([Hazel et al. 2010](https://doi.org/10.1093/ije/dyq019)). COVID-19 scenarios: wrong scenarios must be told apart from wrong models ([Howerton et al. 2023](https://doi.org/10.1038/s41467-023-42680-x)). Physical constants: uncertainty was understated ([Henrion & Fischhoff 1986](https://doi.org/10.1119/1.14447)) | Correctness | Statistic | Direct | Components that have already happened, and later the forecasts themselves | Rare or unprecedented events |
 
 A fifth check, **rebuilding the model from its report**, tests transparency rather than bias. Two of five health-economic models could be fully rebuilt ([Bermejo et al. 2017](https://doi.org/10.1007/s40273-017-0553-x)).
@@ -86,7 +86,28 @@ A fifth check, **rebuilding the model from its report**, tests transparency rath
 - **Sensitivity analysis.** 42% of the highly cited papers reviewed did not explore the space of inputs properly ([Saltelli et al. 2019](https://doi.org/10.1016/j.envsoft.2019.01.012)).
 - **Global health estimates.** They can hide assumptions and gaps in the data ([Tichenor & Sridhar 2020](https://doi.org/10.12688/wellcomeopenres.15011.2)), and their relation to countries' own data is contested ([AbouZahr et al. 2017](https://doi.org/10.1080/16549716.2017.1290370); [Sankoh 2010](https://doi.org/10.1371/journal.pmed.1001005)).
 - **Mass production.** Papers built on GBD data on one cancer are multiplying, with repeated topics and weak reporting ([Meng et al. 2026](https://doi.org/10.1111/jebm.70152)). This is the nearest match found to Ioannidis's complaint about meta-analyses.
-- **Existential risk, the nearest topic to this project's.** Beard, Rowe and Fox evaluated ten methods for putting a probability on existential catastrophe. This report knows that article only through Baum's reply ([Baum 2020](https://doi.org/10.1016/j.futures.2020.102608)), so it should be read first-hand (see "Not accessed"). As Baum reports it, methods were rated on rigour, handling of uncertainty, accessibility and usefulness, and the ratings were the authors' own judgement. It rates **methods**, not individual estimates.
+- **Existential risk, the nearest topic to this project's.** Beard, Rowe and Fox [2020](https://doi.org/10.1016/j.futures.2019.102469) reviewed 67 published claims about how likely existential hazards are, and rated the ten kinds of method behind them (see the table below). It is the closest match found to a quality review of estimates like this project's, with three limits: it rates **methods**, not single estimates; the ratings are the authors' own, by their account "informal"; and it covers probability, not severity. Tonn and Stiefel [2013](https://doi.org/10.1111/risa.12039) had earlier compared seven methods for estimating extinction risk. Baum's reply finds that the methods rated most rigorous are the least accessible ([Baum 2020](https://doi.org/10.1016/j.futures.2020.102608)).
+
+**The criteria of Beard, Rowe and Fox**, each rated from Very Low to High:
+
+| Criterion | What they ask |
+|---|---|
+| Rigour | Does the method draw on a broad range of evidence and expertise, turn it into a judgement in a suitable way, and take in new information easily? |
+| Uncertainty | Can it state its uncertainty, does it avoid ignoring or compounding sources of uncertainty, and does it help overcome bias? |
+| Accessibility | How much time and expertise does it need, and what else stands in the way? |
+| Utility | Is it credible to scientists and others, does it give useful numbers, and does it say how to manage the risk? |
+
+Their ratings for the kinds of method closest to this project's:
+
+| Method | Rigour | Uncertainty | Accessibility | Utility |
+|---|---|---|---|---|
+| Extrapolation and toy models (including chains of multiplied probabilities) | Low | Low | High | Low |
+| One person's subjective opinion | Low/Medium | Very Low | High | Low |
+| Surveys of experts, averaged | Medium | Low | Medium* | Low |
+| Structured elicitation (e.g. Delphi) | High/Medium | Medium* | Low | Medium* |
+| Adapting large established models | High | High | Very Low | High |
+
+\* Rated with less confidence, or with disagreement among raters.
 
 ## 2. Who argues that such tools are desirable, and why
 
@@ -97,6 +118,7 @@ Statements in guidelines and commentaries are arguments, not evidence.
 - **Statistical ranges miss most of the uncertainty.** Burden-of-disease estimates carry "uncertainties and assumptions which are not always made explicit" ([Knol et al. 2009](https://doi.org/10.1186/1476-069x-8-21)). National risk assessments do not justify basic assumptions, and changing them reorders the risks ([Boyd & Wilson 2023](https://doi.org/10.1111/risa.14123)).
 - **Models can lend false authority.** The manifesto by Saltelli and colleagues asks modellers to be open about assumptions, limits, framing, consequences and ignorance ([Saltelli et al. 2020](https://doi.org/10.1038/d41586-020-01812-9)). In 50 studies of irrigation models, 70% of 102 assumptions were made for convenience, not from data ([Linga et al. 2025](https://doi.org/10.1029/2025wr040674)).
 - **A field that uses a method should test it.** "There is insufficient evidence that QRA in general is fit for purpose" (QRA: quantitative risk assessment) ([Rae et al. 2014](https://doi.org/10.1016/j.ress.2013.09.008)).
+- **Weak estimates keep circulating.** In existential-risk research, claims from poorly applied methods are still cited although sounder ones exist; "the mere fact that a certain probability assessment has been produced does not mean it is worthy of reproduction" ([Beard et al. 2020](https://doi.org/10.1016/j.futures.2019.102469)).
 - **Money and expectations bend results** ([Bell et al. 2006](https://doi.org/10.1136/bmj.38737.607558.80); [Xie & Zhou 2022](https://doi.org/10.1136/bmj-2021-069573)), and few published models can be reproduced: 2.7% of 150 cancer-drug models from their code, 16.7% from their description ([Johansson et al. 2026](https://doi.org/10.1200/op-26-00690)).
 
 ## 3. Who argues that it is difficult, and why
@@ -109,8 +131,9 @@ Statements in guidelines and commentaries are arguments, not evidence.
 6. **Combining unlike evidence invites cherry-picking.** Triangulation multiplies the analyses one could report, so its proponents recommend registering protocols ([Gutierrez et al. 2025](https://doi.org/10.1007/s10654-024-01194-6)). Yet registration may not suit exploratory models ([Zavalis & Ioannidis 2022](https://doi.org/10.1371/journal.pone.0275380)).
 7. **Expert reviewers may not see the problem.** Peer ratings did not explain the spread between teams ([Silberzahn et al. 2018](https://doi.org/10.1177/2515245917747646)). Egger and colleagues add that modellers should not be the only judges ([Egger et al. 2018](https://doi.org/10.12688/f1000research.12367.2)).
 8. **Tools exist and are not used.** Reporting of validation has hardly changed in two decades ([Abraham et al. 2025](https://doi.org/10.1007/s40273-025-01491-2)).
-9. **Quality costs effort.** In existential-risk work, the methods rated most rigorous are the hardest to use ([Baum 2020](https://doi.org/10.1016/j.futures.2020.102608)).
-10. **Influence is hard to trace.** Certainty depends on which inputs drive the output ([Brozek et al. 2021](https://doi.org/10.1016/j.jclinepi.2020.09.018)), which readers of large systems such as the GBD can seldom see ([Laguna 2024](https://doi.org/10.3389/ijph.2024.1606557)).
+9. **Quality costs effort.** In existential-risk work, the methods rated most rigorous are the hardest to use ([Beard et al. 2020](https://doi.org/10.1016/j.futures.2019.102469); [Baum 2020](https://doi.org/10.1016/j.futures.2020.102608)).
+10. **Showing one's reasoning has a price.** Beard and colleagues say that researchers skip simple steps, such as stating uncertainty and setting out their reasoning, mainly to protect their reputation: both make a judgement look weaker ([Beard et al. 2020](https://doi.org/10.1016/j.futures.2019.102469)).
+11. **Influence is hard to trace.** Certainty depends on which inputs drive the output ([Brozek et al. 2021](https://doi.org/10.1016/j.jclinepi.2020.09.018)), which readers of large systems such as the GBD can seldom see ([Laguna 2024](https://doi.org/10.3389/ijph.2024.1606557)).
 
 ## 4. Gaps
 
@@ -145,8 +168,8 @@ A short note only; the maintainer considers this a separate effort.
 
 ## Limitations of this search
 
-- **Depth.** 86 articles are in the catalogue. For 58, the full text was opened and the relevant sections read, not every page; for 28, only the abstract was. In the tables, "not assessed here" and "none found" describe this search, not the tool.
-- **Copies.** Twenty full texts were repository, author's or preprint copies, which can differ from the published version (`version_read` in the catalogue). For Tol [2025](https://doi.org/10.1111/nyas.15340), the abstract is the published one and the text an earlier preprint.
+- **Depth.** 88 articles are in the catalogue. For 59, the full text was opened and the relevant sections read, not every page; for 29, only the abstract was. In the tables, "not assessed here" and "none found" describe this search, not the tool.
+- **Copies.** Twenty-one full texts were reprints or repository, author's or preprint copies, which can differ from the published version (`version_read` in the catalogue). For Tol [2025](https://doi.org/10.1111/nyas.15340), the abstract is the published one and the text an earlier preprint.
 - **Coverage.** Free databases only (Europe PMC, OpenAlex, Crossref), in English. Several searches and citation lists failed because of rate limits. Health is covered better than engineering, climate or forecasting. The journals named in the brief were reached through topic searches, not all searched one by one.
 - **Stopping rule: met only in a loose sense.** Rounds 12 and 13 found no new kind of tool and no new argument, but did find two more articles of kinds already listed. Rounds 9 and 11 had still found something new.
 - **One reader.** A single AI agent searched, chose, read and summarised. No second reader checked it.
@@ -156,7 +179,7 @@ A short note only; the maintainer considers this a separate effort.
 
 Worth fetching, most useful first:
 
-1. Beard, Rowe and Fox 2020, *Futures*, "An analysis and evaluation of methods currently used to quantify the likelihood of existential hazards", doi:10.1016/j.futures.2019.102469; and their reply to Baum, doi:10.1016/j.futures.2020.102606.
+1. Beard, Rowe and Fox 2020, *Futures*, "Existential risk assessment: A reply to Baum", doi:10.1016/j.futures.2020.102606; and the online appendix of their main article, which lists the 67 claims.
 2. Havranek and colleagues 2015, *Energy Economics*, on selective reporting of the social cost of carbon, doi:10.1016/j.eneco.2015.08.009.
 3. The TRACE documentation standard for ecological models, *Ecological Modelling* 2014, doi:10.1016/j.ecolmodel.2014.01.018.
 4. Sheldon 1996, *Health Economics*, on problems of modelling in economic evaluation, doi:10.1002/(sici)1099-1050(199601)5:1<1::aid-hec183>3.0.co;2-k.
